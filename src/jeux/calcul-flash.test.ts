@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { PROCEDURES, PROCEDURES_PAR_CEINTURE, serie } from "./calcul-flash";
+
+/** Remplace « ? » par la réponse et vérifie que l'égalité est vraie. */
+function egaliteVraie(enonce: string, reponse: number): boolean {
+  const t = enonce.replace("?", String(reponse)).replace(/−/g, "-");
+  let m = t.match(/^le double de (\d+) = (\d+)$/);
+  if (m) return 2 * Number(m[1]) === Number(m[2]);
+  m = t.match(/^la moitié de (\d+) = (\d+)$/);
+  if (m) return Number(m[1]) === 2 * Number(m[2]);
+  const [g, d] = t.split(" = ");
+  const val = (s: string) => {
+    const x = s.match(/^(\d+) ([+-]) (\d+)$/);
+    if (!x) return Number(s);
+    return x[2] === "+" ? Number(x[1]) + Number(x[3]) : Number(x[1]) - Number(x[3]);
+  };
+  return val(g) === val(d);
+}
+
+// Générateur pseudo-aléatoire reproductible pour les tests.
+function graine(s: number) {
+  return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+}
+
+describe("Calcul flash", () => {
+  it("chaque procédure produit des égalités justes, entre 0 et 100", () => {
+    const r = graine(42);
+    for (const [id, p] of Object.entries(PROCEDURES)) {
+      for (let i = 0; i < 300; i++) {
+        const qn = p.generer(r);
+        expect(qn.enonce, id).toContain("?");
+        expect(Number.isInteger(qn.reponse), qn.enonce).toBe(true);
+        expect(qn.reponse, qn.enonce).toBeGreaterThanOrEqual(0);
+        expect(qn.reponse, qn.enonce).toBeLessThanOrEqual(100);
+        expect(egaliteVraie(qn.enonce, qn.reponse), `${qn.enonce} → ${qn.reponse}`).toBe(true);
+      }
+    }
+  });
+
+  it("« passer la dizaine » franchit vraiment la dizaine", () => {
+    const r = graine(7);
+    for (let i = 0; i < 300; i++) {
+      const qn = PROCEDURES["passer-dizaine"].generer(r);
+      const [n, k] = qn.enonce.match(/\d+/g)!.map(Number);
+      expect(Math.floor((n + k) / 10)).toBeGreaterThan(Math.floor(n / 10));
+    }
+  });
+
+  it("une série suit les procédures de la ceinture, sans doublon d'affilée", () => {
+    const s = serie("jaune", 30, graine(3));
+    expect(s).toHaveLength(30);
+    for (const qn of s) expect(PROCEDURES_PAR_CEINTURE.jaune).toContain(qn.procedure);
+    for (let i = 1; i < s.length; i++) expect(s[i].enonce).not.toBe(s[i - 1].enonce);
+  });
+});

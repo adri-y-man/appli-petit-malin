@@ -1,21 +1,52 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { CLASSES, COULEURS, cycleDe, type Classe, type ProgrammeClasse } from "./domain/types";
+import { CLASSES, COULEURS, cycleDe, type Classe, type Couleur, type ProgrammeClasse } from "./domain/types";
 import { NOMS_PERIODES, jourLocal, positionScolaire } from "./domain/calendrier";
-import { avancement, epreuvePrete, etatInitial, phraseRythme, prochaineCeinture, rythmeDomaine, rythmeGlobal, type EtatProgression, type Rythme } from "./domain/progression";
+import { avancement, enregistrerEssai, epreuvePrete, etatInitial, phraseRythme, resultatEpreuve, prochaineCeinture, rythmeDomaine, rythmeGlobal, type EtatProgression, type Rythme } from "./domain/progression";
 import { questionVerrou, verifierVerrou } from "./domain/verrou";
 import { programmeDe } from "./data/programmes";
 import { JEUX } from "./data/jeux";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
 import { Cadenas, Ceinture, Renard } from "./ui/dessins";
+import { JeuCalcul } from "./ui/JeuCalcul";
 
 type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil";
+
+/** Une partie en cours : entraînement dans un jeu, ou épreuve de ceinture. */
+interface Partie {
+  jeuId: string;
+  domaineId: string;
+  epreuve: boolean;
+}
+
+interface Resultat {
+  domaineId: string;
+  epreuve: boolean;
+  gagne: boolean;
+  couleur?: Couleur;
+  bonnes: number;
+  total: number;
+}
+
+/** Jeux jouables aujourd'hui (les autres sont affichés « bientôt »). */
+const JOUABLES = new Set(["calcul-flash", "defi-chrono"]);
 
 export function App() {
   const [donnees, setDonnees] = useState<Donnees>(() => charger());
   const [ecran, setEcran] = useState<Ecran>("enfant");
   useEffect(() => void sauver(donnees), [donnees]);
 
+  const [partie, setPartie] = useState<Partie | null>(null);
+  const [resultat, setResultat] = useState<Resultat | null>(null);
   const profil = donnees.profils.find((p) => p.id === donnees.profilActif) ?? donnees.profils[0];
+  const jour = jourLocal(new Date());
+
+  function majEtat(f: (e: EtatProgression) => EtatProgression) {
+    if (!profil) return;
+    setDonnees((d) => {
+      const e = d.progression[profil.id];
+      return e ? { ...d, progression: { ...d.progression, [profil.id]: f(e) } } : d;
+    });
+  }
 
   function ajouterProfil(prenom: string, classe: Classe) {
     const p: Profil = { id: nouvelId(), prenom, classe, avatar: "renard" };
@@ -44,7 +75,75 @@ export function App() {
       />
     );
   }
-  return <AccueilEnfant profil={profil} etat={donnees.progression[profil.id]} onParents={() => setEcran("verrou")} />;
+  const prog = programmeDe(profil.classe);
+  const etat = donnees.progression[profil.id];
+
+  if (resultat && prog) {
+    const dom = prog.domaines.find((d) => d.id === resultat.domaineId);
+    return <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} onContinuer={() => setResultat(null)} />;
+  }
+
+  if (partie && prog && etat) {
+    const cible = prochaineCeinture(prog, etat, partie.domaineId);
+    if (cible) {
+      const chronoEntrainement = !partie.epreuve && partie.jeuId === "defi-chrono" && cible.epreuve.type === "chrono" ? cible.epreuve.secondes : undefined;
+      return (
+        <JeuCalcul
+          key={`${partie.jeuId}-${partie.epreuve}`}
+          titre={JEUX[partie.jeuId]?.nom ?? ""}
+          couleur={cible.couleur}
+          mode={partie.epreuve ? { type: "epreuve", def: cible.epreuve } : { type: "entrainement", questions: 10, secondes: chronoEntrainement }}
+          onReponse={(ok) => majEtat((e) => enregistrerEssai(e, partie.domaineId, ok, jour))}
+          onFin={(bonnes, total) => {
+            if (partie.epreuve) {
+              // Pendant une épreuve, aucun essai n'est enregistré : l'état affiché est à jour.
+              const r = resultatEpreuve(prog, etat, partie.domaineId, bonnes, jour);
+              majEtat((e) => resultatEpreuve(prog, e, partie.domaineId, bonnes, jour).etat);
+              setResultat({ domaineId: partie.domaineId, epreuve: true, gagne: r.gagne, couleur: r.couleur, bonnes, total });
+            } else {
+              setResultat({ domaineId: partie.domaineId, epreuve: false, gagne: false, bonnes, total });
+            }
+            setPartie(null);
+          }}
+          onQuitter={() => setPartie(null)}
+        />
+      );
+    }
+  }
+
+  return (
+    <AccueilEnfant
+      profil={profil}
+      etat={etat}
+      onParents={() => setEcran("verrou")}
+      onJouer={(jeuId, domaineId) => setPartie({ jeuId, domaineId, epreuve: false })}
+      onEpreuve={(domaineId, jeuId) => setPartie({ jeuId, domaineId, epreuve: true })}
+    />
+  );
+}
+
+/* ---------- résultat d'une partie ---------- */
+
+function EcranResultat({ r, domaine, prenom, onContinuer }: { r: Resultat; domaine: string; prenom: string; onContinuer: () => void }) {
+  const titre = r.epreuve ? (r.gagne ? `Ceinture ${r.couleur} !` : "Presque !") : "Série terminée";
+  return (
+    <main class={`ecran resultat ${r.epreuve && r.gagne ? "victoire" : ""}`} data-cycle="2">
+      <div class="bienvenue">
+        {r.epreuve && r.gagne && r.couleur ? <Ceinture couleur={r.couleur} largeur={180} /> : <Renard taille={120} />}
+        <h1>{titre}</h1>
+        <p class="grand">
+          {r.epreuve
+            ? r.gagne
+              ? `Bravo ${prenom}, tu as gagné la ceinture ${r.couleur} de ${domaine.toLowerCase()} avec ${r.bonnes} bonnes réponses.`
+              : `${r.bonnes} bonnes réponses. Le renard te prépare un entraînement, et tu pourras réessayer demain.`
+            : `${r.bonnes} bonne${r.bonnes > 1 ? "s" : ""} réponse${r.bonnes > 1 ? "s" : ""} sur ${r.total}.`}
+        </p>
+        <button class="bouton principal large" onClick={onContinuer}>
+          Continuer
+        </button>
+      </div>
+    </main>
+  );
 }
 
 /* ---------- création d'un profil ---------- */
@@ -94,7 +193,12 @@ function NouveauProfil({ premier, onValider, onAnnuler }: { premier: boolean; on
 
 const MOTS_CYCLE = { 1: "Coucou", 2: "Salut", 3: "" } as const;
 
-function AccueilEnfant({ profil, etat, onParents }: { profil: Profil; etat?: EtatProgression; onParents: () => void }) {
+interface ActionsJeu {
+  onJouer: (jeuId: string, domaineId: string) => void;
+  onEpreuve: (domaineId: string, jeuId: string) => void;
+}
+
+function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
   const cycle = cycleDe(profil.classe);
   const prog = programmeDe(profil.classe);
   const pos = positionScolaire(new Date());
@@ -115,38 +219,62 @@ function AccueilEnfant({ profil, etat, onParents }: { profil: Profil; etat?: Eta
           <Cadenas /> Parents
         </button>
       </header>
-      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} /> : <BientotDisponible classe={profil.classe} />}
+      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} /> : <BientotDisponible classe={profil.classe} />}
     </main>
   );
 }
 
-function Ceintures({ prog, etat, jour }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string }) {
-  const prets = prog.domaines.filter((d) => epreuvePrete(etat, d.id, jour));
+/** Le premier jeu jouable d'une ceinture, s'il y en a un. */
+function jeuJouable(jeux: string[]): string | undefined {
+  return jeux.find((j) => JOUABLES.has(j));
+}
+
+function Ceintures({ prog, etat, jour, onJouer, onEpreuve }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
+  // Une épreuve n'est proposée que si un jeu de la ceinture est jouable.
+  const pret = prog.domaines
+    .map((d) => ({ d, c: prochaineCeinture(prog, etat, d.id) }))
+    .find(({ d, c }) => c && jeuJouable(c.jeux) && epreuvePrete(etat, d.id, jour));
   const jeuxDuJour = useMemo(() => {
-    const ids: string[] = [];
+    const liste: Array<{ jeuId: string; domaineId: string }> = [];
     for (const d of prog.domaines) {
       const c = prochaineCeinture(prog, etat, d.id);
-      if (c && c.jeux[0] && !ids.includes(c.jeux[0])) ids.push(c.jeux[0]);
+      if (!c) continue;
+      const id = jeuJouable(c.jeux) ?? c.jeux[0];
+      if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
     }
-    return ids.slice(0, 3);
+    // Les jeux jouables d'abord.
+    return liste.sort((a, b) => Number(JOUABLES.has(b.jeuId)) - Number(JOUABLES.has(a.jeuId))).slice(0, 3);
   }, [prog, etat]);
   return (
     <div class="contenu">
-      {prets.length > 0 && (
-        <section class="carte defi">
-          <h2>Tu es prêt !</h2>
-          <p>Épreuve de la ceinture {prochaineCeinture(prog, etat, prets[0].id)?.couleur} : {prets[0].nom}</p>
-        </section>
+      {pret && pret.c && (
+        <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuJouable(pret.c!.jeux)!)}>
+          <Ceinture couleur={pret.c.couleur} largeur={56} />
+          <span class="defi-texte">
+            <strong>Tu es prêt !</strong>
+            <span>
+              Passe l'épreuve de la ceinture {pret.c.couleur} : {pret.d.nom.toLowerCase()}
+            </span>
+          </span>
+          <span class="defi-go">Go</span>
+        </button>
       )}
       <section class="carte">
         <h2>Le chemin du jour</h2>
         <div class="tuiles">
-          {jeuxDuJour.map((id) => (
-            <div class="tuile" key={id}>
-              <span class="tuile-nom">{insecable(JEUX[id]?.nom ?? id)}</span>
-              {!JEUX[id]?.disponible && <span class="badge">bientôt</span>}
-            </div>
-          ))}
+          {jeuxDuJour.map(({ jeuId, domaineId }) =>
+            JOUABLES.has(jeuId) ? (
+              <button class="tuile jouable" key={jeuId} onClick={() => onJouer(jeuId, domaineId)}>
+                <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
+                <span class="badge go">Jouer</span>
+              </button>
+            ) : (
+              <div class="tuile" key={jeuId}>
+                <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
+                <span class="badge">bientôt</span>
+              </div>
+            ),
+          )}
         </div>
       </section>
       <section class="carte">

@@ -1,0 +1,22 @@
+# Questions ouvertes
+
+## Site de test en ligne
+
+GitHub Pages ne publie qu'un site par dépôt, et c'est aujourd'hui Petit Malin
+(branche `main`) qui l'occupe. Deux pistes pour publier la nouvelle appli à côté :
+
+- un service comme Vercel, qui publie automatiquement la branche `nouvelle-appli`
+  à une autre adresse ;
+- un dépôt GitHub séparé pour la nouvelle appli.
+
+Décision reportée (10 décembre 2026).
+
+## Nom de l'appli
+
+Piste principale : « Malino ». À vérifier : INPI (classes 9, 41, 28), noms de
+domaine, stores, réseaux sociaux.
+
+## À faire relire par un enseignant
+
+- L'ordre des sons au CP (`data/progression-sons-cp.json`).
+- Le découpage des ceintures par période (`src/data/programme-*.ts`).

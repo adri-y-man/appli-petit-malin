@@ -1,0 +1,144 @@
+import type { Couleur } from "../domain/types";
+
+// Calcul flash : séries de calcul mental organisées par procédure, comme le
+// programme de CP (BO du 31 octobre 2024). Toutes les réponses restent dans
+// le champ numérique du CP : de 0 à 100.
+
+export interface QuestionCalcul {
+  /** Texte affiché, avec « ? » à la place du nombre cherché. */
+  enonce: string;
+  reponse: number;
+  procedure: string;
+}
+
+type Rand = () => number;
+const entre = (rand: Rand, min: number, max: number) => min + Math.floor(rand() * (max - min + 1));
+
+/** Une procédure du programme : un nom et un générateur de questions. */
+interface Procedure {
+  nom: string;
+  generer: (rand: Rand) => QuestionCalcul;
+}
+
+const q = (enonce: string, reponse: number, procedure: string): QuestionCalcul => ({ enonce, reponse, procedure });
+
+export const PROCEDURES: Record<string, Procedure> = {
+  "complement-10": {
+    nom: "Compléments à 10",
+    generer: (r) => {
+      const a = entre(r, 1, 9);
+      return q(`${a} + ? = 10`, 10 - a, "complement-10");
+    },
+  },
+  "plus-moins-1-2": {
+    nom: "+1, +2, −1, −2",
+    generer: (r) => {
+      const k = entre(r, 1, 2);
+      if (r() < 0.5) {
+        const n = entre(r, 0, 18);
+        return q(`${n} + ${k} = ?`, n + k, "plus-moins-1-2");
+      }
+      const n = entre(r, k, 20);
+      return q(`${n} − ${k} = ?`, n - k, "plus-moins-1-2");
+    },
+  },
+  "tables-addition-5": {
+    nom: "Tables d'addition jusqu'à 5 + 5",
+    generer: (r) => {
+      const a = entre(r, 0, 5);
+      const b = entre(r, 0, 5);
+      return q(`${a} + ${b} = ?`, a + b, "tables-addition-5");
+    },
+  },
+  "tables-addition": {
+    nom: "Tables d'addition",
+    generer: (r) => {
+      const a = entre(r, 0, 10);
+      const b = entre(r, 0, 10);
+      return q(`${a} + ${b} = ?`, a + b, "tables-addition");
+    },
+  },
+  "doubles-moities": {
+    nom: "Doubles et moitiés jusqu'à 20",
+    generer: (r) => {
+      const n = entre(r, 1, 10);
+      return r() < 0.5 ? q(`le double de ${n} = ?`, 2 * n, "doubles-moities") : q(`la moitié de ${2 * n} = ?`, n, "doubles-moities");
+    },
+  },
+  "plus-10": {
+    nom: "Ajouter 10",
+    generer: (r) => {
+      const n = entre(r, 0, 89);
+      return q(`${n} + 10 = ?`, n + 10, "plus-10");
+    },
+  },
+  "egalites-a-trou": {
+    nom: "Tables d'addition dans les deux sens",
+    generer: (r) => {
+      const a = entre(r, 0, 10);
+      const b = entre(r, 0, 10);
+      return r() < 0.5 ? q(`${a} + ? = ${a + b}`, b, "egalites-a-trou") : q(`${a + b} = ${a} + ?`, b, "egalites-a-trou");
+    },
+  },
+  dizaines: {
+    nom: "Ajouter ou soustraire 20, 30… 90",
+    generer: (r) => {
+      const d = entre(r, 2, 9) * 10;
+      if (r() < 0.5) {
+        const n = entre(r, 0, 100 - d);
+        return q(`${n} + ${d} = ?`, n + d, "dizaines");
+      }
+      const n = entre(r, d, 100);
+      return q(`${n} − ${d} = ?`, n - d, "dizaines");
+    },
+  },
+  "complement-dizaine": {
+    nom: "Complément à la dizaine supérieure",
+    generer: (r) => {
+      let n = entre(r, 11, 98);
+      if (n % 10 === 0) n += 1;
+      const sup = Math.ceil(n / 10) * 10;
+      return q(`${n} + ? = ${sup}`, sup - n, "complement-dizaine");
+    },
+  },
+  "passer-dizaine": {
+    nom: "Ajouter en passant la dizaine (47 + 8)",
+    generer: (r) => {
+      const u = entre(r, 2, 9); // chiffre des unités, jamais 0
+      const n = entre(r, 1, 8) * 10 + u; // de 12 à 89
+      const k = entre(r, 10 - u + 1 > 9 ? 9 : 10 - u + 1, 9); // assez grand pour franchir la dizaine
+      return q(`${n} + ${k} = ?`, n + k, "passer-dizaine");
+    },
+  },
+  "plus-9": {
+    nom: "Ajouter 9",
+    generer: (r) => {
+      const n = entre(r, 1, 90);
+      return q(`${n} + 9 = ?`, n + 9, "plus-9");
+    },
+  },
+};
+
+/** Procédures travaillées pour chaque ceinture de calcul mental du CP. */
+export const PROCEDURES_PAR_CEINTURE: Record<Exclude<Couleur, "blanche">, string[]> = {
+  jaune: ["complement-10", "plus-moins-1-2", "tables-addition-5"],
+  orange: ["tables-addition", "doubles-moities", "plus-10"],
+  verte: ["egalites-a-trou", "dizaines", "complement-dizaine"],
+  bleue: ["passer-dizaine", "plus-9", "complement-dizaine"],
+  noire: Object.keys(PROCEDURES).filter((p) => p !== "tables-addition-5"),
+};
+
+/** Une série de n questions pour une ceinture, sans deux questions identiques d'affilée. */
+export function serie(couleur: Exclude<Couleur, "blanche">, n: number, rand: Rand = Math.random): QuestionCalcul[] {
+  const procs = PROCEDURES_PAR_CEINTURE[couleur];
+  const res: QuestionCalcul[] = [];
+  let essais = 0;
+  while (res.length < n && essais < n * 20) {
+    essais++;
+    const proc = PROCEDURES[procs[Math.floor(rand() * procs.length)]];
+    const question = proc.generer(rand);
+    if (res.length && res[res.length - 1].enonce === question.enonce) continue;
+    res.push(question);
+  }
+  return res;
+}

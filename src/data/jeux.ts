@@ -29,8 +29,8 @@ const liste: JeuDef[] = [
   { id: "compose-le-mot", nom: "Compose le mot", disponible: false },
   { id: "trouve-le-bon-article", nom: "Trouve le bon article", disponible: false },
   // Nouveaux jeux
-  { id: "calcul-flash", nom: "Calcul flash", disponible: false },
-  { id: "defi-chrono", nom: "Défi chrono", disponible: false },
+  { id: "calcul-flash", nom: "Calcul flash", disponible: true },
+  { id: "defi-chrono", nom: "Défi chrono", disponible: true },
   { id: "lecture-flash", nom: "Lecture flash", disponible: false },
   { id: "problemes-du-renard", nom: "Les problèmes du renard", disponible: false },
   { id: "maisons-du-nombre", nom: "Les maisons du nombre", disponible: false },
