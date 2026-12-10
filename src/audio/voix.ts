@@ -1,0 +1,73 @@
+// La voix du renard.
+// Chaque phrase a une clé stable (empreinte du texte). Si le fichier audio
+// généré existe (public/voix/<clé>.mp3, listé dans public/voix/manifest.json),
+// on le joue. Sinon, on se rabat sur la voix du téléphone : pratique pour
+// développer, avant que les fichiers soient générés.
+
+/** Empreinte FNV-1a 32 bits du texte normalisé, en hexadécimal. */
+export function cleVoix(texte: string): string {
+  const t = texte.normalize("NFC").trim().replace(/\s+/g, " ");
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) {
+    h ^= t.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
+let disponibles: Set<string> = new Set();
+let audioEnCours: HTMLAudioElement | null = null;
+let muet = false;
+
+/** Charge la liste des fichiers générés. Sans manifeste, la voix du téléphone prend le relais. */
+export async function chargerVoix(base = "voix/"): Promise<void> {
+  try {
+    const r = await fetch(`${base}manifest.json`);
+    if (r.ok) disponibles = new Set((await r.json()) as string[]);
+  } catch {
+    disponibles = new Set();
+  }
+}
+
+export function couperSon(v: boolean) {
+  muet = v;
+  if (v) taire();
+}
+
+export function taire() {
+  audioEnCours?.pause();
+  audioEnCours = null;
+  try {
+    globalThis.speechSynthesis?.cancel();
+  } catch {
+    /* rien */
+  }
+}
+
+/** Dit une phrase. N'attend pas la fin : l'enfant peut répondre pendant que le renard parle. */
+export function dire(texte: string, base = "voix/") {
+  if (muet || !texte) return;
+  taire();
+  const cle = cleVoix(texte);
+  if (disponibles.has(cle)) {
+    audioEnCours = new Audio(`${base}${cle}.mp3`);
+    audioEnCours.play().catch(() => direAvecLeTelephone(texte));
+    return;
+  }
+  direAvecLeTelephone(texte);
+}
+
+function direAvecLeTelephone(texte: string) {
+  try {
+    const s = globalThis.speechSynthesis;
+    if (!s) return;
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = "fr-FR";
+    u.rate = 0.95;
+    const fr = s.getVoices().find((v) => v.lang.startsWith("fr"));
+    if (fr) u.voice = fr;
+    s.speak(u);
+  } catch {
+    /* pas de synthèse disponible : la consigne reste écrite à l'écran */
+  }
+}

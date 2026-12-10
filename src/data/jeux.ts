@@ -9,7 +9,7 @@ export interface JeuDef {
 
 const liste: JeuDef[] = [
   // Repris et adaptés de Petit Malin
-  { id: "compte-les-objets", nom: "Compte les objets", disponible: false },
+  { id: "compte-les-objets", nom: "Compte les objets", disponible: true },
   { id: "calculs-2-termes", nom: "Calculs à 2 termes", disponible: false },
   { id: "premieres-equations", nom: "Mes premières équations", disponible: false },
   { id: "somme-de-fruits", nom: "Somme de fruits", disponible: false },
@@ -33,7 +33,7 @@ const liste: JeuDef[] = [
   { id: "defi-chrono", nom: "Défi chrono", disponible: true },
   { id: "lecture-flash", nom: "Lecture flash", disponible: false },
   { id: "problemes-du-renard", nom: "Les problèmes du renard", disponible: false },
-  { id: "maisons-du-nombre", nom: "Les maisons du nombre", disponible: false },
+  { id: "maisons-du-nombre", nom: "Les maisons du nombre", disponible: true },
   { id: "dizaines-et-unites", nom: "Dizaines et unités", disponible: false },
   { id: "son-cache", nom: "Le son caché", disponible: false },
   { id: "tape-les-syllabes", nom: "Tape les syllabes", disponible: false },

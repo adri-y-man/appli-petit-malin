@@ -44,7 +44,10 @@ npm install      # une seule fois
 npm run dev      # appli de développement sur http://localhost:5173
 npm test         # tests automatiques
 npm run build    # version finale dans dist/
+npm run voix     # génère la voix du renard (clé Google Cloud requise)
 ```
+
+Sans fichiers de voix générés, l'appli utilise la voix du téléphone.
 
 ## Organisation du code
 
@@ -53,5 +56,11 @@ npm run build    # version finale dans dist/
 - `src/data/` : les programmes par classe (GS et CP pour l'instant) et le
   catalogue des jeux.
 - `src/storage/` : les profils et la progression, stockés sur l'appareil.
+- `src/jeux/` : les jeux. `calcul-flash.ts` (saisie au clavier) et les jeux
+  à choix (`maisons-du-nombre.tsx`, `compte-les-objets.tsx`), déclarés dans
+  `registre.ts`.
+- `src/audio/` : la voix du renard. Chaque phrase a une clé ; le fichier
+  `public/voix/<clé>.mp3` est joué s'il existe, sinon la voix du téléphone.
+  `scripts/generer-voix.ts` génère les fichiers manquants.
 - `src/ui/` et `src/app.tsx` : l'interface (Preact), avec trois âges visuels
   selon le cycle.

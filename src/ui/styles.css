@@ -139,3 +139,25 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .victoire { background: #2f9e6e; color: #fff; }
 .grand { font-size: 18px; font-weight: 700; max-width: 30ch; }
 .large { width: 100%; max-width: 360px; }
+
+/* ---------- jeux à choix ---------- */
+.points { display: flex; gap: 6px; flex-wrap: wrap; }
+.point { width: 12px; height: 12px; border-radius: 50%; background: var(--trait); }
+.point.fait { background: #2f9e6e; }
+.point.courant { background: var(--accent); outline: 2px solid var(--encre); outline-offset: 1px; }
+.question-choix { align-items: center; gap: 12px; }
+.consigne { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: inherit; font: inherit; font-weight: 800; font-size: 18px; text-align: left; cursor: pointer; padding: 4px; border-radius: 12px; text-wrap: balance; }
+.consigne svg { flex: none; color: #e8743b; }
+.consigne:focus-visible { outline: 3px solid var(--accent); }
+.dessin { width: 100%; display: flex; justify-content: center; }
+.choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.choix-bouton { font-family: Grandstander, "Nunito", sans-serif; font-weight: 900; font-size: 40px; min-height: 84px; border-radius: 22px; border: 3px solid var(--encre); background: var(--carte); color: var(--encre); cursor: pointer; box-shadow: 0 5px 0 var(--encre); transition: transform 0.1s, background 0.2s; }
+[data-cycle="1"] .choix-bouton { border-radius: 50%; aspect-ratio: 1; min-height: 0; font-size: 46px; }
+.choix-bouton:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--encre); }
+.choix-bouton:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+.choix-bouton.juste { background: #2f9e6e; color: #fff; }
+.choix-bouton.faux { background: #f2c6a8; }
+.choix-bouton.eteint { opacity: 0.35; }
+.choix-bouton:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .choix-bouton { transition: none; } }
+.progres-jeu.avec-objectif { flex-direction: column; align-items: flex-start; gap: 6px; }

@@ -1,0 +1,44 @@
+// Génère les fichiers audio de la voix du renard avec Google Cloud Text-to-Speech.
+//   npm run voix              → génère les phrases manquantes
+//   npm run voix -- --liste   → affiche seulement les phrases et leur clé
+// La clé d'API est fournie par la variable GOOGLE_TTS_KEY (ou injectée par le proxy).
+// Les fichiers vont dans public/voix/<clé>.mp3 et la liste dans public/voix/manifest.json.
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { toutesLesPhrases } from "../src/audio/phrases";
+import { cleVoix } from "../src/audio/voix";
+
+const DOSSIER = "public/voix";
+const VOIX = process.env.VOIX ?? "fr-FR-Chirp3-HD-Leda";
+const URL_API = "https://texttospeech.googleapis.com/v1/text:synthesize";
+
+async function synthetiser(texte: string): Promise<Buffer> {
+  const r = await fetch(URL_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": process.env.GOOGLE_TTS_KEY ?? "injectee-par-le-proxy" },
+    body: JSON.stringify({
+      input: { text: texte },
+      voice: { languageCode: "fr-FR", name: VOIX },
+      audioConfig: { audioEncoding: "MP3", speakingRate: 0.92 },
+    }),
+  });
+  if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+  const { audioContent } = (await r.json()) as { audioContent: string };
+  return Buffer.from(audioContent, "base64");
+}
+
+const phrases = toutesLesPhrases();
+if (process.argv.includes("--liste")) {
+  for (const p of phrases) console.log(cleVoix(p), p);
+  process.exit(0);
+}
+mkdirSync(DOSSIER, { recursive: true });
+let nouvelles = 0;
+for (const p of phrases) {
+  const fichier = `${DOSSIER}/${cleVoix(p)}.mp3`;
+  if (existsSync(fichier)) continue;
+  writeFileSync(fichier, await synthetiser(p));
+  nouvelles++;
+}
+const presentes = readdirSync(DOSSIER).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4));
+writeFileSync(`${DOSSIER}/manifest.json`, JSON.stringify(presentes.sort()));
+console.log(`${phrases.length} phrases, ${nouvelles} nouvelles, ${presentes.length} fichiers.`);

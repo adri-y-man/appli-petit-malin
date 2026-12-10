@@ -8,6 +8,8 @@ import { JEUX } from "./data/jeux";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
 import { Cadenas, Ceinture, Renard } from "./ui/dessins";
 import { JeuCalcul } from "./ui/JeuCalcul";
+import { JeuChoix } from "./ui/JeuChoix";
+import { MOTEURS, estJouable } from "./jeux/registre";
 
 type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil";
 
@@ -27,8 +29,6 @@ interface Resultat {
   total: number;
 }
 
-/** Jeux jouables aujourd'hui (les autres sont affichés « bientôt »). */
-const JOUABLES = new Set(["calcul-flash", "defi-chrono"]);
 
 export function App() {
   const [donnees, setDonnees] = useState<Donnees>(() => charger());
@@ -86,6 +86,37 @@ export function App() {
   if (partie && prog && etat) {
     const cible = prochaineCeinture(prog, etat, partie.domaineId);
     if (cible) {
+      const onReponse = (ok: boolean) => majEtat((e) => enregistrerEssai(e, partie.domaineId, ok, jour));
+      const onFin = (bonnes: number, total: number) => {
+        if (partie.epreuve) {
+          // Pendant une épreuve, aucun essai n'est enregistré : l'état affiché est à jour.
+          const r = resultatEpreuve(prog, etat, partie.domaineId, bonnes, jour);
+          majEtat((e) => resultatEpreuve(prog, e, partie.domaineId, bonnes, jour).etat);
+          setResultat({ domaineId: partie.domaineId, epreuve: true, gagne: r.gagne, couleur: r.couleur, bonnes, total });
+        } else {
+          setResultat({ domaineId: partie.domaineId, epreuve: false, gagne: false, bonnes, total });
+        }
+        setPartie(null);
+      };
+      const onQuitter = () => setPartie(null);
+      const moteur = MOTEURS[partie.jeuId];
+      // Une épreuve chronométrée se passe toujours en calcul ; sinon, dans le jeu choisi.
+      if (moteur?.type === "choix" && !(partie.epreuve && cible.epreuve.type === "chrono")) {
+        const ep = partie.epreuve && cible.epreuve.type === "questions" ? cible.epreuve : null;
+        return (
+          <JeuChoix
+            key={`${partie.jeuId}-${partie.epreuve}`}
+            def={moteur.def}
+            classe={profil.classe}
+            couleur={cible.couleur}
+            questions={ep ? ep.questions : 10}
+            seuil={ep?.seuil}
+            onReponse={onReponse}
+            onFin={onFin}
+            onQuitter={onQuitter}
+          />
+        );
+      }
       const chronoEntrainement = !partie.epreuve && partie.jeuId === "defi-chrono" && cible.epreuve.type === "chrono" ? cible.epreuve.secondes : undefined;
       return (
         <JeuCalcul
@@ -93,19 +124,9 @@ export function App() {
           titre={JEUX[partie.jeuId]?.nom ?? ""}
           couleur={cible.couleur}
           mode={partie.epreuve ? { type: "epreuve", def: cible.epreuve } : { type: "entrainement", questions: 10, secondes: chronoEntrainement }}
-          onReponse={(ok) => majEtat((e) => enregistrerEssai(e, partie.domaineId, ok, jour))}
-          onFin={(bonnes, total) => {
-            if (partie.epreuve) {
-              // Pendant une épreuve, aucun essai n'est enregistré : l'état affiché est à jour.
-              const r = resultatEpreuve(prog, etat, partie.domaineId, bonnes, jour);
-              majEtat((e) => resultatEpreuve(prog, e, partie.domaineId, bonnes, jour).etat);
-              setResultat({ domaineId: partie.domaineId, epreuve: true, gagne: r.gagne, couleur: r.couleur, bonnes, total });
-            } else {
-              setResultat({ domaineId: partie.domaineId, epreuve: false, gagne: false, bonnes, total });
-            }
-            setPartie(null);
-          }}
-          onQuitter={() => setPartie(null)}
+          onReponse={onReponse}
+          onFin={onFin}
+          onQuitter={onQuitter}
         />
       );
     }
@@ -226,7 +247,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve }: { profil
 
 /** Le premier jeu jouable d'une ceinture, s'il y en a un. */
 function jeuJouable(jeux: string[]): string | undefined {
-  return jeux.find((j) => JOUABLES.has(j));
+  return jeux.find((j) => estJouable(j));
 }
 
 function Ceintures({ prog, etat, jour, onJouer, onEpreuve }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
@@ -243,7 +264,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve }: { prog: ProgrammeCl
       if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
     }
     // Les jeux jouables d'abord.
-    return liste.sort((a, b) => Number(JOUABLES.has(b.jeuId)) - Number(JOUABLES.has(a.jeuId))).slice(0, 3);
+    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId))).slice(0, 3);
   }, [prog, etat]);
   return (
     <div class="contenu">
@@ -263,7 +284,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve }: { prog: ProgrammeCl
         <h2>Le chemin du jour</h2>
         <div class="tuiles">
           {jeuxDuJour.map(({ jeuId, domaineId }) =>
-            JOUABLES.has(jeuId) ? (
+            estJouable(jeuId) ? (
               <button class="tuile jouable" key={jeuId} onClick={() => onJouer(jeuId, domaineId)}>
                 <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
                 <span class="badge go">Jouer</span>

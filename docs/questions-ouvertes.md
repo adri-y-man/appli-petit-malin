@@ -11,6 +11,13 @@ GitHub Pages ne publie qu'un site par dépôt, et c'est aujourd'hui Petit Malin
 
 Décision reportée (10 décembre 2026).
 
+## Service de voix
+
+Conseil : Google Cloud Text-to-Speech (voix françaises naturelles, prononciation
+des sons isolés réglable en SSML, gratuit au volume de l'appli). Alternative :
+Azure. ElevenLabs plus tard, pour les histoires. En attente de la décision et
+d'une clé d'API. Le code fonctionne déjà sans : voix du téléphone en secours.
+
 ## Nom de l'appli
 
 Piste principale : « Malino ». À vérifier : INPI (classes 9, 41, 28), noms de

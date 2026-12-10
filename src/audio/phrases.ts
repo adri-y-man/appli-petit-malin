@@ -1,0 +1,13 @@
+import { MOTEURS } from "../jeux/registre";
+
+/** Phrases de félicitation et de correction dites après chaque réponse. */
+export function phrasesRetour(): string[] {
+  return ["Bravo !", ...Array.from({ length: 21 }, (_, n) => `Presque ! C'était ${n}.`)];
+}
+
+/** Tout ce que le renard peut dire : c'est la liste à générer à l'avance. */
+export function toutesLesPhrases(): string[] {
+  const p = new Set(phrasesRetour());
+  for (const m of Object.values(MOTEURS)) if (m.type === "choix") m.def.phrases().forEach((x) => p.add(x));
+  return [...p];
+}
