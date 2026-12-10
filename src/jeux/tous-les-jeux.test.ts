@@ -213,3 +213,19 @@ describe("pas deux fois la même question d'affilée", () => {
     for (const q of DICTEE_DU_RENARD.generer("CP", "orange", 80, graine(9))) for (const c of q.choix) expect(homophones).not.toContain(c);
   });
 });
+
+describe("trace la lettre", () => {
+  it("progression : dans l'ordre, et pas en sens inverse", async () => {
+    const { progression, ecartMax } = await import("./lettres-cursives");
+    const reperes: Array<[number, number]> = Array.from({ length: 10 }, (_, k) => [k * 10, 50]);
+    expect(progression(reperes, reperes, 5)).toBe(1);
+    expect(progression(reperes, [...reperes].reverse(), 5)).toBeLessThan(0.2);
+    expect(progression(reperes, reperes.slice(0, 5), 5)).toBe(0.5);
+    expect(ecartMax(reperes, [[0, 50], [50, 80]])).toBeCloseTo(30);
+  });
+  it("chaque lettre a sa consigne dans la voix", async () => {
+    const { LETTRES, phraseTrace } = await import("./lettres-cursives");
+    const { toutesLesPhrases } = await import("../audio/phrases");
+    for (const l of LETTRES) expect(toutesLesPhrases()).toContain(phraseTrace(l.lettre));
+  });
+});

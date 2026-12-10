@@ -20,7 +20,7 @@ const liste: JeuDef[] = [
   { id: "mots-qui-riment", nom: "Les mots qui riment", disponible: true },
   { id: "majuscule-minuscule", nom: "Majuscule ou minuscule ?", disponible: true },
   { id: "premieres-lettres", nom: "Les premières lettres", disponible: false },
-  { id: "trace-la-lettre", nom: "Trace la lettre", disponible: false },
+  { id: "trace-la-lettre", nom: "Trace la lettre", disponible: true },
   { id: "reforme-le-mot", nom: "Reforme le mot", disponible: true },
   { id: "lettre-manquante", nom: "La lettre manquante", disponible: true },
   { id: "premieres-lectures", nom: "Mes premières lectures", disponible: false },

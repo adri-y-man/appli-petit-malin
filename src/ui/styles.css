@@ -258,3 +258,18 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
   .texte-lu { font-size: 19px; }
   .question-choix { gap: 6px; }
 }
+
+/* ---------- Trace la lettre ---------- */
+.zone-trace { align-items: center; gap: 6px; }
+.zone-trace .consigne { font-size: 17px; }
+.lettre-modele { font-family: Andika, Nunito, sans-serif; font-size: 26px; color: #e8743b; }
+svg.trace { width: 100%; max-width: 340px; aspect-ratio: 1; touch-action: none; user-select: none; background: #fffdf8; border-radius: 18px; border: 2px solid var(--trait); cursor: crosshair; }
+.trace .ligne-base { stroke: #9bb6cc; stroke-width: 0.6; }
+.trace .ligne-haute { stroke: #c9d6e2; stroke-width: 0.5; stroke-dasharray: 2 2; }
+.trace .guide { fill: none; stroke: #e3edf5; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.trace .guide-pointille { fill: none; stroke: #9bb6cc; stroke-width: 1.2; stroke-dasharray: 2.5 2.5; stroke-linecap: round; }
+.trace .depart { fill: #2f9e6e; stroke: #fff; stroke-width: 1.5; }
+.trace .doigt { fill: none; stroke: #e8743b; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.trace .demo { fill: #e8743b; stroke: #fff; stroke-width: 1.5; }
+.zone-trace.juste svg.trace { border-color: #2f9e6e; background: #eefaf3; }
+.zone-trace.rate svg.trace { border-color: #e8743b; background: #fdf3ea; }

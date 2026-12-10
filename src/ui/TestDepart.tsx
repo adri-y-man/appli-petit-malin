@@ -21,7 +21,8 @@ interface Props {
 
 /** Le premier jeu de la ceinture qui peut servir au test. */
 export function jeuDeTest(c: CeintureDef): string | undefined {
-  return c.jeux.find((j) => j in MOTEURS);
+  // Le tracé au doigt ne sert pas au test de départ : trop long et trop dépendant de l'appareil.
+  return c.jeux.find((j) => j in MOTEURS && MOTEURS[j].type !== "trace");
 }
 
 const testable = (c: CeintureDef) => jeuDeTest(c) !== undefined;

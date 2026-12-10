@@ -11,6 +11,7 @@ import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/
 import { Cadenas, Ceinture, Renard } from "./ui/dessins";
 import { JeuCalcul } from "./ui/JeuCalcul";
 import { JeuChoix } from "./ui/JeuChoix";
+import { JeuTrace } from "./ui/JeuTrace";
 import { TestDepart, testPossible } from "./ui/TestDepart";
 import { ActiviteSemaine, CourbeAnnee } from "./ui/Courbes";
 import { MOTEURS, estJouable } from "./jeux/registre";
@@ -133,6 +134,22 @@ export function App() {
         setPartie(null);
       };
       const moteur = MOTEURS[partie.jeuId];
+      if (moteur?.type === "trace" && !(partie.epreuve && cible.epreuve.type === "chrono")) {
+        const ep = partie.epreuve && cible.epreuve.type === "questions" ? cible.epreuve : null;
+        return (
+          <JeuTrace
+            key={`${partie.jeuId}-${partie.epreuve}`}
+            classe={profil.classe}
+            couleur={cible.couleur}
+            titre={JEUX[partie.jeuId]?.nom}
+            questions={ep ? ep.questions : 6}
+            seuil={ep?.seuil}
+            onReponse={onReponse}
+            onFin={onFin}
+            onQuitter={onQuitter}
+          />
+        );
+      }
       // Une épreuve chronométrée se passe toujours en calcul ; sinon, dans le jeu choisi.
       if (moteur?.type === "choix" && !(partie.epreuve && cible.epreuve.type === "chrono")) {
         const ep = partie.epreuve && cible.epreuve.type === "questions" ? cible.epreuve : null;

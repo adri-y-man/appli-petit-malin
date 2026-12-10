@@ -209,3 +209,13 @@ Un agent de test a parcouru toute l'appli (26 jeux, 3 tailles d'écran). Corrig�
 
 Laissé tel quel : le Défi chrono d'entraînement n'affiche pas de correction
 (il enchaîne, comme l'épreuve chronométrée).
+
+## Trace la lettre (10 décembre 2026)
+
+- Lettres cursives en un seul geste : l, e, i, u (jaune, orange), puis t, c
+  (verte, bleue), puis o, a. Le point du i et la barre du t viendront plus tard.
+- Tracé validé si le doigt parcourt 90 % des repères du chemin dans l'ordre,
+  sans s'en écarter de plus de 16 % du cadre.
+- Seul le premier essai de chaque lettre compte. Après un essai manqué, le
+  renard montre le geste (point qui suit le chemin) et l'enfant réessaie.
+- Pas utilisé par le test de départ (trop long, trop dépendant de l'écran).

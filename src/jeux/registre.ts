@@ -14,7 +14,7 @@ import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-se
 import { CONJUGUE, DICTEE_DU_RENARD, LIS_ET_COMPRENDS, QUELLE_HEURE, REMETS_LA_PHRASE, TROUVE_LE_BON_ARTICLE } from "./jeux-cp";
 
 /** Comment se joue chaque jeu disponible. */
-export type Moteur = { type: "calcul" } | { type: "choix"; def: JeuChoixDef<any, any> };
+export type Moteur = { type: "calcul" } | { type: "choix"; def: JeuChoixDef<any, any> } | { type: "trace" };
 
 export const MOTEURS: Record<string, Moteur> = {
   "calcul-flash": { type: "calcul" },
@@ -67,6 +67,7 @@ export const MOTEURS: Record<string, Moteur> = {
   "histoires-du-renard": { type: "choix", def: HISTOIRES_DU_RENARD },
   "repete-avec-moi": { type: "choix", def: REPETE_AVEC_MOI },
   "puzzles-tangram": { type: "choix", def: PUZZLES_TANGRAM },
+  "trace-la-lettre": { type: "trace" },
 };
 
 export function estJouable(jeuId: string): boolean {
