@@ -202,3 +202,37 @@ describe("fraction de l'année scolaire", () => {
     expect(fractionAnnee("2027-07-14")).toBe(1);
   });
 });
+
+describe("ceinture rouge", () => {
+  const cp = programmeDe("CP")!;
+  it("chaque domaine de GS et de CP a une rouge avec au moins un jeu jouable", async () => {
+    const { estJouable } = await import("../jeux/registre");
+    for (const p of [programmeDe("GS")!, cp])
+      for (const d of p.domaines) {
+        expect(d.rouge?.couleur).toBe("rouge");
+        expect(d.rouge!.jeux.some(estJouable)).toBe(true);
+      }
+  });
+  it("vient après la noire, puis plus rien", () => {
+    let e = etatInitial(cp);
+    e = { ...e, domaines: { ...e.domaines, calcul: { couleur: "noire", essais: [] } } };
+    expect(prochaineCeinture(cp, e, "calcul")?.couleur).toBe("rouge");
+    const r = resultatEpreuve(cp, e, "calcul", 10, "2027-05-02");
+    expect(r.couleur).toBe("rouge");
+    expect(prochaineCeinture(cp, r.etat, "calcul")).toBeUndefined();
+    let f = r.etat;
+    for (let i = 0; i < 20; i++) f = enregistrerEssai(f, "calcul", true, i < 10 ? "2027-05-03" : "2027-05-04");
+    expect(epreuvePrete(f, "calcul", "2027-05-04")).toBe(false);
+  });
+  it("ne compte pas dans le rythme : rouge = noire", () => {
+    const base = etatInitial(cp);
+    const tout = (c: "noire" | "rouge") => ({ ...base, place: true, domaines: Object.fromEntries(cp.domaines.map((d) => [d.id, { couleur: c, essais: [] }])) });
+    expect(rythmeGlobal(cp, tout("rouge"), 5)).toBe(rythmeGlobal(cp, tout("noire"), 5));
+  });
+  it("le test de départ peut aller jusqu'à la rouge", () => {
+    const toutTestable = () => true;
+    expect(palierSuivant(cp, { calcul: "noire" }, new Set(), toutTestable)).toEqual({ domaineId: "lecture", couleur: "jaune" });
+    const valides = Object.fromEntries(cp.domaines.map((d) => [d.id, "noire" as const]));
+    expect(palierSuivant(cp, valides, new Set(), toutTestable)?.couleur).toBe("rouge");
+  });
+});

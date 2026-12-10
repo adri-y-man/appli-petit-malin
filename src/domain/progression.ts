@@ -1,4 +1,4 @@
-import { COULEURS } from "./types";
+import { COULEURS, ROUGE, ceinturesDe, rangCouleur } from "./types";
 import type { CeintureDef, Classe, Couleur, Periode, ProgrammeClasse } from "./types";
 
 // Règles des ceintures (voir docs/decisions.md) :
@@ -52,19 +52,17 @@ export function etatInitial(programme: ProgrammeClasse): EtatProgression {
   };
 }
 
-function rang(c: Couleur): number {
-  return COULEURS.indexOf(c);
-}
+const rang = rangCouleur;
 
 function domaine(etat: EtatProgression, id: string): EtatDomaine {
   return etat.domaines[id] ?? { couleur: "blanche", essais: [] };
 }
 
-/** La ceinture que l'enfant prépare dans ce domaine, ou undefined s'il a la noire. */
+/** La ceinture que l'enfant prépare dans ce domaine (la rouge après la noire), ou undefined s'il a tout. */
 export function prochaineCeinture(programme: ProgrammeClasse, etat: EtatProgression, domaineId: string): CeintureDef | undefined {
   const d = programme.domaines.find((x) => x.id === domaineId);
   if (!d) return undefined;
-  return d.ceintures[rang(domaine(etat, domaineId).couleur)];
+  return ceinturesDe(d)[rang(domaine(etat, domaineId).couleur)];
 }
 
 export function enregistrerEssai(etat: EtatProgression, domaineId: string, reussi: boolean, jour: string): EtatProgression {
@@ -76,9 +74,14 @@ export function enregistrerEssai(etat: EtatProgression, domaineId: string, reuss
   return { ...etat, activite, domaines: { ...etat.domaines, [domaineId]: { ...d, essais } } };
 }
 
+/** Y a-t-il encore une ceinture à gagner après celle-ci ? (la rouge est la dernière) */
+function prochaineCeintureCouleur(c: Couleur): boolean {
+  return c !== ROUGE;
+}
+
 export function epreuvePrete(etat: EtatProgression, domaineId: string, jour: string): boolean {
   const d = domaine(etat, domaineId);
-  if (d.couleur === "noire") return false;
+  if (!prochaineCeintureCouleur(d.couleur)) return false;
   if (d.epreuveRateeLe === jour) return false;
   if (d.essais.length < ESSAIS_MINIMUM) return false;
   const reussis = d.essais.filter((e) => e.reussi).length;
@@ -89,7 +92,7 @@ export function epreuvePrete(etat: EtatProgression, domaineId: string, jour: str
 /** Avancement de l'entraînement vers la prochaine ceinture, de 0 à 100. */
 export function avancement(etat: EtatProgression, domaineId: string, jour: string): number {
   const d = domaine(etat, domaineId);
-  if (d.couleur === "noire") return 100;
+  if (d.couleur === ROUGE) return 100;
   if (epreuvePrete(etat, domaineId, jour)) return 100;
   const reussis = d.essais.filter((e) => e.reussi).length;
   return Math.min(95, Math.round((reussis / ESSAIS_MINIMUM) * 100));
@@ -139,7 +142,7 @@ export function palierSuivant(
 ): PalierTest | undefined {
   for (const d of programme.domaines) {
     if (termines.has(d.id)) continue;
-    const c = d.ceintures[rang(valides[d.id] ?? "blanche")];
+    const c = ceinturesDe(d)[rang(valides[d.id] ?? "blanche")];
     if (c && testable(c)) return { domaineId: d.id, couleur: c.couleur as PalierTest["couleur"] };
   }
   return undefined;
@@ -181,7 +184,8 @@ export function phraseRythme(prenom: string, r: Rythme): string {
  * période p − 1 devrait être acquise (la jaune en période 2, par exemple).
  */
 export function rythmeDomaine(etat: EtatProgression, domaineId: string, periode: Periode): Rythme {
-  const acquis = rang(domaine(etat, domaineId).couleur); // blanche = 0, jaune = 1…
+  // La rouge est un bonus : elle compte comme la noire pour le rythme.
+  const acquis = Math.min(5, rang(domaine(etat, domaineId).couleur)); // blanche = 0, jaune = 1…
   const attendu = periode - 1;
   if (acquis > attendu) return "en avance";
   if (acquis === attendu) return "dans le rythme";

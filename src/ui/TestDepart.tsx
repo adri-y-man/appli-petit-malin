@@ -1,5 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
-import { cycleDe, type CeintureDef, type Couleur, type ProgrammeClasse } from "../domain/types";
+import { ceinturesDe, cycleDe, type CeintureDef, type Couleur, type ProgrammeClasse } from "../domain/types";
 import { QUESTIONS_PAR_PALIER, SEUIL_PALIER, palierSuivant, placer, type EtatProgression } from "../domain/progression";
 import type { Periode } from "../domain/types";
 import { MOTEURS } from "../jeux/registre";
@@ -93,7 +93,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
   }
 
   const domaine = prog.domaines.find((d) => d.id === palier.domaineId)!;
-  const jeuId = jeuDeTest(domaine.ceintures.find((c) => c.couleur === palier.couleur)!)!;
+  const jeuId = jeuDeTest(ceinturesDe(domaine).find((c) => c.couleur === palier.couleur)!)!;
   const moteur = MOTEURS[jeuId];
   const entete = { titre: "Test de départ", sousTitre: domaine.nom };
   const onFin = (bonnes: number) => {

@@ -11,9 +11,20 @@ export function cycleDe(classe: Classe): Cycle {
   return 3;
 }
 
-/** Ordre des ceintures. La blanche est donnée au test de rentrée. */
+/** Ceintures de l'année, dans l'ordre. La blanche est donnée au test de départ. */
 export const COULEURS = ["blanche", "jaune", "orange", "verte", "bleue", "noire"] as const;
-export type Couleur = (typeof COULEURS)[number];
+/**
+ * La rouge vient après la noire, comme au judo : des défis pour aller plus loin
+ * dans les notions de l'année (approfondir, sans prendre sur la classe suivante).
+ * Elle ne compte jamais dans le rythme.
+ */
+export const ROUGE = "rouge" as const;
+export type Couleur = (typeof COULEURS)[number] | typeof ROUGE;
+
+/** Rang d'une ceinture : blanche 0, jaune 1… noire 5, rouge 6. */
+export function rangCouleur(c: Couleur): number {
+  return c === ROUGE ? 6 : COULEURS.indexOf(c);
+}
 
 /** Période scolaire : 1 (sept.-oct.) à 5 (mai-juin). */
 export type Periode = 1 | 2 | 3 | 4 | 5;
@@ -49,6 +60,13 @@ export interface Domaine {
   nom: string;
   /** Les 5 ceintures de l'année, de la jaune à la noire. */
   ceintures: CeintureDef[];
+  /** La ceinture rouge, au-delà du programme (facultative). */
+  rouge?: CeintureDef;
+}
+
+/** Toutes les ceintures à gagner dans un domaine, rouge comprise. */
+export function ceinturesDe(d: Domaine): CeintureDef[] {
+  return d.rouge ? [...d.ceintures, d.rouge] : d.ceintures;
 }
 
 export interface ProgrammeClasse {

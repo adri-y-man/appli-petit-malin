@@ -14,7 +14,7 @@ interface Maison {
 export function totaux(classe: Classe, couleur: CouleurVisee): number[] {
   if (classe === "PS") return [2, 3, 4];
   if (classe === "MS") return [3, 4, 5, 6];
-  if (classe === "GS") return couleur === "jaune" || couleur === "orange" ? [3, 4, 5, 6] : [5, 6, 7, 8, 9, 10];
+  if (classe === "GS") return couleur === "jaune" || couleur === "orange" ? [3, 4, 5, 6] : couleur === "rouge" ? [8, 9, 10] : [5, 6, 7, 8, 9, 10];
   if (classe === "CP" && couleur === "jaune") return [10];
   return [6, 7, 8, 9, 10];
 }

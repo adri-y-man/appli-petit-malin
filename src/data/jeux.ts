@@ -33,6 +33,7 @@ const liste: JeuDef[] = [
   { id: "defi-chrono", nom: "Défi chrono", disponible: true },
   { id: "lecture-flash", nom: "Lecture flash", disponible: true },
   { id: "problemes-du-renard", nom: "Les problèmes du renard", disponible: false },
+  { id: "enigmes-du-renard", nom: "Les énigmes du renard", disponible: false },
   { id: "maisons-du-nombre", nom: "Les maisons du nombre", disponible: true },
   { id: "dizaines-et-unites", nom: "Dizaines et unités", disponible: true },
   { id: "son-cache", nom: "Le son caché", disponible: false },

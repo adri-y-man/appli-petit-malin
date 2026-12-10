@@ -7,6 +7,7 @@ export const COULEUR_HEX: Record<Couleur, string> = {
   verte: "#2f9e6e",
   bleue: "#3f6fd1",
   noire: "#1f2a3c",
+  rouge: "#d63a2f",
 };
 
 /** Le renard. « coach » : version géométrique du cycle 3. */

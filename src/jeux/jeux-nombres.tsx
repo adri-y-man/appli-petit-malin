@@ -32,9 +32,15 @@ export const DIZAINES_ET_UNITES: JeuChoixDef<{ dizaines: number; unites: number 
     while (res.length < n) {
       const v = entre(rand, 11, max);
       if (res.length && res[res.length - 1].reponse === v) continue;
-      const l = leurresDizaines(v, max, rand);
+      // Ceinture rouge : plus de 9 cubes seuls (3 dizaines et 14 unités = 44),
+      // il faut regrouper soi-même une dizaine.
+      const casse = couleur === "rouge" && v >= 20;
+      const dizaines = Math.floor(v / 10) - (casse ? 1 : 0);
+      const unites = v - dizaines * 10;
+      const pieges = casse ? [dizaines * 10 + (unites % 10), dizaines * 10 + unites + 10 === v ? dizaines + unites : dizaines * 10 + unites + 10] : [];
+      const l = [...pieges, ...leurresDizaines(v, max, rand)].filter((x, i, a) => x !== v && x >= 1 && a.indexOf(x) === i).slice(0, 2);
       if (l.length < 2) continue;
-      res.push({ phrase: PHRASE_DIZAINES, reponse: v, choix: melanger([v, ...l], rand), donnees: { dizaines: Math.floor(v / 10), unites: v % 10 } });
+      res.push({ phrase: PHRASE_DIZAINES, reponse: v, choix: melanger([v, ...l], rand), donnees: { dizaines, unites } });
     }
     return res;
   },
@@ -47,7 +53,7 @@ function Cubes({ dizaines, unites }: { dizaines: number; unites: number }) {
   const W = 330,
     H = 10 * c + 20;
   const barres = Array.from({ length: dizaines }, (_, i) => i);
-  const pasBarre = Math.min(c + 9, (W - 90) / Math.max(dizaines, 1));
+  const pasBarre = Math.min(c + 9, (W - 106) / Math.max(dizaines, 1));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: "360px" }} role="img" aria-label={`${dizaines} barres de dix et ${unites} cubes`}>
       {barres.map((i) => (
@@ -59,7 +65,7 @@ function Cubes({ dizaines, unites }: { dizaines: number; unites: number }) {
         </g>
       ))}
       {Array.from({ length: unites }, (_, k) => (
-        <rect key={k} x={W - 70 + (k % 3) * (c + 5)} y={10 + 10 * c - c - Math.floor(k / 3) * (c + 5)} width={c} height={c} rx="3" fill="#f6c343" stroke="#1f2a3c" stroke-width="1.6" />
+        <rect key={k} x={W - 86 + (k % 4) * (c + 4)} y={10 + 10 * c - c - Math.floor(k / 4) * (c + 4)} width={c} height={c} rx="3" fill="#f6c343" stroke="#1f2a3c" stroke-width="1.6" />
       ))}
     </svg>
   );
@@ -98,7 +104,8 @@ export const QUELLE_FORME: JeuChoixDef<Record<string, Aspect>, Forme> = {
       const autres = melanger(FORMES.filter((x) => x !== f && !proches.includes(x)), rand);
       const choix = melanger([f, ...[...proches, ...autres].slice(0, 2)], rand);
       const teintes = melanger(COULEURS, rand);
-      const donnees = Object.fromEntries(choix.map((x, i) => [x, { rot: tourne ? Math.round(rand() * 90 - 45) : Math.round(rand() * 10 - 5), couleur: teintes[i], forme: rand() }]));
+      const rouge = couleur === "rouge";
+      const donnees = Object.fromEntries(choix.map((x, i) => [x, { rot: tourne ? Math.round(rand() * 90 - 45) : Math.round(rand() * 10 - 5), couleur: teintes[i], forme: rouge ? 1 + rand() : rand() }]));
       res.push({ phrase: phraseForme(f), reponse: f, choix, donnees });
     }
     return res;
@@ -116,7 +123,8 @@ function DessinForme({ forme, aspect }: { forme: Forme; aspect: Aspect }) {
   let el;
   if (forme === "carre") el = <rect x="22" y="22" width="56" height="56" rx="3" transform={t} {...trait} />;
   else if (forme === "rectangle") {
-    const h = 26 + aspect.forme * 10; // rectangle nettement plus long que haut
+    // Rectangle nettement plus long que haut ; presque carré en ceinture rouge (aspect.forme > 1).
+    const h = aspect.forme > 1 ? 48 + (aspect.forme - 1) * 10 : 26 + aspect.forme * 10;
     el = <rect x="10" y={50 - h / 2} width="80" height={h} rx="3" transform={t} {...trait} />;
   } else if (forme === "triangle") {
     const sommet = 20 + aspect.forme * 60;

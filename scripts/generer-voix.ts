@@ -1,7 +1,7 @@
 // Génère les fichiers audio de la voix du renard avec Google Cloud Text-to-Speech.
 //   npm run voix              → génère les phrases manquantes
 //   npm run voix -- --liste   → affiche seulement les phrases et leur clé
-// La clé d'API est fournie par la variable GOOGLE_TTS_KEY (ou injectée par le proxy).
+// La clé d'API est lue dans la variable d'environnement GOOGLE_TTS_API_KEY.
 // Les fichiers vont dans public/voix/<clé>.mp3 et la liste dans public/voix/manifest.json.
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { toutesLesPhrases } from "../src/audio/phrases";
@@ -14,7 +14,7 @@ const URL_API = "https://texttospeech.googleapis.com/v1/text:synthesize";
 async function synthetiser(texte: string): Promise<Buffer> {
   const r = await fetch(URL_API, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": process.env.GOOGLE_TTS_KEY ?? "injectee-par-le-proxy" },
+    headers: { "Content-Type": "application/json", "X-Goog-Api-Key": process.env.GOOGLE_TTS_API_KEY ?? process.env.GOOGLE_TTS_KEY ?? "" },
     body: JSON.stringify({
       input: { text: texte },
       voice: { languageCode: "fr-FR", name: VOIX },

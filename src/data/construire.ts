@@ -23,3 +23,11 @@ export function ceintures(
     epreuve: l.epreuve ?? SANS_CHRONO,
   }));
 }
+
+/**
+ * La ceinture rouge d'un domaine, après la noire : approfondir les notions de
+ * l'année et s'approcher de la classe suivante, sans prendre sur son programme.
+ */
+export function ceintureRouge(l: { objectifs: string[]; jeux: string[]; epreuve?: EpreuveDef }): CeintureDef {
+  return { couleur: "rouge", periode: 5, objectifs: l.objectifs.map((texte) => ({ texte, officiel: false })), jeux: l.jeux, epreuve: l.epreuve ?? SANS_CHRONO };
+}

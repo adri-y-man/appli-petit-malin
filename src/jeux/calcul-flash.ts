@@ -110,6 +110,29 @@ export const PROCEDURES: Record<string, Procedure> = {
       return q(`${n} + ${k} = ?`, n + k, "passer-dizaine");
     },
   },
+  "retirer-dizaine": {
+    nom: "Retirer en passant la dizaine (43 − 8)",
+    generer: (r) => {
+      const u = entre(r, 0, 7);
+      const n = entre(r, 2, 9) * 10 + u; // de 20 à 97
+      const k = entre(r, u + 2 > 9 ? 9 : u + 2, 9); // assez grand pour franchir la dizaine
+      return q(`${n} − ${k} = ?`, n - k, "retirer-dizaine");
+    },
+  },
+  "doubles-50": {
+    nom: "Doubles et moitiés jusqu'à 100",
+    generer: (r) => {
+      const n = entre(r, 11, 50);
+      return r() < 0.5 ? q(`le double de ${n} = ?`, 2 * n, "doubles-50") : q(`la moitié de ${2 * n} = ?`, n, "doubles-50");
+    },
+  },
+  "complement-100": {
+    nom: "Compléments à 100 par dizaines",
+    generer: (r) => {
+      const n = entre(r, 1, 9) * 10;
+      return q(`${n} + ? = 100`, 100 - n, "complement-100");
+    },
+  },
   "plus-9": {
     nom: "Ajouter 9",
     generer: (r) => {
@@ -125,7 +148,9 @@ export const PROCEDURES_PAR_CEINTURE: Record<Exclude<Couleur, "blanche">, string
   orange: ["tables-addition", "doubles-moities", "plus-10"],
   verte: ["egalites-a-trou", "dizaines", "complement-dizaine"],
   bleue: ["passer-dizaine", "plus-9", "complement-dizaine"],
-  noire: Object.keys(PROCEDURES).filter((p) => p !== "tables-addition-5"),
+  noire: ["complement-10", "plus-moins-1-2", "tables-addition", "doubles-moities", "plus-10", "egalites-a-trou", "dizaines", "complement-dizaine", "passer-dizaine", "plus-9"],
+  // Au-delà du programme : les mêmes notions, dans les deux sens et plus loin dans les nombres.
+  rouge: ["retirer-dizaine", "doubles-50", "complement-100", "passer-dizaine", "egalites-a-trou"],
 };
 
 /** Une série de n questions pour une ceinture, sans deux questions identiques d'affilée. */

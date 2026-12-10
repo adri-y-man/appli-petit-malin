@@ -1,5 +1,5 @@
 import type { ProgrammeClasse } from "../domain/types";
-import { ceintures, chrono } from "./construire";
+import { ceintureRouge, ceintures, chrono } from "./construire";
 
 // CP : programme du cycle 2. Les objectifs marqués « ! » sont datés ou chiffrés
 // par le programme lui-même ; le reste du découpage est une proposition.
@@ -18,6 +18,7 @@ export const PROGRAMME_CP: ProgrammeClasse = {
         { objectifs: ["Sons complexes (ill, gn, oin…)", "Lire en tenant compte des points", "Comprendre un petit texte"], jeux: ["trouve-le-bon-son", "lis-et-comprends"] },
         { objectifs: ["!30 mots/min sans préparation, 50 après", "Comprendre un texte d'une dizaine de lignes"], jeux: ["lecture-flash", "lis-et-comprends"] },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Lire des mots longs et des groupes de mots très vite", "Lire à voix haute avec expression", "Comprendre ce qui n'est pas écrit (implicite)"], jeux: ["lecture-flash", "lis-et-comprends"] }),
     },
     {
       id: "ecriture",
@@ -29,6 +30,7 @@ export const PROGRAMME_CP: ProgrammeClasse = {
         { objectifs: ["Être et avoir au présent", "Phrases . ? !", "Remettre une phrase en ordre"], jeux: ["conjugue", "remets-la-phrase"] },
         { objectifs: ["!Écrire sous la dictée mots et phrases", "Écrire seul une phrase courte"], jeux: ["dictee-du-renard"] },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Encoder des mots de trois syllabes et plus", "Accorder le pluriel dans le groupe nominal"], jeux: ["compose-le-mot", "accorde"] }),
     },
     {
       id: "calcul",
@@ -40,6 +42,7 @@ export const PROGRAMME_CP: ProgrammeClasse = {
         { objectifs: ["47 + 8 : passer la dizaine", "Ajouter 9", "!Addition posée (P4 ou P5)"], jeux: ["calcul-flash", "operations-posees"], epreuve: chrono(180, 7) },
         { objectifs: ["!9 résultats en 3 min", "!Tables d'addition : 8 en 1 min", "!Doubles et moitiés : 8 en 1 min"], jeux: ["defi-chrono"], epreuve: chrono(180, 9) },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Retirer en passant la dizaine (43 − 8)", "Doubles et moitiés jusqu'à 100", "Compléments à 100 par dizaines"], jeux: ["calcul-flash"], epreuve: chrono(180, 10) }),
     },
     {
       id: "nombres-problemes",
@@ -51,6 +54,7 @@ export const PROGRAMME_CP: ProgrammeClasse = {
         { objectifs: ["Heures entières", "Mesurer en cm avec une règle", "Problèmes en 2 étapes"], jeux: ["quelle-heure", "regle-du-renard"] },
         { objectifs: ["Problèmes « 3 fois 20 »", "!Nombres en lettres jusqu'à 50 (fin CP)", "Lire un tableau, un diagramme"], jeux: ["problemes-du-renard", "dictee-de-nombres", "diagramme-du-renard"] },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Plus de 9 unités : regrouper soi-même une dizaine", "Comparer des nombres très proches jusqu'à 100", "Problèmes avec une donnée inutile"], jeux: ["dizaines-et-unites", "crocodile", "problemes-du-renard"] }),
     },
   ],
 };

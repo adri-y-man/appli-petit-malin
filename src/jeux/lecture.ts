@@ -83,12 +83,14 @@ export function leurresSyllabe(s: string, rand: Rand): string[] {
 }
 
 /** Durée de présentation du mot en lecture flash, par ceinture. */
-export const DUREE_FLASH: Record<CouleurVisee, number> = { jaune: 2500, orange: 2000, verte: 1500, bleue: 1200, noire: 1000 };
+export const DUREE_FLASH: Record<CouleurVisee, number> = { jaune: 2500, orange: 2000, verte: 1500, bleue: 1200, noire: 1000, rouge: 800 };
 
 export function banquePour(couleur: CouleurVisee): string[] {
   if (couleur === "jaune") return MOTS[1];
   if (couleur === "orange") return motsJusqua(2);
   if (couleur === "verte") return motsJusqua(3);
   if (couleur === "bleue") return motsJusqua(4);
-  return [...motsJusqua(4), ...GROUPES];
+  if (couleur === "noire") return [...motsJusqua(4), ...GROUPES];
+  // Rouge : les mots les plus longs et les groupes de mots, plus vite.
+  return [...motsJusqua(4).filter((m) => m.length >= 7), ...GROUPES];
 }

@@ -198,3 +198,5 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .comparaison { display: flex; align-items: center; justify-content: center; gap: 14px; font: 900 56px Grandstander, sans-serif; min-height: 110px; }
 .case-signe { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #fdf0e6; border: 3px dashed #e8743b; color: #e8743b; font-size: 38px; }
 .choix.jeu-crocodile .choix-bouton { font: 900 54px Nunito, sans-serif; line-height: 1; }
+.courbe .bande-rouge { fill: #d63a2f; opacity: 0.08; }
+.pilule.rouge { background: #fbe0dd; color: #a3241b; }

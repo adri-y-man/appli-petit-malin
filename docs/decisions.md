@@ -119,3 +119,14 @@ carotte, coccinelle, papillon, champignon, nounours.
 - Activité des 7 derniers jours : jours joués et nombre de réponses.
 - L'état garde désormais la date de chaque ceinture et le nombre de réponses
   par jour (60 derniers jours joués), sur l'appareil uniquement.
+
+## Ceinture rouge (10 décembre 2026)
+
+- Après la noire, dans chaque domaine : une ceinture rouge, comme au judo.
+- Contenu : approfondir les notions de l'année et s'approcher de la classe
+  suivante, sans prendre sur son programme (par exemple au CP : 43 − 8,
+  doubles jusqu'à 100, « 3 dizaines et 14 unités », nombres très proches).
+- Elle ne compte jamais dans le rythme (rouge = noire) ; côté parent, la
+  pastille dit « au-delà du programme ».
+- Le test de départ continue jusqu'à la rouge pour un enfant qui valide la noire :
+  le parent voit le niveau réel.

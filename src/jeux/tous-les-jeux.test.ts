@@ -5,7 +5,7 @@ import { DIZAINES_ET_UNITES, leurresDizaines, plafondDizaines, QUELLE_FORME } fr
 import { COMPOSE_LE_MOT, leurresSyllabeEcrite, MOTS_SYLLABES, TAPE_LES_SYLLABES } from "./jeux-mots";
 
 const graine = (s: number) => () => ((s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
-const COULEURS = ["jaune", "orange", "verte", "bleue", "noire"] as const;
+const COULEURS = ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as const;
 
 describe("tous les jeux à choix", () => {
   const phrases = new Set(toutesLesPhrases());

@@ -1,5 +1,5 @@
 import type { ProgrammeClasse } from "../domain/types";
-import { ceintures } from "./construire";
+import { ceintureRouge, ceintures } from "./construire";
 
 // Grande section : objectifs « à partir de 5 ans » du programme de maternelle.
 // Le programme fixe des objectifs par âge, pas par période : le découpage en
@@ -19,6 +19,7 @@ export const PROGRAMME_GS: ProgrammeClasse = {
         { objectifs: ["Bande des nombres jusqu'à 10", "Avancer, reculer", "Comptine à rebours, de 2 en 2"], jeux: ["jeu-de-l-oie", "complete-la-suite"] },
         { objectifs: ["Problèmes d'ajout et de retrait", "Écart : « 3 de plus que »", "Partage avec un reste"], jeux: ["problemes-du-renard", "partage-du-gouter"] },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Faire 10 sans voir les objets", "Grands groupes presque égaux", "Énigmes de nombres jusqu'à 10"], jeux: ["maisons-du-nombre", "qui-en-a-le-plus", "enigmes-du-renard"] }),
     },
     {
       id: "sons-lettres",
@@ -30,6 +31,7 @@ export const PROGRAMME_GS: ProgrammeClasse = {
         { objectifs: ["Trouver un son : début, milieu, fin", "Mots proches (poisson / poison)", "Tracer en cursive"], jeux: ["son-cache", "trace-la-lettre"] },
         { objectifs: ["Écrire des mots simples", "Fusionner des syllabes", "Comprendre une histoire"], jeux: ["reforme-le-mot", "lettre-manquante", "histoires-du-renard"] },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Compter les syllabes des mots longs", "Trouver l'intrus qui ne rime pas", "Encoder un mot de deux syllabes"], jeux: ["tape-les-syllabes", "mots-qui-riment"] }),
     },
     {
       id: "formes-motifs",
@@ -41,6 +43,7 @@ export const PROGRAMME_GS: ProgrammeClasse = {
         { objectifs: ["Refaire un modèle de 8 pièces", "Ranger 3 masses"], jeux: ["puzzles-tangram", "grand-long-lourd"] },
         { objectifs: ["Motifs qui grandissent (ABAABB…)", "Inventer un motif"], jeux: ["collier-de-perles", "repete-avec-moi"] },
       ]),
+      rouge: ceintureRouge({ objectifs: ["Distinguer un rectangle presque carré", "Formes très tournées", "Algorithmes à trois éléments (ABC)"], jeux: ["quelle-forme", "collier-de-perles"] }),
     },
   ],
 };

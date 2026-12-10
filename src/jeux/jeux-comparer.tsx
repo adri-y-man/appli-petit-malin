@@ -23,7 +23,8 @@ export const CROCODILE: JeuChoixDef<{ a: number; b: number }, Signe> = {
       const a = entre(rand, 10, max);
       const t = rand();
       let b: number;
-      if (t < 0.15) b = a; // égaux
+      if (couleur === "rouge" && t >= 0.15) b = a + (rand() < 0.5 ? -1 : 1) * entre(rand, 1, 3); // très proches
+      else if (t < 0.15) b = a; // égaux
       else if (t < 0.45 && a % 10 !== Math.floor(a / 10) && a % 10 !== 0) b = (a % 10) * 10 + Math.floor(a / 10); // chiffres inversés
       else if (t < 0.75) b = Math.floor(a / 10) * 10 + entre(rand, 0, 9); // même dizaine
       else b = entre(rand, 10, max);
@@ -77,10 +78,13 @@ export const QUI_EN_A_LE_PLUS: JeuChoixDef<Deux, "gauche" | "droite"> = {
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
     // Jaune : écarts nets ; ensuite, écart d'un seul objet possible.
     const ecartMin = couleur === "jaune" ? 2 : 1;
+    // Rouge : de grands groupes très proches (7 contre 8).
+    const min = couleur === "rouge" ? 6 : 1;
     const res: QuestionChoix<Deux, "gauche" | "droite">[] = [];
     while (res.length < n) {
-      const a = entre(rand, 1, 10),
-        b = entre(rand, 1, 10);
+      const a = entre(rand, min, 10),
+        b = entre(rand, min, 10);
+      if (couleur === "rouge" && Math.abs(a - b) > 1) continue;
       if (Math.abs(a - b) < ecartMin) continue;
       const [objet, pluriel] = OBJETS[Math.floor(rand() * OBJETS.length)];
       // Piège : le plus petit groupe a souvent les plus gros objets.

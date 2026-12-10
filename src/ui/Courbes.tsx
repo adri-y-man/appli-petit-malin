@@ -1,4 +1,4 @@
-import { COULEURS, type Couleur } from "../domain/types";
+import { COULEURS, ROUGE, rangCouleur } from "../domain/types";
 import { fractionAnnee } from "../domain/calendrier";
 import type { EtatDomaine } from "../domain/progression";
 import { COULEUR_HEX } from "./dessins";
@@ -9,8 +9,8 @@ const W = 320,
   B = 18, // marge basse (périodes)
   T = 8;
 const x = (f: number) => G + f * (W - G - 6);
-const y = (rang: number) => H - B - (rang / 5) * (H - B - T);
-const rang = (c: Couleur) => COULEURS.indexOf(c);
+const y = (rang: number) => H - B - (rang / 6) * (H - B - T);
+const rang = rangCouleur;
 
 /**
  * L'année d'un domaine : en pointillés, le chemin attendu (une ceinture par
@@ -39,7 +39,7 @@ export function CourbeAnnee({ domaine, nom, jour }: { domaine: EtatDomaine; nom:
         {[1, 2, 3, 4].map((p) => (
           <line key={p} x1={x(p / 5)} x2={x(p / 5)} y1={T} y2={H - B} class="grille" />
         ))}
-        {COULEURS.map((c, k) => (
+        {[...COULEURS, ROUGE].map((c, k) => (
           <rect key={c} x="4" y={y(k) - 4} width="16" height="8" rx="2" fill={COULEUR_HEX[c]} stroke="#1f2a3c" stroke-width=".8" />
         ))}
         {[1, 2, 3, 4, 5].map((p) => (
@@ -47,6 +47,7 @@ export function CourbeAnnee({ domaine, nom, jour }: { domaine: EtatDomaine; nom:
             P{p}
           </text>
         ))}
+        <rect x={G} y={y(6) - 5} width={W - G - 6} height="10" rx="5" class="bande-rouge" />
         <path d={attendu} class="attendu" />
         {reel && <path d={reel} class="reel" />}
         {dernier && <circle cx={x(aujourdhui)} cy={y(dernier.r)} r="4.5" class="point" />}

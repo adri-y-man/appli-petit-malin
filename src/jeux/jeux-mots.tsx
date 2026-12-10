@@ -33,9 +33,10 @@ export const TAPE_LES_SYLLABES: JeuChoixDef<{ mot: string }, number> = {
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
     // Ceinture jaune : mots de 1 à 3 syllabes ; ensuite jusqu'à 4.
     const max = couleur === "jaune" ? 3 : 4;
+    const min = couleur === "rouge" ? 3 : 1; // rouge : seulement les mots longs
     const res: QuestionChoix<{ mot: string }, number>[] = [];
     while (res.length < n) {
-      const k = entre(rand, 1, max) as 1 | 2 | 3 | 4;
+      const k = entre(rand, min, max) as 1 | 2 | 3 | 4;
       const liste = MOTS_SYLLABES[k];
       const mot = liste[Math.floor(rand() * liste.length)];
       if (res.some((q) => q.donnees.mot === mot)) continue;
@@ -93,7 +94,8 @@ export const COMPOSE_LE_MOT: JeuChoixDef<Trou, string> = {
   titre: "Compose le mot",
   texte: true,
   generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
-    const tirage = melanger(MOTS_DECOUPES, rand);
+    // Rouge : les mots de trois syllabes et plus.
+    const tirage = melanger(_couleur === "rouge" ? MOTS_DECOUPES.filter((m) => m.length >= 3) : MOTS_DECOUPES, rand);
     const res: QuestionChoix<Trou, string>[] = [];
     for (let k = 0; res.length < n; k++) {
       const syllabes = tirage[k % tirage.length];

@@ -307,9 +307,9 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
         <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuJouable(pret.c!.jeux)!)}>
           <Ceinture couleur={pret.c.couleur} largeur={56} />
           <span class="defi-texte">
-            <strong>Tu es prêt !</strong>
+            <strong>{pret.c.couleur === "rouge" ? "Défi de champion !" : "Tu es prêt !"}</strong>
             <span>
-              Passe l'épreuve de la ceinture {pret.c.couleur} : {pret.d.nom.toLowerCase()}
+              {pret.c.couleur === "rouge" ? "La ceinture rouge, au-delà de la noire" : `Passe l'épreuve de la ceinture ${pret.c.couleur}`} : {pret.d.nom.toLowerCase()}
             </span>
           </span>
           <span class="defi-go">Go</span>
@@ -348,7 +348,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
                   <div class="barre" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
                     <i style={{ width: `${pct}%` }} />
                   </div>
-                  <span class="doux petit">{prochaine ? `Vers la ceinture ${prochaine.couleur}` : "Ceinture noire !"}</span>
+                  <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
                 </div>
               </li>
             );
@@ -476,7 +476,7 @@ function EspaceParent({
                           {etat.domaines[d.id]?.estime ? (
                             <span class="pilule neutre">pas encore mesuré</span>
                           ) : (
-                            <span class={`pilule ${CLASSE_RYTHME[r]}`}>{r}</span>
+                            <span class={`pilule ${etat.domaines[d.id]?.couleur === "rouge" ? "rouge" : CLASSE_RYTHME[r]}`}>{etat.domaines[d.id]?.couleur === "rouge" ? "au-delà du programme" : r}</span>
                           )}
                         </li>
                       );
@@ -538,7 +538,7 @@ function EspaceParent({
             <p class="doux">Le chemin de l'année sera disponible pour la classe de {profil.classe} dans une prochaine version.</p>
           </section>
         )}
-        <p class="doux petit centre">Ceintures de l'année : {COULEURS.join(", ")}.</p>
+        <p class="doux petit centre">Ceintures de l'année : {COULEURS.join(", ")}. Et la rouge, en bonus, pour aller plus loin.</p>
       </div>
     </main>
   );
