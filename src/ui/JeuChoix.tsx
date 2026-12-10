@@ -21,6 +21,9 @@ interface Props {
   onQuitter: () => void;
 }
 
+/** Tests de bout en bout seulement : marque la bonne réponse (jamais activé dans l'appli). */
+const MODE_TEST = (globalThis as { __TEST_BOUT_EN_BOUT__?: boolean }).__TEST_BOUT_EN_BOUT__ === true;
+
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
 export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter }: Props) {
   const [questions] = useState<QuestionChoix[]>(() => def.generer(classe, couleur, n));
@@ -96,11 +99,11 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
           </div>
         )}
         {q && choixVisibles && (
-          <div class={`choix jeu-${def.id} ${def.texte ? "texte" : ""} ${def.rendreChoix ? "images" : ""} ${q.choix.length === 2 ? "deux" : ""}`} role="group" aria-label="Réponses">
+          <div class={`choix jeu-${def.id} ${def.texte ? "texte" : ""} ${def.rendreChoix ? "images" : ""} ${q.choix.length === 2 ? "deux" : ""} ${def.texte && q.choix.every((x) => String(x).length <= 4) ? "courts" : ""}`} role="group" aria-label="Réponses">
             {q.choix.map((x) => {
               const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
               return (
-                <button key={x} class={`choix-bouton ${etat}`} onClick={() => choisir(x)} disabled={touche !== null} aria-label={def.libelle?.(x)}>
+                <button key={x} class={`choix-bouton ${etat}`} onClick={() => choisir(x)} disabled={touche !== null} aria-label={def.libelle?.(x)} data-bon={MODE_TEST && x === q.reponse ? "" : undefined}>
                   {def.rendreChoix ? def.rendreChoix(x, q) : x}
                 </button>
               );

@@ -1,0 +1,218 @@
+import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+
+const tirer = <T,>(t: T[], rand: Rand) => t[Math.floor(rand() * t.length)];
+
+/* ---------- La dictée du renard (CP, écriture) ---------- */
+// Le renard dit un mot ; l'enfant choisit la bonne orthographe. Mots à lettre
+// muette finale (repère officiel : « mots dictés avec lettres muettes, fin P2 »).
+
+const DICTEE: Array<[string, string[]]> = [
+  ["chat", ["cha", "chas"]], ["lit", ["li", "lis"]], ["riz", ["ri", "rit"]], ["nid", ["ni", "nit"]], ["loup", ["lou", "loux"]],
+  ["sirop", ["siro", "sirot"]], ["tapis", ["tapi", "tapit"]], ["souris", ["souri", "sourit"]], ["petit", ["peti", "petis"]], ["gros", ["gro", "grot"]],
+  ["rat", ["ra", "ras"]], ["salut", ["salu", "saluts"]], ["dent", ["den", "dans"]], ["bras", ["bra", "brat"]], ["lait", ["lai", "laid"]],
+  ["robot", ["robo", "robos"]], ["vélo", ["vélot", "vélos"]], ["chaud", ["chau", "chaut"]],
+];
+export const phraseDictee = (mot: string) => `Écris le mot : ${mot}.`;
+
+export const DICTEE_DU_RENARD: JeuChoixDef<null, string> = {
+  id: "dictee-du-renard",
+  titre: "La dictée du renard",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+    melanger(DICTEE, rand)
+      .concat(melanger(DICTEE, rand))
+      .slice(0, n)
+      .map(([mot, leurres]) => ({ phrase: phraseDictee(mot), affiche: "Écoute le mot et choisis comment il s'écrit.", reponse: mot, choix: melanger([mot, ...leurres], rand), donnees: null })),
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  correction: (q) => `Presque ! ${q.reponse} s'écrit comme ça.`,
+  phrases: () => DICTEE.flatMap(([m]) => [phraseDictee(m), `Presque ! ${m} s'écrit comme ça.`]),
+};
+
+/* ---------- Remets la phrase (CP, écriture) ---------- */
+// Quelle phrase est bien écrite ? Majuscule, point, ordre des mots.
+
+const PHRASES: string[] = [
+  "Le chat dort sur le lit.", "Lou mange une pomme.", "Le renard court vite.", "Papa lit une histoire.", "Mon vélo est rouge.",
+  "La poule a pondu un œuf.", "Il pleut dans le jardin.", "Sam joue avec son ami.", "Le loup a faim.", "Inès range sa chambre.",
+  "Le bébé rit.", "Le robot marche tout seul.", "Ma sœur aime la musique.", "Le soleil brille.",
+];
+
+/** Deux versions fautives : sans majuscule, sans point, ou deux mots inversés. */
+export function fautes(p: string, rand: Rand): string[] {
+  const sansMaj = p[0].toLowerCase() + p.slice(1);
+  const sansPoint = p.slice(0, -1);
+  const mots = p.slice(0, -1).split(" ");
+  const i = entre(rand, 1, mots.length - 2);
+  const inv = [...mots];
+  [inv[i], inv[i + 1]] = [inv[i + 1], inv[i]];
+  const inverse = inv.join(" ") + ".";
+  return melanger([sansMaj, sansPoint, inverse].filter((x) => x !== p), rand).slice(0, 2);
+}
+export const PHRASE_REMETS = "Quelle phrase est bien écrite ?";
+
+export const REMETS_LA_PHRASE: JeuChoixDef<null, string> = {
+  id: "remets-la-phrase",
+  titre: "Remets la phrase",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, (_, k) => {
+      const p = melanger(PHRASES, rand)[k % PHRASES.length];
+      return { phrase: PHRASE_REMETS, reponse: p, choix: melanger([p, ...fautes(p, rand)], rand), donnees: null };
+    }),
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  correction: () => "Presque ! Une phrase commence par une majuscule et finit par un point.",
+  phrases: () => [PHRASE_REMETS, "Presque ! Une phrase commence par une majuscule et finit par un point."],
+};
+
+/* ---------- Trouve le bon article (CP, écriture) ---------- */
+// Masculin, féminin, singulier, pluriel : le, la, les, un, une, des.
+
+const NOMS: Array<[string, "m" | "f", boolean]> = [
+  ["chat", "m", false], ["poule", "f", false], ["lapins", "m", true], ["fleurs", "f", true], ["vélo", "m", false], ["maison", "f", false],
+  ["ballons", "m", true], ["pommes", "f", true], ["jardin", "m", false], ["voiture", "f", false], ["moutons", "m", true], ["étoiles", "f", true],
+  ["robot", "m", false], ["tomate", "f", false], ["camions", "m", true], ["fraises", "f", true],
+];
+const ARTICLE = (g: "m" | "f", pl: boolean, defini: boolean) => (pl ? (defini ? "les" : "des") : defini ? (g === "m" ? "le" : "la") : g === "m" ? "un" : "une");
+const elider = (art: string, nom: string) => ((art === "le" || art === "la") && /^[aeiouyéh]/.test(nom) ? "l'" : art);
+export const PHRASE_ARTICLE = "Quel petit mot va devant ?";
+
+export const TROUVE_LE_BON_ARTICLE: JeuChoixDef<{ nom: string }, string> = {
+  id: "trouve-le-bon-article",
+  titre: "Trouve le bon article",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const [nom, g, pl] = tirer(NOMS, rand);
+      const defini = rand() < 0.5;
+      const reponse = elider(ARTICLE(g, pl, defini), nom);
+      // Leurres : l'autre genre et l'autre nombre, dans la même famille d'articles.
+      const autres = [elider(ARTICLE(g === "m" ? "f" : "m", pl, defini), nom), elider(ARTICLE(g, !pl, defini), nom), elider(ARTICLE(g === "m" ? "f" : "m", !pl, defini), nom)];
+      const choix = [reponse, ...[...new Set(autres)].filter((x) => x !== reponse)].slice(0, 3);
+      return { phrase: PHRASE_ARTICLE, reponse, choix: melanger(choix, rand), donnees: { nom } };
+    }),
+  dessin: (q) => (
+    <div class="mot-flash">
+      <span class="trou-mot" />
+      <span>&nbsp;{q.donnees.nom}</span>
+    </div>
+  ),
+  correction: () => "Presque ! Regarde si le mot est au pluriel.",
+  phrases: () => [PHRASE_ARTICLE, "Presque ! Regarde si le mot est au pluriel."],
+};
+
+/* ---------- Conjugue (CP, écriture) ---------- */
+// Être et avoir au présent.
+
+const ETRE: Record<string, string> = { je: "suis", tu: "es", il: "est", elle: "est", nous: "sommes", vous: "êtes", ils: "sont", elles: "sont" };
+const AVOIR: Record<string, string> = { "j'": "ai", tu: "as", il: "a", elle: "a", nous: "avons", vous: "avez", ils: "ont", elles: "ont" };
+const SUITES = { etre: ["au jardin", "à l'école", "en vacances", "à la maison"], avoir: ["un chat", "faim", "un vélo", "sommeil"] };
+export const PHRASE_CONJUGUE = "Choisis le bon verbe.";
+
+export const CONJUGUE: JeuChoixDef<{ sujet: string; suite: string }, string> = {
+  id: "conjugue",
+  titre: "Conjugue",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const verbe = rand() < 0.5 ? ETRE : AVOIR;
+      const sujet = tirer(Object.keys(verbe), rand);
+      const reponse = verbe[sujet];
+      const autres = melanger([...new Set(Object.values(verbe))].filter((x) => x !== reponse), rand).slice(0, 2);
+      const suite = tirer(verbe === ETRE ? SUITES.etre : SUITES.avoir, rand);
+      return { phrase: PHRASE_CONJUGUE, reponse, choix: melanger([reponse, ...autres], rand), donnees: { sujet: sujet === "je" || sujet === "j'" ? (sujet === "j'" ? "J'" : "Je") : sujet[0].toUpperCase() + sujet.slice(1), suite } };
+    }),
+  dessin: (q) => (
+    <div class="mot-flash phrase">
+      <span>{q.donnees.sujet}</span>
+      {!q.donnees.sujet.endsWith("'") && <span>&nbsp;</span>}
+      <span class="trou-mot" />
+      <span>&nbsp;{q.donnees.suite}.</span>
+    </div>
+  ),
+  correction: () => "Presque ! Regarde bien qui fait l'action.",
+  phrases: () => [PHRASE_CONJUGUE, "Presque ! Regarde bien qui fait l'action."],
+};
+
+/* ---------- Lis et comprends (CP, lecture) ---------- */
+// Un petit texte à lire seul (le renard ne le lit pas : c'est l'enfant qui lit),
+// puis une question.
+
+const TEXTES: Array<{ texte: string; question: string; reponse: string; leurres: string[] }> = [
+  { texte: "Le chat de Lou dort sur le lit. Il est tout gris.", question: "De quelle couleur est le chat ?", reponse: "gris", leurres: ["noir", "roux"] },
+  { texte: "Sam a perdu son ballon. Il le cherche dans le jardin.", question: "Que cherche Sam ?", reponse: "son ballon", leurres: ["son vélo", "son chat"] },
+  { texte: "Ce matin, Inès mange une tartine et boit du lait.", question: "Que boit Inès ?", reponse: "du lait", leurres: ["du jus", "de l'eau"] },
+  { texte: "Le renard a faim. Il va voir la poule, mais elle s'envole.", question: "Qui a faim ?", reponse: "le renard", leurres: ["la poule", "le loup"] },
+  { texte: "Noé met son bonnet, car il fait très froid dehors.", question: "Pourquoi Noé met-il son bonnet ?", reponse: "il fait froid", leurres: ["il pleut", "il fait chaud"] },
+  { texte: "Jade plante une graine. Elle l'arrose tous les jours.", question: "Que fait Jade tous les jours ?", reponse: "elle arrose", leurres: ["elle plante", "elle cueille"] },
+  { texte: "Le petit lapin court vite. Le loup ne peut pas l'attraper.", question: "Qui court vite ?", reponse: "le lapin", leurres: ["le loup", "le renard"] },
+  { texte: "Papa prépare une soupe de carottes pour le dîner.", question: "Quand mange-t-on la soupe ?", reponse: "au dîner", leurres: ["au goûter", "au petit déjeuner"] },
+  { texte: "Léo a trois billes rouges et une bille bleue.", question: "Combien de billes rouges a Léo ?", reponse: "trois", leurres: ["une", "quatre"] },
+  { texte: "La maîtresse lit une histoire. Les enfants écoutent sans bruit.", question: "Que font les enfants ?", reponse: "ils écoutent", leurres: ["ils lisent", "ils chantent"] },
+];
+export const PHRASE_LIS = "Lis l'histoire, puis réponds à la question.";
+
+export const LIS_ET_COMPRENDS: JeuChoixDef<{ texte: string; question: string }, string> = {
+  id: "lis-et-comprends",
+  titre: "Lis et comprends",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
+    const b = melanger(TEXTES, rand);
+    return Array.from({ length: n }, (_, k) => {
+      const t = b[k % b.length];
+      return { phrase: PHRASE_LIS, reponse: t.reponse, choix: melanger([t.reponse, ...t.leurres], rand), donnees: { texte: t.texte, question: t.question } };
+    });
+  },
+  dessin: (q) => (
+    <div class="lecture">
+      <p class="texte-lu">{q.donnees.texte}</p>
+      <p class="question-lue">{q.donnees.question}</p>
+    </div>
+  ),
+  correction: () => "Presque ! Relis bien l'histoire.",
+  phrases: () => [PHRASE_LIS, "Presque ! Relis bien l'histoire."],
+};
+
+/* ---------- Quelle heure est-il ? (CP, nombres et mesures) ---------- */
+// Lire les heures entières sur une horloge à aiguilles.
+
+export const PHRASE_HEURE = "Quelle heure est-il ?";
+
+export const QUELLE_HEURE: JeuChoixDef<{ heure: number }, string> = {
+  id: "quelle-heure",
+  titre: "Quelle heure est-il ?",
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
+    const res: QuestionChoix<{ heure: number }, string>[] = [];
+    while (res.length < n) {
+      const h = entre(rand, 1, 12);
+      // Piège classique : confondre les deux aiguilles (3 h et 12 h 15 se ressemblent) ; ici, heure voisine et heure « en miroir ».
+      const miroir = ((12 - h) % 12) || 12;
+      const voisine = (h % 12) + 1;
+      const autres = [...new Set([miroir, voisine, ((h + 5) % 12) + 1])].filter((x) => x !== h).slice(0, 2);
+      res.push({ phrase: PHRASE_HEURE, reponse: `${h} h`, choix: melanger([h, ...autres].map((x) => `${x} h`), rand), donnees: { heure: h } });
+    }
+    return res;
+  },
+  dessin: (q) => <Horloge heure={q.donnees.heure} />,
+  correction: (q) => `Presque ! Il est ${q.donnees.heure} heure${q.donnees.heure > 1 ? "s" : ""}.`,
+  phrases: () => [PHRASE_HEURE, ...Array.from({ length: 12 }, (_, k) => `Presque ! Il est ${k + 1} heure${k + 1 > 1 ? "s" : ""}.`)],
+};
+
+function Horloge({ heure }: { heure: number }) {
+  const a = ((heure % 12) / 12) * 2 * Math.PI;
+  return (
+    <svg viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Une horloge">
+      <circle cx="60" cy="60" r="54" fill="#fff" stroke="#1f2a3c" stroke-width="4" />
+      {Array.from({ length: 12 }, (_, k) => {
+        const t = ((k + 1) / 12) * 2 * Math.PI;
+        return (
+          <text key={k} x={60 + 42 * Math.sin(t)} y={60 - 42 * Math.cos(t) + 5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="13" fill="#1f2a3c">
+            {k + 1}
+          </text>
+        );
+      })}
+      <line x1="60" y1="60" x2="60" y2="16" stroke="#4a8be8" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="60" y1="60" x2={60 + 27 * Math.sin(a)} y2={60 - 27 * Math.cos(a)} stroke="#e0453a" stroke-width="5.5" stroke-linecap="round" />
+      <circle cx="60" cy="60" r="4" fill="#1f2a3c" />
+    </svg>
+  );
+}

@@ -28,3 +28,10 @@ domaine, stores, réseaux sociaux.
 - L'ordre des sons au CP (`data/progression-sons-cp.json`) et les mots de
   lecture par période (`src/jeux/lecture.ts`).
 - Le découpage des ceintures par période (`src/data/programme-*.ts`).
+
+## Durée du test de départ
+
+Réglé le 10 décembre 2026 : après un sans-faute, le test saute une ceinture
+(retour en arrière en cas d'échec juste après). Un enfant qui réussit tout
+répond à 48 questions en GS et 64 au CP, au lieu de 72 et 96. À surveiller en
+test réel : c'est encore long pour un enfant de GS très à l'aise.

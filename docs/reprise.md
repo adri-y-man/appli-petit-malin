@@ -19,15 +19,11 @@ Page de passation pour une nouvelle session (mise à jour le 10 décembre 2026).
   (5 ceintures par domaine + la rouge), épreuves, rythme, test de départ,
   espace parent (rythme, courbes de l'année, activité de la semaine, objectifs
   par période).
-- Jeux jouables (`src/jeux/registre.ts`) : calcul flash, défi chrono, compte
-  les objets, qui en a le plus, maisons du nombre, énigmes du renard, problèmes
-  du renard, dizaines et unités, crocodile, quelle forme, collier de perles,
-  tape les syllabes, jeu des syllabes, lecture flash, compose le mot.
-  Chaque domaine de GS et de CP a au moins un jeu par ceinture… sauf quelques
-  ceintures dont tous les jeux sont encore « bientôt » (le test de départ s'y
-  arrête).
+- Jeux jouables : 26 (liste dans `src/jeux/registre.ts`). Chaque ceinture de
+  GS et de CP, rouge comprise, a au moins un jeu jouable.
+- Test de départ adaptatif (saut d'une ceinture après un sans-faute).
 - Style des objets : « v3 » (`src/ui/objets-svg.ts`), validé.
-- 65 tests (`npm test`), vérification de types (`npm run typecheck`).
+- 83 tests (`npm test`), vérification de types (`npm run typecheck`).
 
 ## En cours : la voix du renard
 
@@ -43,8 +39,8 @@ Page de passation pour une nouvelle session (mise à jour le 10 décembre 2026).
 ## Suite proposée
 
 1. La voix (ci-dessus).
-2. Les jeux encore « bientôt », en priorité ceux des ceintures sans jeu jouable
-   (voir le chemin du jour d'un profil GS ou CP).
+2. Les jeux encore « bientôt » du catalogue (`src/data/jeux.ts`), pour varier
+   l'entraînement.
 3. Les autres classes (PS, MS, CE1… CM2) : programmes et jeux.
 4. Site de test en ligne : décision reportée (voir `questions-ouvertes.md`).
 
@@ -53,4 +49,6 @@ Page de passation pour une nouvelle session (mise à jour le 10 décembre 2026).
 - Échanges en français ; commits en français.
 - Vérifier chaque changement : `npx tsc --noEmit`, `npx vitest run`, puis un
   parcours dans le navigateur (Playwright) sur un profil GS et un profil CP.
+  Pour un parcours automatique, définir `window.__TEST_BOUT_EN_BOUT__ = true`
+  avant le chargement : la bonne réponse des jeux à choix porte `data-bon`.
 - Ne rien publier ni pousser ailleurs que sur `nouvelle-appli` sans accord.

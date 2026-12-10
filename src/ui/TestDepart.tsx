@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
-import { ceinturesDe, cycleDe, type CeintureDef, type Couleur, type ProgrammeClasse } from "../domain/types";
-import { QUESTIONS_PAR_PALIER, SEUIL_PALIER, palierSuivant, placer, type EtatProgression } from "../domain/progression";
+import { ceinturesDe, cycleDe, type CeintureDef, type ProgrammeClasse } from "../domain/types";
+import { QUESTIONS_PAR_PALIER, avancerTest, etatTestInitial, palierDuTest, palierSuivant, placer, type EtatProgression, type EtatTest } from "../domain/progression";
 import type { Periode } from "../domain/types";
 import { MOTEURS } from "../jeux/registre";
 import { jourLocal } from "../domain/calendrier";
@@ -32,11 +32,11 @@ export function testPossible(prog: ProgrammeClasse): boolean {
 
 export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }: Props) {
   const [etape, setEtape] = useState<"accueil" | "jeu" | "fin">("accueil");
-  const [valides, setValides] = useState<Record<string, Couleur>>({});
-  const [termines, setTermines] = useState<Set<string>>(new Set());
-  const [testes, setTestes] = useState<Set<string>>(new Set());
+  const [test, setTest] = useState<EtatTest>(etatTestInitial);
+  const valides = test.valides;
+  const testes = new Set(test.testes);
   const cycle = cycleDe(prog.classe);
-  const palier = palierSuivant(prog, valides, termines, testable);
+  const palier = palierDuTest(prog, test, testable);
 
   useEffect(() => {
     if (etape === "accueil") dire(`Montre-moi ce que tu sais déjà faire, ${prenom} ! Réponds comme tu peux, ce n'est pas grave si tu ne sais pas.`);
@@ -97,9 +97,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
   const moteur = MOTEURS[jeuId];
   const entete = { titre: "Test de départ", sousTitre: domaine.nom };
   const onFin = (bonnes: number) => {
-    setTestes((t) => new Set(t).add(palier.domaineId));
-    if (bonnes >= SEUIL_PALIER) setValides((v) => ({ ...v, [palier.domaineId]: palier.couleur }));
-    else setTermines((t) => new Set(t).add(palier.domaineId));
+    setTest((t) => avancerTest(prog, t, palier, bonnes, testable));
   };
   const cle = `${palier.domaineId}-${palier.couleur}`;
   return moteur.type === "choix" ? (

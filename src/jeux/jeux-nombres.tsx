@@ -83,7 +83,7 @@ const COULEURS = ["#e0453a", "#4a8be8", "#f6c343", "#5cbf60", "#9b6fe0", "#e8743
 
 export const phraseForme = (f: Forme) => `Touche ${NOMS[f]}.`;
 
-interface Aspect {
+export interface Aspect {
   rot: number;
   couleur: string;
   /** Allongement : rectangle plus ou moins long, triangle plus ou moins pointu. */
@@ -117,7 +117,7 @@ export const QUELLE_FORME: JeuChoixDef<Record<string, Aspect>, Forme> = {
   phrases: () => [...FORMES.map(phraseForme), ...FORMES.map((f) => `Presque ! ${NOMS[f].replace(/^le/, "Le")} était ici.`)],
 };
 
-function DessinForme({ forme, aspect }: { forme: Forme; aspect: Aspect }) {
+export function DessinForme({ forme, aspect }: { forme: Forme; aspect: Aspect }) {
   const t = `rotate(${aspect.rot} 50 50)`;
   const trait = { fill: aspect.couleur, stroke: "#1f2a3c", "stroke-width": 2.5, "stroke-linejoin": "round" as const };
   let el;

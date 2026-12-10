@@ -140,3 +140,32 @@ carotte, coccinelle, papillon, champignon, nounours.
 - Les énigmes du renard (GS, rouge) : « Je pense à un nombre… » jusqu'à 10.
 - Le collier de perles (GS) : motifs AB, AAB, ABB ; en rouge ABC, AABB, ABCC,
   avec des perles de même couleur mais de formes différentes.
+
+## Toutes les ceintures de GS et de CP ont un jeu (10 décembre 2026)
+
+Onze jeux ajoutés pour qu'aucune ceinture ne reste sans jeu jouable :
+- GS : Complète la suite (bande jusqu'à 10, à rebours, de 2 en 2), Lettres
+  jumelles (b/d/p/q, m/n, u/n), Le son caché (dessin qui commence comme un mot
+  modèle), Grand, long, lourd (crayons non alignés), Lettre manquante.
+- CP : La dictée du renard (lettres muettes), Remets la phrase (majuscule, point,
+  ordre), Trouve le bon article, Conjugue (être et avoir), Lis et comprends
+  (le renard ne lit pas le texte : c'est l'enfant), Quelle heure est-il ?
+- Un test de départ parfait monte jusqu'à la rouge partout (72 questions en GS,
+  96 au CP) : à raccourcir pour les enfants très à l'aise (voir questions ouvertes).
+
+## Test de départ adaptatif (10 décembre 2026)
+
+Après un sans-faute (4 sur 4), on saute une ceinture ; un échec juste après un
+saut fait revenir à la ceinture sautée, sans nouveau saut dans ce domaine.
+
+## Treize jeux de plus (10 décembre 2026)
+
+- GS : Le train des animaux (rang, wagon « premier » après la locomotive ; 8
+  wagons au CP), Sous le chapeau, Le partage du goûter (avec reste), Trouve
+  l'intrus, Majuscule ou minuscule ?
+- CP : Trouve le bon son (ou, on, an, oi, in ; puis gn, ill, oin, eu, eau), La
+  dictée de nombres (pièges 72 / 27 et 72 / 62), La droite graduée, La boutique
+  du renard (pièces et billets), La règle du renard (le crayon ne part pas
+  toujours de 0), Le diagramme du renard.
+- Calculs à 2 termes et Mes premières équations : variantes du calcul mental.
+- Le chemin du jour montre 6 jeux, et un bouton « Voir tous les jeux ».
