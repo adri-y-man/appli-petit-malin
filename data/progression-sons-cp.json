@@ -1,0 +1,40 @@
+{
+  "description": "Ordre d'étude des correspondances graphèmes-phonèmes (sons) au CP, environ 2 par semaine. Repères du programme (BO du 31 octobre 2024) : 12 à 15 sons en fin de période 1, 25 à 30 à mi-année, 30 mots par minute en fin d'année. Ordre par défaut, à faire relire par un enseignant de CP.",
+  "regles": [
+    "Les sons qui se prolongent (a, l, m, s, ch) avant ceux qui claquent (p, t, b, d).",
+    "Les lettres fréquentes avant les rares.",
+    "Au moins 3 semaines entre deux sons faciles à confondre : m/n, p/b, t/d, f/v, b/d."
+  ],
+  "semaines": [
+    { "semaine": 1, "periode": 1, "sons": ["a", "i"] },
+    { "semaine": 2, "periode": 1, "sons": ["o", "u"] },
+    { "semaine": 3, "periode": 1, "sons": ["l", "r"] },
+    { "semaine": 4, "periode": 1, "sons": ["é", "m"] },
+    { "semaine": 5, "periode": 1, "sons": ["s", "e"] },
+    { "semaine": 6, "periode": 1, "sons": ["f", "ch"] },
+    { "semaine": 7, "periode": 1, "sons": ["n", "p", "t"] },
+    { "semaine": 8, "periode": 2, "sons": ["ou", "v"] },
+    { "semaine": 9, "periode": 2, "sons": ["on", "d"] },
+    { "semaine": 10, "periode": 2, "sons": ["an", "c (ca, co, cu)"] },
+    { "semaine": 11, "periode": 2, "sons": ["oi", "j"] },
+    { "semaine": 12, "periode": 2, "sons": ["in", "b"] },
+    { "semaine": 13, "periode": 2, "sons": ["è (è, ê, ai)", "z"] },
+    { "semaine": 14, "periode": 2, "sons": ["g (ga, go, gu)"] },
+    { "semaine": 15, "periode": 3, "sons": ["au/eau", "qu"] },
+    { "semaine": 16, "periode": 3, "sons": ["en/em", "eu/œu"] },
+    { "semaine": 17, "periode": 3, "sons": ["er/ez", "ph"] },
+    { "semaine": 18, "periode": 3, "sons": ["s entre deux voyelles", "gu/ge"] },
+    { "semaine": 19, "periode": 3, "sons": ["c/ç/ce/ci", "h"] },
+    { "semaine": 20, "periode": 3, "sons": [], "revision": true },
+    { "semaine": 21, "periode": 4, "sons": ["ain/ein/un", "oin"] },
+    { "semaine": 22, "periode": 4, "sons": ["gn", "ill"] },
+    { "semaine": 23, "periode": 4, "sons": ["ien", "eil/ail"] },
+    { "semaine": 24, "periode": 4, "sons": ["x", "y", "w"] }
+  ],
+  "fin_annee": "Période 5 : révisions, lettres muettes, puis le -ent muet des verbes (ils chantent).",
+  "mots_outils": [
+    { "a_partir_de_la_semaine": 1, "mots": ["le", "la", "un", "une", "et", "est"] },
+    { "a_partir_de_la_semaine": 8, "mots": ["il", "elle", "les", "des", "dans", "avec", "sur"] },
+    { "a_partir_de_la_semaine": 15, "mots": ["mais", "très", "aussi", "chez", "quand"] }
+  ]
+}

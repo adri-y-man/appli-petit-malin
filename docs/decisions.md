@@ -1,0 +1,64 @@
+# Décisions déjà prises
+
+## Produit
+
+- **Cible : de la PS au CM2.** Le collège et le lycée seraient un autre produit.
+- **Lancement par la GS et le CP**, promesse « apprendre à lire et à compter ».
+  Les autres classes restent jouables en accès libre, sans ceintures, en attendant
+  leur vague.
+- **Une appli, un univers, trois âges visuels** : le renard compagnon (cycle 1),
+  guide (cycle 2) puis coach (cycle 3). L'âge visuel suit la classe, le parent
+  peut le changer.
+- **Les étoiles ne servent plus à monter de niveau.** Dans un jeu, retour immédiat
+  seulement ; la difficulté s'ajuste dans la ceinture visée.
+- **Nom : à trouver plus tard.** Piste principale : « Malino ». « Maître Renard »
+  est écarté comme marque (jeu de société, magasin de jouets et marque de vêtements
+  existants, et l'œuvre de Roald Dahl).
+
+## Ceintures et chemin
+
+- **5 périodes** par année, calées sur le calendrier scolaire.
+- **Une ceinture par domaine et par période** : jaune, orange, verte, bleue, noire.
+  La blanche est donnée au test de rentrée.
+- **Domaines** :
+  - GS : Nombres, Sons et lettres, Formes et motifs (15 ceintures) ;
+  - CP : Lecture, Écriture, Calcul mental, Nombres et problèmes ;
+  - CE1, CE2 : Lecture, Langue, Calcul mental, Nombres et problèmes ;
+  - CM1, CM2 : Lecture, Langue, Nombres et calcul, Problèmes et géométrie.
+- **Épreuve** : 8 questions, 7 bonnes réponses pour réussir. Sans chrono en
+  maternelle ; chronométrée pour le calcul du CP au CE2, selon les tests de fluence
+  du programme ; sans chrono au cycle 3 (le programme veut un entraînement « détaché
+  de toute pression évaluative »). En cas d'échec, l'enfant réessaie le lendemain.
+- **Diplômes** : « Prêt pour le CP » (3 ceintures noires de GS),
+  « Prêt pour la 6e » (4 ceintures noires de CM2).
+- **Repères officiels** : ceux que le programme date ou chiffre sont distingués de
+  nos propositions (paliers intermédiaires, contenu des ceintures).
+
+## Petite et moyenne section (mode Petits)
+
+- Pas de ceinture ni d'épreuve : un **album d'autocollants**.
+- **Séances de 10 minutes**, avec un adulte, arrêt automatique (le renard va dormir).
+- **Une activité sans écran** proposée à l'adulte à chaque séance.
+- Tout est dit à l'oral. Repère : la commission sur les écrans (2024) déconseille
+  les écrans avant 6 ans, ou au mieux un usage limité, occasionnel et accompagné.
+
+## Socle technique
+
+- **Voix du renard : synthèse vocale pré-générée**, stockée dans l'appli (qualité
+  stable, fonctionne sans connexion). Les sons isolés ([p], [ch]…) et les syllabes
+  sont écoutés et corrigés un par un.
+- **Ordre des sons au CP** : voir [data/progression-sons-cp.json](../data/progression-sons-cp.json).
+  Les jeux de lecture n'utilisent que des mots faits de sons déjà étudiés, plus les
+  mots outils déjà vus. Le choix de la méthode de l'école viendra en vague 2.
+- **Accès ouvert au lancement**, sans login :
+  - profils enfants (prénom, classe, avatar) stockés sur l'appareil ;
+  - verrou parental (question qu'un enfant ne sait pas résoudre) avant l'espace
+    parent, les achats et les liens externes ;
+  - abonnement géré par le compte Apple ou Google, avec « Restaurer mes achats ».
+- **Compte parent facultatif en vague 2** : connexion par e-mail sans mot de passe
+  ou avec Apple, synchronisation, bilans par e-mail. Serveur hébergé en Europe,
+  suppression du compte dans l'appli. L'enfant n'a jamais de compte ; ni nom de
+  famille ni date de naissance collectés.
+- **Soustraction posée** : réglage parent « en cassant une dizaine » ou « avec les
+  retenues », selon la méthode de l'école (du CE1 au CM2).
+- **Tables de multiplication** : ordre 2-5-10, puis 3-4, puis 6 à 9.
