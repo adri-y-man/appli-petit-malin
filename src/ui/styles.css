@@ -231,3 +231,8 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .posee { display: grid; grid-template-columns: repeat(3, 48px); gap: 4px 6px; justify-content: center; font: 900 40px Grandstander, sans-serif; text-align: center; }
 .posee .barre-posee { grid-column: 1 / -1; height: 4px; background: var(--encre); border-radius: 2px; }
 .posee .trou-case { border: 3px dashed #e8743b; border-radius: 10px; color: #e8743b; background: #fdf0e6; font-size: 30px; line-height: 44px; }
+.suite-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.suite-pieces svg { width: 34px; height: 34px; }
+.piece-trou { display: grid; place-items: center; width: 34px; height: 34px; border: 2px dashed #e8743b; border-radius: 8px; background: #fdf0e6; color: #e8743b; font: 900 20px Grandstander, sans-serif; }
+.puzzle { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.puzzle figure { margin: 0; display: grid; justify-items: center; gap: 4px; }

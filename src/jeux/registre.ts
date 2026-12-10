@@ -10,6 +10,7 @@ import { COMPLETE_LA_SUITE, GRAND_LONG_LOURD, LETTRE_MANQUANTE, LETTRES_JUMELLES
 import { MAJUSCULE_MINUSCULE, PARTAGE_DU_GOUTER, SOUS_LE_CHAPEAU, TRAIN_DES_ANIMAUX, TROUVE_L_INTRUS } from "./jeux-gs2";
 import { BOUTIQUE_DU_RENARD, DIAGRAMME_DU_RENARD, DICTEE_DE_NOMBRES, DROITE_GRADUEE, REGLE_DU_RENARD, TROUVE_LE_BON_SON } from "./jeux-cp2";
 import { ACCORDE, COMPTINE_DU_RENARD, JEU_DE_L_OIE, MOTS_QUI_RIMENT, OPERATIONS_POSEES, REFORME_LE_MOT, SOMME_DE_FRUITS } from "./jeux-serie4";
+import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { CONJUGUE, DICTEE_DU_RENARD, LIS_ET_COMPRENDS, QUELLE_HEURE, REMETS_LA_PHRASE, TROUVE_LE_BON_ARTICLE } from "./jeux-cp";
 
 /** Comment se joue chaque jeu disponible. */
@@ -63,6 +64,9 @@ export const MOTEURS: Record<string, Moteur> = {
   "reforme-le-mot": { type: "choix", def: REFORME_LE_MOT },
   accorde: { type: "choix", def: ACCORDE },
   "operations-posees": { type: "choix", def: OPERATIONS_POSEES },
+  "histoires-du-renard": { type: "choix", def: HISTOIRES_DU_RENARD },
+  "repete-avec-moi": { type: "choix", def: REPETE_AVEC_MOI },
+  "puzzles-tangram": { type: "choix", def: PUZZLES_TANGRAM },
 };
 
 export function estJouable(jeuId: string): boolean {

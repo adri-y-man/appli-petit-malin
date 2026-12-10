@@ -189,3 +189,13 @@ describe("quatrième série", () => {
     expect(m.JEU_DE_L_OIE.phrases()).toContain("Le renard avance d'une case. Sur quelle case arrive-t-il ?");
   });
 });
+
+describe("cinquième série", () => {
+  it("motif qui grandit et puzzle", async () => {
+    const m = await import("./jeux-serie5");
+    expect(m.suiteQuiGrandit(0, 12)).toEqual([0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1]);
+    expect(m.suiteQuiGrandit(1, 9)).toEqual([0, 1, 0, 1, 1, 0, 1, 1, 1]);
+    for (const q of m.PUZZLES_TANGRAM.generer("GS", "bleue", 50, graine(3))) expect(q.donnees.cases[q.donnees.trou]).toBe(q.reponse);
+    for (const h of m.HISTOIRES) expect(h.leurres).not.toContain(h.reponse);
+  });
+});
