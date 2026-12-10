@@ -130,3 +130,13 @@ carotte, coccinelle, papillon, champignon, nounours.
   pastille dit « au-delà du programme ».
 - Le test de départ continue jusqu'à la rouge pour un enfant qui valide la noire :
   le parent voit le niveau réel.
+
+## Problèmes, énigmes, collier (10 décembre 2026)
+
+- Les problèmes du renard : ajout, retrait, réunion, comparaison (« 3 de plus »),
+  et en fin de CP « 3 sacs de 20 ». En ceinture rouge, une donnée inutile se
+  glisse dans l'énoncé. Les énoncés viennent d'une banque fixe de 30 par niveau,
+  pour générer la voix à l'avance. Petits nombres : les objets sont dessinés.
+- Les énigmes du renard (GS, rouge) : « Je pense à un nombre… » jusqu'à 10.
+- Le collier de perles (GS) : motifs AB, AAB, ABB ; en rouge ABC, AABB, ABCC,
+  avec des perles de même couleur mais de formes différentes.

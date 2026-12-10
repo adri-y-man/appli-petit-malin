@@ -200,3 +200,8 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .choix.jeu-crocodile .choix-bouton { font: 900 54px Nunito, sans-serif; line-height: 1; }
 .courbe .bande-rouge { fill: #d63a2f; opacity: 0.08; }
 .pilule.rouge { background: #fbe0dd; color: #a3241b; }
+.illustration-probleme { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.illustration-probleme .paquet { display: flex; flex-wrap: wrap; gap: 2px; max-width: 150px; padding: 6px 8px; border-radius: 14px; background: #f2f7fb; }
+.illustration-probleme svg { width: 26px; height: 26px; }
+.renard-pense { position: relative; display: grid; place-items: center; padding: 6px 40px 0 0; }
+.renard-pense .bulle { position: absolute; top: 0; right: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid #1f2a3c; font: 900 26px Grandstander, sans-serif; color: #e8743b; }

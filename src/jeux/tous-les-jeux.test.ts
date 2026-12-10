@@ -84,3 +84,33 @@ describe("comparer", () => {
     }
   });
 });
+
+describe("problèmes, énigmes, collier", () => {
+  it("problèmes : la réponse suit l'histoire", async () => {
+    const { banqueProblemes } = await import("./jeux-logique");
+    for (const classe of ["GS", "CP"] as const)
+      for (const c of COULEURS)
+        for (const q of banqueProblemes(classe, c)) {
+          const [a, b] = q.donnees.groupes;
+          const attendu = q.donnees.sorte === "retrait" ? a - b : q.donnees.groupes.reduce((s, x) => s + x, 0);
+          expect(q.reponse).toBe(attendu);
+          expect(q.reponse).toBeLessThanOrEqual(100);
+          expect(q.phrase).toMatch(/\?$/);
+        }
+  });
+  it("énigmes : chaque réponse est entre 1 et 10", async () => {
+    const { enigmes } = await import("./jeux-logique");
+    for (const e of enigmes()) expect(e.reponse).toBeGreaterThanOrEqual(1), expect(e.reponse).toBeLessThanOrEqual(10);
+  });
+  it("collier : la perle attendue continue le motif", async () => {
+    const { COLLIER_DE_PERLES } = await import("./jeux-logique");
+    for (const c of COULEURS)
+      for (const q of COLLIER_DE_PERLES.generer("GS", c, 40, graine(3))) {
+        const p = q.donnees.perles;
+        // on cherche la plus petite période qui explique toute la suite, réponse comprise
+        const suite = [...p, q.reponse];
+        const periode = [2, 3, 4].find((k) => suite.every((x, i) => i < k || x === suite[i - k]));
+        expect(periode).toBeDefined();
+      }
+  });
+});

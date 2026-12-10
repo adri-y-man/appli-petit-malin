@@ -5,6 +5,7 @@ import { JEU_DES_SYLLABES, LECTURE_FLASH } from "./jeux-lecture";
 import { DIZAINES_ET_UNITES, QUELLE_FORME } from "./jeux-nombres";
 import { COMPOSE_LE_MOT, TAPE_LES_SYLLABES } from "./jeux-mots";
 import { CROCODILE, QUI_EN_A_LE_PLUS } from "./jeux-comparer";
+import { COLLIER_DE_PERLES, ENIGMES_DU_RENARD, PROBLEMES_DU_RENARD } from "./jeux-logique";
 
 /** Comment se joue chaque jeu disponible. */
 export type Moteur = { type: "calcul" } | { type: "choix"; def: JeuChoixDef<any, any> };
@@ -22,6 +23,9 @@ export const MOTEURS: Record<string, Moteur> = {
   "compose-le-mot": { type: "choix", def: COMPOSE_LE_MOT },
   crocodile: { type: "choix", def: CROCODILE },
   "qui-en-a-le-plus": { type: "choix", def: QUI_EN_A_LE_PLUS },
+  "problemes-du-renard": { type: "choix", def: PROBLEMES_DU_RENARD },
+  "enigmes-du-renard": { type: "choix", def: ENIGMES_DU_RENARD },
+  "collier-de-perles": { type: "choix", def: COLLIER_DE_PERLES },
 };
 
 export function estJouable(jeuId: string): boolean {
