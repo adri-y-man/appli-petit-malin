@@ -12,6 +12,9 @@ import {
   epreuvePrete,
   etatInitial,
   palierSuivant,
+  palierDuTest,
+  avancerTest,
+  etatTestInitial,
   placer,
   prochaineCeinture,
   resultatEpreuve,
@@ -234,5 +237,35 @@ describe("ceinture rouge", () => {
     expect(palierSuivant(cp, { calcul: "noire" }, new Set(), toutTestable)).toEqual({ domaineId: "lecture", couleur: "jaune" });
     const valides = Object.fromEntries(cp.domaines.map((d) => [d.id, "noire" as const]));
     expect(palierSuivant(cp, valides, new Set(), toutTestable)?.couleur).toBe("rouge");
+  });
+});
+
+describe("test de départ adaptatif", () => {
+  const cp = programmeDe("CP")!;
+  const testable = () => true;
+  const jouer = (reussite: (couleur: string) => number) => {
+    let t = etatTestInitial();
+    const vus: string[] = [];
+    for (let k = 0; k < 100; k++) {
+      const p = palierDuTest(cp, t, testable);
+      if (!p) break;
+      if (p.domaineId === "calcul") vus.push(p.couleur);
+      t = avancerTest(cp, t, p, reussite(p.couleur), testable);
+    }
+    return { t, vus };
+  };
+  it("un sans-faute saute une ceinture sur deux", () => {
+    const { t, vus } = jouer(() => 4);
+    expect(vus).toEqual(["jaune", "verte", "noire", "rouge"]);
+    expect(t.valides.calcul).toBe("rouge");
+  });
+  it("après un échec juste après un saut, on revient à la ceinture sautée", () => {
+    const { t, vus } = jouer((c) => (c === "jaune" ? 4 : c === "orange" ? 3 : 1));
+    expect(vus).toEqual(["jaune", "verte", "orange", "verte"]);
+    expect(t.valides.calcul).toBe("orange");
+  });
+  it("3 sur 4 : pas de saut", () => {
+    const { vus } = jouer((c) => (c === "bleue" ? 2 : 3));
+    expect(vus).toEqual(["jaune", "orange", "verte", "bleue"]);
   });
 });

@@ -152,3 +152,8 @@ Onze jeux ajoutés pour qu'aucune ceinture ne reste sans jeu jouable :
   (le renard ne lit pas le texte : c'est l'enfant), Quelle heure est-il ?
 - Un test de départ parfait monte jusqu'à la rouge partout (72 questions en GS,
   96 au CP) : à raccourcir pour les enfants très à l'aise (voir questions ouvertes).
+
+## Test de départ adaptatif (10 décembre 2026)
+
+Après un sans-faute (4 sur 4), on saute une ceinture ; un échec juste après un
+saut fait revenir à la ceinture sautée, sans nouveau saut dans ce domaine.

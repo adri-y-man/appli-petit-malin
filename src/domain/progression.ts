@@ -127,11 +127,30 @@ export function resultatEpreuve(
 // Le test de départ fait monter l'enfant ceinture par ceinture, dans chaque
 // domaine : 4 questions au niveau de la ceinture, 3 bonnes pour la valider et
 // passer à la suivante. Il s'arrête à la première ceinture non validée.
+// Pour ne pas lasser un enfant très à l'aise : après un sans-faute, on saute
+// une ceinture ; s'il échoue juste après un saut, on revient tester la ceinture
+// sautée (et on ne saute plus dans ce domaine).
 
 export const QUESTIONS_PAR_PALIER = 4;
 export const SEUIL_PALIER = 3;
 
 export type PalierTest = { domaineId: string; couleur: Exclude<Couleur, "blanche"> };
+
+export interface EtatTest {
+  valides: Record<string, Couleur>;
+  /** Domaines où le test est fini. */
+  termines: string[];
+  /** Domaines où au moins un palier a été passé. */
+  testes: string[];
+  /** Prochain rang imposé (après un saut ou un retour en arrière). */
+  forces: Record<string, number>;
+  /** Domaines où l'on ne saute plus. */
+  sansSaut: string[];
+  /** Rang validé juste avant un saut en cours. */
+  sauts: Record<string, number>;
+}
+
+export const etatTestInitial = (): EtatTest => ({ valides: {}, termines: [], testes: [], forces: {}, sansSaut: [], sauts: {} });
 
 /** Le palier suivant à tester, d'après ce que l'enfant a déjà validé. */
 export function palierSuivant(
@@ -139,13 +158,48 @@ export function palierSuivant(
   valides: Record<string, Couleur>,
   termines: Set<string>,
   testable: (c: CeintureDef) => boolean,
+  forces: Record<string, number> = {},
 ): PalierTest | undefined {
   for (const d of programme.domaines) {
     if (termines.has(d.id)) continue;
-    const c = ceinturesDe(d)[rang(valides[d.id] ?? "blanche")];
+    const r = forces[d.id] ?? rang(valides[d.id] ?? "blanche") + 1;
+    const c = ceinturesDe(d)[r - 1];
     if (c && testable(c)) return { domaineId: d.id, couleur: c.couleur as PalierTest["couleur"] };
   }
   return undefined;
+}
+
+export function palierDuTest(programme: ProgrammeClasse, t: EtatTest, testable: (c: CeintureDef) => boolean): PalierTest | undefined {
+  return palierSuivant(programme, t.valides, new Set(t.termines), testable, t.forces);
+}
+
+/** Enregistre le résultat d'un palier et décide de la suite (saut, retour, arrêt). */
+export function avancerTest(programme: ProgrammeClasse, t: EtatTest, palier: PalierTest, bonnes: number, testable: (c: CeintureDef) => boolean): EtatTest {
+  const d = palier.domaineId;
+  const domaine = programme.domaines.find((x) => x.id === d)!;
+  const liste = ceinturesDe(domaine);
+  const r = rang(palier.couleur);
+  const forces = { ...t.forces };
+  delete forces[d];
+  const sauts = { ...t.sauts };
+  const res: EtatTest = { ...t, forces, sauts, testes: t.testes.includes(d) ? t.testes : [...t.testes, d] };
+  if (bonnes >= SEUIL_PALIER) {
+    delete sauts[d];
+    res.valides = { ...t.valides, [d]: palier.couleur };
+    const cible = liste[r + 1]; // rang r + 2
+    if (bonnes === QUESTIONS_PAR_PALIER && !t.sansSaut.includes(d) && cible && testable(cible) && testable(liste[r])) {
+      forces[d] = r + 2;
+      sauts[d] = r;
+    }
+    return res;
+  }
+  // Échec juste après un saut : on revient à la ceinture sautée.
+  if (t.sauts[d] !== undefined && t.sauts[d] === r - 2) {
+    delete sauts[d];
+    forces[d] = r - 1;
+    return { ...res, sansSaut: [...t.sansSaut, d] };
+  }
+  return { ...res, termines: [...t.termines, d] };
 }
 
 /**
