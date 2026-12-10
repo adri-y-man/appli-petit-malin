@@ -1,0 +1,253 @@
+import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+
+const Objet = ({ id, taille = 48 }: { id: ObjetDessin; taille?: number }) => (
+  <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(id) }} />
+);
+const NOM: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
+
+/* ---------- Somme de fruits (GS, nombres) ---------- */
+
+export const PHRASE_SOMME = "Combien de fruits en tout ?";
+
+export const SOMME_DE_FRUITS: JeuChoixDef<{ a: number; b: number; fruit: ObjetDessin }, number> = {
+  id: "somme-de-fruits",
+  titre: "Somme de fruits",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const max = couleur === "rouge" ? 10 : couleur === "verte" ? 10 : 6;
+      const a = entre(rand, 1, max - 1),
+        b = entre(rand, 1, max - a);
+      const fruit = (["pomme", "fraise", "carotte"] as ObjetDessin[])[Math.floor(rand() * 3)];
+      return { phrase: PHRASE_SOMME, reponse: a + b, choix: troisChoix(a + b, 1, 10, rand, [a, b, a + b + 1]), donnees: { a, b, fruit } };
+    }),
+  dessin: (q) => (
+    <div class="somme">
+      <div class="objets-ligne paquet">{Array.from({ length: q.donnees.a }, (_, i) => <Objet key={i} id={q.donnees.fruit} taille={32} />)}</div>
+      <span class="signe">+</span>
+      <div class="objets-ligne paquet">{Array.from({ length: q.donnees.b }, (_, i) => <Objet key={i} id={q.donnees.fruit} taille={32} />)}</div>
+    </div>
+  ),
+  phrases: () => [PHRASE_SOMME],
+};
+
+/* ---------- Le jeu de l'oie du renard (GS, nombres) ---------- */
+// Le pion est sur une case ; le dé dit d'avancer (ou de reculer) : où arrive-t-il ?
+
+export const phraseOie = (d: number, avance: boolean) => `Le renard ${avance ? "avance" : "recule"} ${d === 1 ? "d'une case" : `de ${d} cases`}. Sur quelle case arrive-t-il ?`;
+
+export const JEU_DE_L_OIE: JeuChoixDef<{ depart: number; de: number; avance: boolean }, number> = {
+  id: "jeu-de-l-oie",
+  titre: "Le jeu de l'oie du renard",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const avance = couleur === "jaune" || couleur === "orange" || rand() < 0.6;
+      const de = entre(rand, 1, 6);
+      const depart = avance ? entre(rand, 0, 12 - de) : entre(rand, de, 12);
+      const reponse = avance ? depart + de : depart - de;
+      // Pièges : compter la case de départ (un de moins), ou partir dans le mauvais sens.
+      const pieges = [avance ? reponse - 1 : reponse + 1, avance ? depart - de : depart + de].filter((x) => x >= 0 && x <= 12);
+      return { phrase: phraseOie(de, avance), reponse, choix: troisChoix(reponse, 0, 12, rand, pieges), donnees: { depart, de, avance } };
+    }),
+  dessin: (q) => <Piste depart={q.donnees.depart} de={q.donnees.de} />,
+  phrases: () => [1, 2, 3, 4, 5, 6].flatMap((d) => [phraseOie(d, true), phraseOie(d, false)]),
+};
+
+function Piste({ depart, de }: { depart: number; de: number }) {
+  const c = 25;
+  return (
+    <div class="oie">
+      <svg viewBox={`0 0 ${13 * c + 4} 66`} width="100%" style={{ maxWidth: "380px" }} role="img" aria-label={`Le pion est sur la case ${depart}`}>
+        {Array.from({ length: 13 }, (_, k) => (
+          <g key={k}>
+            <rect x={2 + k * c} y="22" width={c - 2} height={c - 2} rx="4" fill={k === depart ? "#fdf0e6" : k % 2 ? "#e3f3fc" : "#fff"} stroke="#1f2a3c" stroke-width="1.2" />
+            <text x={2 + k * c + (c - 2) / 2} y="60" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="11" fill="#1f2a3c">
+              {k}
+            </text>
+          </g>
+        ))}
+        <circle cx={2 + depart * c + (c - 2) / 2} cy="33" r="8" fill="#e8743b" stroke="#1f2a3c" stroke-width="1.4" />
+      </svg>
+      <De valeur={de} />
+    </div>
+  );
+}
+
+const POINTS: Record<number, Array<[number, number]>> = {
+  1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]],
+};
+const De = ({ valeur }: { valeur: number }) => (
+  <svg viewBox="0 0 40 40" width="54" height="54" role="img" aria-label={`Dé : ${valeur}`}>
+    <rect x="2" y="2" width="36" height="36" rx="8" fill="#fff" stroke="#1f2a3c" stroke-width="2" />
+    {POINTS[valeur].map(([x, y], i) => (
+      <circle key={i} cx={x * 9 + 2} cy={y * 9 + 2} r="3.4" fill="#1f2a3c" />
+    ))}
+  </svg>
+);
+
+/* ---------- La comptine du renard (GS, nombres) ---------- */
+// La suite orale des nombres jusqu'à 30 : quel nombre vient juste après (ou juste avant) ?
+
+export const phraseComptine = (n: number, apres: boolean) => `Quel nombre vient juste ${apres ? "après" : "avant"} ${n} ?`;
+
+export const COMPTINE_DU_RENARD: JeuChoixDef<null, number> = {
+  id: "comptine-du-renard",
+  titre: "La comptine du renard",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const res: QuestionChoix<null, number>[] = [];
+    while (res.length < n) {
+      const apres = couleur === "jaune" || couleur === "orange" ? rand() < 0.8 : rand() < 0.5;
+      const v = apres ? entre(rand, 1, 29) : entre(rand, 2, 30);
+      const reponse = apres ? v + 1 : v - 1;
+      // Pièges : le nombre dit, l'autre voisin, et l'inversion (12 / 21) quand elle existe.
+      const inverse = reponse >= 10 ? (reponse % 10) * 10 + Math.floor(reponse / 10) : -1;
+      res.push({ phrase: phraseComptine(v, apres), reponse, choix: troisChoix(reponse, 0, 31, rand, [v, apres ? v - 1 : v + 1, inverse].filter((x) => x >= 0 && x <= 31 && x !== reponse)), donnees: null });
+    }
+    return res;
+  },
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  phrases: () => Array.from({ length: 30 }, (_, k) => k + 1).flatMap((v) => [...(v < 30 ? [phraseComptine(v, true)] : []), ...(v > 1 ? [phraseComptine(v, false)] : [])]),
+};
+
+/* ---------- Les mots qui riment (GS, sons et lettres) ---------- */
+// « Touche le dessin qui rime avec mouton » : trois dessins, un seul qui rime.
+
+const RIMES: Array<{ modele: string; avec: ObjetDessin[] }> = [
+  { modele: "mouton", avec: ["ballon", "poisson", "champignon", "papillon"] },
+  { modele: "camion", avec: ["ballon", "poisson", "champignon", "papillon"] },
+  { modele: "botte", avec: ["carotte"] },
+  { modele: "échelle", avec: ["coccinelle"] },
+  { modele: "ours", avec: ["nounours"] },
+  { modele: "homme", avec: ["pomme"] },
+  { modele: "chaise", avec: ["fraise"] },
+  { modele: "voile", avec: ["etoile"] },
+];
+const TOUS: ObjetDessin[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
+export const phraseRime = (m: string) => `Touche le dessin qui rime avec ${m}.`;
+const correctionRime = (o: ObjetDessin, m: string) => `Presque ! ${NOM[o][0].toUpperCase()}${NOM[o].slice(1)} rime avec ${m}.`;
+
+export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string }, ObjetDessin> = {
+  id: "mots-qui-riment",
+  titre: "Les mots qui riment",
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const r = RIMES[Math.floor(rand() * RIMES.length)];
+      const reponse = r.avec[Math.floor(rand() * r.avec.length)];
+      const autres = melanger(TOUS.filter((o) => !r.avec.includes(o)), rand).slice(0, 2);
+      return { phrase: phraseRime(r.modele), reponse, choix: melanger([reponse, ...autres], rand), donnees: { modele: r.modele } };
+    }),
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  rendreChoix: (x) => <Objet id={x} taille={72} />,
+  libelle: (x) => NOM[x],
+  correction: (q) => correctionRime(q.reponse, q.donnees.modele),
+  phrases: () => RIMES.flatMap((r) => [phraseRime(r.modele), ...r.avec.map((o) => correctionRime(o, r.modele))]),
+};
+
+/* ---------- Reforme le mot (GS, sons et lettres) ---------- */
+// Le renard dit un mot syllabe par syllabe ; l'enfant touche le dessin.
+
+const SYLLABES: Record<ObjetDessin, string[]> = {
+  pomme: ["po", "mme"], ballon: ["ba", "llon"], poisson: ["poi", "sson"], etoile: ["é", "toile"], fraise: ["frai", "se"],
+  carotte: ["ca", "ro", "tte"], coccinelle: ["co", "cci", "ne", "lle"], papillon: ["pa", "pi", "llon"], champignon: ["cham", "pi", "gnon"], nounours: ["nou", "nours"],
+};
+/** Écrit pour être dit : des points de suspension marquent les pauses entre syllabes. */
+const DITES: Record<ObjetDessin, string> = {
+  pomme: "po… me", ballon: "ba… lon", poisson: "poi… son", etoile: "é… toile", fraise: "frè… ze", carotte: "ka… ro… te", coccinelle: "ko… ksi… nè… le", papillon: "pa… pi… yon", champignon: "chan… pi… gnon", nounours: "nou… nourse",
+};
+export const phraseReforme = (o: ObjetDessin) => `Écoute bien : ${DITES[o]}. Quel mot as-tu entendu ?`;
+
+export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDessin> = {
+  id: "reforme-le-mot",
+  titre: "Reforme le mot",
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const reponse = TOUS[Math.floor(rand() * TOUS.length)];
+      // Leurres : des mots qui ont le même nombre de syllabes, si possible.
+      const memes = TOUS.filter((o) => o !== reponse && SYLLABES[o].length === SYLLABES[reponse].length);
+      const autres = melanger([...melanger(memes, rand), ...melanger(TOUS.filter((o) => o !== reponse && !memes.includes(o)), rand)], rand).slice(0, 2);
+      return { phrase: phraseReforme(reponse), affiche: "Écoute le renard et touche le mot qu'il dit en morceaux.", reponse, choix: melanger([reponse, ...autres], rand), donnees: null };
+    }),
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  rendreChoix: (x) => <Objet id={x} taille={72} />,
+  libelle: (x) => NOM[x],
+  correction: (q) => `Presque ! C'était ${NOM[q.reponse]}.`,
+  phrases: () => TOUS.flatMap((o) => [phraseReforme(o), `Presque ! C'était ${NOM[o]}.`]),
+};
+
+/* ---------- Accorde ! (CP, écriture) ---------- */
+// Choisir la forme du mot qui s'accorde : singulier, pluriel, masculin, féminin.
+
+const ACCORDS: Array<{ avant: string; apres: string; reponse: string; leurres: string[] }> = [
+  { avant: "Les", apres: "dorment.", reponse: "chats", leurres: ["chat", "chate"] },
+  { avant: "Une", apres: "chante.", reponse: "amie", leurres: ["ami", "amis"] },
+  { avant: "Des", apres: "volent.", reponse: "oiseaux", leurres: ["oiseau", "oiseaus"] },
+  { avant: "Mes", apres: "sont rouges.", reponse: "ballons", leurres: ["ballon", "ballont"] },
+  { avant: "La petite", apres: "rit.", reponse: "fille", leurres: ["filles", "fil"] },
+  { avant: "Les poules", apres: "dans la cour.", reponse: "picorent", leurres: ["picore", "picores"] },
+  { avant: "Le chat", apres: "sur le lit.", reponse: "dort", leurres: ["dorment", "dors"] },
+  { avant: "Deux", apres: "courent.", reponse: "lapins", leurres: ["lapin", "lapine"] },
+  { avant: "Ma sœur est très", apres: ".", reponse: "grande", leurres: ["grand", "grands"] },
+  { avant: "Les fleurs sont", apres: ".", reponse: "jolies", leurres: ["joli", "jolie"] },
+  { avant: "Mon frère est", apres: ".", reponse: "content", leurres: ["contente", "contents"] },
+  { avant: "Les enfants", apres: "au ballon.", reponse: "jouent", leurres: ["joue", "joues"] },
+];
+export const PHRASE_ACCORDE = "Choisis le mot bien accordé.";
+
+export const ACCORDE: JeuChoixDef<{ avant: string; apres: string }, string> = {
+  id: "accorde",
+  titre: "Accorde !",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
+    const b = melanger(ACCORDS, rand);
+    return Array.from({ length: n }, (_, k) => {
+      const a = b[k % b.length];
+      return { phrase: PHRASE_ACCORDE, reponse: a.reponse, choix: melanger([a.reponse, ...a.leurres], rand), donnees: { avant: a.avant, apres: a.apres } };
+    });
+  },
+  dessin: (q) => (
+    <div class="mot-flash phrase">
+      <span>{q.donnees.avant}&nbsp;</span>
+      <span class="trou-mot" />
+      <span>{q.donnees.apres.startsWith(".") ? "" : " "}{q.donnees.apres}</span>
+    </div>
+  ),
+  correction: () => "Presque ! Regarde avec quel mot il s'accorde.",
+  phrases: () => [PHRASE_ACCORDE, "Presque ! Regarde avec quel mot il s'accorde."],
+};
+
+/* ---------- Les opérations posées (CP, calcul) ---------- */
+// Additions posées en colonnes, avec ou sans retenue (repère officiel : P4 ou P5).
+
+export const PHRASE_POSEE = "Calcule l'addition posée.";
+
+export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number }, number> = {
+  id: "operations-posees",
+  titre: "Les opérations posées",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const retenue = couleur !== "verte" && rand() < 0.6;
+      let a: number, b: number;
+      do {
+        a = entre(rand, 11, 69);
+        b = entre(rand, 11, 99 - a);
+      } while ((a % 10) + (b % 10) >= 10 !== retenue);
+      const reponse = a + b;
+      // Piège : oublier la retenue (10 de moins).
+      return { phrase: PHRASE_POSEE, reponse, choix: troisChoix(reponse, 0, 100, rand, [retenue ? reponse - 10 : reponse + 10, reponse + 1].filter((x) => x <= 100)), donnees: { a, b } };
+    }),
+  dessin: (q) => (
+    <div class="posee" aria-label={`${q.donnees.a} plus ${q.donnees.b}`}>
+      <span />
+      <span>{Math.floor(q.donnees.a / 10)}</span>
+      <span>{q.donnees.a % 10}</span>
+      <span>+</span>
+      <span>{Math.floor(q.donnees.b / 10)}</span>
+      <span>{q.donnees.b % 10}</span>
+      <span class="barre-posee" />
+      <span />
+      <span class="trou-case">?</span>
+      <span class="trou-case">?</span>
+    </div>
+  ),
+  phrases: () => [PHRASE_POSEE],
+};

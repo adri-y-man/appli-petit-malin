@@ -174,3 +174,18 @@ describe("troisième série de jeux", () => {
     for (const q of m.DIAGRAMME_DU_RENARD.generer("CP", "noire", 50, graine(8))) expect(q.donnees.barres.map((b) => b[1])).toContain(q.reponse);
   });
 });
+
+describe("quatrième série", () => {
+  it("oie, comptine, opérations posées, somme", async () => {
+    const m = await import("./jeux-serie4");
+    for (const q of m.JEU_DE_L_OIE.generer("GS", "bleue", 80, graine(1))) {
+      expect(q.reponse).toBe(q.donnees.avance ? q.donnees.depart + q.donnees.de : q.donnees.depart - q.donnees.de);
+      expect(q.reponse).toBeGreaterThanOrEqual(0);
+      expect(q.reponse).toBeLessThanOrEqual(12);
+    }
+    for (const q of m.OPERATIONS_POSEES.generer("CP", "bleue", 80, graine(2))) expect(q.reponse).toBe(q.donnees.a + q.donnees.b);
+    for (const q of m.OPERATIONS_POSEES.generer("CP", "verte", 40, graine(3))) expect((q.donnees.a % 10) + (q.donnees.b % 10)).toBeLessThan(10);
+    for (const q of m.SOMME_DE_FRUITS.generer("GS", "verte", 50, graine(4))) expect(q.reponse).toBe(q.donnees.a + q.donnees.b);
+    expect(m.JEU_DE_L_OIE.phrases()).toContain("Le renard avance d'une case. Sur quelle case arrive-t-il ?");
+  });
+});

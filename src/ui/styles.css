@@ -224,3 +224,10 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .assiette { width: 62px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #c9d6e2; box-shadow: inset 0 0 0 6px #f2f7fb; }
 .grande-lettre { font-size: 84px; min-height: 110px; }
 .porte-monnaie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 10px; border-radius: 16px; background: #f2f7fb; }
+.somme { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.somme .paquet { max-width: 130px; padding: 6px; border-radius: 14px; background: #f2f7fb; }
+.somme .signe { font: 900 40px Grandstander, sans-serif; color: #e8743b; }
+.oie { display: grid; justify-items: center; gap: 6px; width: 100%; }
+.posee { display: grid; grid-template-columns: repeat(3, 48px); gap: 4px 6px; justify-content: center; font: 900 40px Grandstander, sans-serif; text-align: center; }
+.posee .barre-posee { grid-column: 1 / -1; height: 4px; background: var(--encre); border-radius: 2px; }
+.posee .trou-case { border: 3px dashed #e8743b; border-radius: 10px; color: #e8743b; background: #fdf0e6; font-size: 30px; line-height: 44px; }
