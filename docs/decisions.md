@@ -169,3 +169,16 @@ saut fait revenir à la ceinture sautée, sans nouveau saut dans ce domaine.
   toujours de 0), Le diagramme du renard.
 - Calculs à 2 termes et Mes premières équations : variantes du calcul mental.
 - Le chemin du jour montre 6 jeux, et un bouton « Voir tous les jeux ».
+
+## Sept jeux de plus (10 décembre 2026)
+
+Somme de fruits, Le jeu de l'oie du renard (avancer, reculer ; pièges : compter
+la case de départ, partir dans le mauvais sens), La comptine du renard (juste
+après, juste avant, jusqu'à 30), Les mots qui riment (avec les dessins : mouton
+→ ballon, botte → carotte…), Reforme le mot (le renard dit le mot syllabe par
+syllabe), Accorde !, Les opérations posées (sans retenue en verte, avec ensuite).
+
+Encore « bientôt » : Mon prénom (il faudrait dire le prénom de l'enfant),
+Les premières lettres (sons isolés : attend la voix Neural2), Trace la lettre
+(tracé au doigt), Mes premières lectures, Les histoires du renard, Puzzles et
+tangram, Répète avec moi.
