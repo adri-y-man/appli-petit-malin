@@ -34,3 +34,24 @@ Maquettes et analyses (artefacts privés sur claude.ai) :
 - Canevas des maquettes : https://claude.ai/artifact/Fp1yzVJYS6dPHKcQvoZvvR
 - Comparaison avec le programme : https://claude.ai/artifact/JL4KpssmqFPPg591M2BYXH
 - Feuille de route détaillée : https://claude.ai/artifact/DJZGcDbT8eQrvEBBpkCn66
+
+## Lancer l'appli
+
+Il faut [Node.js](https://nodejs.org) 22 ou plus récent.
+
+```sh
+npm install      # une seule fois
+npm run dev      # appli de développement sur http://localhost:5173
+npm test         # tests automatiques
+npm run build    # version finale dans dist/
+```
+
+## Organisation du code
+
+- `src/domain/` : les règles, sans interface (ceintures, épreuves, périodes,
+  rythme, verrou parental). Testées dans `domaine.test.ts`.
+- `src/data/` : les programmes par classe (GS et CP pour l'instant) et le
+  catalogue des jeux.
+- `src/storage/` : les profils et la progression, stockés sur l'appareil.
+- `src/ui/` et `src/app.tsx` : l'interface (Preact), avec trois âges visuels
+  selon le cycle.

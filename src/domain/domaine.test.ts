@@ -1,0 +1,163 @@
+import { describe, expect, it } from "vitest";
+import { PROGRAMME_CP } from "../data/programme-cp";
+import { PROGRAMME_GS } from "../data/programme-gs";
+import { PROGRAMMES } from "../data/programmes";
+import { JEUX } from "../data/jeux";
+import { jourLocal, positionScolaire } from "./calendrier";
+import {
+  avancement,
+  enregistrerEssai,
+  epreuvePrete,
+  etatInitial,
+  prochaineCeinture,
+  resultatEpreuve,
+  rythmeDomaine,
+  rythmeGlobal,
+  phraseRythme,
+  type EtatProgression,
+} from "./progression";
+import { questionVerrou, verifierVerrou } from "./verrou";
+import { charger, CLE, donneesVides, sauver } from "../storage/stockage";
+
+describe("programmes", () => {
+  it("chaque domaine a 5 ceintures, de la jaune à la noire, une par période", () => {
+    for (const p of Object.values(PROGRAMMES)) {
+      for (const d of p!.domaines) {
+        expect(d.ceintures.map((c) => c.couleur)).toEqual(["jaune", "orange", "verte", "bleue", "noire"]);
+        expect(d.ceintures.map((c) => c.periode)).toEqual([1, 2, 3, 4, 5]);
+      }
+    }
+  });
+
+  it("chaque jeu cité existe dans le catalogue", () => {
+    for (const p of Object.values(PROGRAMMES)) {
+      for (const d of p!.domaines) for (const c of d.ceintures) for (const j of c.jeux) expect(JEUX[j], j).toBeDefined();
+    }
+  });
+
+  it("GS : 3 domaines sans chrono ; CP : 4 domaines, épreuves de calcul chronométrées", () => {
+    expect(PROGRAMME_GS.domaines).toHaveLength(3);
+    expect(PROGRAMME_GS.domaines.flatMap((d) => d.ceintures).every((c) => c.epreuve.type === "questions")).toBe(true);
+    expect(PROGRAMME_CP.domaines).toHaveLength(4);
+    const calcul = PROGRAMME_CP.domaines.find((d) => d.id === "calcul")!;
+    expect(calcul.ceintures.every((c) => c.epreuve.type === "chrono")).toBe(true);
+    // Cible officielle de fin de CP : 9 résultats en 3 minutes.
+    expect(calcul.ceintures[4].epreuve).toEqual({ type: "chrono", secondes: 180, seuil: 9 });
+  });
+
+  it("les repères officiels sont distingués", () => {
+    const lecture = PROGRAMME_CP.domaines.find((d) => d.id === "lecture")!;
+    expect(lecture.ceintures[0].objectifs[0]).toEqual({ texte: "12 à 15 sons (fin P1)", officiel: true });
+    expect(lecture.ceintures[0].objectifs[1].officiel).toBe(false);
+  });
+});
+
+describe("calendrier", () => {
+  it("donne la période scolaire et l'année", () => {
+    expect(positionScolaire(new Date(2026, 8, 5))).toEqual({ periode: 1, vacancesEte: false, annee: "2026-2027" });
+    expect(positionScolaire(new Date(2026, 11, 10)).periode).toBe(2);
+    expect(positionScolaire(new Date(2027, 0, 15))).toEqual({ periode: 3, vacancesEte: false, annee: "2026-2027" });
+    expect(positionScolaire(new Date(2027, 2, 10)).periode).toBe(4);
+    expect(positionScolaire(new Date(2027, 5, 1)).periode).toBe(5);
+    expect(positionScolaire(new Date(2027, 6, 20))).toEqual({ periode: 5, vacancesEte: true, annee: "2026-2027" });
+  });
+
+  it("écrit le jour en heure locale", () => {
+    expect(jourLocal(new Date(2026, 11, 10, 23, 59))).toBe("2026-12-10");
+  });
+});
+
+describe("ceintures", () => {
+  const p = PROGRAMME_GS;
+  const essais = (etat: EtatProgression, n: number, jour: string, reussi = true) => {
+    let e = etat;
+    for (let i = 0; i < n; i++) e = enregistrerEssai(e, "nombres", reussi, jour);
+    return e;
+  };
+
+  it("commence à la ceinture blanche et prépare la jaune", () => {
+    const e = etatInitial(p);
+    expect(e.domaines.nombres.couleur).toBe("blanche");
+    expect(prochaineCeinture(p, e, "nombres")?.couleur).toBe("jaune");
+  });
+
+  it("l'épreuve se débloque après 10 essais réussis à 85 % sur 2 jours", () => {
+    let e = essais(etatInitial(p), 6, "2026-12-09");
+    expect(epreuvePrete(e, "nombres", "2026-12-10")).toBe(false);
+    e = essais(e, 4, "2026-12-10");
+    expect(epreuvePrete(e, "nombres", "2026-12-10")).toBe(true);
+    expect(avancement(e, "nombres", "2026-12-10")).toBe(100);
+  });
+
+  it("pas d'épreuve si tous les essais sont le même jour", () => {
+    const e = essais(etatInitial(p), 12, "2026-12-10");
+    expect(epreuvePrete(e, "nombres", "2026-12-10")).toBe(false);
+  });
+
+  it("pas d'épreuve sous 85 % de réussite", () => {
+    let e = essais(etatInitial(p), 8, "2026-12-09");
+    e = essais(e, 4, "2026-12-10", false);
+    expect(epreuvePrete(e, "nombres", "2026-12-10")).toBe(false);
+  });
+
+  it("épreuve réussie : ceinture gagnée et entraînement remis à zéro", () => {
+    let e = essais(essais(etatInitial(p), 5, "2026-12-09"), 5, "2026-12-10");
+    const r = resultatEpreuve(p, e, "nombres", 7, "2026-12-10");
+    expect(r.gagne).toBe(true);
+    expect(r.couleur).toBe("jaune");
+    e = r.etat;
+    expect(e.domaines.nombres).toEqual({ couleur: "jaune", essais: [] });
+    expect(prochaineCeinture(p, e, "nombres")?.couleur).toBe("orange");
+  });
+
+  it("épreuve ratée : on réessaie le lendemain sans rien perdre", () => {
+    const e0 = essais(essais(etatInitial(p), 5, "2026-12-09"), 5, "2026-12-10");
+    const r = resultatEpreuve(p, e0, "nombres", 6, "2026-12-10");
+    expect(r.gagne).toBe(false);
+    expect(r.etat.domaines.nombres.couleur).toBe("blanche");
+    expect(epreuvePrete(r.etat, "nombres", "2026-12-10")).toBe(false);
+    expect(epreuvePrete(r.etat, "nombres", "2026-12-11")).toBe(true);
+  });
+
+  it("épreuve chronométrée : le seuil compte les bonnes réponses dans le temps", () => {
+    const cp = PROGRAMME_CP;
+    let e = etatInitial(cp);
+    e = { ...e, domaines: { ...e.domaines, calcul: { couleur: "bleue", essais: [] } } };
+    expect(resultatEpreuve(cp, e, "calcul", 8, "2027-06-01").gagne).toBe(false);
+    expect(resultatEpreuve(cp, e, "calcul", 9, "2027-06-01").couleur).toBe("noire");
+  });
+
+  it("rythme par rapport au calendrier", () => {
+    const e = etatInitial(p);
+    const avec = (c: "blanche" | "jaune" | "orange") => ({ ...e, domaines: { ...e.domaines, nombres: { couleur: c, essais: [] } } });
+    expect(rythmeDomaine(avec("jaune"), "nombres", 2)).toBe("dans le rythme");
+    expect(rythmeDomaine(avec("orange"), "nombres", 2)).toBe("en avance");
+    expect(rythmeDomaine(avec("blanche"), "nombres", 2)).toBe("à renforcer");
+    expect(rythmeGlobal(p, e, 1)).toBe("dans le rythme");
+    expect(phraseRythme("Léo", "à renforcer")).toBe("Léo a des points à renforcer");
+    expect(e.place).toBe(false);
+  });
+});
+
+describe("verrou parental", () => {
+  it("pose une multiplication à deux chiffres et vérifie la réponse", () => {
+    const q = questionVerrou(() => 0);
+    expect(q.texte).toBe("Combien font 12 × 11 ?");
+    expect(verifierVerrou(q, " 132 ")).toBe(true);
+    expect(verifierVerrou(q, "131")).toBe(false);
+    expect(verifierVerrou(q, "")).toBe(false);
+  });
+});
+
+describe("stockage", () => {
+  it("sauve et recharge, et tolère des données abîmées", () => {
+    const m = new Map<string, string>();
+    const s = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };
+    const d = { ...donneesVides(), profils: [{ id: "a", prenom: "Léo", classe: "GS" as const, avatar: "renard" }] };
+    expect(sauver(d, s)).toBe(true);
+    expect(charger(s).profils[0].prenom).toBe("Léo");
+    m.set(CLE, "{abîmé");
+    expect(charger(s)).toEqual(donneesVides());
+    expect(charger(undefined)).toEqual(donneesVides());
+  });
+});
