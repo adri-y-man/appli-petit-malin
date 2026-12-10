@@ -86,3 +86,19 @@
 - Les mots ne contiennent que des sons déjà étudiés (`src/jeux/lecture.ts`, à faire
   relire avec l'ordre des sons).
 - Police de lecture : Andika, conçue pour les lecteurs débutants.
+
+## Quatre jeux de plus (10 décembre 2026)
+
+Chaque domaine de GS et de CP a maintenant au moins un jeu : le test de départ
+mesure tous les domaines.
+
+- Dizaines et unités (CP, nombres) : barres de 10 et cubes ; jusqu'à 30 en
+  jaune, 59 en orange, 99 ensuite. Leurres : chiffres inversés (23 / 32), ± 10, ± 1.
+- Quelle forme ? (GS) : carré, rectangle, triangle, disque. Droites en jaune,
+  tournées et de proportions variées à partir de l'orange. Carré et rectangle
+  se servent de leurre l'un à l'autre.
+- Tape les syllabes (GS) : le renard dit un mot, l'enfant compte les syllabes
+  (1 à 3 en jaune, jusqu'à 4 ensuite). Aucun mot terminé par un e muet, pour que
+  le compte ne dépende pas de l'accent.
+- Compose le mot (CP, écriture) : il manque une syllabe au mot dit par le
+  renard. Leurres : consonne ou voyelle changée, sons de la période 1 seulement.

@@ -50,7 +50,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     setBonnes(b);
     setTouche(x);
     if (!epreuve) onReponse?.(ok);
-    if (!neutre) dire(ok ? "Bravo !" : `Presque ! C'était ${q.reponse}.`);
+    if (!neutre) dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
     setTimeout(
       () => {
         setTouche(null);
@@ -96,12 +96,12 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
           </div>
         )}
         {q && choixVisibles && (
-          <div class={`choix ${def.texte ? "texte" : ""}`} role="group" aria-label="Réponses">
+          <div class={`choix ${def.texte ? "texte" : ""} ${def.rendreChoix ? "images" : ""}`} role="group" aria-label="Réponses">
             {q.choix.map((x) => {
               const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
               return (
-                <button key={x} class={`choix-bouton ${etat}`} onClick={() => choisir(x)} disabled={touche !== null}>
-                  {x}
+                <button key={x} class={`choix-bouton ${etat}`} onClick={() => choisir(x)} disabled={touche !== null} aria-label={def.libelle?.(x)}>
+                  {def.rendreChoix ? def.rendreChoix(x, q) : x}
                 </button>
               );
             })}

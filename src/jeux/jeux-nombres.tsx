@@ -1,0 +1,130 @@
+import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+
+/* ---------- Dizaines et unités (CP, nombres) ---------- */
+// Des barres de 10 cubes et des cubes seuls : quel nombre ?
+// Programme : grouper par dizaines dès la période 1, nombres jusqu'à 59 au plus
+// tard en période 2, jusqu'à 100 au plus tard en période 3.
+
+export const PHRASE_DIZAINES = "Combien y a-t-il de cubes ?";
+
+export function plafondDizaines(couleur: string): number {
+  if (couleur === "jaune") return 30;
+  if (couleur === "orange") return 59;
+  return 99;
+}
+
+/** Leurres typiques : chiffres inversés (23 / 32), une dizaine de plus ou de moins, une unité d'écart. */
+export function leurresDizaines(n: number, max: number, rand: Rand): number[] {
+  const d = Math.floor(n / 10),
+    u = n % 10;
+  const candidats = [u * 10 + d, n + 10, n - 10, n + 1, n - 1, d + u].filter((x, i, a) => x !== n && x >= 1 && x <= Math.max(max, 30) && a.indexOf(x) === i && !(u === 0 && x === d));
+  const pieges = melanger(candidats.slice(0, 3), rand);
+  const reste = melanger(candidats.slice(3), rand);
+  return [...pieges, ...reste].slice(0, 2);
+}
+
+export const DIZAINES_ET_UNITES: JeuChoixDef<{ dizaines: number; unites: number }, number> = {
+  id: "dizaines-et-unites",
+  titre: "Dizaines et unités",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const max = plafondDizaines(couleur);
+    const res: QuestionChoix<{ dizaines: number; unites: number }, number>[] = [];
+    while (res.length < n) {
+      const v = entre(rand, 11, max);
+      if (res.length && res[res.length - 1].reponse === v) continue;
+      const l = leurresDizaines(v, max, rand);
+      if (l.length < 2) continue;
+      res.push({ phrase: PHRASE_DIZAINES, reponse: v, choix: melanger([v, ...l], rand), donnees: { dizaines: Math.floor(v / 10), unites: v % 10 } });
+    }
+    return res;
+  },
+  dessin: (q) => <Cubes dizaines={q.donnees.dizaines} unites={q.donnees.unites} />,
+  phrases: () => [PHRASE_DIZAINES],
+};
+
+function Cubes({ dizaines, unites }: { dizaines: number; unites: number }) {
+  const c = 15; // côté d'un cube
+  const W = 330,
+    H = 10 * c + 20;
+  const barres = Array.from({ length: dizaines }, (_, i) => i);
+  const pasBarre = Math.min(c + 9, (W - 90) / Math.max(dizaines, 1));
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: "360px" }} role="img" aria-label={`${dizaines} barres de dix et ${unites} cubes`}>
+      {barres.map((i) => (
+        <g key={i} transform={`translate(${10 + i * pasBarre} 10)`}>
+          <rect width={c} height={10 * c} rx="3" fill="#4a8be8" stroke="#1f2a3c" stroke-width="1.6" />
+          {Array.from({ length: 9 }, (_, k) => (
+            <line key={k} x1="0" x2={c} y1={(k + 1) * c} y2={(k + 1) * c} stroke="#1f2a3c" stroke-width="1" opacity=".55" />
+          ))}
+        </g>
+      ))}
+      {Array.from({ length: unites }, (_, k) => (
+        <rect key={k} x={W - 70 + (k % 3) * (c + 5)} y={10 + 10 * c - c - Math.floor(k / 3) * (c + 5)} width={c} height={c} rx="3" fill="#f6c343" stroke="#1f2a3c" stroke-width="1.6" />
+      ))}
+    </svg>
+  );
+}
+
+/* ---------- Quelle forme ? (GS, formes) ---------- */
+// Le renard nomme une forme ; l'enfant la touche parmi trois, dessinées dans
+// des tailles, couleurs et orientations variées (le programme demande de
+// reconnaître les formes « tournées »).
+
+export const FORMES = ["carre", "rectangle", "triangle", "disque"] as const;
+export type Forme = (typeof FORMES)[number];
+const NOMS: Record<Forme, string> = { carre: "le carré", rectangle: "le rectangle", triangle: "le triangle", disque: "le disque" };
+const COULEURS = ["#e0453a", "#4a8be8", "#f6c343", "#5cbf60", "#9b6fe0", "#e8743b"];
+
+export const phraseForme = (f: Forme) => `Touche ${NOMS[f]}.`;
+
+interface Aspect {
+  rot: number;
+  couleur: string;
+  /** Allongement : rectangle plus ou moins long, triangle plus ou moins pointu. */
+  forme: number;
+}
+
+export const QUELLE_FORME: JeuChoixDef<Record<string, Aspect>, Forme> = {
+  id: "quelle-forme",
+  titre: "Quelle forme ?",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const tourne = couleur !== "jaune";
+    const res: QuestionChoix<Record<string, Aspect>, Forme>[] = [];
+    while (res.length < n) {
+      const f = FORMES[Math.floor(rand() * FORMES.length)];
+      if (res.length && res[res.length - 1].reponse === f) continue;
+      // Carré et rectangle se confondent : ils se servent souvent de leurre l'un à l'autre.
+      const proches: Forme[] = f === "carre" ? ["rectangle"] : f === "rectangle" ? ["carre"] : [];
+      const autres = melanger(FORMES.filter((x) => x !== f && !proches.includes(x)), rand);
+      const choix = melanger([f, ...[...proches, ...autres].slice(0, 2)], rand);
+      const teintes = melanger(COULEURS, rand);
+      const donnees = Object.fromEntries(choix.map((x, i) => [x, { rot: tourne ? Math.round(rand() * 90 - 45) : Math.round(rand() * 10 - 5), couleur: teintes[i], forme: rand() }]));
+      res.push({ phrase: phraseForme(f), reponse: f, choix, donnees });
+    }
+    return res;
+  },
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  rendreChoix: (x, q) => <DessinForme forme={x} aspect={q.donnees[x]} />,
+  libelle: (x) => NOMS[x],
+  correction: (q) => `Presque ! ${NOMS[q.reponse].replace(/^le/, "Le")} était ici.`,
+  phrases: () => [...FORMES.map(phraseForme), ...FORMES.map((f) => `Presque ! ${NOMS[f].replace(/^le/, "Le")} était ici.`)],
+};
+
+function DessinForme({ forme, aspect }: { forme: Forme; aspect: Aspect }) {
+  const t = `rotate(${aspect.rot} 50 50)`;
+  const trait = { fill: aspect.couleur, stroke: "#1f2a3c", "stroke-width": 2.5, "stroke-linejoin": "round" as const };
+  let el;
+  if (forme === "carre") el = <rect x="22" y="22" width="56" height="56" rx="3" transform={t} {...trait} />;
+  else if (forme === "rectangle") {
+    const h = 26 + aspect.forme * 10; // rectangle nettement plus long que haut
+    el = <rect x="10" y={50 - h / 2} width="80" height={h} rx="3" transform={t} {...trait} />;
+  } else if (forme === "triangle") {
+    const sommet = 20 + aspect.forme * 60;
+    el = <polygon points={`${sommet},16 88,80 12,80`} transform={t} {...trait} />;
+  } else el = <circle cx="50" cy="50" r="32" {...trait} />;
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      {el}
+    </svg>
+  );
+}

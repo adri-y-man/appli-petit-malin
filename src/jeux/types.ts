@@ -30,6 +30,12 @@ export interface JeuChoixDef<D = unknown, R extends Reponse = Reponse> {
   dessin: (q: QuestionChoix<D, R>, cache: boolean) => JSX.Element;
   /** Réponses en lettres (mots, syllabes) : police de lecture, taille adaptée. */
   texte?: boolean;
+  /** Réponses en images : dessin de chaque choix (sinon, la valeur écrite). */
+  rendreChoix?: (x: R, q: QuestionChoix<D, R>) => JSX.Element;
+  /** Nom d'un choix pour les lecteurs d'écran (réponses en images). */
+  libelle?: (x: R) => string;
+  /** Phrase dite après une erreur (sinon « Presque ! C'était <réponse>. »). */
+  correction?: (q: QuestionChoix<D, R>) => string;
   /** Toutes les phrases que le jeu peut dire, pour générer la voix à l'avance. */
   phrases: () => string[];
 }

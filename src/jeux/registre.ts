@@ -2,6 +2,8 @@ import type { JeuChoixDef } from "./types";
 import { MAISONS_DU_NOMBRE } from "./maisons-du-nombre";
 import { COMPTE_LES_OBJETS } from "./compte-les-objets";
 import { JEU_DES_SYLLABES, LECTURE_FLASH } from "./jeux-lecture";
+import { DIZAINES_ET_UNITES, QUELLE_FORME } from "./jeux-nombres";
+import { COMPOSE_LE_MOT, TAPE_LES_SYLLABES } from "./jeux-mots";
 
 /** Comment se joue chaque jeu disponible. */
 export type Moteur = { type: "calcul" } | { type: "choix"; def: JeuChoixDef<any, any> };
@@ -13,6 +15,10 @@ export const MOTEURS: Record<string, Moteur> = {
   "compte-les-objets": { type: "choix", def: COMPTE_LES_OBJETS },
   "jeu-des-syllabes": { type: "choix", def: JEU_DES_SYLLABES },
   "lecture-flash": { type: "choix", def: LECTURE_FLASH },
+  "dizaines-et-unites": { type: "choix", def: DIZAINES_ET_UNITES },
+  "quelle-forme": { type: "choix", def: QUELLE_FORME },
+  "tape-les-syllabes": { type: "choix", def: TAPE_LES_SYLLABES },
+  "compose-le-mot": { type: "choix", def: COMPOSE_LE_MOT },
 };
 
 export function estJouable(jeuId: string): boolean {

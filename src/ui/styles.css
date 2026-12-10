@@ -171,3 +171,7 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .grande-ecoute:active { transform: translateY(3px); box-shadow: 0 3px 0 #b4531a; }
 .grande-ecoute:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 .ceintures.bilan { width: 100%; max-width: 360px; text-align: left; }
+.choix.images .choix-bouton { display: grid; place-items: center; padding: 8px; }
+.choix.images .choix-bouton svg { width: 100%; max-width: 86px; height: auto; }
+.consigne-seule { display: none; }
+.trou-mot { display: inline-block; width: 1.6em; height: 0.9em; margin: 0 0.08em; border-bottom: 4px solid #e8743b; background: #fdf0e6; border-radius: 8px 8px 0 0; vertical-align: -0.05em; }
