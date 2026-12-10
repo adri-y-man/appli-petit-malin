@@ -34,6 +34,8 @@ Maquettes et analyses (artefacts privés sur claude.ai) :
 - Canevas des maquettes : https://claude.ai/artifact/Fp1yzVJYS6dPHKcQvoZvvR
 - Comparaison avec le programme : https://claude.ai/artifact/JL4KpssmqFPPg591M2BYXH
 - Feuille de route détaillée : https://claude.ai/artifact/DJZGcDbT8eQrvEBBpkCn66
+- Planche des objets à compter (style v3 retenu) : https://claude.ai/artifact/J8HsZKLU6SucTBmYSsTE3a
+- Pour reprendre le travail dans une nouvelle session : `docs/reprise.md`
 
 ## Lancer l'appli
 
