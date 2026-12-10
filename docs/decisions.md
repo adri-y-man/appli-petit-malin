@@ -74,3 +74,15 @@
 - Les domaines sans jeu jouable reçoivent la ceinture attendue à la période en
   cours, marquée « pas encore mesuré » dans l'espace parent. Ils ne comptent pas
   dans le rythme tant qu'une épreuve n'y a pas été gagnée.
+
+## Premiers jeux de lecture (10 décembre 2026)
+
+- Le jeu des syllabes (CP, ceinture jaune) : le renard dit une syllabe des sons
+  de la période 1, l'enfant touche celle qui est écrite. Leurres : même consonne
+  ou même voyelle. La consigne écrite ne montre jamais la syllabe.
+- Lecture flash (CP, ceintures orange à noire) : le mot s'affiche puis disparaît
+  (2 s en orange, 1,5 s en verte, 1 s en noire) ; l'enfant le retrouve parmi deux
+  leurres (lettre qui se confond : b/d, m/n, a/o… ou deux lettres inversées).
+- Les mots ne contiennent que des sons déjà étudiés (`src/jeux/lecture.ts`, à faire
+  relire avec l'ordre des sons).
+- Police de lecture : Andika, conçue pour les lecteurs débutants.

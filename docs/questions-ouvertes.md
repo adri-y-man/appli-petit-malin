@@ -25,5 +25,6 @@ domaine, stores, réseaux sociaux.
 
 ## À faire relire par un enseignant
 
-- L'ordre des sons au CP (`data/progression-sons-cp.json`).
+- L'ordre des sons au CP (`data/progression-sons-cp.json`) et les mots de
+  lecture par période (`src/jeux/lecture.ts`).
 - Le découpage des ceintures par période (`src/data/programme-*.ts`).

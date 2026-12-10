@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Classe } from "../domain/types";
 import { cycleDe } from "../domain/types";
 import { dire, taire } from "../audio/voix";
-import type { CouleurVisee, JeuChoixDef, QuestionChoix } from "../jeux/types";
+import type { CouleurVisee, JeuChoixDef, QuestionChoix, Reponse } from "../jeux/types";
 import { Ceinture } from "./dessins";
 
 interface Props {
-  def: JeuChoixDef<any>;
+  def: JeuChoixDef<any, any>;
   classe: Classe;
   couleur: CouleurVisee;
   /** Nombre de questions ; en épreuve, le seuil de bonnes réponses pour gagner. */
@@ -26,17 +26,24 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
   const [questions] = useState<QuestionChoix[]>(() => def.generer(classe, couleur, n));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
-  const [touche, setTouche] = useState<number | null>(null);
+  const [touche, setTouche] = useState<Reponse | null>(null);
+  const [cache, setCache] = useState(false);
   const fini = useRef(false);
   const q = questions[i];
   const epreuve = seuil !== undefined;
 
   useEffect(() => {
-    if (q) dire(q.phrase);
+    if (!q) return;
+    dire(q.phrase);
+    setCache(false);
+    if (!q.flash) return;
+    const t = setTimeout(() => setCache(true), q.flash);
+    return () => clearTimeout(t);
   }, [i]);
+  const choixVisibles = !q?.flash || cache;
   useEffect(() => () => taire(), []);
 
-  function choisir(x: number) {
+  function choisir(x: Reponse) {
     if (touche !== null || !q) return;
     const ok = x === q.reponse;
     const b = bonnes + (ok ? 1 : 0);
@@ -83,13 +90,13 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
           <div class="carte question-choix">
             <button class="consigne" onClick={() => dire(q.phrase)} aria-label="Réécouter la consigne">
               <HautParleur />
-              <span>{q.phrase}</span>
+              <span>{q.affiche ?? q.phrase}</span>
             </button>
-            <div class="dessin">{def.dessin(q)}</div>
+            <div class="dessin">{def.dessin(q, cache)}</div>
           </div>
         )}
-        {q && (
-          <div class="choix" role="group" aria-label="Réponses">
+        {q && choixVisibles && (
+          <div class={`choix ${def.texte ? "texte" : ""}`} role="group" aria-label="Réponses">
             {q.choix.map((x) => {
               const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
               return (

@@ -23,7 +23,7 @@ export function phraseMaison(total: number, bas: number): string {
   return `Dans la maison du ${total}, il y a ${bas} renardeau${bas > 1 ? "x" : ""} en bas. Combien en haut ?`;
 }
 
-function genererUne(classe: Classe, couleur: CouleurVisee, rand: Rand): QuestionChoix<Maison> {
+function genererUne(classe: Classe, couleur: CouleurVisee, rand: Rand): QuestionChoix<Maison, number> {
   const ts = totaux(classe, couleur);
   const total = ts[Math.floor(rand() * ts.length)];
   const bas = entre(rand, 1, total - 1);
@@ -32,11 +32,11 @@ function genererUne(classe: Classe, couleur: CouleurVisee, rand: Rand): Question
   return { phrase: phraseMaison(total, bas), reponse, choix: troisChoix(reponse, 0, total, rand, [bas, total]), donnees: { total, bas } };
 }
 
-export const MAISONS_DU_NOMBRE: JeuChoixDef<Maison> = {
+export const MAISONS_DU_NOMBRE: JeuChoixDef<Maison, number> = {
   id: "maisons-du-nombre",
   titre: "Les maisons du nombre",
   generer: (classe, couleur, n, rand = Math.random) => {
-    const res: QuestionChoix<Maison>[] = [];
+    const res: QuestionChoix<Maison, number>[] = [];
     while (res.length < n) {
       const q = genererUne(classe, couleur, rand);
       if (res.length && res[res.length - 1].phrase === q.phrase) continue;

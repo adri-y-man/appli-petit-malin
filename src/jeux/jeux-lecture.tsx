@@ -1,0 +1,66 @@
+import { dire } from "../audio/voix";
+import { banquePour, DUREE_FLASH, leurres, leurresSyllabe, MOTS, GROUPES, SYLLABES_P1 } from "./lecture";
+import { melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+
+/* ---------- Le jeu des syllabes (CP, ceinture jaune) ---------- */
+// Le renard dit une syllabe ; l'enfant touche celle qui est écrite.
+
+export function phraseSyllabe(s: string): string {
+  return `Touche la syllabe ${s}.`;
+}
+
+export const JEU_DES_SYLLABES: JeuChoixDef<null, string> = {
+  id: "jeu-des-syllabes",
+  titre: "Le jeu des syllabes",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
+    const tirage = melanger(SYLLABES_P1, rand);
+    return Array.from({ length: n }, (_, k) => {
+      const s = tirage[k % tirage.length];
+      return { phrase: phraseSyllabe(s), affiche: "Écoute le renard et touche ce qu'il dit.", reponse: s, choix: melanger([s, ...leurresSyllabe(s, rand)], rand), donnees: null };
+    });
+  },
+  dessin: (q) => (
+    <button class="grande-ecoute" onClick={() => dire(q.phrase)} aria-label="Réécouter">
+      <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  ),
+  phrases: () => SYLLABES_P1.map(phraseSyllabe),
+};
+
+/* ---------- Lecture flash (CP, ceintures orange à noire) ---------- */
+// Un mot apparaît un court instant, puis disparaît : l'enfant le retrouve parmi
+// trois mots qui se ressemblent. Le temps raccourcit de ceinture en ceinture.
+
+export const PHRASE_FLASH = "Regarde bien le mot !";
+
+export const LECTURE_FLASH: JeuChoixDef<{ mot: string }, string> = {
+  id: "lecture-flash",
+  titre: "Lecture flash",
+  texte: true,
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const tirage = melanger(banquePour(couleur), rand);
+    const res: QuestionChoix<{ mot: string }, string>[] = [];
+    for (let k = 0; res.length < n; k++) {
+      const mot = tirage[k % tirage.length];
+      const l = leurres(mot, rand);
+      if (l.length < 2) continue;
+      res.push({ phrase: PHRASE_FLASH, reponse: mot, choix: melanger([mot, ...l], rand), flash: DUREE_FLASH[couleur], donnees: { mot } });
+    }
+    return res;
+  },
+  dessin: (q, cache) => (
+    <div class={`mot-flash ${cache ? "cache" : ""}`} aria-live="polite">
+      {cache ? "?" : q.donnees.mot}
+    </div>
+  ),
+  phrases: () => [PHRASE_FLASH],
+};
+
+/** Mots que le renard peut prononcer en correction (« Presque ! C'était… »). */
+export function motsACorriger(): string[] {
+  return [...SYLLABES_P1, ...Object.values(MOTS).flat(), ...GROUPES];
+}

@@ -30,7 +30,7 @@ export function phraseCompte(pluriel: string): string {
   return `Combien y a-t-il ${de}${pluriel} ?`;
 }
 
-function genererUne(classe: Classe, rand: Rand): QuestionChoix<Collection> {
+function genererUne(classe: Classe, rand: Rand): QuestionChoix<Collection, number> {
   const max = maximum(classe);
   const n = entre(rand, classe === "GS" ? 4 : 1, max);
   const o = OBJETS[Math.floor(rand() * OBJETS.length)];
@@ -42,11 +42,11 @@ function genererUne(classe: Classe, rand: Rand): QuestionChoix<Collection> {
   return { phrase: phraseCompte(o.pluriel), reponse: n, choix: troisChoix(n, 1, Math.max(max, n + 2), rand), donnees: { objet: o.id, places } };
 }
 
-export const COMPTE_LES_OBJETS: JeuChoixDef<Collection> = {
+export const COMPTE_LES_OBJETS: JeuChoixDef<Collection, number> = {
   id: "compte-les-objets",
   titre: "Compte les objets",
   generer: (classe, _couleur, n, rand = Math.random) => {
-    const res: QuestionChoix<Collection>[] = [];
+    const res: QuestionChoix<Collection, number>[] = [];
     while (res.length < n) {
       const q = genererUne(classe, rand);
       if (res.length && res[res.length - 1].reponse === q.reponse) continue;

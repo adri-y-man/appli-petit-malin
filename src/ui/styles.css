@@ -163,3 +163,11 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 @media (prefers-reduced-motion: reduce) { .choix-bouton { transition: none; } }
 .progres-jeu.avec-objectif { flex-direction: column; align-items: flex-start; gap: 6px; }
 .choix-bouton.touche { background: var(--accent); color: var(--accent-encre); }
+.choix.texte { grid-template-columns: 1fr; }
+.choix.texte .choix-bouton { font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: 34px; min-height: 68px; border-radius: 20px; aspect-ratio: auto; letter-spacing: 0.02em; }
+.mot-flash { font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: 52px; min-height: 120px; display: flex; align-items: center; justify-content: center; letter-spacing: 0.03em; color: var(--encre); }
+.mot-flash.cache { color: var(--trait); }
+.grande-ecoute { width: 112px; height: 112px; border-radius: 50%; border: 0; background: #e8743b; color: #fff; display: grid; place-items: center; cursor: pointer; margin: 8px auto; box-shadow: 0 6px 0 #b4531a; }
+.grande-ecoute:active { transform: translateY(3px); box-shadow: 0 3px 0 #b4531a; }
+.grande-ecoute:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+.ceintures.bilan { width: 100%; max-width: 360px; text-align: left; }

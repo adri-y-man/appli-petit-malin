@@ -72,7 +72,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
           <Renard taille={120} coach={cycle === 3} />
           <h1>Merci {prenom} !</h1>
           <p class="doux">Le renard sait maintenant par où commencer.</p>
-          <ul class="carte ceintures">
+          <ul class="carte ceintures bilan">
             {domainesTestes.map((d) => (
               <li key={d.id}>
                 <Ceinture couleur={valides[d.id] ?? "blanche"} />

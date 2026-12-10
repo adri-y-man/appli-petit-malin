@@ -1,8 +1,9 @@
 import { MOTEURS } from "../jeux/registre";
+import { motsACorriger } from "../jeux/jeux-lecture";
 
 /** Phrases de félicitation et de correction dites après chaque réponse. */
 export function phrasesRetour(): string[] {
-  return ["Bravo !", ...Array.from({ length: 21 }, (_, n) => `Presque ! C'était ${n}.`)];
+  return ["Bravo !", ...[...Array.from({ length: 21 }, (_, n) => n), ...motsACorriger()].map((x) => `Presque ! C'était ${x}.`)];
 }
 
 /** Tout ce que le renard peut dire : c'est la liste à générer à l'avance. */

@@ -4,23 +4,32 @@ import type { Classe, Couleur } from "../domain/types";
 export type Rand = () => number;
 export type CouleurVisee = Exclude<Couleur, "blanche">;
 
+export type Reponse = number | string;
+
 /** Une question à choix : l'enfant touche une des réponses proposées. */
-export interface QuestionChoix<D = unknown> {
+export interface QuestionChoix<D = unknown, R extends Reponse = Reponse> {
   /** Consigne dite par le renard (et écrite à l'écran). */
   phrase: string;
-  choix: number[];
-  reponse: number;
+  /** Texte écrit à l'écran, quand il ne doit pas trahir la réponse (sinon : la phrase). */
+  affiche?: string;
+  choix: R[];
+  reponse: R;
+  /** Lecture flash : le modèle est montré ce temps-là (ms), puis caché ; les choix n'apparaissent qu'ensuite. */
+  flash?: number;
   /** Ce qu'il faut dessiner (propre à chaque jeu). */
   donnees: D;
 }
 
 /** Un jeu à choix : un générateur de questions et une façon de les dessiner. */
-export interface JeuChoixDef<D = unknown> {
+export interface JeuChoixDef<D = unknown, R extends Reponse = Reponse> {
   id: string;
   titre: string;
   /** Génère n questions adaptées à la classe et à la ceinture visée. */
-  generer: (classe: Classe, couleur: CouleurVisee, n: number, rand?: Rand) => QuestionChoix<D>[];
-  dessin: (q: QuestionChoix<D>) => JSX.Element;
+  generer: (classe: Classe, couleur: CouleurVisee, n: number, rand?: Rand) => QuestionChoix<D, R>[];
+  /** Dessine la question ; « cache » est vrai une fois le temps de flash écoulé. */
+  dessin: (q: QuestionChoix<D, R>, cache: boolean) => JSX.Element;
+  /** Réponses en lettres (mots, syllabes) : police de lecture, taille adaptée. */
+  texte?: boolean;
   /** Toutes les phrases que le jeu peut dire, pour générer la voix à l'avance. */
   phrases: () => string[];
 }
