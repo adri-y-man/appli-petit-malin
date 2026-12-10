@@ -28,6 +28,8 @@ export interface EtatDomaine {
    * n'était encore jouable. Le domaine ne compte pas dans le rythme.
    */
   estime?: boolean;
+  /** Ceintures obtenues, avec la date (le test de départ compte comme une date d'obtention). */
+  obtenues?: Array<{ couleur: Couleur; jour: string; parTest?: boolean }>;
 }
 
 export interface EtatProgression {
@@ -38,6 +40,8 @@ export interface EtatProgression {
    * un enfant inscrit en décembre ne doit pas apparaître « en retard ».
    */
   place: boolean;
+  /** Nombre de réponses d'entraînement par jour (les 60 derniers jours joués). */
+  activite?: Record<string, number>;
 }
 
 export function etatInitial(programme: ProgrammeClasse): EtatProgression {
@@ -66,7 +70,10 @@ export function prochaineCeinture(programme: ProgrammeClasse, etat: EtatProgress
 export function enregistrerEssai(etat: EtatProgression, domaineId: string, reussi: boolean, jour: string): EtatProgression {
   const d = domaine(etat, domaineId);
   const essais = [...d.essais, { jour, reussi }].slice(-FENETRE);
-  return { ...etat, domaines: { ...etat.domaines, [domaineId]: { ...d, essais } } };
+  const activite = { ...etat.activite, [jour]: (etat.activite?.[jour] ?? 0) + 1 };
+  const jours = Object.keys(activite).sort();
+  for (const j of jours.slice(0, Math.max(0, jours.length - 60))) delete activite[j];
+  return { ...etat, activite, domaines: { ...etat.domaines, [domaineId]: { ...d, essais } } };
 }
 
 export function epreuvePrete(etat: EtatProgression, domaineId: string, jour: string): boolean {
@@ -106,7 +113,7 @@ export function resultatEpreuve(
   const d = domaine(etat, domaineId);
   if (!cible) return { etat, gagne: false };
   if (bonnes >= cible.epreuve.seuil) {
-    const nouveau: EtatDomaine = { couleur: cible.couleur, essais: [] };
+    const nouveau: EtatDomaine = { couleur: cible.couleur, essais: [], obtenues: [...(d.obtenues ?? []), { couleur: cible.couleur, jour }] };
     return { etat: { ...etat, domaines: { ...etat.domaines, [domaineId]: nouveau } }, gagne: true, couleur: cible.couleur };
   }
   return { etat: { ...etat, domaines: { ...etat.domaines, [domaineId]: { ...d, epreuveRateeLe: jour } } }, gagne: false };
@@ -148,12 +155,15 @@ export function placer(
   valides: Record<string, Couleur>,
   testes: Set<string>,
   periode: Periode,
+  jour: string,
 ): EtatProgression {
   const attendue = COULEURS[periode - 1];
   const domaines = Object.fromEntries(
-    programme.domaines.map((d): [string, EtatDomaine] =>
-      testes.has(d.id) ? [d.id, { couleur: valides[d.id] ?? "blanche", essais: [] }] : [d.id, { couleur: attendue, essais: [], estime: true }],
-    ),
+    programme.domaines.map((d): [string, EtatDomaine] => {
+      if (!testes.has(d.id)) return [d.id, { couleur: attendue, essais: [], estime: true }];
+      const couleur = valides[d.id] ?? "blanche";
+      return [d.id, { couleur, essais: [], obtenues: [{ couleur, jour, parTest: true }] }];
+    }),
   );
   return { ...etat, domaines, place: true };
 }

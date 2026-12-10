@@ -38,3 +38,16 @@ export const NOMS_PERIODES: Record<Periode, string> = {
   4: "mars – avril",
   5: "mai – juin",
 };
+
+/**
+ * Position d'un jour dans l'année scolaire, de 0 (1er septembre) à 1 (1er juillet).
+ * Les vacances d'été sont ramenées à 1.
+ */
+export function fractionAnnee(jour: string): number {
+  const [a, m, j] = jour.split("-").map(Number);
+  const mois = m - 1; // 0 = janvier
+  if (mois === 6 || mois === 7) return 1;
+  const depuisSeptembre = mois >= 8 ? mois - 8 : mois + 4;
+  const joursDansMois = new Date(a, m, 0).getDate();
+  return Math.min(1, (depuisSeptembre + (j - 1) / joursDansMois) / 10);
+}

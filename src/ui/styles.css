@@ -175,3 +175,20 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .choix.images .choix-bouton svg { width: 100%; max-width: 86px; height: auto; }
 .consigne-seule { display: none; }
 .trou-mot { display: inline-block; width: 1.6em; height: 0.9em; margin: 0 0.08em; border-bottom: 4px solid #e8743b; background: #fdf0e6; border-radius: 8px 8px 0 0; vertical-align: -0.05em; }
+
+/* ---------- courbes de l'année (espace parent) ---------- */
+.courbes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.courbe { margin: 0; display: grid; gap: 4px; }
+.courbe figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.courbe svg { width: 100%; height: auto; }
+.courbe .grille { stroke: var(--trait); stroke-width: 1; }
+.courbe .axe { font: 700 10px Nunito, sans-serif; fill: var(--doux); }
+.courbe .attendu { fill: none; stroke: var(--doux); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.7; }
+.courbe .reel { fill: none; stroke: #e8743b; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.courbe .point { fill: #e8743b; stroke: #fff; stroke-width: 2; }
+.activite p { margin: 0 0 6px; }
+.barres-semaine { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 76px; }
+.barres-semaine .jour { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 4px; }
+.barres-semaine i { align-self: end; width: 100%; max-width: 28px; min-height: 4px; background: #2f9e6e; border-radius: 6px 6px 2px 2px; }
+.barres-semaine i.vide { background: var(--trait); }
+.barres-semaine span { font: 800 11px Nunito, sans-serif; color: var(--doux); }

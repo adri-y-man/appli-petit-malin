@@ -3,6 +3,7 @@ import { cycleDe, type CeintureDef, type Couleur, type ProgrammeClasse } from ".
 import { QUESTIONS_PAR_PALIER, SEUIL_PALIER, palierSuivant, placer, type EtatProgression } from "../domain/progression";
 import type { Periode } from "../domain/types";
 import { MOTEURS } from "../jeux/registre";
+import { jourLocal } from "../domain/calendrier";
 import { dire } from "../audio/voix";
 import { JeuCalcul } from "./JeuCalcul";
 import { JeuChoix } from "./JeuChoix";
@@ -83,7 +84,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
               </li>
             ))}
           </ul>
-          <button class="bouton principal large" onClick={() => onTermine(placer(prog, etat, valides, testes, periode))}>
+          <button class="bouton principal large" onClick={() => onTermine(placer(prog, etat, valides, testes, periode, jourLocal(new Date())))}>
             Voir mon chemin
           </button>
         </div>

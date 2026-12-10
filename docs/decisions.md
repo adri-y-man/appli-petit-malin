@@ -110,3 +110,12 @@ Emoji, Noto Emoji) : volumes inspirés de Fluent Emoji avec une ombre discrète,
 contour fin, couleurs de l'appli. Dessins maison, sans licence tierce
 (`src/ui/objets-svg.ts`). Dix objets : pomme, ballon, poisson, étoile, fraise,
 carotte, coccinelle, papillon, champignon, nounours.
+
+## Courbes de l'année dans l'espace parent (10 décembre 2026)
+
+- Pour chaque domaine mesuré : le chemin attendu en pointillés (une ceinture par
+  période) et, en trait plein, les ceintures obtenues avec leur date (le test de
+  départ compte comme point de départ).
+- Activité des 7 derniers jours : jours joués et nombre de réponses.
+- L'état garde désormais la date de chaque ceinture et le nombre de réponses
+  par jour (60 derniers jours joués), sur l'appareil uniquement.

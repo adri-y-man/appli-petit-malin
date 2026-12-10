@@ -10,6 +10,7 @@ import { Cadenas, Ceinture, Renard } from "./ui/dessins";
 import { JeuCalcul } from "./ui/JeuCalcul";
 import { JeuChoix } from "./ui/JeuChoix";
 import { TestDepart, testPossible } from "./ui/TestDepart";
+import { ActiviteSemaine, CourbeAnnee } from "./ui/Courbes";
 import { MOTEURS, estJouable } from "./jeux/registre";
 
 type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test";
@@ -485,6 +486,20 @@ function EspaceParent({
                 </>
               )}
             </section>
+            {etat.place && (
+              <section class="carte">
+                <h2>Son année</h2>
+                <ActiviteSemaine activite={etat.activite ?? {}} jour={jourLocal(new Date())} />
+                <div class="courbes">
+                  {prog.domaines
+                    .filter((d) => !etat.domaines[d.id]?.estime)
+                    .map((d) => (
+                      <CourbeAnnee key={d.id} domaine={etat.domaines[d.id]} nom={d.nom} jour={jourLocal(new Date())} />
+                    ))}
+                </div>
+                <p class="doux petit">En pointillés, le chemin attendu : une ceinture par période. En trait plein, les ceintures de {profil.prenom}.</p>
+              </section>
+            )}
             <section class="carte">
               <h2>Les 5 périodes</h2>
               <ol class="periodes">
