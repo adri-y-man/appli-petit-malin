@@ -216,3 +216,11 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .question-lue { margin: 0; font: 800 18px Nunito, sans-serif; }
 .choix.texte .choix-bouton { font-size: clamp(20px, 6vw, 34px); }
 .choix.texte.courts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chapeau-scene { display: grid; justify-items: center; gap: 8px; }
+.etiquette-total { font: 900 22px Grandstander, sans-serif; background: #fdf0e6; color: #b4531a; border-radius: 99px; padding: 2px 14px; }
+.objets-ligne { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 4px; }
+.partage { display: grid; gap: 10px; justify-items: center; }
+.assiettes { display: flex; gap: 12px; }
+.assiette { width: 62px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #c9d6e2; box-shadow: inset 0 0 0 6px #f2f7fb; }
+.grande-lettre { font-size: 84px; min-height: 110px; }
+.porte-monnaie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 10px; border-radius: 16px; background: #f2f7fb; }

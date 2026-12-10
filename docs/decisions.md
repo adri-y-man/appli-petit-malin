@@ -157,3 +157,15 @@ Onze jeux ajoutés pour qu'aucune ceinture ne reste sans jeu jouable :
 
 Après un sans-faute (4 sur 4), on saute une ceinture ; un échec juste après un
 saut fait revenir à la ceinture sautée, sans nouveau saut dans ce domaine.
+
+## Treize jeux de plus (10 décembre 2026)
+
+- GS : Le train des animaux (rang, wagon « premier » après la locomotive ; 8
+  wagons au CP), Sous le chapeau, Le partage du goûter (avec reste), Trouve
+  l'intrus, Majuscule ou minuscule ?
+- CP : Trouve le bon son (ou, on, an, oi, in ; puis gn, ill, oin, eu, eau), La
+  dictée de nombres (pièges 72 / 27 et 72 / 62), La droite graduée, La boutique
+  du renard (pièces et billets), La règle du renard (le crayon ne part pas
+  toujours de 0), Le diagramme du renard.
+- Calculs à 2 termes et Mes premières équations : variantes du calcul mental.
+- Le chemin du jour montre 6 jeux, et un bouton « Voir tous les jeux ».

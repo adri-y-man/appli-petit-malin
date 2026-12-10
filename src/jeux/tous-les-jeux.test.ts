@@ -151,3 +151,26 @@ describe("français des consignes", () => {
     expect(fautes).toEqual([]);
   });
 });
+
+describe("troisième série de jeux", () => {
+  it("train, chapeau, partage, intrus", async () => {
+    const m = await import("./jeux-gs2");
+    for (const q of m.TRAIN_DES_ANIMAUX.generer("CP", "orange", 50, graine(1))) expect(q.donnees.passagers[q.donnees.rang]).toBe(q.reponse);
+    for (const q of m.SOUS_LE_CHAPEAU.generer("GS", "verte", 50, graine(2))) expect(q.donnees.visibles + q.reponse).toBe(q.donnees.total);
+    for (const q of m.PARTAGE_DU_GOUTER.generer("GS", "noire", 50, graine(3))) expect(q.reponse).toBe(Math.floor(q.donnees.total / q.donnees.enfants));
+    for (const q of m.TROUVE_L_INTRUS.generer("GS", "jaune", 50, graine(4))) {
+      const f = q.donnees.formes;
+      expect(f.filter((x) => x === f[q.reponse])).toHaveLength(1);
+    }
+  });
+  it("monnaie, règle, droite, diagramme", async () => {
+    const m = await import("./jeux-cp2");
+    for (const q of m.BOUTIQUE_DU_RENARD.generer("CP", "verte", 50, graine(5))) expect(q.reponse).toBe(q.donnees.argent.reduce((s, x) => s + x, 0));
+    for (const q of m.REGLE_DU_RENARD.generer("CP", "noire", 50, graine(6))) {
+      expect(q.reponse).toBe(q.donnees.longueur);
+      expect(q.donnees.debut + q.donnees.longueur).toBeLessThanOrEqual(15);
+    }
+    for (const q of m.DROITE_GRADUEE.generer("CP", "verte", 50, graine(7))) expect(q.reponse % 10).toBe(0);
+    for (const q of m.DIAGRAMME_DU_RENARD.generer("CP", "noire", 50, graine(8))) expect(q.donnees.barres.map((b) => b[1])).toContain(q.reponse);
+  });
+});

@@ -271,6 +271,7 @@ function jeuJouable(jeux: string[]): string | undefined {
 }
 
 function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
+  const [tous, setTous] = useState(false);
   // Une épreuve n'est proposée que si un jeu de la ceinture est jouable.
   const pret = prog.domaines
     .map((d) => ({ d, c: prochaineCeinture(prog, etat, d.id) }))
@@ -290,7 +291,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
         const id = jeux[rang];
         if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
       }
-    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId))).slice(0, 6);
+    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId)));
   }, [prog, etat]);
   return (
     <div class="contenu">
@@ -318,7 +319,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
       <section class="carte">
         <h2>Le chemin du jour</h2>
         <div class="tuiles">
-          {jeuxDuJour.map(({ jeuId, domaineId }) =>
+          {(tous ? jeuxDuJour : jeuxDuJour.slice(0, 6)).map(({ jeuId, domaineId }) =>
             estJouable(jeuId) ? (
               <button class="tuile jouable" key={jeuId} onClick={() => onJouer(jeuId, domaineId)}>
                 <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
@@ -332,6 +333,11 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
             ),
           )}
         </div>
+        {jeuxDuJour.length > 6 && (
+          <button class="bouton discret" onClick={() => setTous(!tous)} aria-expanded={tous}>
+            {tous ? "Moins de jeux" : `Voir tous les jeux (${jeuxDuJour.length})`}
+          </button>
+        )}
       </section>
       <section class="carte">
         <h2>Mes ceintures</h2>
