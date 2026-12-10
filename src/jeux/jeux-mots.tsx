@@ -20,9 +20,9 @@ function BoutonEcoute({ phrase }: { phrase: string }) {
 
 export const MOTS_SYLLABES: Record<1 | 2 | 3 | 4, string[]> = {
   1: ["chat", "pain", "lit", "loup", "bus", "nez", "main", "train", "sac", "four"],
-  2: ["lapin", "vélo", "bateau", "ballon", "gâteau", "mouton", "jardin", "maison", "camion", "chapeau", "cadeau", "renard"],
+  2: ["lapin", "vélo", "bateau", "ballon", "gâteau", "mouton", "jardin", "maison", "chapeau", "cadeau", "renard"],
   3: ["éléphant", "ananas", "kangourou", "pyjama", "chocolat", "domino", "escargot", "papillon", "toboggan"],
-  4: ["caméléon", "télévision", "alligator", "ordinateur", "calendrier"],
+  4: ["caméléon", "télévision", "alligator", "ordinateur"],
 };
 
 export const phraseSyllabes = (mot: string) => `Combien de syllabes dans le mot : ${mot} ?`;
@@ -79,7 +79,7 @@ export function leurresSyllabeEcrite(s: string, rand: Rand): string[] {
 export const MOTS_DECOUPES: string[][] = [
   ["a", "mi"], ["la", "ma"], ["mo", "to"], ["ma", "ri"], ["ta", "pis"], ["ra", "me"], ["lu", "ne"], ["po", "li"], ["sa", "lut"], ["pu", "rée"],
   ["fu", "mé"], ["mu", "le"], ["to", "ma", "te"], ["pa", "pa"], ["si", "rop"], ["li", "me"], ["pi", "le"], ["ni", "che"], ["é", "té"], ["é", "pi"],
-  ["a", "ni", "mal"], ["pa", "ra", "chu", "te"],
+  ["a", "ni", "mal"], ["pa", "ra", "chu", "te"], ["sa", "la", "mi"], ["tu", "li", "pe"], ["a", "na", "nas"], ["mi", "mo", "sa"], ["pi", "ra", "te"], ["fa", "ri", "ne"],
 ];
 
 export const phraseMot = (mot: string) => `Écris le mot : ${mot}.`;

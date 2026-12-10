@@ -1,5 +1,6 @@
 import { MOTEURS } from "../jeux/registre";
 import { motsACorriger } from "../jeux/jeux-lecture";
+import { phrasesApp } from "./phrases-app";
 
 /** Phrases de félicitation et de correction dites après chaque réponse. */
 export function phrasesRetour(): string[] {
@@ -8,7 +9,7 @@ export function phrasesRetour(): string[] {
 
 /** Tout ce que le renard peut dire : c'est la liste à générer à l'avance. */
 export function toutesLesPhrases(): string[] {
-  const p = new Set(phrasesRetour());
+  const p = new Set([...phrasesRetour(), ...phrasesApp()]);
   for (const m of Object.values(MOTEURS)) if (m.type === "choix") m.def.phrases().forEach((x: string) => p.add(x));
   return [...p];
 }

@@ -18,20 +18,38 @@ interface Props {
   entete?: { titre: string; sousTitre: string };
   onReponse?: (reussi: boolean) => void;
   onFin: (bonnes: number, total: number) => void;
-  onQuitter: () => void;
+  /** Reçoit le nombre de réponses déjà données (une épreuve commencée puis quittée compte). */
+  onQuitter: (repondues: number) => void;
+  /** Nom du jeu dans l'en-tête (celui du catalogue) ; sinon le titre du jeu. */
+  titre?: string;
+}
+
+/** Pas deux fois la même question d'affilée : on échange avec une question plus loin. */
+export function eviterRepetitions<T extends QuestionChoix>(qs: T[]): T[] {
+  const r = [...qs];
+  const cle = (q: T) => `${q.phrase}|${q.reponse}|${JSON.stringify(q.donnees)}`;
+  for (let k = 1; k < r.length; k++) {
+    if (cle(r[k]) !== cle(r[k - 1])) continue;
+    const j = r.findIndex((q, m) => m > k && cle(q) !== cle(r[k - 1]) && (m + 1 >= r.length || cle(r[m + 1]) !== cle(r[k])));
+    if (j > 0) [r[k], r[j]] = [r[j], r[k]];
+  }
+  return r;
 }
 
 /** Tests de bout en bout seulement : marque la bonne réponse (jamais activé dans l'appli). */
 const MODE_TEST = (globalThis as { __TEST_BOUT_EN_BOUT__?: boolean }).__TEST_BOUT_EN_BOUT__ === true;
 
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
-export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter }: Props) {
-  const [questions] = useState<QuestionChoix[]>(() => def.generer(classe, couleur, n));
+export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre }: Props) {
+  const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n)));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
   const [touche, setTouche] = useState<Reponse | null>(null);
   const [cache, setCache] = useState(false);
   const fini = useRef(false);
+  // Verrou contre les doubles appuis : une seule réponse par question.
+  const verrou = useRef(false);
+  const repondues = useRef(0);
   const q = questions[i];
   const epreuve = seuil !== undefined;
 
@@ -47,7 +65,9 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
   useEffect(() => () => taire(), []);
 
   function choisir(x: Reponse) {
-    if (touche !== null || !q) return;
+    if (verrou.current || !q) return;
+    verrou.current = true;
+    repondues.current += 1;
     const ok = x === q.reponse;
     const b = bonnes + (ok ? 1 : 0);
     setBonnes(b);
@@ -57,6 +77,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     setTimeout(
       () => {
         setTouche(null);
+        verrou.current = false;
         if (i + 1 >= questions.length) {
           if (!fini.current) {
             fini.current = true;
@@ -71,11 +92,11 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
   return (
     <main class="ecran jeu" data-cycle={cycleDe(classe)}>
       <header class="entete-jeu">
-        <button class="retour" onClick={onQuitter} aria-label="Quitter le jeu">
+        <button class="retour" onClick={() => onQuitter(repondues.current)} aria-label="Quitter le jeu">
           ‹
         </button>
         <div class="entete-texte">
-          <strong>{entete?.titre ?? (epreuve ? "Épreuve" : def.titre)}</strong>
+          <strong>{entete?.titre ?? (epreuve ? "Épreuve" : (titre ?? def.titre))}</strong>
           <span>{entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}</span>
         </div>
         {!entete && <Ceinture couleur={couleur} largeur={44} />}

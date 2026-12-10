@@ -127,7 +127,7 @@ export function DessinForme({ forme, aspect }: { forme: Forme; aspect: Aspect })
     const h = aspect.forme > 1 ? 48 + (aspect.forme - 1) * 10 : 26 + aspect.forme * 10;
     el = <rect x="10" y={50 - h / 2} width="80" height={h} rx="3" transform={t} {...trait} />;
   } else if (forme === "triangle") {
-    const sommet = 20 + aspect.forme * 60;
+    const sommet = 20 + Math.min(aspect.forme, 1) * 60; // la ceinture rouge allonge le rectangle, pas le triangle
     el = <polygon points={`${sommet},16 88,80 12,80`} transform={t} {...trait} />;
   } else el = <circle cx="50" cy="50" r="32" {...trait} />;
   return (

@@ -85,7 +85,7 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
     pieges = [n, ...pieges];
   }
   const ok = pieges.filter((x) => x >= 0 && x !== reponse);
-  return { phrase: texte, reponse, choix: troisChoix(reponse, 0, Math.max(reponse + 3, max), r, ok), donnees: { sorte, objet, groupes } };
+  return { phrase: texte, reponse, choix: troisChoix(reponse, 0, Math.min(100, Math.max(reponse + 3, max)), r, ok), donnees: { sorte, objet, groupes } };
 }
 
 const banques = new Map<string, QuestionChoix<Probleme, number>[]>();
@@ -190,6 +190,7 @@ export const CORRECTION_COLLIER = "Presque ! Regarde bien ce qui se répète.";
 export function motifs(couleur: CouleurVisee): number[][] {
   if (couleur === "rouge") return [[0, 1, 2], [0, 0, 1, 1], [0, 1, 1], [0, 1, 2, 2]];
   if (couleur === "jaune") return [[0, 1]];
+  if (couleur === "noire") return [[0, 0, 1], [0, 1, 1], [0, 0, 1, 1], [0, 1, 2]];
   return [[0, 1], [0, 0, 1], [0, 1, 1]];
 }
 
@@ -237,7 +238,11 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
       <DessinPerle perle={x} />
     </svg>
   ),
-  libelle: (x) => x.replace("-", " ").replace("carre", "carrée").replace("rond", "ronde"),
+  libelle: (x) => {
+    const [t, f] = x.split("-");
+    const fem: Record<string, string> = { rouge: "rouge", bleu: "bleue", jaune: "jaune", vert: "verte" };
+    return `perle ${fem[t]} ${f === "carre" ? "carrée" : f === "rond" ? "ronde" : "en triangle"}`;
+  },
   correction: () => CORRECTION_COLLIER,
   phrases: () => [PHRASE_COLLIER, CORRECTION_COLLIER],
 };

@@ -6,11 +6,13 @@ const tirer = <T,>(t: T[], rand: Rand) => t[Math.floor(rand() * t.length)];
 // Le renard dit un mot ; l'enfant choisit la bonne orthographe. Mots à lettre
 // muette finale (repère officiel : « mots dictés avec lettres muettes, fin P2 »).
 
+// Les leurres ne sont jamais de vrais mots (pas de « laid » pour « lait ») : le
+// mot est dit seul, sans phrase pour lever l'ambiguïté.
 const DICTEE: Array<[string, string[]]> = [
-  ["chat", ["cha", "chas"]], ["lit", ["li", "lis"]], ["riz", ["ri", "rit"]], ["nid", ["ni", "nit"]], ["loup", ["lou", "loux"]],
-  ["sirop", ["siro", "sirot"]], ["tapis", ["tapi", "tapit"]], ["souris", ["souri", "sourit"]], ["petit", ["peti", "petis"]], ["gros", ["gro", "grot"]],
-  ["rat", ["ra", "ras"]], ["salut", ["salu", "saluts"]], ["dent", ["den", "dans"]], ["bras", ["bra", "brat"]], ["lait", ["lai", "laid"]],
-  ["robot", ["robo", "robos"]], ["vélo", ["vélot", "vélos"]], ["chaud", ["chau", "chaut"]],
+  ["chat", ["cha", "chate"]], ["lit", ["li", "lite"]], ["loup", ["lou", "lout"]], ["sirop", ["siro", "sirot"]], ["tapis", ["tapi", "tapit"]],
+  ["souris", ["souri", "sourie"]], ["petit", ["peti", "petie"]], ["gros", ["gro", "grot"]], ["rat", ["ra", "rah"]], ["salut", ["salu", "salus"]],
+  ["dent", ["dan", "dant"]], ["bras", ["bra", "brat"]], ["lait", ["lai", "lè"]], ["robot", ["robo", "robos"]], ["chaud", ["chau", "chot"]],
+  ["escargot", ["escargo", "escargos"]], ["renard", ["renar", "renart"]],
 ];
 export const phraseDictee = (mot: string) => `Écris le mot : ${mot}.`;
 
@@ -60,8 +62,8 @@ export const REMETS_LA_PHRASE: JeuChoixDef<null, string> = {
       return { phrase: PHRASE_REMETS, reponse: p, choix: melanger([p, ...fautes(p, rand)], rand), donnees: null };
     }),
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
-  correction: () => "Presque ! Une phrase commence par une majuscule et finit par un point.",
-  phrases: () => [PHRASE_REMETS, "Presque ! Une phrase commence par une majuscule et finit par un point."],
+  correction: () => "Presque ! Regarde la majuscule, le point et l'ordre des mots.",
+  phrases: () => [PHRASE_REMETS, "Presque ! Regarde la majuscule, le point et l'ordre des mots."],
 };
 
 /* ---------- Trouve le bon article (CP, écriture) ---------- */
@@ -87,7 +89,9 @@ export const TROUVE_LE_BON_ARTICLE: JeuChoixDef<{ nom: string }, string> = {
       const reponse = elider(ARTICLE(g, pl, defini), nom);
       // Leurres : l'autre genre et l'autre nombre, dans la même famille d'articles.
       const autres = [elider(ARTICLE(g === "m" ? "f" : "m", pl, defini), nom), elider(ARTICLE(g, !pl, defini), nom), elider(ARTICLE(g === "m" ? "f" : "m", !pl, defini), nom)];
-      const choix = [reponse, ...[...new Set(autres)].filter((x) => x !== reponse)].slice(0, 3);
+      // « l'étoile / les étoiles » : si l'élision réduit les choix, on complète avec l'autre famille d'articles.
+      const secours = [ARTICLE(g, pl, !defini), ARTICLE(g === "m" ? "f" : "m", pl, !defini)];
+      const choix = [reponse, ...[...new Set([...autres, ...secours])].filter((x) => x !== reponse)].slice(0, 3);
       return { phrase: PHRASE_ARTICLE, reponse, choix: melanger(choix, rand), donnees: { nom } };
     }),
   dessin: (q) => (
@@ -129,8 +133,8 @@ export const CONJUGUE: JeuChoixDef<{ sujet: string; suite: string }, string> = {
       <span>&nbsp;{q.donnees.suite}.</span>
     </div>
   ),
-  correction: () => "Presque ! Regarde bien qui fait l'action.",
-  phrases: () => [PHRASE_CONJUGUE, "Presque ! Regarde bien qui fait l'action."],
+  correction: () => "Presque ! Regarde bien le sujet du verbe.",
+  phrases: () => [PHRASE_CONJUGUE, "Presque ! Regarde bien le sujet du verbe."],
 };
 
 /* ---------- Lis et comprends (CP, lecture) ---------- */
@@ -143,7 +147,7 @@ const TEXTES: Array<{ texte: string; question: string; reponse: string; leurres:
   { texte: "Ce matin, Inès mange une tartine et boit du lait.", question: "Que boit Inès ?", reponse: "du lait", leurres: ["du jus", "de l'eau"] },
   { texte: "Le renard a faim. Il va voir la poule, mais elle s'envole.", question: "Qui a faim ?", reponse: "le renard", leurres: ["la poule", "le loup"] },
   { texte: "Noé met son bonnet, car il fait très froid dehors.", question: "Pourquoi Noé met-il son bonnet ?", reponse: "il fait froid", leurres: ["il pleut", "il fait chaud"] },
-  { texte: "Jade plante une graine. Elle l'arrose tous les jours.", question: "Que fait Jade tous les jours ?", reponse: "elle arrose", leurres: ["elle plante", "elle cueille"] },
+  { texte: "Jade plante une graine. Elle l'arrose tous les jours.", question: "Que fait Jade tous les jours ?", reponse: "elle l'arrose", leurres: ["elle la plante", "elle la cueille"] },
   { texte: "Le petit lapin court vite. Le loup ne peut pas l'attraper.", question: "Qui court vite ?", reponse: "le lapin", leurres: ["le loup", "le renard"] },
   { texte: "Papa prépare une soupe de carottes pour le dîner.", question: "Quand mange-t-on la soupe ?", reponse: "au dîner", leurres: ["au goûter", "au petit déjeuner"] },
   { texte: "Léo a trois billes rouges et une bille bleue.", question: "Combien de billes rouges a Léo ?", reponse: "trois", leurres: ["une", "quatre"] },
@@ -202,6 +206,9 @@ function Horloge({ heure }: { heure: number }) {
   return (
     <svg viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Une horloge">
       <circle cx="60" cy="60" r="54" fill="#fff" stroke="#1f2a3c" stroke-width="4" />
+      <line x1="60" y1="60" x2="60" y2="27" stroke="#4a8be8" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="60" y1="60" x2={60 + 27 * Math.sin(a)} y2={60 - 27 * Math.cos(a)} stroke="#e0453a" stroke-width="5.5" stroke-linecap="round" />
+      <circle cx="60" cy="60" r="4" fill="#1f2a3c" />
       {Array.from({ length: 12 }, (_, k) => {
         const t = ((k + 1) / 12) * 2 * Math.PI;
         return (
@@ -210,9 +217,6 @@ function Horloge({ heure }: { heure: number }) {
           </text>
         );
       })}
-      <line x1="60" y1="60" x2="60" y2="16" stroke="#4a8be8" stroke-width="3.5" stroke-linecap="round" />
-      <line x1="60" y1="60" x2={60 + 27 * Math.sin(a)} y2={60 - 27 * Math.cos(a)} stroke="#e0453a" stroke-width="5.5" stroke-linecap="round" />
-      <circle cx="60" cy="60" r="4" fill="#1f2a3c" />
     </svg>
   );
 }

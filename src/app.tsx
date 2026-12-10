@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { CLASSES, COULEURS, cycleDe, type Classe, type Couleur, type ProgrammeClasse } from "./domain/types";
 import { NOMS_PERIODES, jourLocal, positionScolaire } from "./domain/calendrier";
-import { avancement, enregistrerEssai, epreuvePrete, etatInitial, phraseRythme, resultatEpreuve, prochaineCeinture, rythmeDomaine, rythmeGlobal, type EtatProgression, type Rythme } from "./domain/progression";
+import { avancement, ceintureDeTravail, enregistrerEssai, epreuvePrete, etatInitial, phraseRythme, resultatEpreuve, prochaineCeinture, rythmeDomaine, rythmeGlobal, type EtatProgression, type Rythme } from "./domain/progression";
 import { questionVerrou, verifierVerrou } from "./domain/verrou";
 import { programmeDe } from "./data/programmes";
 import { JEUX } from "./data/jeux";
+import { PHRASES_APP, de } from "./audio/phrases-app";
+import { dire } from "./audio/voix";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
 import { Cadenas, Ceinture, Renard } from "./ui/dessins";
 import { JeuCalcul } from "./ui/JeuCalcul";
@@ -73,6 +75,15 @@ export function App() {
         profil={profil}
         onChoisir={(id) => setDonnees((d) => ({ ...d, profilActif: id }))}
         onAjouter={() => setEcran("nouveau-profil")}
+        onRenommer={(id, prenom) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, prenom } : p)) }))}
+        onSupprimer={(id) => {
+          setDonnees((d) => {
+            const profils = d.profils.filter((p) => p.id !== id);
+            const { [id]: _supprime, ...progression } = d.progression;
+            return { ...d, profils, progression, profilActif: profils[0]?.id };
+          });
+          setEcran("enfant");
+        }}
         onFermer={() => setEcran("enfant")}
       />
     );
@@ -102,7 +113,7 @@ export function App() {
   }
 
   if (partie && prog && etat) {
-    const cible = prochaineCeinture(prog, etat, partie.domaineId);
+    const cible = partie.epreuve ? prochaineCeinture(prog, etat, partie.domaineId) : ceintureDeTravail(prog, etat, partie.domaineId);
     if (cible) {
       const onReponse = (ok: boolean) => majEtat((e) => enregistrerEssai(e, partie.domaineId, ok, jour));
       const onFin = (bonnes: number, total: number) => {
@@ -116,7 +127,11 @@ export function App() {
         }
         setPartie(null);
       };
-      const onQuitter = () => setPartie(null);
+      // Quitter une épreuve commencée compte comme une épreuve ratée (réessayer demain).
+      const onQuitter = (repondues: number) => {
+        if (partie.epreuve && repondues > 0) majEtat((e) => resultatEpreuve(prog, e, partie.domaineId, 0, jour).etat);
+        setPartie(null);
+      };
       const moteur = MOTEURS[partie.jeuId];
       // Une épreuve chronométrée se passe toujours en calcul ; sinon, dans le jeu choisi.
       if (moteur?.type === "choix" && !(partie.epreuve && cible.epreuve.type === "chrono")) {
@@ -125,6 +140,7 @@ export function App() {
           <JeuChoix
             key={`${partie.jeuId}-${partie.epreuve}`}
             def={moteur.def}
+            titre={JEUX[partie.jeuId]?.nom}
             classe={profil.classe}
             couleur={cible.couleur}
             questions={ep ? ep.questions : 10}
@@ -166,6 +182,10 @@ export function App() {
 
 function EcranResultat({ r, domaine, prenom, onContinuer }: { r: Resultat; domaine: string; prenom: string; onContinuer: () => void }) {
   const titre = r.epreuve ? (r.gagne ? `Ceinture ${r.couleur} !` : "Presque !") : "Série terminée";
+  const bonnes = `${r.bonnes} bonne${r.bonnes > 1 ? "s" : ""} réponse${r.bonnes > 1 ? "s" : ""}`;
+  useEffect(() => {
+    dire(r.epreuve ? (r.gagne && r.couleur ? PHRASES_APP.epreuveGagnee(r.couleur) : PHRASES_APP.epreuveRatee) : PHRASES_APP.serieFinie);
+  }, []);
   return (
     <main class={`ecran resultat ${r.epreuve && r.gagne ? "victoire" : ""}`} data-cycle="2">
       <div class="bienvenue">
@@ -174,9 +194,9 @@ function EcranResultat({ r, domaine, prenom, onContinuer }: { r: Resultat; domai
         <p class="grand">
           {r.epreuve
             ? r.gagne
-              ? `Bravo ${prenom}, tu as gagné la ceinture ${r.couleur} de ${domaine.toLowerCase()} avec ${r.bonnes} bonnes réponses.`
-              : `${r.bonnes} bonnes réponses. Le renard te prépare un entraînement, et tu pourras réessayer demain.`
-            : `${r.bonnes} bonne${r.bonnes > 1 ? "s" : ""} réponse${r.bonnes > 1 ? "s" : ""} sur ${r.total}.`}
+              ? `Bravo ${prenom}, tu as gagné la ceinture ${r.couleur} en ${domaine.toLowerCase()} avec ${bonnes}.`
+              : `${bonnes}. Le renard te prépare un entraînement, et tu pourras réessayer demain.`
+            : `${bonnes} sur ${r.total}.`}
         </p>
         <button class="bouton principal large" onClick={onContinuer}>
           Continuer
@@ -281,7 +301,8 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
     // (premier jeu de chaque domaine, puis le deuxième…) ; un jeu « bientôt »
     // seulement pour un domaine qui n'a encore rien de jouable.
     const parDomaine = prog.domaines.map((d) => {
-      const c = prochaineCeinture(prog, etat, d.id);
+      // Toutes les ceintures gagnées : on révise la dernière.
+      const c = ceintureDeTravail(prog, etat, d.id);
       const jeux = c ? c.jeux.filter(estJouable) : [];
       return { d, jeux: jeux.length ? jeux : c ? c.jeux.slice(0, 1) : [] };
     });
@@ -293,9 +314,25 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
       }
     return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId)));
   }, [prog, etat]);
+  const proposeTest = !etat.place && testPossible(prog);
+  const toutGagne = prog.domaines.every((d) => !prochaineCeinture(prog, etat, d.id));
+  useEffect(() => {
+    if (proposeTest) dire(PHRASES_APP.testPropose);
+    else if (pret) dire(PHRASES_APP.defiPret);
+    else if (toutGagne) dire(PHRASES_APP.toutGagne);
+  }, []);
   return (
     <div class="contenu">
-      {!etat.place && testPossible(prog) ? (
+      {toutGagne && (
+        <div class="carte defi">
+          <Ceinture couleur="rouge" largeur={56} />
+          <span class="defi-texte">
+            <strong>Toutes les ceintures !</strong>
+            <span>Tu peux continuer à t'entraîner pour rester un champion.</span>
+          </span>
+        </div>
+      )}
+      {proposeTest ? (
         <button class="carte defi" onClick={onTest}>
           <Renard taille={56} />
           <span class="defi-texte">
@@ -369,8 +406,17 @@ function BientotDisponible({ classe }: { classe: Classe }) {
   return (
     <div class="contenu">
       <section class="carte">
-        <h2>Les ceintures de {classe} arrivent bientôt</h2>
-        <p class="doux">Pour l'instant, les ceintures existent en grande section et au CP. Les autres classes arriveront avec les prochaines versions.</p>
+        {classe === "PS" || classe === "MS" ? (
+          <>
+            <h2>Le coin des {classe === "PS" ? "petits" : "moyens"} arrive bientôt</h2>
+            <p class="doux">En petite et moyenne section, pas de ceintures : un album d'autocollants à remplir en jouant. Il arrivera avec une prochaine version.</p>
+          </>
+        ) : (
+          <>
+            <h2>Les ceintures de {classe} arrivent bientôt</h2>
+            <p class="doux">Pour l'instant, les ceintures existent en grande section et au CP. Les autres classes arriveront avec les prochaines versions.</p>
+          </>
+        )}
       </section>
     </div>
   );
@@ -379,6 +425,47 @@ function BientotDisponible({ classe }: { classe: Classe }) {
 /** Espace insécable avant « ? », « ! », « : » (typographie française). */
 function insecable(t: string): string {
   return t.replace(/ ([?!:;])/g, "\u00a0$1");
+}
+
+/* ---------- renommer ou supprimer un profil ---------- */
+
+function GererProfil({ profil, onRenommer, onSupprimer }: { profil: Profil; onRenommer: (id: string, p: string) => void; onSupprimer: (id: string) => void }) {
+  const [prenom, setPrenom] = useState(profil.prenom);
+  const [confirmer, setConfirmer] = useState(false);
+  const change = prenom.trim() && prenom.trim() !== profil.prenom;
+  return (
+    <details class="gerer-profil">
+      <summary>Modifier le profil {de(profil.prenom)}</summary>
+      <form
+        class="ligne-formulaire"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (change) onRenommer(profil.id, prenom.trim());
+        }}
+      >
+        <label for="renommer">Prénom</label>
+        <input id="renommer" value={prenom} maxLength={20} autoComplete="off" onInput={(e) => setPrenom((e.target as HTMLInputElement).value)} />
+        <button class="bouton" type="submit" disabled={!change}>
+          Renommer
+        </button>
+      </form>
+      {confirmer ? (
+        <div class="confirmation">
+          <p>Tout le chemin {de(profil.prenom)} sera effacé de cet appareil.</p>
+          <button class="bouton danger" onClick={() => onSupprimer(profil.id)}>
+            Supprimer définitivement
+          </button>
+          <button class="bouton discret" onClick={() => setConfirmer(false)}>
+            Annuler
+          </button>
+        </div>
+      ) : (
+        <button class="bouton discret danger-texte" onClick={() => setConfirmer(true)}>
+          Supprimer ce profil
+        </button>
+      )}
+    </details>
+  );
 }
 
 /* ---------- verrou parental ---------- */
@@ -425,12 +512,16 @@ function EspaceParent({
   profil,
   onChoisir,
   onAjouter,
+  onRenommer,
+  onSupprimer,
   onFermer,
 }: {
   donnees: Donnees;
   profil: Profil;
   onChoisir: (id: string) => void;
   onAjouter: () => void;
+  onRenommer: (id: string, prenom: string) => void;
+  onSupprimer: (id: string) => void;
   onFermer: () => void;
 }) {
   const prog = programmeDe(profil.classe);
@@ -443,7 +534,7 @@ function EspaceParent({
           ‹
         </button>
         <div>
-          <h1>Le chemin de {profil.prenom}</h1>
+          <h1>Le chemin {de(profil.prenom)}</h1>
           <span class="doux">
             {profil.classe} · année {pos.annee}
           </span>
@@ -462,6 +553,7 @@ function EspaceParent({
               + Ajouter
             </button>
           </div>
+          <GererProfil key={profil.id} profil={profil} onRenommer={onRenommer} onSupprimer={onSupprimer} />
         </section>
         {prog && etat ? (
           <>
@@ -509,7 +601,7 @@ function EspaceParent({
                       <CourbeAnnee key={d.id} domaine={etat.domaines[d.id]} nom={d.nom} jour={jourLocal(new Date())} />
                     ))}
                 </div>
-                <p class="doux petit">En pointillés, le chemin attendu : une ceinture par période. En trait plein, les ceintures de {profil.prenom}.</p>
+                <p class="doux petit">En pointillés, le chemin attendu : une ceinture par période. En trait plein, les ceintures {de(profil.prenom)}.</p>
               </section>
             )}
             <section class="carte">
@@ -544,7 +636,7 @@ function EspaceParent({
             <p class="doux">Le chemin de l'année sera disponible pour la classe de {profil.classe} dans une prochaine version.</p>
           </section>
         )}
-        <p class="doux petit centre">Ceintures de l'année : {COULEURS.join(", ")}. Et la rouge, en bonus, pour aller plus loin.</p>
+        {prog && <p class="doux petit centre">Ceintures de l'année : {COULEURS.join(", ")}. Et la rouge, en bonus, pour aller plus loin.</p>}
       </div>
     </main>
   );

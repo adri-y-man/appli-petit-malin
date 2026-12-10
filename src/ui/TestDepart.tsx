@@ -5,6 +5,7 @@ import type { Periode } from "../domain/types";
 import { MOTEURS } from "../jeux/registre";
 import { jourLocal } from "../domain/calendrier";
 import { dire } from "../audio/voix";
+import { PHRASES_APP } from "../audio/phrases-app";
 import { JeuCalcul } from "./JeuCalcul";
 import { JeuChoix } from "./JeuChoix";
 import { Ceinture, Renard } from "./dessins";
@@ -31,7 +32,8 @@ export function testPossible(prog: ProgrammeClasse): boolean {
 }
 
 export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }: Props) {
-  const [etape, setEtape] = useState<"accueil" | "jeu" | "fin">("accueil");
+  const [etape, setEtape] = useState<"accueil" | "jeu" | "pause" | "fin">("accueil");
+  const [paliersFaits, setPaliersFaits] = useState(0);
   const [test, setTest] = useState<EtatTest>(etatTestInitial);
   const valides = test.valides;
   const testes = new Set(test.testes);
@@ -39,8 +41,8 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
   const palier = palierDuTest(prog, test, testable);
 
   useEffect(() => {
-    if (etape === "accueil") dire(`Montre-moi ce que tu sais déjà faire, ${prenom} ! Réponds comme tu peux, ce n'est pas grave si tu ne sais pas.`);
-    if (etape === "fin") dire(`Merci ${prenom} ! Je sais maintenant par où commencer.`);
+    if (etape === "accueil") dire(PHRASES_APP.testAccueil);
+    if (etape === "fin") dire(PHRASES_APP.testFin);
   }, [etape]);
 
   useEffect(() => {
@@ -59,6 +61,24 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
           </button>
           <button class="bouton discret" onClick={onQuitter}>
             Plus tard
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  if (etape === "pause") {
+    return (
+      <main class="ecran" data-cycle={cycle}>
+        <div class="bienvenue">
+          <Renard taille={120} coach={cycle === 3} />
+          <h1>On fait une pause ?</h1>
+          <p class="doux">Si tu arrêtes maintenant, le test recommencera au début la prochaine fois.</p>
+          <button class="bouton principal large" onClick={() => setEtape("jeu")}>
+            Continuer le test
+          </button>
+          <button class="bouton discret" onClick={onQuitter}>
+            Arrêter le test
           </button>
         </div>
       </main>
@@ -95,14 +115,15 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
   const domaine = prog.domaines.find((d) => d.id === palier.domaineId)!;
   const jeuId = jeuDeTest(ceinturesDe(domaine).find((c) => c.couleur === palier.couleur)!)!;
   const moteur = MOTEURS[jeuId];
-  const entete = { titre: "Test de départ", sousTitre: domaine.nom };
+  const entete = { titre: "Test de départ", sousTitre: `${domaine.nom} · étape ${paliersFaits + 1}` };
   const onFin = (bonnes: number) => {
     setTest((t) => avancerTest(prog, t, palier, bonnes, testable));
+    setPaliersFaits((n) => n + 1);
   };
   const cle = `${palier.domaineId}-${palier.couleur}`;
   return moteur.type === "choix" ? (
-    <JeuChoix key={cle} def={moteur.def} classe={prog.classe} couleur={palier.couleur} questions={QUESTIONS_PAR_PALIER} neutre entete={entete} onFin={onFin} onQuitter={onQuitter} />
+    <JeuChoix key={cle} def={moteur.def} classe={prog.classe} couleur={palier.couleur} questions={QUESTIONS_PAR_PALIER} neutre entete={entete} onFin={onFin} onQuitter={() => setEtape("pause")} />
   ) : (
-    <JeuCalcul key={cle} titre="" couleur={palier.couleur} mode={{ type: "entrainement", questions: QUESTIONS_PAR_PALIER }} neutre entete={entete} onFin={onFin} onQuitter={onQuitter} />
+    <JeuCalcul key={cle} titre="" couleur={palier.couleur} mode={{ type: "entrainement", questions: QUESTIONS_PAR_PALIER }} neutre entete={entete} onFin={onFin} onQuitter={() => setEtape("pause")} />
   );
 }

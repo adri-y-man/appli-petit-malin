@@ -269,3 +269,30 @@ describe("test de départ adaptatif", () => {
     expect(vus).toEqual(["jaune", "orange", "verte", "bleue"]);
   });
 });
+
+describe("corrections après la campagne de tests", () => {
+  const cp = programmeDe("CP")!;
+  it("épreuve ratée : proposée dès le lendemain, même si l'entraînement a eu lieu le même jour", () => {
+    let e = etatInitial(cp);
+    for (let i = 0; i < 12; i++) e = enregistrerEssai(e, "calcul", true, "2026-12-10");
+    e = { ...e, domaines: { ...e.domaines, calcul: { ...e.domaines.calcul, epreuveRateeLe: "2026-12-10" } } };
+    expect(epreuvePrete(e, "calcul", "2026-12-10")).toBe(false);
+    expect(epreuvePrete(e, "calcul", "2026-12-11")).toBe(true);
+  });
+  it("toutes les ceintures gagnées : on révise la dernière", async () => {
+    const { ceintureDeTravail } = await import("./progression");
+    const e = { ...etatInitial(cp), domaines: Object.fromEntries(cp.domaines.map((d) => [d.id, { couleur: "rouge" as const, essais: [] }])) };
+    for (const d of cp.domaines) {
+      expect(prochaineCeinture(cp, e, d.id)).toBeUndefined();
+      expect(ceintureDeTravail(cp, e, d.id)?.couleur).toBe("rouge");
+    }
+  });
+  it("élision devant un prénom", async () => {
+    const { de, phrasesApp } = await import("../audio/phrases-app");
+    expect(de("Inès")).toBe("d'Inès");
+    expect(de("Élise")).toBe("d'Élise");
+    expect(de("Léo")).toBe("de Léo");
+    const { toutesLesPhrases } = await import("../audio/phrases");
+    for (const p of phrasesApp()) expect(toutesLesPhrases()).toContain(p);
+  });
+});

@@ -236,3 +236,25 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .piece-trou { display: grid; place-items: center; width: 34px; height: 34px; border: 2px dashed #e8743b; border-radius: 8px; background: #fdf0e6; color: #e8743b; font: 900 20px Grandstander, sans-serif; }
 .puzzle { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
 .puzzle figure { margin: 0; display: grid; justify-items: center; gap: 4px; }
+
+/* ---------- corrections après la campagne de tests ---------- */
+.entete-texte { min-width: 0; }
+.entete-texte h1, .entete-parent h1 { overflow-wrap: anywhere; }
+.entete-parent > div { min-width: 0; }
+.bouton-parents { flex: none; }
+.gerer-profil { margin-top: 10px; }
+.gerer-profil summary { cursor: pointer; font-weight: 800; color: var(--doux); }
+.ligne-formulaire { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.ligne-formulaire input { flex: 1; min-width: 140px; font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--trait); }
+.confirmation { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: #fbe0dd; }
+.confirmation p { margin: 0; }
+.bouton.danger { background: #c0362d; color: #fff; }
+.danger-texte { color: #a3241b; }
+.choix.jeu-grand-long-lourd .choix-bouton { border-radius: 22px; aspect-ratio: auto; min-height: 140px; }
+.ceintures.bilan { padding: 14px 18px; }
+.enonce .trou { vertical-align: baseline; line-height: 1; }
+@media (max-height: 700px) {
+  .dessin svg { max-height: 170px; }
+  .texte-lu { font-size: 19px; }
+  .question-choix { gap: 6px; }
+}

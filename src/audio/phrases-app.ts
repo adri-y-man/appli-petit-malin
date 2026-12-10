@@ -1,0 +1,23 @@
+import { COULEURS, ROUGE } from "../domain/types";
+
+// Ce que le renard dit en dehors des jeux. Pas de prénom dans ces phrases :
+// elles sont générées à l'avance, une fois pour toutes.
+
+export const PHRASES_APP = {
+  epreuveGagnee: (couleur: string) => `Bravo ! Tu as gagné la ceinture ${couleur} !`,
+  epreuveRatee: "Presque ! Tu pourras réessayer demain.",
+  serieFinie: "Série terminée ! Bravo pour ton entraînement.",
+  defiPret: "Tu es prêt pour l'épreuve ! Touche le bouton Go.",
+  testPropose: "Touche le bouton Go pour faire le test de départ avec moi.",
+  testAccueil: "Montre-moi ce que tu sais déjà faire ! Réponds comme tu peux, ce n'est pas grave si tu ne sais pas.",
+  testFin: "Merci ! Je sais maintenant par où commencer.",
+  toutGagne: "Tu as toutes les ceintures ! Tu peux continuer à t'entraîner.",
+};
+
+export function phrasesApp(): string[] {
+  const { epreuveGagnee, ...fixes } = PHRASES_APP;
+  return [...COULEURS.slice(1), ROUGE].map((c) => epreuveGagnee(c)).concat(Object.values(fixes) as string[]);
+}
+
+/** « de Léo », « d'Inès ». */
+export const de = (nom: string) => (/^[aeiouyéèêîôh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);

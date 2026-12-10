@@ -182,3 +182,30 @@ Encore « bientôt » : Mon prénom (il faudrait dire le prénom de l'enfant),
 Les premières lettres (sons isolés : attend la voix Neural2), Trace la lettre
 (tracé au doigt), Mes premières lectures, Les histoires du renard, Puzzles et
 tangram, Répète avec moi.
+
+## Corrections après la campagne de tests (10 décembre 2026)
+
+Un agent de test a parcouru toute l'appli (26 jeux, 3 tailles d'écran). Corrigé :
+- Toutes les ceintures gagnées : l'accueil propose de réviser la dernière (plus
+  d'accueil vide) et le dit.
+- Une épreuve commencée puis quittée compte comme ratée (réessayer demain).
+- Un double appui ne compte qu'une réponse (jeux à choix et calcul).
+- Après une épreuve ratée, elle est proposée dès le lendemain, même si tout
+  l'entraînement récent date du même jour.
+- Le renard parle sur l'accueil (test, défi, toutes les ceintures) et sur les
+  écrans de résultat ; aucune phrase dite ne contient le prénom (voix générée
+  à l'avance).
+- Élision « d'Inès », « ceinture jaune en écriture », « 1 bonne réponse ».
+- Prénom long : plus de débordement de l'en-tête.
+- Dictée : plus de leurres homophones (lait / laid).
+- Triangle coupé en « Quelle forme ? » rouge ; aiguille sur le 12 ; crayons
+  hors du bouton ; boutons sous le pli sur petit écran.
+- Profils : renommer et supprimer (avec confirmation) dans l'espace parent.
+- Test de départ : pause avec confirmation au lieu d'un abandon sec ; étape
+  affichée dans l'en-tête.
+- Divers : noms des jeux identiques entre tuile et en-tête, pas deux fois la
+  même question d'affilée, 3 choix d'articles même avec « l' », corrections
+  plus justes, PS/MS « album d'autocollants », pas de choix au-delà de 100.
+
+Laissé tel quel : le Défi chrono d'entraînement n'affiche pas de correction
+(il enchaîne, comme l'épreuve chronométrée).

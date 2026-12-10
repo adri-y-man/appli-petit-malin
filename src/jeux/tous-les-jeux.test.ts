@@ -199,3 +199,17 @@ describe("cinquième série", () => {
     for (const h of m.HISTOIRES) expect(h.leurres).not.toContain(h.reponse);
   });
 });
+
+describe("pas deux fois la même question d'affilée", () => {
+  it("eviterRepetitions", async () => {
+    const { eviterRepetitions } = await import("../ui/JeuChoix");
+    const q = (k: number) => ({ phrase: "p", reponse: k, choix: [k], donnees: null });
+    const r = eviterRepetitions([q(1), q(1), q(2), q(3)]);
+    for (let k = 1; k < r.length; k++) expect(r[k].reponse).not.toBe(r[k - 1].reponse);
+  });
+  it("dictée : aucun leurre n'est un vrai mot courant", async () => {
+    const { DICTEE_DU_RENARD } = await import("./jeux-cp");
+    const homophones = ["laid", "dans", "ri", "rit", "ni", "lis", "ras", "sourit", "vélos", "saluts", "chas"];
+    for (const q of DICTEE_DU_RENARD.generer("CP", "orange", 80, graine(9))) for (const c of q.choix) expect(homophones).not.toContain(c);
+  });
+});

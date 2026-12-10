@@ -17,7 +17,7 @@ interface Props {
   /** Remplace le titre et la ceinture de l'en-tête. */
   entete?: { titre: string; sousTitre: string };
   onFin: (bonnes: number, total: number) => void;
-  onQuitter: () => void;
+  onQuitter: (repondues: number) => void;
 }
 
 export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter }: Props) {
@@ -32,6 +32,11 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
   const fini = useRef(false);
   const bonnesRef = useRef(0);
   const repondues = useRef(0);
+  const verrou = useRef(false);
+  // Le verrou se lève une fois l'écran passé à la question suivante.
+  useEffect(() => {
+    if (!retour) verrou.current = false;
+  }, [i, retour]);
 
   function terminer(b: number, total: number) {
     if (fini.current) return;
@@ -58,7 +63,9 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
   const q = questions[i];
 
   function valider() {
-    if (retour || !q) return;
+    // Verrou contre les doubles appuis (OK ou Entrée répétés).
+    if (verrou.current || retour || !q) return;
+    verrou.current = true;
     const ok = Number(saisie) === q.reponse;
     const b = bonnes + (ok ? 1 : 0);
     setBonnes(b);
@@ -86,7 +93,7 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
   return (
     <main class="ecran jeu" data-cycle="2">
       <header class="entete-jeu">
-        <button class="retour" onClick={onQuitter} aria-label="Quitter le jeu">
+        <button class="retour" onClick={() => onQuitter(repondues.current)} aria-label="Quitter le jeu">
           ‹
         </button>
         <div class="entete-texte">

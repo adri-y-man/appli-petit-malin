@@ -65,6 +65,17 @@ export function prochaineCeinture(programme: ProgrammeClasse, etat: EtatProgress
   return ceinturesDe(d)[rang(domaine(etat, domaineId).couleur)];
 }
 
+/**
+ * La ceinture sur laquelle l'enfant s'entraîne : la prochaine à gagner, ou,
+ * quand il les a toutes, la dernière (révision, sans épreuve).
+ */
+export function ceintureDeTravail(programme: ProgrammeClasse, etat: EtatProgression, domaineId: string): CeintureDef | undefined {
+  const prochaine = prochaineCeinture(programme, etat, domaineId);
+  if (prochaine) return prochaine;
+  const d = programme.domaines.find((x) => x.id === domaineId);
+  return d ? ceinturesDe(d).at(-1) : undefined;
+}
+
 export function enregistrerEssai(etat: EtatProgression, domaineId: string, reussi: boolean, jour: string): EtatProgression {
   const d = domaine(etat, domaineId);
   const essais = [...d.essais, { jour, reussi }].slice(-FENETRE);
@@ -86,7 +97,10 @@ export function epreuvePrete(etat: EtatProgression, domaineId: string, jour: str
   if (d.essais.length < ESSAIS_MINIMUM) return false;
   const reussis = d.essais.filter((e) => e.reussi).length;
   const jours = new Set(d.essais.map((e) => e.jour));
-  return reussis / d.essais.length >= TAUX_MINIMUM && jours.size >= 2;
+  // Après une épreuve ratée, on peut réessayer dès le lendemain, même si tout
+  // l'entraînement récent a eu lieu le même jour.
+  const lendemainDunEchec = d.epreuveRateeLe !== undefined && jour > d.epreuveRateeLe;
+  return reussis / d.essais.length >= TAUX_MINIMUM && (jours.size >= 2 || lendemainDunEchec);
 }
 
 /** Avancement de l'entraînement vers la prochaine ceinture, de 0 à 100. */

@@ -6,7 +6,7 @@ import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from
 // (34 / 43), même dizaine, nombres égaux de temps en temps.
 
 export const PHRASE_CROCODILE = "Quel signe mettre entre les deux nombres ?";
-export const CORRECTION_CROCODILE = "Presque ! Regarde d'abord les dizaines.";
+export const CORRECTION_CROCODILE = "Presque ! Compare les dizaines, puis les unités.";
 export type Signe = "<" | "=" | ">";
 
 export function plafondCrocodile(couleur: string): number {
