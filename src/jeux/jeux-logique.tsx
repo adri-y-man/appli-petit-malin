@@ -3,6 +3,9 @@ import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { Renard } from "../ui/dessins";
 import { entre, melanger, troisChoix, type CouleurVisee, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
+/** « de pommes », « d'étoiles ». */
+const de = (mot: string) => (/^[aeiouyéèh]/i.test(mot) ? `d'${mot}` : `de ${mot}`);
+
 /** Générateur pseudo-aléatoire à graine : les banques d'énoncés sont toujours les mêmes. */
 const graine = (s: number): Rand => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 
@@ -45,7 +48,7 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
   if (sorte === "fois") {
     const k = [2, 5, 10, 20][Math.floor(r() * 4)];
     const n = entre(r, 2, Math.min(5, Math.floor(max / k)));
-    texte = `${nom} a ${n} ${paquets} de ${k} ${choses}. Combien de ${choses} en tout ?`;
+    texte = `${nom} a ${n} ${paquets} de ${k} ${choses}. Combien ${de(choses)} en tout ?`;
     reponse = n * k;
     pieges = [n + k, n * k + k, n * k - k];
     groupes = Array(n).fill(k);
@@ -53,23 +56,23 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
     const a = entre(r, 2, max - 1);
     const b = sorte === "retrait" ? entre(r, 1, a - 1) : entre(r, 1, Math.min(max - a, sorte === "comparer" ? 9 : max));
     if (sorte === "ajout") {
-      texte = `${nom} a ${a} ${choses}. On ${lui} en donne ${b}. Combien de ${choses} a-t-${il} maintenant ?`;
+      texte = `${nom} a ${a} ${choses}. On ${lui} en donne ${b}. Combien ${de(choses)} a-t-${il} maintenant ?`;
       reponse = a + b;
       pieges = [a - b, a, a + b + 1];
       groupes = [a, b];
     } else if (sorte === "retrait") {
-      texte = `${nom} a ${a} ${choses}. ${Il} en donne ${b}. Combien de ${choses} ${lui} reste-t-il ?`;
+      texte = `${nom} a ${a} ${choses}. ${Il} en donne ${b}. Combien ${de(choses)} ${lui} reste-t-il ?`;
       reponse = a - b;
       pieges = [a + b, b, a - b + 1];
       groupes = [a, b];
     } else if (sorte === "reunir") {
-      texte = `Dans un panier, il y a ${a} ${choses}. Dans l'autre, il y en a ${b}. Combien de ${choses} en tout ?`;
+      texte = `Dans un panier, il y a ${a} ${choses}. Dans l'autre, il y en a ${b}. Combien ${de(choses)} en tout ?`;
       reponse = a + b;
       pieges = [a - b, a + b - 1, a + b + 1];
       groupes = [a, b];
     } else {
       const [autre, il2] = ENFANTS.find(([n]) => n !== nom)!;
-      texte = `${nom} a ${a} ${choses}. ${autre} en a ${b} de plus. Combien de ${choses} a ${autre} ?`;
+      texte = `${nom} a ${a} ${choses}. ${autre} en a ${b} de plus. Combien ${de(choses)} a ${autre} ?`;
       reponse = a + b;
       pieges = [b, a - b, a + b + 1];
       groupes = [a, b];

@@ -28,3 +28,9 @@ domaine, stores, réseaux sociaux.
 - L'ordre des sons au CP (`data/progression-sons-cp.json`) et les mots de
   lecture par période (`src/jeux/lecture.ts`).
 - Le découpage des ceintures par période (`src/data/programme-*.ts`).
+
+## Durée du test de départ
+
+Un enfant qui réussit tout répond à 72 questions en GS et 96 au CP (4 par
+ceinture et par domaine). Piste : sauter une ceinture après un sans-faute, puis
+revenir en arrière en cas d'échec.

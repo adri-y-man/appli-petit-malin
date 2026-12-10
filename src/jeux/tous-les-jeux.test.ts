@@ -114,3 +114,40 @@ describe("problèmes, énigmes, collier", () => {
       }
   });
 });
+
+describe("jeux de GS et de CP (suite)", () => {
+  it("complète la suite : la réponse prolonge la suite", async () => {
+    const { COMPLETE_LA_SUITE } = await import("./jeux-gs");
+    for (const q of COMPLETE_LA_SUITE.generer("GS", "bleue", 100, graine(3))) {
+      const s = q.donnees.suite.map((x) => (x === null ? q.reponse : x));
+      const pas = s[1] - s[0];
+      expect(s.every((x, i) => i === 0 || x - s[i - 1] === pas)).toBe(true);
+      expect(Math.min(...s)).toBeGreaterThanOrEqual(0);
+    }
+  });
+  it("grand, long : la réponse est bien le plus long ou le plus court", async () => {
+    const { GRAND_LONG_LOURD } = await import("./jeux-gs");
+    for (const q of GRAND_LONG_LOURD.generer("GS", "bleue", 50, graine(4))) {
+      const l = q.donnees.crayons.map((c) => c.longueur);
+      expect(l[q.reponse]).toBe(q.donnees.sens === "long" ? Math.max(...l) : Math.min(...l));
+    }
+  });
+  it("articles, heures, conjugaison", async () => {
+    const { TROUVE_LE_BON_ARTICLE, QUELLE_HEURE, CONJUGUE } = await import("./jeux-cp");
+    for (const q of TROUVE_LE_BON_ARTICLE.generer("CP", "verte", 60, graine(5))) {
+      const pluriel = q.donnees.nom.endsWith("s");
+      expect(["les", "des"].includes(q.reponse)).toBe(pluriel);
+    }
+    for (const q of QUELLE_HEURE.generer("CP", "bleue", 60, graine(6))) expect(q.reponse).toBe(`${q.donnees.heure} h`);
+    const attendu: Record<string, string[]> = { Je: ["suis"], "J'": ["ai"], Tu: ["es", "as"], Il: ["est", "a"], Elle: ["est", "a"], Nous: ["sommes", "avons"], Vous: ["êtes", "avez"], Ils: ["sont", "ont"], Elles: ["sont", "ont"] };
+    for (const q of CONJUGUE.generer("CP", "bleue", 80, graine(7))) expect(attendu[q.donnees.sujet]).toContain(q.reponse);
+  });
+});
+
+describe("français des consignes", () => {
+  it("pas de « de » devant une voyelle", async () => {
+    const { toutesLesPhrases } = await import("../audio/phrases");
+    const fautes = toutesLesPhrases().filter((p) => /\bde [aeiouéèh]/i.test(p) && !/\bde (huit|onze)\b/i.test(p));
+    expect(fautes).toEqual([]);
+  });
+});
