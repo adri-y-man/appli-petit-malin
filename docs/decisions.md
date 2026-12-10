@@ -102,3 +102,11 @@ mesure tous les domaines.
   le compte ne dépende pas de l'accent.
 - Compose le mot (CP, écriture) : il manque une syllabe au mot dit par le
   renard. Leurres : consonne ou voyelle changée, sons de la période 1 seulement.
+
+## Style des objets à compter (10 décembre 2026)
+
+Style « v3 » retenu parmi cinq propositions (dessins maison v1 à v3, Fluent
+Emoji, Noto Emoji) : volumes inspirés de Fluent Emoji avec une ombre discrète,
+contour fin, couleurs de l'appli. Dessins maison, sans licence tierce
+(`src/ui/objets-svg.ts`). Dix objets : pomme, ballon, poisson, étoile, fraise,
+carotte, coccinelle, papillon, champignon, nounours.

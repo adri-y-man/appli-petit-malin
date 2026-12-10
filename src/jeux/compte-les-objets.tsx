@@ -1,20 +1,26 @@
 import type { Classe } from "../domain/types";
+import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 // Compte les objets : dénombrer une collection.
 // Plafonds du programme de maternelle : 3 ou 4 (PS), 6 (MS), 10 et au-delà (GS).
 // Le programme demande de varier la taille et la disposition des objets.
 
-const OBJETS = [
+const OBJETS: Array<{ id: ObjetDessin; pluriel: string }> = [
   { id: "pomme", pluriel: "pommes" },
   { id: "ballon", pluriel: "ballons" },
   { id: "poisson", pluriel: "poissons" },
   { id: "etoile", pluriel: "étoiles" },
-] as const;
-type ObjetId = (typeof OBJETS)[number]["id"];
+  { id: "fraise", pluriel: "fraises" },
+  { id: "carotte", pluriel: "carottes" },
+  { id: "coccinelle", pluriel: "coccinelles" },
+  { id: "papillon", pluriel: "papillons" },
+  { id: "champignon", pluriel: "champignons" },
+  { id: "nounours", pluriel: "nounours" },
+];
 
 interface Collection {
-  objet: ObjetId;
+  objet: ObjetDessin;
   /** Positions (colonne, ligne) dans une grille 4 × 3, et taille relative. */
   places: Array<{ c: number; l: number; t: number; dx: number; dy: number }>;
 }
@@ -58,41 +64,6 @@ export const COMPTE_LES_OBJETS: JeuChoixDef<Collection, number> = {
   phrases: () => OBJETS.map((o) => phraseCompte(o.pluriel)),
 };
 
-function Objet({ id, x, y, r }: { id: ObjetId; x: number; y: number; r: number }) {
-  switch (id) {
-    case "pomme":
-      return (
-        <g>
-          <circle cx={x} cy={y} r={r} fill="#d0413a" stroke="#1f2a3c" stroke-width="2" />
-          <path d={`M${x} ${y - r} q${r * 0.3} ${-r * 0.6} ${r * 0.7} ${-r * 0.4}`} fill="none" stroke="#2f7a3c" stroke-width="3" />
-        </g>
-      );
-    case "ballon":
-      return (
-        <g>
-          <ellipse cx={x} cy={y - r * 0.2} rx={r * 0.85} ry={r} fill="#3f6fd1" stroke="#1f2a3c" stroke-width="2" />
-          <path d={`M${x} ${y + r * 0.8} q${-r * 0.3} ${r * 0.5} 0 ${r}`} fill="none" stroke="#1f2a3c" stroke-width="1.5" />
-        </g>
-      );
-    case "poisson":
-      return (
-        <g>
-          <ellipse cx={x} cy={y} rx={r} ry={r * 0.6} fill="#f2994a" stroke="#1f2a3c" stroke-width="2" />
-          <path d={`M${x + r * 0.8} ${y} l${r * 0.6} ${-r * 0.5} v${r} z`} fill="#f2994a" stroke="#1f2a3c" stroke-width="2" />
-          <circle cx={x - r * 0.45} cy={y - r * 0.15} r={r * 0.12} fill="#1f2a3c" />
-        </g>
-      );
-    default: {
-      const pts = Array.from({ length: 10 }, (_, k) => {
-        const a = -Math.PI / 2 + (k * Math.PI) / 5;
-        const rr = k % 2 ? r * 0.45 : r;
-        return `${x + rr * Math.cos(a)},${y + rr * Math.sin(a)}`;
-      }).join(" ");
-      return <polygon points={pts} fill="#f2c94c" stroke="#1f2a3c" stroke-width="2" />;
-    }
-  }
-}
-
 function DessinCollection({ c }: { c: Collection }) {
   const W = 320,
     H = 220,
@@ -101,9 +72,21 @@ function DessinCollection({ c }: { c: Collection }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: "360px" }} role="img" aria-label="Des objets à compter">
       <rect width={W} height={H} rx="18" fill="#f2f7fb" />
-      {c.places.map((p, i) => (
-        <Objet key={i} id={c.objet} x={(p.c + 0.5 + p.dx) * cw} y={(p.l + 0.5 + p.dy) * ch} r={22 * p.t} />
-      ))}
+      {c.places.map((p, i) => {
+        const taille = 56 * p.t;
+        return (
+          <svg
+            key={`${c.objet}-${i}`}
+            class="objet"
+            x={(p.c + 0.5 + p.dx) * cw - taille / 2}
+            y={(p.l + 0.5 + p.dy) * ch - taille / 2}
+            width={taille}
+            height={taille}
+            viewBox="0 0 64 64"
+            dangerouslySetInnerHTML={{ __html: contenuObjet(c.objet) }}
+          />
+        );
+      })}
     </svg>
   );
 }
