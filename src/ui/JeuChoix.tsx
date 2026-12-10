@@ -12,13 +12,17 @@ interface Props {
   /** Nombre de questions ; en épreuve, le seuil de bonnes réponses pour gagner. */
   questions: number;
   seuil?: number;
+  /** Test de départ : pas de bonne ou mauvaise réponse affichée. */
+  neutre?: boolean;
+  /** Remplace le titre et la ceinture de l'en-tête. */
+  entete?: { titre: string; sousTitre: string };
   onReponse?: (reussi: boolean) => void;
   onFin: (bonnes: number, total: number) => void;
   onQuitter: () => void;
 }
 
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
-export function JeuChoix({ def, classe, couleur, questions: n, seuil, onReponse, onFin, onQuitter }: Props) {
+export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter }: Props) {
   const [questions] = useState<QuestionChoix[]>(() => def.generer(classe, couleur, n));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
@@ -39,7 +43,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, onReponse,
     setBonnes(b);
     setTouche(x);
     if (!epreuve) onReponse?.(ok);
-    dire(ok ? "Bravo !" : `Presque ! C'était ${q.reponse}.`);
+    if (!neutre) dire(ok ? "Bravo !" : `Presque ! C'était ${q.reponse}.`);
     setTimeout(
       () => {
         setTouche(null);
@@ -50,7 +54,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, onReponse,
           }
         } else setI(i + 1);
       },
-      ok ? 900 : 1800,
+      neutre ? 500 : ok ? 900 : 1800,
     );
   }
 
@@ -61,10 +65,10 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, onReponse,
           ‹
         </button>
         <div class="entete-texte">
-          <strong>{epreuve ? "Épreuve" : def.titre}</strong>
-          <span>{epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`}</span>
+          <strong>{entete?.titre ?? (epreuve ? "Épreuve" : def.titre)}</strong>
+          <span>{entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}</span>
         </div>
-        <Ceinture couleur={couleur} largeur={44} />
+        {!entete && <Ceinture couleur={couleur} largeur={44} />}
       </header>
       <div class="contenu">
         <div class={`carte progres-jeu ${epreuve ? "avec-objectif" : ""}`}>
@@ -87,7 +91,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, onReponse,
         {q && (
           <div class="choix" role="group" aria-label="Réponses">
             {q.choix.map((x) => {
-              const etat = touche === null ? "" : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
+              const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
               return (
                 <button key={x} class={`choix-bouton ${etat}`} onClick={() => choisir(x)} disabled={touche !== null}>
                   {x}

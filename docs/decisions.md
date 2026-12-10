@@ -62,3 +62,15 @@
 - **Soustraction posée** : réglage parent « en cassant une dizaine » ou « avec les
   retenues », selon la méthode de l'école (du CE1 au CM2).
 - **Tables de multiplication** : ordre 2-5-10, puis 3-4, puis 6 à 9.
+
+## Test de départ (10 décembre 2026)
+
+- Proposé à l'enfant sur son accueil tant qu'il n'est pas placé ; il peut le
+  repousser (« Plus tard »).
+- Dans chaque domaine où un jeu est jouable, l'enfant monte ceinture par
+  ceinture : 4 questions au niveau de la ceinture, 3 bonnes pour la valider.
+  Le test s'arrête au premier palier non validé.
+- Aucune bonne ou mauvaise réponse n'est montrée pendant le test (« C'est noté »).
+- Les domaines sans jeu jouable reçoivent la ceinture attendue à la période en
+  cours, marquée « pas encore mesuré » dans l'espace parent. Ils ne comptent pas
+  dans le rythme tant qu'une épreuve n'y a pas été gagnée.

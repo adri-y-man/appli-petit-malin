@@ -4,11 +4,15 @@ import { PROGRAMME_GS } from "../data/programme-gs";
 import { PROGRAMMES } from "../data/programmes";
 import { JEUX } from "../data/jeux";
 import { jourLocal, positionScolaire } from "./calendrier";
+import type { Couleur } from "./types";
+import { programmeDe } from "../data/programmes";
 import {
   avancement,
   enregistrerEssai,
   epreuvePrete,
   etatInitial,
+  palierSuivant,
+  placer,
   prochaineCeinture,
   resultatEpreuve,
   rythmeDomaine,
@@ -159,5 +163,32 @@ describe("stockage", () => {
     m.set(CLE, "{abîmé");
     expect(charger(s)).toEqual(donneesVides());
     expect(charger(undefined)).toEqual(donneesVides());
+  });
+});
+
+describe("test de départ", () => {
+  const cp = programmeDe("CP")!;
+  const testable = (c: { jeux: string[] }) => c.jeux.includes("calcul-flash");
+
+  it("monte ceinture par ceinture puis s'arrête au premier échec", () => {
+    let valides: Record<string, Couleur> = {};
+    const termines = new Set<string>();
+    const p1 = palierSuivant(cp, valides, termines, testable)!;
+    expect(p1).toEqual({ domaineId: "calcul", couleur: "jaune" });
+    valides = { calcul: "jaune" };
+    expect(palierSuivant(cp, valides, termines, testable)).toEqual({ domaineId: "calcul", couleur: "orange" });
+    termines.add("calcul");
+    expect(palierSuivant(cp, valides, termines, testable)).toBeUndefined();
+  });
+
+  it("place l'enfant : mesuré là où on a testé, estimé ailleurs, hors du rythme", () => {
+    const e = placer(cp, etatInitial(cp), { calcul: "orange" }, new Set(["calcul"]), 3);
+    expect(e.place).toBe(true);
+    expect(e.domaines.calcul).toEqual({ couleur: "orange", essais: [] });
+    expect(e.domaines.lecture).toMatchObject({ couleur: "orange", estime: true });
+    // période 3 : la ceinture orange est attendue → dans le rythme
+    expect(rythmeGlobal(cp, e, 3)).toBe("dans le rythme");
+    // plus tard dans l'année, les domaines estimés (restés orange) ne comptent pas
+    expect(rythmeGlobal(cp, placer(cp, etatInitial(cp), { calcul: "bleue" }, new Set(["calcul"]), 2), 5)).toBe("dans le rythme");
   });
 });

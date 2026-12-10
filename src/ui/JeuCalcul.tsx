@@ -12,11 +12,15 @@ interface Props {
   mode: ModeJeu;
   /** Appelé à chaque réponse d'entraînement (les essais comptent pour la ceinture). */
   onReponse?: (reussi: boolean) => void;
+  /** Test de départ : pas de bonne ou mauvaise réponse affichée. */
+  neutre?: boolean;
+  /** Remplace le titre et la ceinture de l'en-tête. */
+  entete?: { titre: string; sousTitre: string };
   onFin: (bonnes: number, total: number) => void;
   onQuitter: () => void;
 }
 
-export function JeuCalcul({ titre, couleur, mode, onReponse, onFin, onQuitter }: Props) {
+export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter }: Props) {
   const chrono = mode.type === "epreuve" ? (mode.def.type === "chrono" ? mode.def.secondes : 0) : (mode.secondes ?? 0);
   const nbQuestions = chrono ? 200 : mode.type === "entrainement" ? mode.questions : mode.def.type === "questions" ? mode.def.questions : 200;
   const [questions] = useState<QuestionCalcul[]>(() => serie(couleur, nbQuestions));
@@ -69,6 +73,10 @@ export function JeuCalcul({ titre, couleur, mode, onReponse, onFin, onQuitter }:
     };
     // En épreuve chronométrée, on enchaîne sans s'arrêter.
     if (chrono) return suivant();
+    if (neutre) {
+      setRetour({ ok: true, correction: "" });
+      return void setTimeout(suivant, 400);
+    }
     setRetour({ ok, correction: q.enonce.replace("?", String(q.reponse)) });
     setTimeout(suivant, ok ? 700 : 1600);
   }
@@ -82,12 +90,10 @@ export function JeuCalcul({ titre, couleur, mode, onReponse, onFin, onQuitter }:
           ‹
         </button>
         <div class="entete-texte">
-          <strong>{epreuve ? "Épreuve" : titre}</strong>
-          <span>
-            {epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`}
-          </span>
+          <strong>{entete?.titre ?? (epreuve ? "Épreuve" : titre)}</strong>
+          <span>{entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}</span>
         </div>
-        <Ceinture couleur={couleur} largeur={44} />
+        {!entete && <Ceinture couleur={couleur} largeur={44} />}
       </header>
       <div class="contenu">
         <div class="carte progres-jeu">
@@ -108,8 +114,10 @@ export function JeuCalcul({ titre, couleur, mode, onReponse, onFin, onQuitter }:
             </span>
           )}
         </div>
-        <div class={`carte question ${retour ? (retour.ok ? "juste" : "faux") : ""}`} aria-live="polite">
-          {retour ? (
+        <div class={`carte question ${retour && !neutre ? (retour.ok ? "juste" : "faux") : ""}`} aria-live="polite">
+          {retour && neutre ? (
+            <span class="retour-texte">C'est noté</span>
+          ) : retour ? (
             <>
               <span class="retour-texte">{retour.ok ? "Bravo !" : "Presque…"}</span>
               {!retour.ok && <span class="correction">{retour.correction}</span>}

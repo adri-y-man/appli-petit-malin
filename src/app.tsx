@@ -9,9 +9,10 @@ import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/
 import { Cadenas, Ceinture, Renard } from "./ui/dessins";
 import { JeuCalcul } from "./ui/JeuCalcul";
 import { JeuChoix } from "./ui/JeuChoix";
+import { TestDepart, testPossible } from "./ui/TestDepart";
 import { MOTEURS, estJouable } from "./jeux/registre";
 
-type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil";
+type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test";
 
 /** Une partie en cours : entraînement dans un jeu, ou épreuve de ceinture. */
 interface Partie {
@@ -78,6 +79,22 @@ export function App() {
   const prog = programmeDe(profil.classe);
   const etat = donnees.progression[profil.id];
 
+  if (ecran === "test" && prog && etat) {
+    return (
+      <TestDepart
+        prenom={profil.prenom}
+        prog={prog}
+        etat={etat}
+        periode={positionScolaire(new Date()).periode}
+        onTermine={(e) => {
+          majEtat(() => e);
+          setEcran("enfant");
+        }}
+        onQuitter={() => setEcran("enfant")}
+      />
+    );
+  }
+
   if (resultat && prog) {
     const dom = prog.domaines.find((d) => d.id === resultat.domaineId);
     return <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} onContinuer={() => setResultat(null)} />;
@@ -139,6 +156,7 @@ export function App() {
       onParents={() => setEcran("verrou")}
       onJouer={(jeuId, domaineId) => setPartie({ jeuId, domaineId, epreuve: false })}
       onEpreuve={(domaineId, jeuId) => setPartie({ jeuId, domaineId, epreuve: true })}
+      onTest={() => setEcran("test")}
     />
   );
 }
@@ -217,9 +235,10 @@ const MOTS_CYCLE = { 1: "Coucou", 2: "Salut", 3: "" } as const;
 interface ActionsJeu {
   onJouer: (jeuId: string, domaineId: string) => void;
   onEpreuve: (domaineId: string, jeuId: string) => void;
+  onTest: () => void;
 }
 
-function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
+function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
   const cycle = cycleDe(profil.classe);
   const prog = programmeDe(profil.classe);
   const pos = positionScolaire(new Date());
@@ -231,7 +250,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve }: { profil
           <Renard taille={cycle === 1 ? 52 : 40} coach={cycle === 3} />
         </div>
         <div class="entete-texte">
-          <h1>{MOTS_CYCLE[cycle] ? `${MOTS_CYCLE[cycle]} ${profil.prenom} !` : profil.prenom}</h1>
+          <h1>{MOTS_CYCLE[cycle] ? insecable(`${MOTS_CYCLE[cycle]} ${profil.prenom} !`) : profil.prenom}</h1>
           <span>
             {profil.classe} · période {pos.periode}
           </span>
@@ -240,7 +259,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve }: { profil
           <Cadenas /> Parents
         </button>
       </header>
-      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} /> : <BientotDisponible classe={profil.classe} />}
+      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} /> : <BientotDisponible classe={profil.classe} />}
     </main>
   );
 }
@@ -250,7 +269,7 @@ function jeuJouable(jeux: string[]): string | undefined {
   return jeux.find((j) => estJouable(j));
 }
 
-function Ceintures({ prog, etat, jour, onJouer, onEpreuve }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
+function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
   // Une épreuve n'est proposée que si un jeu de la ceinture est jouable.
   const pret = prog.domaines
     .map((d) => ({ d, c: prochaineCeinture(prog, etat, d.id) }))
@@ -268,7 +287,16 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve }: { prog: ProgrammeCl
   }, [prog, etat]);
   return (
     <div class="contenu">
-      {pret && pret.c && (
+      {!etat.place && testPossible(prog) ? (
+        <button class="carte defi" onClick={onTest}>
+          <Renard taille={56} />
+          <span class="defi-texte">
+            <strong>Le test de départ</strong>
+            <span>Montre au renard ce que tu sais déjà faire</span>
+          </span>
+          <span class="defi-go">Go</span>
+        </button>
+      ) : pret && pret.c && (
         <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuJouable(pret.c!.jeux)!)}>
           <Ceinture couleur={pret.c.couleur} largeur={56} />
           <span class="defi-texte">
@@ -428,6 +456,9 @@ function EspaceParent({
               {etat.place ? (
                 <>
                   <h2>{phraseRythme(profil.prenom, rythmeGlobal(prog, etat, pos.periode))}</h2>
+                  {prog.domaines.some((d) => etat.domaines[d.id]?.estime) && (
+                    <p class="doux petit">« Pas encore mesuré » : les jeux de ce domaine arrivent bientôt. En attendant, le chemin part du niveau attendu à cette période.</p>
+                  )}
                   <ul class="rythmes">
                     {prog.domaines.map((d) => {
                       const r = rythmeDomaine(etat, d.id, pos.periode);
@@ -435,7 +466,11 @@ function EspaceParent({
                         <li key={d.id}>
                           <Ceinture couleur={etat.domaines[d.id]?.couleur ?? "blanche"} largeur={36} />
                           <span>{d.nom}</span>
-                          <span class={`pilule ${CLASSE_RYTHME[r]}`}>{r}</span>
+                          {etat.domaines[d.id]?.estime ? (
+                            <span class="pilule neutre">pas encore mesuré</span>
+                          ) : (
+                            <span class={`pilule ${CLASSE_RYTHME[r]}`}>{r}</span>
+                          )}
                         </li>
                       );
                     })}
@@ -444,7 +479,9 @@ function EspaceParent({
               ) : (
                 <>
                   <h2>Prochaine étape : le test de départ</h2>
-                  <p class="doux">Quelques minutes de jeu placeront {profil.prenom} au bon endroit du chemin. En attendant, aucun retard n'est compté.</p>
+                  <p class="doux">
+                    Quelques minutes de jeu placeront {profil.prenom} au bon endroit du chemin. Le test se lance depuis l'accueil de l'enfant. En attendant, aucun retard n'est compté.
+                  </p>
                 </>
               )}
             </section>

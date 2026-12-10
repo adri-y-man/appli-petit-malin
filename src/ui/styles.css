@@ -108,6 +108,7 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--orange); ou
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .pilule.attention { background: #fdf0e6; color: #b4531a; }
+.pilule.neutre { background: var(--fond); color: var(--doux); }
 
 /* jeux */
 button.tuile { border: none; font: inherit; color: inherit; cursor: pointer; }
@@ -161,3 +162,4 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .choix-bouton:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .choix-bouton { transition: none; } }
 .progres-jeu.avec-objectif { flex-direction: column; align-items: flex-start; gap: 6px; }
+.choix-bouton.touche { background: var(--accent); color: var(--accent-encre); }

@@ -23,6 +23,11 @@ export interface EtatDomaine {
   essais: Essai[];
   /** Jour de la dernière épreuve ratée : pas de nouvel essai ce jour-là. */
   epreuveRateeLe?: string;
+  /**
+   * Niveau estimé, pas mesuré : au test de départ, aucun jeu de ce domaine
+   * n'était encore jouable. Le domaine ne compte pas dans le rythme.
+   */
+  estime?: boolean;
 }
 
 export interface EtatProgression {
@@ -107,6 +112,52 @@ export function resultatEpreuve(
   return { etat: { ...etat, domaines: { ...etat.domaines, [domaineId]: { ...d, epreuveRateeLe: jour } } }, gagne: false };
 }
 
+/* ---------- test de départ ---------- */
+
+// Le test de départ fait monter l'enfant ceinture par ceinture, dans chaque
+// domaine : 4 questions au niveau de la ceinture, 3 bonnes pour la valider et
+// passer à la suivante. Il s'arrête à la première ceinture non validée.
+
+export const QUESTIONS_PAR_PALIER = 4;
+export const SEUIL_PALIER = 3;
+
+export type PalierTest = { domaineId: string; couleur: Exclude<Couleur, "blanche"> };
+
+/** Le palier suivant à tester, d'après ce que l'enfant a déjà validé. */
+export function palierSuivant(
+  programme: ProgrammeClasse,
+  valides: Record<string, Couleur>,
+  termines: Set<string>,
+  testable: (c: CeintureDef) => boolean,
+): PalierTest | undefined {
+  for (const d of programme.domaines) {
+    if (termines.has(d.id)) continue;
+    const c = d.ceintures[rang(valides[d.id] ?? "blanche")];
+    if (c && testable(c)) return { domaineId: d.id, couleur: c.couleur as PalierTest["couleur"] };
+  }
+  return undefined;
+}
+
+/**
+ * Applique le résultat du test. Les domaines testés prennent la ceinture validée ;
+ * les autres reçoivent la ceinture attendue à cette période, marquée « estimée ».
+ */
+export function placer(
+  programme: ProgrammeClasse,
+  etat: EtatProgression,
+  valides: Record<string, Couleur>,
+  testes: Set<string>,
+  periode: Periode,
+): EtatProgression {
+  const attendue = COULEURS[periode - 1];
+  const domaines = Object.fromEntries(
+    programme.domaines.map((d): [string, EtatDomaine] =>
+      testes.has(d.id) ? [d.id, { couleur: valides[d.id] ?? "blanche", essais: [] }] : [d.id, { couleur: attendue, essais: [], estime: true }],
+    ),
+  );
+  return { ...etat, domaines, place: true };
+}
+
 export type Rythme = "en avance" | "dans le rythme" | "à renforcer";
 
 /** Phrase affichée au parent, par exemple « Léo est dans le rythme ». */
@@ -128,7 +179,7 @@ export function rythmeDomaine(etat: EtatProgression, domaineId: string, periode:
 }
 
 export function rythmeGlobal(programme: ProgrammeClasse, etat: EtatProgression, periode: Periode): Rythme {
-  const r = programme.domaines.map((d) => rythmeDomaine(etat, d.id, periode));
+  const r = programme.domaines.filter((d) => !etat.domaines[d.id]?.estime).map((d) => rythmeDomaine(etat, d.id, periode));
   if (r.includes("à renforcer")) return "à renforcer";
   if (r.every((x) => x === "en avance")) return "en avance";
   return "dans le rythme";
