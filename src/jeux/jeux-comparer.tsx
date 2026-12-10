@@ -1,0 +1,112 @@
+import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+
+/* ---------- Le crocodile < > = (CP, nombres) ---------- */
+// Deux nombres, l'enfant choisit le signe. Pièges : mêmes chiffres inversés
+// (34 / 43), même dizaine, nombres égaux de temps en temps.
+
+export const PHRASE_CROCODILE = "Quel signe mettre entre les deux nombres ?";
+export const CORRECTION_CROCODILE = "Presque ! Regarde d'abord les dizaines.";
+export type Signe = "<" | "=" | ">";
+
+export function plafondCrocodile(couleur: string): number {
+  return couleur === "jaune" ? 30 : couleur === "orange" ? 59 : 100;
+}
+
+export const CROCODILE: JeuChoixDef<{ a: number; b: number }, Signe> = {
+  id: "crocodile",
+  titre: "Le crocodile",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const max = plafondCrocodile(couleur);
+    const res: QuestionChoix<{ a: number; b: number }, Signe>[] = [];
+    while (res.length < n) {
+      const a = entre(rand, 10, max);
+      const t = rand();
+      let b: number;
+      if (t < 0.15) b = a; // égaux
+      else if (t < 0.45 && a % 10 !== Math.floor(a / 10) && a % 10 !== 0) b = (a % 10) * 10 + Math.floor(a / 10); // chiffres inversés
+      else if (t < 0.75) b = Math.floor(a / 10) * 10 + entre(rand, 0, 9); // même dizaine
+      else b = entre(rand, 10, max);
+      if (b > max || b < 1) continue;
+      const reponse: Signe = a < b ? "<" : a > b ? ">" : "=";
+      res.push({ phrase: PHRASE_CROCODILE, reponse, choix: ["<", "=", ">"], donnees: { a, b } });
+    }
+    return res;
+  },
+  dessin: (q) => (
+    <div class="comparaison" aria-label={`${q.donnees.a} et ${q.donnees.b}`}>
+      <span>{q.donnees.a}</span>
+      <span class="case-signe">?</span>
+      <span>{q.donnees.b}</span>
+    </div>
+  ),
+  libelle: (x) => (x === "<" ? "plus petit que" : x === ">" ? "plus grand que" : "égal à"),
+  correction: () => CORRECTION_CROCODILE,
+  phrases: () => [PHRASE_CROCODILE, CORRECTION_CROCODILE],
+};
+
+/* ---------- Qui en a le plus ? (GS, nombres) ---------- */
+// Deux groupes du même objet : l'enfant touche celui qui en a le plus. Les
+// objets sont de tailles différentes, pour que le plus grand groupe ne soit
+// pas forcément celui qui prend le plus de place.
+
+type Place = { c: number; l: number; t: number };
+interface Deux {
+  objet: ObjetDessin;
+  pluriel: string;
+  gauche: Place[];
+  droite: Place[];
+}
+const OBJETS: Array<[ObjetDessin, string]> = [
+  ["pomme", "pommes"], ["ballon", "ballons"], ["poisson", "poissons"], ["etoile", "étoiles"], ["fraise", "fraises"],
+  ["carotte", "carottes"], ["coccinelle", "coccinelles"], ["papillon", "papillons"], ["champignon", "champignons"], ["nounours", "nounours"],
+];
+const elision = (p: string) => (/^[aeiouyéèh]/i.test(p) ? "d'" : "de ") + p;
+export const phrasePlus = (pluriel: string) => `Touche le groupe où il y a le plus ${elision(pluriel)}.`;
+export const correctionPlus = (pluriel: string) => `Presque ! Il y avait plus ${elision(pluriel)} ici.`;
+
+function disposer(n: number, rand: Rand, grand: boolean): Place[] {
+  return melanger(Array.from({ length: 12 }, (_, k) => ({ c: k % 3, l: Math.floor(k / 3) })), rand)
+    .slice(0, n)
+    .map((p) => ({ ...p, t: grand ? 1 : 0.62 }));
+}
+
+export const QUI_EN_A_LE_PLUS: JeuChoixDef<Deux, "gauche" | "droite"> = {
+  id: "qui-en-a-le-plus",
+  titre: "Qui en a le plus ?",
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    // Jaune : écarts nets ; ensuite, écart d'un seul objet possible.
+    const ecartMin = couleur === "jaune" ? 2 : 1;
+    const res: QuestionChoix<Deux, "gauche" | "droite">[] = [];
+    while (res.length < n) {
+      const a = entre(rand, 1, 10),
+        b = entre(rand, 1, 10);
+      if (Math.abs(a - b) < ecartMin) continue;
+      const [objet, pluriel] = OBJETS[Math.floor(rand() * OBJETS.length)];
+      // Piège : le plus petit groupe a souvent les plus gros objets.
+      const piege = rand() < 0.5;
+      const gauche = disposer(a, rand, piege ? a < b : true);
+      const droite = disposer(b, rand, piege ? b < a : true);
+      res.push({ phrase: phrasePlus(pluriel), reponse: a > b ? "gauche" : "droite", choix: ["gauche", "droite"], donnees: { objet, pluriel, gauche, droite } });
+    }
+    return res;
+  },
+  dessin: () => <div class="consigne-seule" aria-hidden="true" />,
+  rendreChoix: (x, q) => <Groupe objet={q.donnees.objet} places={x === "gauche" ? q.donnees.gauche : q.donnees.droite} />,
+  libelle: (x) => (x === "gauche" ? "le groupe de gauche" : "le groupe de droite"),
+  correction: (q) => correctionPlus(q.donnees.pluriel),
+  phrases: () => OBJETS.flatMap(([, p]) => [phrasePlus(p), correctionPlus(p)]),
+};
+
+function Groupe({ objet, places }: { objet: ObjetDessin; places: Place[] }) {
+  const cw = 40,
+    ch = 40;
+  return (
+    <svg viewBox="0 0 120 160" class="groupe" aria-hidden="true">
+      {places.map((p, i) => {
+        const s = 38 * p.t;
+        return <svg key={`${objet}-${i}`} x={(p.c + 0.5) * cw - s / 2} y={(p.l + 0.5) * ch - s / 2} width={s} height={s} viewBox="0 0 64 64" dangerouslySetInnerHTML={{ __html: contenuObjet(objet) }} />;
+      })}
+    </svg>
+  );
+}

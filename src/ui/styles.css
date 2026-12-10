@@ -192,3 +192,9 @@ button.defi { border: none; text-align: left; flex-direction: row; align-items: 
 .barres-semaine i { align-self: end; width: 100%; max-width: 28px; min-height: 4px; background: #2f9e6e; border-radius: 6px 6px 2px 2px; }
 .barres-semaine i.vide { background: var(--trait); }
 .barres-semaine span { font: 800 11px Nunito, sans-serif; color: var(--doux); }
+.choix.deux { grid-template-columns: 1fr 1fr; }
+.choix.images.deux .choix-bouton { border-radius: 22px; aspect-ratio: auto; }
+.choix.images.deux .choix-bouton svg.groupe { max-width: 150px; }
+.comparaison { display: flex; align-items: center; justify-content: center; gap: 14px; font: 900 56px Grandstander, sans-serif; min-height: 110px; }
+.case-signe { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #fdf0e6; border: 3px dashed #e8743b; color: #e8743b; font-size: 38px; }
+.choix.jeu-crocodile .choix-bouton { font: 900 54px Nunito, sans-serif; line-height: 1; }

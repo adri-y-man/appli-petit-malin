@@ -4,6 +4,7 @@ import { COMPTE_LES_OBJETS } from "./compte-les-objets";
 import { JEU_DES_SYLLABES, LECTURE_FLASH } from "./jeux-lecture";
 import { DIZAINES_ET_UNITES, QUELLE_FORME } from "./jeux-nombres";
 import { COMPOSE_LE_MOT, TAPE_LES_SYLLABES } from "./jeux-mots";
+import { CROCODILE, QUI_EN_A_LE_PLUS } from "./jeux-comparer";
 
 /** Comment se joue chaque jeu disponible. */
 export type Moteur = { type: "calcul" } | { type: "choix"; def: JeuChoixDef<any, any> };
@@ -19,6 +20,8 @@ export const MOTEURS: Record<string, Moteur> = {
   "quelle-forme": { type: "choix", def: QUELLE_FORME },
   "tape-les-syllabes": { type: "choix", def: TAPE_LES_SYLLABES },
   "compose-le-mot": { type: "choix", def: COMPOSE_LE_MOT },
+  crocodile: { type: "choix", def: CROCODILE },
+  "qui-en-a-le-plus": { type: "choix", def: QUI_EN_A_LE_PLUS },
 };
 
 export function estJouable(jeuId: string): boolean {

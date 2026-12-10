@@ -96,7 +96,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
           </div>
         )}
         {q && choixVisibles && (
-          <div class={`choix ${def.texte ? "texte" : ""} ${def.rendreChoix ? "images" : ""}`} role="group" aria-label="Réponses">
+          <div class={`choix jeu-${def.id} ${def.texte ? "texte" : ""} ${def.rendreChoix ? "images" : ""} ${q.choix.length === 2 ? "deux" : ""}`} role="group" aria-label="Réponses">
             {q.choix.map((x) => {
               const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
               return (

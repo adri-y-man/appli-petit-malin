@@ -15,8 +15,8 @@ describe("tous les jeux à choix", () => {
       for (const classe of CLASSES)
         for (const c of COULEURS)
           for (const q of m.def.generer(classe, c, 12, graine(c.length * 31 + classe.length))) {
-            expect(q.choix).toHaveLength(3);
-            expect(new Set(q.choix).size).toBe(3);
+            expect(q.choix.length).toBeGreaterThanOrEqual(2);
+            expect(new Set(q.choix).size).toBe(q.choix.length);
             expect(q.choix).toContain(q.reponse);
             expect(phrases.has(q.phrase)).toBe(true);
             const correction = m.def.correction ? m.def.correction(q) : `Presque ! C'était ${q.reponse}.`;
@@ -64,5 +64,23 @@ describe("mots", () => {
     expect(leurresSyllabeEcrite("rée", graine(1))).toContain("lée");
     for (const x of leurresSyllabeEcrite("a", graine(1))) expect(["i", "o", "u", "é"]).toContain(x);
     for (const x of ["pn", "qu"]) expect(leurresSyllabeEcrite("pu", graine(3))).not.toContain(x);
+  });
+});
+
+describe("comparer", () => {
+  it("crocodile : le signe est juste, et les trois cas apparaissent", async () => {
+    const { CROCODILE } = await import("./jeux-comparer");
+    const qs = CROCODILE.generer("CP", "orange", 300, graine(5));
+    for (const q of qs) expect(q.reponse).toBe(q.donnees.a < q.donnees.b ? "<" : q.donnees.a > q.donnees.b ? ">" : "=");
+    expect(new Set(qs.map((q) => q.reponse)).size).toBe(3);
+    expect(qs.some((q) => q.donnees.a === Number(String(q.donnees.b).split("").reverse().join("")) && q.donnees.a !== q.donnees.b)).toBe(true);
+  });
+  it("qui en a le plus : la réponse est le groupe le plus nombreux", async () => {
+    const { QUI_EN_A_LE_PLUS } = await import("./jeux-comparer");
+    for (const q of QUI_EN_A_LE_PLUS.generer("GS", "jaune", 100, graine(2))) {
+      const g = q.donnees.gauche.length, d = q.donnees.droite.length;
+      expect(q.reponse).toBe(g > d ? "gauche" : "droite");
+      expect(Math.abs(g - d)).toBeGreaterThanOrEqual(2);
+    }
   });
 });

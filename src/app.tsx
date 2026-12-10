@@ -276,15 +276,21 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
     .map((d) => ({ d, c: prochaineCeinture(prog, etat, d.id) }))
     .find(({ d, c }) => c && jeuJouable(c.jeux) && epreuvePrete(etat, d.id, jour));
   const jeuxDuJour = useMemo(() => {
-    const liste: Array<{ jeuId: string; domaineId: string }> = [];
-    for (const d of prog.domaines) {
+    // Tous les jeux jouables des ceintures en cours, un domaine après l'autre
+    // (premier jeu de chaque domaine, puis le deuxième…) ; un jeu « bientôt »
+    // seulement pour un domaine qui n'a encore rien de jouable.
+    const parDomaine = prog.domaines.map((d) => {
       const c = prochaineCeinture(prog, etat, d.id);
-      if (!c) continue;
-      const id = jeuJouable(c.jeux) ?? c.jeux[0];
-      if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
-    }
-    // Les jeux jouables d'abord.
-    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId))).slice(0, 3);
+      const jeux = c ? c.jeux.filter(estJouable) : [];
+      return { d, jeux: jeux.length ? jeux : c ? c.jeux.slice(0, 1) : [] };
+    });
+    const liste: Array<{ jeuId: string; domaineId: string }> = [];
+    for (let rang = 0; rang < 4; rang++)
+      for (const { d, jeux } of parDomaine) {
+        const id = jeux[rang];
+        if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
+      }
+    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId))).slice(0, 6);
   }, [prog, etat]);
   return (
     <div class="contenu">
