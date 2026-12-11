@@ -49,6 +49,12 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
   useEffect(() => {
     if (etape === "jeu" && !palier) setEtape("fin");
   }, [etape, palier]);
+  // Le bouton retour du navigateur met le test en pause.
+  useEffect(() => {
+    const pause = () => setEtape((e) => (e === "jeu" ? "pause" : e));
+    addEventListener("pause-test", pause);
+    return () => removeEventListener("pause-test", pause);
+  }, []);
 
   if (etape === "accueil") {
     return (
@@ -62,24 +68,6 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
           </button>
           <button class="bouton discret" onClick={onQuitter}>
             Plus tard
-          </button>
-        </div>
-      </main>
-    );
-  }
-
-  if (etape === "pause") {
-    return (
-      <main class="ecran" data-cycle={cycle}>
-        <div class="bienvenue">
-          <Renard taille={120} coach={cycle === 3} />
-          <h1>On fait une pause ?</h1>
-          <p class="doux">Si tu arrêtes maintenant, le test recommencera au début la prochaine fois.</p>
-          <button class="bouton principal large" onClick={() => setEtape("jeu")}>
-            Continuer le test
-          </button>
-          <button class="bouton discret" onClick={onQuitter}>
-            Arrêter le test
           </button>
         </div>
       </main>
@@ -122,9 +110,32 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
     setPaliersFaits((n) => n + 1);
   };
   const cle = `${palier.domaineId}-${palier.couleur}`;
-  return moteur.type === "choix" ? (
+  // La pause s'affiche par-dessus le jeu, qui reste en place : en reprenant, l'enfant
+  // retrouve la question où il en était.
+  const jeu =
+    moteur.type === "choix" ? (
     <JeuChoix key={cle} def={moteur.def} classe={prog.classe} couleur={palier.couleur} questions={QUESTIONS_PAR_PALIER} neutre entete={entete} domaineId={palier.domaineId} onFin={onFin} onQuitter={() => setEtape("pause")} />
-  ) : (
+    ) : (
     <JeuCalcul key={cle} cycle={cycle} titre="" couleur={palier.couleur} mode={{ type: "entrainement", questions: QUESTIONS_PAR_PALIER }} neutre entete={entete} domaineId={palier.domaineId} onFin={onFin} onQuitter={() => setEtape("pause")} />
+  );
+  return (
+    <>
+      {jeu}
+      {etape === "pause" && (
+        <div class="voile-pause" role="dialog" aria-modal="true" aria-labelledby="titre-pause">
+          <div class="carte bienvenue" data-cycle={cycle}>
+            <Renard taille={110} humeur="dort" coach={cycle === 3} />
+            <h1 id="titre-pause">On fait une pause ?</h1>
+            <p class="doux">Si tu arrêtes maintenant, le test recommencera au début la prochaine fois.</p>
+            <button class="bouton principal large" onClick={() => setEtape("jeu")}>
+              Continuer le test
+            </button>
+            <button class="bouton discret" onClick={onQuitter}>
+              Arrêter le test
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

@@ -38,7 +38,7 @@ export const DIZAINES_ET_UNITES: JeuChoixDef<{ dizaines: number; unites: number 
       const dizaines = Math.floor(v / 10) - (casse ? 1 : 0);
       const unites = v - dizaines * 10;
       const pieges = casse ? [dizaines * 10 + (unites % 10), dizaines * 10 + unites + 10 === v ? dizaines + unites : dizaines * 10 + unites + 10] : [];
-      const l = [...pieges, ...leurresDizaines(v, max, rand)].filter((x, i, a) => x !== v && x >= 1 && a.indexOf(x) === i).slice(0, 2);
+      const l = [...pieges, ...leurresDizaines(v, max, rand)].filter((x, i, a) => x !== v && x >= 1 && x <= 100 && a.indexOf(x) === i).slice(0, 2);
       if (l.length < 2) continue;
       res.push({ phrase: PHRASE_DIZAINES, reponse: v, choix: melanger([v, ...l], rand), donnees: { dizaines, unites } });
     }

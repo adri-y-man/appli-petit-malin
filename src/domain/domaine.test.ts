@@ -261,7 +261,7 @@ describe("test de départ adaptatif", () => {
   });
   it("après un échec juste après un saut, on revient à la ceinture sautée", () => {
     const { t, vus } = jouer((c) => (c === "jaune" ? 4 : c === "orange" ? 3 : 1));
-    expect(vus).toEqual(["jaune", "verte", "orange", "verte"]);
+    expect(vus).toEqual(["jaune", "verte", "orange"]); // la verte, ratée juste avant, n'est pas repassée
     expect(t.valides.calcul).toBe("orange");
   });
   it("3 sur 4 : pas de saut", () => {
@@ -294,5 +294,29 @@ describe("corrections après la campagne de tests", () => {
     expect(de("Léo")).toBe("de Léo");
     const { toutesLesPhrases } = await import("../audio/phrases");
     for (const p of phrasesApp()) expect(toutesLesPhrases()).toContain(p);
+  });
+});
+
+describe("campagne de test fonctionnel du 11 décembre", () => {
+  it("rien de mesuré : « dans le rythme », pas « en avance »", () => {
+    const cp = programmeDe("CP")!;
+    const e = { ...etatInitial(cp), place: true, domaines: Object.fromEntries(cp.domaines.map((d) => [d.id, { couleur: "jaune" as const, essais: [], estime: true }])) };
+    expect(rythmeGlobal(cp, e, 3)).toBe("dans le rythme");
+  });
+  it("élisions des prénoms", async () => {
+    const { de } = await import("../audio/phrases-app");
+    expect(de("Yanis")).toBe("de Yanis");
+    expect(de("Yves")).toBe("d'Yves");
+    expect(de("Œdipe")).toBe("d'Œdipe");
+    expect(de("Hugo")).toBe("d'Hugo");
+  });
+  it("données abîmées : réparées sans planter", async () => {
+    const { reparer } = await import("../storage/stockage");
+    const p = { id: "a", prenom: "Lou", classe: "GS", avatar: "renard" };
+    expect(reparer({ version: 1, profils: [p, null], progression: null }).profils).toHaveLength(1);
+    const d = reparer({ version: 1, profils: [p], progression: { a: { domaines: { nombres: { couleur: "jaune" } } } } });
+    expect(d.progression.a.domaines.nombres.essais).toEqual([]);
+    expect(reparer({ version: 1, profils: [p], progression: { a: { place: true } } }).progression.a).toBeUndefined();
+    expect(reparer("n'importe quoi").profils).toEqual([]);
   });
 });

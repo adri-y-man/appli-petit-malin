@@ -6,6 +6,7 @@ import { COULEURS, ROUGE } from "../domain/types";
 export const PHRASES_APP = {
   epreuveGagnee: (couleur: string) => `Bravo ! Tu as gagné la ceinture ${couleur} !`,
   epreuveRatee: "Presque ! Tu pourras réessayer demain.",
+  epreuveLoin: "On s'entraîne encore ! Tu pourras réessayer demain.",
   serieFinie: "Série terminée ! Bravo pour ton entraînement.",
   defiPret: "Tu es prêt pour l'épreuve ! Touche le bouton Go.",
   testPropose: "Touche le bouton Go pour faire le test de départ avec moi.",
@@ -20,4 +21,5 @@ export function phrasesApp(): string[] {
 }
 
 /** « de Léo », « d'Inès ». */
-export const de = (nom: string) => (/^[aeiouyéèêîôh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
+/** « de Léo », « d'Inès », « d'Œdipe », « de Yanis » (y + voyelle se prononce comme une consonne). */
+export const de = (nom: string) => (/^([aeiouéèêëîïôöûüœæâàh]|y(?![aeiouyéè]))/i.test(nom) ? `d'${nom}` : `de ${nom}`);

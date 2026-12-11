@@ -272,3 +272,12 @@ Suite à une revue plus exigeante (notes de 4,5 à 6,5 / 10 selon les axes) :
   ligne, « en avance » en bleu, flèche de retour dessinée, en-têtes alignés.
 - Verrou : plus de débordement, cadenas en tête.
 - Paysage : accueil en deux colonnes.
+
+## Corrections après le test fonctionnel de bout en bout (11 décembre 2026)
+
+- **Épreuve** : marquée ratée dès la première réponse (recharger ou fermer l'appli ne permet plus de la repasser le jour même) ; l'épreuve d'écriture jaune n'est pas un tracé ; voix d'échec cohérente (« On s'entraîne encore ! » quand le score est loin du seuil).
+- **Voix** : `dire()` attend le manifeste (1,5 s max), la première phrase est donc bien lue avec la voix enregistrée ; les consignes dites sont identiques au texte affiché ; élisions automatiques (« d'étoiles », Y, Œ).
+- **Répétitions** : jamais deux questions identiques d'affilée (`eviterRepetitions`), lettres de tracé sans répétition.
+- **Contenu par ceinture** : dictée, Remets la phrase (ponctuation ? !), Lis et comprends (textes longs noire/rouge), Accorde (rouge), Rimes rouge (trouve l'intrus), variantes de calcul (équations, deux termes) ; plus aucun choix au-delà de 100 en CP.
+- **Robustesse** : données locales abîmées réparées au chargement (`reparer`), bouton retour du navigateur géré (pause du test de départ sans perdre la question), pas de re-test d'une ceinture ratée après un saut, prénoms en double refusés, changement de classe depuis l'espace parents (remet la progression à zéro), rythme vide affiché « dans le rythme ».
+- **Affichage** : typographie française automatique (espaces insécables avant ? ! : ;), polices embarquées (@fontsource, plus aucun appel à Google Fonts), téléphone en paysage, tracé en paysage.

@@ -1,3 +1,4 @@
+import { sansCoupure } from "../ui/CadreJeu";
 import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 const tirer = <T,>(t: T[], rand: Rand) => t[Math.floor(rand() * t.length)];
@@ -8,24 +9,32 @@ const tirer = <T,>(t: T[], rand: Rand) => t[Math.floor(rand() * t.length)];
 
 // Les leurres ne sont jamais de vrais mots (pas de « laid » pour « lait ») : le
 // mot est dit seul, sans phrase pour lever l'ambiguïté.
-const DICTEE: Array<[string, string[]]> = [
-  ["chat", ["cha", "chate"]], ["lit", ["li", "lite"]], ["loup", ["lou", "lout"]], ["sirop", ["siro", "sirot"]], ["tapis", ["tapi", "tapit"]],
-  ["souris", ["souri", "sourie"]], ["petit", ["peti", "petie"]], ["gros", ["gro", "grot"]], ["rat", ["ra", "rah"]], ["salut", ["salu", "salus"]],
-  ["dent", ["dan", "dant"]], ["bras", ["bra", "brat"]], ["lait", ["lai", "lè"]], ["robot", ["robo", "robos"]], ["chaud", ["chau", "chot"]],
-  ["escargot", ["escargo", "escargos"]], ["renard", ["renar", "renart"]],
+const DICTEE: Array<[string, string[], "orange" | "noire"]> = [
+  ["chat", ["cha", "chate"], "orange"], ["lit", ["li", "lite"], "orange"], ["loup", ["lou", "lout"], "orange"], ["rat", ["ra", "rah"], "orange"],
+  ["lait", ["lai", "lè"], "orange"], ["dent", ["dan", "dant"], "orange"], ["bras", ["bra", "brat"], "orange"], ["gros", ["gro", "grot"], "orange"],
+  ["petit", ["peti", "petie"], "orange"], ["robot", ["robo", "robos"], "orange"],
+  // Ceinture noire : mots plus longs, lettres muettes moins attendues.
+  ["sirop", ["siro", "sirot"], "noire"], ["tapis", ["tapi", "tapit"], "noire"], ["souris", ["souri", "sourie"], "noire"], ["salut", ["salu", "salus"], "noire"],
+  ["chaud", ["chau", "chot"], "noire"], ["escargot", ["escargo", "escargos"], "noire"], ["renard", ["renar", "renart"], "noire"],
+  ["chocolat", ["chocola", "chocolas"], "noire"], ["éléphant", ["éléphan", "éléphans"], "noire"], ["bavard", ["bavar", "bavart"], "noire"],
 ];
-export const phraseDictee = (mot: string) => `Écris le mot : ${mot}.`;
+export const phraseDictee = (mot: string) => `Écoute : ${mot}. Touche le mot bien écrit.`;
 
 export const DICTEE_DU_RENARD: JeuChoixDef<null, string> = {
   id: "dictee-du-renard",
   ecoute: true,
   titre: "La dictée du renard",
   texte: true,
-  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
-    melanger(DICTEE, rand)
-      .concat(melanger(DICTEE, rand))
-      .slice(0, n)
-      .map(([mot, leurres]) => ({ phrase: phraseDictee(mot), affiche: "Écoute le mot et choisis comment il s'écrit.", reponse: mot, choix: melanger([mot, ...leurres], rand), donnees: null })),
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const banque = DICTEE.filter(([, , niveau]) => (couleur === "noire" || couleur === "rouge" ? niveau === "noire" : niveau === "orange"));
+    return Array.from({ length: n }, () => banque[Math.floor(rand() * banque.length)]).map(([mot, leurres]) => ({
+      phrase: phraseDictee(mot),
+      affiche: "Écoute le mot et touche celui qui est bien écrit.",
+      reponse: mot,
+      choix: melanger([mot, ...leurres], rand),
+      donnees: null,
+    }));
+  },
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
   correction: (q) => `Presque ! ${q.reponse} s'écrit comme ça.`,
   phrases: () => DICTEE.flatMap(([m]) => [phraseDictee(m), `Presque ! ${m} s'écrit comme ça.`]),
@@ -39,16 +48,25 @@ const PHRASES: string[] = [
   "La poule a pondu un œuf.", "Il pleut dans le jardin.", "Sam joue avec son ami.", "Le loup a faim.", "Inès range sa chambre.",
   "Le bébé rit.", "Le robot marche tout seul.", "Ma sœur aime la musique.", "Le soleil brille.",
 ];
+/** Ceinture bleue : phrases qui demandent ou qui s'exclament. */
+const PHRASES_BLEUE: string[] = [
+  "Où est mon chat ?", "Quelle belle journée !", "Tu viens jouer avec moi ?", "Attention, le loup arrive !", "Qui a mangé la tarte ?",
+  "Comme ce gâteau est bon !", "Est-ce que tu as faim ?", "Bravo, tu as gagné !", "Pourquoi le ciel est bleu ?", "Vite, le bus part !",
+];
 
 /** Deux versions fautives : sans majuscule, sans point, ou deux mots inversés. */
 export function fautes(p: string, rand: Rand): string[] {
+  const fin = p.match(/ ?[.?!]$/)![0];
+  const corps = p.slice(0, -fin.length);
   const sansMaj = p[0].toLowerCase() + p.slice(1);
-  const sansPoint = p.slice(0, -1);
-  const mots = p.slice(0, -1).split(" ");
+  // Mauvaise ponctuation : un point à la place de « ? » ou « ! », ou l'inverse.
+  const autrePonctuation = fin.trim() === "." ? corps + " ?" : corps + ".";
+  const sansPoint = fin.trim() === "." ? corps : autrePonctuation;
+  const mots = corps.split(" ");
   const i = entre(rand, 1, mots.length - 2);
   const inv = [...mots];
   [inv[i], inv[i + 1]] = [inv[i + 1], inv[i]];
-  const inverse = inv.join(" ") + ".";
+  const inverse = inv.join(" ") + fin;
   return melanger([sansMaj, sansPoint, inverse].filter((x) => x !== p), rand).slice(0, 2);
 }
 export const PHRASE_REMETS = "Quelle phrase est bien écrite ?";
@@ -57,14 +75,15 @@ export const REMETS_LA_PHRASE: JeuChoixDef<null, string> = {
   id: "remets-la-phrase",
   titre: "Remets la phrase",
   texte: true,
-  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
-    Array.from({ length: n }, (_, k) => {
-      const p = melanger(PHRASES, rand)[k % PHRASES.length];
+  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+    Array.from({ length: n }, () => {
+      const banque = couleur === "bleue" || couleur === "noire" || couleur === "rouge" ? PHRASES_BLEUE : PHRASES;
+      const p = banque[Math.floor(rand() * banque.length)];
       return { phrase: PHRASE_REMETS, reponse: p, choix: melanger([p, ...fautes(p, rand)], rand), donnees: null };
     }),
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
-  correction: () => "Presque ! Regarde la majuscule, le point et l'ordre des mots.",
-  phrases: () => [PHRASE_REMETS, "Presque ! Regarde la majuscule, le point et l'ordre des mots."],
+  correction: () => "Presque ! Regarde la majuscule, la ponctuation et l'ordre des mots.",
+  phrases: () => [PHRASE_REMETS, "Presque ! Regarde la majuscule, la ponctuation et l'ordre des mots."],
 };
 
 /* ---------- Trouve le bon article (CP, écriture) ---------- */
@@ -154,14 +173,53 @@ const TEXTES: Array<{ texte: string; question: string; reponse: string; leurres:
   { texte: "Léo a trois billes rouges et une bille bleue.", question: "Combien de billes rouges a Léo ?", reponse: "trois", leurres: ["une", "quatre"] },
   { texte: "La maîtresse lit une histoire. Les enfants écoutent sans bruit.", question: "Que font les enfants ?", reponse: "ils écoutent", leurres: ["ils lisent", "ils chantent"] },
 ];
+/** Ceintures noire et rouge : des textes d'une dizaine de lignes, et des questions qui demandent de réfléchir. */
+const TEXTES_LONGS: typeof TEXTES = [
+  {
+    texte: "Ce matin, Lou se réveille tôt. Dehors, tout est blanc : il a neigé pendant la nuit ! Elle met vite son bonnet, ses gants et ses bottes. Dans le jardin, elle fait un bonhomme de neige avec son frère. Ils lui donnent une carotte pour le nez et deux cailloux pour les yeux. À midi, le soleil revient et le bonhomme commence à fondre.",
+    question: "Pourquoi le bonhomme commence-t-il à fondre ?",
+    reponse: "le soleil revient",
+    leurres: ["il pleut", "Lou le casse"],
+  },
+  {
+    texte: "Le renard veut traverser la rivière. L'eau est froide et il ne sait pas nager. Il voit un vieux tronc d'arbre couché d'une rive à l'autre. Doucement, il pose une patte, puis une autre. Le tronc bouge un peu, mais il tient bon. Arrivé de l'autre côté, le renard saute de joie : il a enfin trouvé le chemin de la forêt.",
+    question: "Comment le renard traverse-t-il la rivière ?",
+    reponse: "sur un tronc",
+    leurres: ["à la nage", "en bateau"],
+  },
+  {
+    texte: "Pour l'anniversaire de Noé, maman prépare un gâteau au chocolat. Inès aide à casser les œufs. Sam verse la farine, mais il en met partout sur la table ! Tout le monde rit. Le gâteau cuit pendant une demi-heure. Quand Noé souffle ses six bougies, il fait un vœu en secret.",
+    question: "Quel âge a Noé ?",
+    reponse: "six ans",
+    leurres: ["cinq ans", "sept ans"],
+  },
+  {
+    texte: "Jade a un petit chien qui s'appelle Biscuit. Chaque soir, elle le promène dans le parc. Ce soir, Biscuit tire très fort sur sa laisse : il a vu un écureuil ! L'écureuil grimpe vite en haut d'un arbre. Biscuit aboie, aboie, puis il s'assoit, tout triste. Jade lui donne une caresse et ils rentrent à la maison.",
+    question: "Pourquoi Biscuit est-il triste ?",
+    reponse: "l'écureuil s'est sauvé",
+    leurres: ["il a faim", "il a perdu sa laisse"],
+  },
+  {
+    texte: "Léo prépare son cartable pour l'école. Il range sa trousse, son cahier rouge et son livre de lecture. Il oublie sa gourde sur la table de la cuisine. À la récréation, il a très soif. Heureusement, son ami Sam partage la sienne avec lui. Demain, Léo vérifiera bien son cartable avant de partir.",
+    question: "Qu'a oublié Léo ?",
+    reponse: "sa gourde",
+    leurres: ["sa trousse", "son cahier"],
+  },
+  {
+    texte: "Dans la ferme de Papi, il y a trois vaches, deux cochons et beaucoup de poules. Chaque matin, Inès ramasse les œufs dans le poulailler. Aujourd'hui, elle en trouve douze. Elle les pose doucement dans un panier. En revenant, elle trébuche sur une pierre, mais elle tient bien le panier : aucun œuf n'est cassé.",
+    question: "Combien d'œufs sont cassés ?",
+    reponse: "aucun",
+    leurres: ["un", "douze"],
+  },
+];
 export const PHRASE_LIS = "Lis l'histoire, puis réponds à la question.";
 
 export const LIS_ET_COMPRENDS: JeuChoixDef<{ texte: string; question: string }, string> = {
   id: "lis-et-comprends",
   titre: "Lis et comprends",
   texte: true,
-  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
-    const b = melanger(TEXTES, rand);
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const b = melanger(couleur === "noire" || couleur === "rouge" ? TEXTES_LONGS : TEXTES, rand);
     return Array.from({ length: n }, (_, k) => {
       const t = b[k % b.length];
       return { phrase: PHRASE_LIS, reponse: t.reponse, choix: melanger([t.reponse, ...t.leurres], rand), donnees: { texte: t.texte, question: t.question } };
@@ -170,7 +228,7 @@ export const LIS_ET_COMPRENDS: JeuChoixDef<{ texte: string; question: string }, 
   dessin: (q) => (
     <div class="lecture">
       <p class="texte-lu">{q.donnees.texte}</p>
-      <p class="question-lue">{q.donnees.question}</p>
+      <p class="question-lue">{sansCoupure(q.donnees.question)}</p>
     </div>
   ),
   correction: () => "Presque ! Relis bien l'histoire.",

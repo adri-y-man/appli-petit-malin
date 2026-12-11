@@ -4,9 +4,9 @@ import { PROCEDURES, PROCEDURES_PAR_CEINTURE, serie } from "./calcul-flash";
 /** Remplace « ? » par la réponse et vérifie que l'égalité est vraie. */
 function egaliteVraie(enonce: string, reponse: number): boolean {
   const t = enonce.replace("?", String(reponse)).replace(/−/g, "-");
-  let m = t.match(/^le double de (\d+) = (\d+)$/);
+  let m = t.match(/^le double de (\d+) = (\d+)$/i);
   if (m) return 2 * Number(m[1]) === Number(m[2]);
-  m = t.match(/^la moitié de (\d+) = (\d+)$/);
+  m = t.match(/^la moitié de (\d+) = (\d+)$/i);
   if (m) return Number(m[1]) === 2 * Number(m[2]);
   const [g, d] = t.split(" = ");
   const val = (s: string) => {
@@ -51,5 +51,23 @@ describe("Calcul flash", () => {
     expect(s).toHaveLength(30);
     for (const qn of s) expect(PROCEDURES_PAR_CEINTURE.jaune).toContain(qn.procedure);
     for (let i = 1; i < s.length; i++) expect(s[i].enonce).not.toBe(s[i - 1].enonce);
+  });
+});
+
+describe("variantes du calcul", () => {
+  const r = (() => {
+    let s = 3;
+    return () => ((s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+  })();
+  it("équations : le nombre à trouver est un terme, et l'égalité est juste", () => {
+    for (const c of ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as const)
+      for (const q of serie(c, 30, r, "equations")) {
+        expect(egaliteVraie(q.enonce, q.reponse), q.enonce).toBe(true);
+        if (/^\d+ [+−] \d+ = \?$/.test(q.enonce)) throw new Error(`pas une équation : ${q.enonce}`);
+      }
+  });
+  it("deux termes : seulement a + b = ? ou a − b = ?", () => {
+    for (const c of ["jaune", "orange", "verte", "bleue", "noire"] as const)
+      for (const q of serie(c, 30, r, "deux-termes")) expect(q.enonce).toMatch(/^\d+ [+−] \d+ = \?$/);
   });
 });

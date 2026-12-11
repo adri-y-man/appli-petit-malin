@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Couleur, EpreuveDef } from "../domain/types";
-import { serie, type QuestionCalcul } from "../jeux/calcul-flash";
+import { serie, type QuestionCalcul, type VarianteCalcul } from "../jeux/calcul-flash";
 import { Clavier } from "./Clavier";
 import { EnteteJeu, Progression } from "./CadreJeu";
+import { dire } from "../audio/voix";
 import { varsDomaine } from "./domaines";
 
 export type ModeJeu = { type: "entrainement"; questions: number; secondes?: number } | { type: "epreuve"; def: EpreuveDef };
@@ -23,12 +24,14 @@ interface Props {
   domaineId?: string;
   /** Âge visuel de l'enfant (1 maternelle, 2 CP-CE, 3 CM). */
   cycle?: 1 | 2 | 3;
+  /** Variante du calcul mental (équations, calculs à deux termes). */
+  variante?: VarianteCalcul;
 }
 
-export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter, domaineId, cycle = 2 }: Props) {
+export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter, domaineId, cycle = 2, variante }: Props) {
   const chrono = mode.type === "epreuve" ? (mode.def.type === "chrono" ? mode.def.secondes : 0) : (mode.secondes ?? 0);
   const nbQuestions = chrono ? 200 : mode.type === "entrainement" ? mode.questions : mode.def.type === "questions" ? mode.def.questions : 200;
-  const [questions] = useState<QuestionCalcul[]>(() => serie(couleur, nbQuestions));
+  const [questions] = useState<QuestionCalcul[]>(() => serie(couleur, nbQuestions, Math.random, mode.type === "entrainement" ? variante : undefined));
   const [i, setI] = useState(0);
   const [saisie, setSaisie] = useState("");
   const [bonnes, setBonnes] = useState(0);
@@ -78,7 +81,7 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
     bonnesRef.current = b;
     repondues.current += 1;
     resultats.current = [...resultats.current, ok];
-    if (mode.type === "entrainement") onReponse?.(ok);
+    onReponse?.(ok);
     const suivant = () => {
       setRetour(null);
       setSaisie("");
@@ -92,6 +95,7 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
       return void setTimeout(suivant, 400);
     }
     setRetour({ ok, correction: q.enonce, tape: saisie });
+    dire(ok ? "Bravo !" : `Presque ! C'était ${q.reponse}.`);
     setTimeout(suivant, ok ? 700 : 1600);
   }
 

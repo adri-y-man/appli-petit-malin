@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { CLASSES, COULEURS, cycleDe, type Classe, type Couleur, type ProgrammeClasse } from "./domain/types";
 import { NOMS_PERIODES, jourLocal, positionScolaire } from "./domain/calendrier";
 import { avancement, ceintureDeTravail, enregistrerEssai, epreuvePrete, etatInitial, phraseRythme, resultatEpreuve, prochaineCeinture, rythmeDomaine, rythmeGlobal, type EtatProgression, type Rythme } from "./domain/progression";
@@ -51,10 +51,36 @@ export function App() {
   const profil = donnees.profils.find((p) => p.id === donnees.profilActif) ?? donnees.profils[0];
   const jour = jourLocal(new Date());
 
+  // Bouton retour du navigateur (ou d'Android) : il ramène à l'accueil de l'enfant
+  // au lieu de quitter l'appli ; pendant le test de départ, il ouvre la pause.
+  const profond = !!partie || !!resultat || (ecran !== "enfant" && !!profil);
+  const ecranCourant = useRef(ecran);
+  ecranCourant.current = ecran;
+  useEffect(() => {
+    const etat = history.state as { profond?: boolean } | null;
+    if (profond && !etat?.profond) history.pushState({ profond: true }, "");
+    if (!profond && etat?.profond) history.back();
+  }, [profond]);
+  useEffect(() => {
+    const retour = () => {
+      if (ecranCourant.current === "test") {
+        window.dispatchEvent(new Event("pause-test"));
+        history.pushState({ profond: true }, "");
+        return;
+      }
+      setPartie(null);
+      setResultat(null);
+      setEcran("enfant");
+    };
+    addEventListener("popstate", retour);
+    return () => removeEventListener("popstate", retour);
+  }, []);
+
   function majEtat(f: (e: EtatProgression) => EtatProgression) {
     if (!profil) return;
+    const programme = programmeDe(profil.classe);
     setDonnees((d) => {
-      const e = d.progression[profil.id];
+      const e = d.progression[profil.id] ?? (programme ? etatInitial(programme) : undefined);
       return e ? { ...d, progression: { ...d.progression, [profil.id]: f(e) } } : d;
     });
   }
@@ -72,7 +98,7 @@ export function App() {
   }
 
   if (!profil || ecran === "nouveau-profil") {
-    return <NouveauProfil premier={!profil} onValider={ajouterProfil} onAnnuler={profil ? () => setEcran("parent") : undefined} />;
+    return <NouveauProfil premier={!profil} prenomsPris={donnees.profils.map((p) => p.prenom)} onValider={ajouterProfil} onAnnuler={profil ? () => setEcran("parent") : undefined} />;
   }
   if (ecran === "verrou") return <Verrou onOuvert={() => setEcran("parent")} onAnnuler={() => setEcran("enfant")} />;
   if (ecran === "parent") {
@@ -83,6 +109,13 @@ export function App() {
         onChoisir={(id) => setDonnees((d) => ({ ...d, profilActif: id }))}
         onAjouter={() => setEcran("nouveau-profil")}
         onRenommer={(id, prenom) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, prenom } : p)) }))}
+        onChangerClasse={(id, classe) =>
+          setDonnees((d) => {
+            const prog = programmeDe(classe);
+            const { [id]: _ancien, ...progression } = d.progression;
+            return { ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, classe } : p)), progression: prog ? { ...progression, [id]: etatInitial(prog) } : progression };
+          })
+        }
         onSupprimer={(id) => {
           setDonnees((d) => {
             const profils = d.profils.filter((p) => p.id !== id);
@@ -96,7 +129,8 @@ export function App() {
     );
   }
   const prog = programmeDe(profil.classe);
-  const etat = donnees.progression[profil.id];
+  // Un profil dont l'état manque (données réparées) repart d'un état neuf.
+  const etat = donnees.progression[profil.id] ?? (prog ? etatInitial(prog) : undefined);
 
   if (ecran === "test" && prog && etat) {
     return (
@@ -122,7 +156,16 @@ export function App() {
   if (partie && prog && etat) {
     const cible = partie.epreuve ? prochaineCeinture(prog, etat, partie.domaineId) : ceintureDeTravail(prog, etat, partie.domaineId);
     if (cible) {
-      const onReponse = (ok: boolean) => majEtat((e) => enregistrerEssai(e, partie.domaineId, ok, jour));
+      // Entraînement : chaque réponse compte comme essai. Épreuve : dès la première
+      // réponse, l'épreuve est notée « ratée aujourd'hui » ; si l'enfant gagne, la
+      // nouvelle ceinture efface cette marque. Ainsi, quitter, recharger ou fermer
+      // l'appli pendant une épreuve revient à la rater.
+      const onReponse = (ok: boolean) =>
+        majEtat((e) => {
+          if (!partie.epreuve) return enregistrerEssai(e, partie.domaineId, ok, jour);
+          const d = e.domaines[partie.domaineId];
+          return d && d.epreuveRateeLe !== jour ? { ...e, domaines: { ...e.domaines, [partie.domaineId]: { ...d, epreuveRateeLe: jour } } } : e;
+        });
       const onFin = (bonnes: number, total: number, resultats?: boolean[]) => {
         if (partie.epreuve) {
           // Pendant une épreuve, aucun essai n'est enregistré : l'état affiché est à jour.
@@ -181,6 +224,7 @@ export function App() {
         <JeuCalcul
           key={`${partie.jeuId}-${partie.epreuve}`}
           cycle={cycleDe(profil.classe)}
+          variante={moteur?.type === "calcul" ? moteur.variante : undefined}
           titre={JEUX[partie.jeuId]?.nom ?? ""}
           couleur={cible.couleur}
           mode={partie.epreuve ? { type: "epreuve", def: cible.epreuve } : { type: "entrainement", questions: 10, secondes: chronoEntrainement }}
@@ -214,7 +258,7 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat
   const loin = r.epreuve && !r.gagne && r.bonnes < (r.seuil ?? 8) / 2;
   const titre = victoire ? `Ceinture ${r.couleur} !` : r.epreuve ? (loin ? "On s'entraîne encore !" : "Presque !") : r.bonnes >= r.total * 0.8 ? "Super série !" : "Série terminée";
   useEffect(() => {
-    dire(r.epreuve ? (victoire ? PHRASES_APP.epreuveGagnee(r.couleur!) : PHRASES_APP.epreuveRatee) : PHRASES_APP.serieFinie);
+    dire(r.epreuve ? (victoire ? PHRASES_APP.epreuveGagnee(r.couleur!) : loin ? PHRASES_APP.epreuveLoin : PHRASES_APP.epreuveRatee) : PHRASES_APP.serieFinie);
   }, []);
   return (
     <main class={`ecran resultat ${victoire ? "victoire" : ""}`} data-cycle={cycle} style={victoire ? { "--ceinture": COULEUR_HEX[r.couleur!] } : undefined}>
@@ -269,10 +313,11 @@ function Confettis({ couleur }: { couleur: string }) {
 
 /* ---------- création d'un profil ---------- */
 
-function NouveauProfil({ premier, onValider, onAnnuler }: { premier: boolean; onValider: (p: string, c: Classe) => void; onAnnuler?: () => void }) {
+function NouveauProfil({ premier, prenomsPris = [], onValider, onAnnuler }: { premier: boolean; prenomsPris?: string[]; onValider: (p: string, c: Classe) => void; onAnnuler?: () => void }) {
   const [prenom, setPrenom] = useState("");
   const [classe, setClasse] = useState<Classe>("GS");
-  const ok = prenom.trim().length > 0;
+  const double = prenomsPris.some((p) => p.toLocaleLowerCase("fr") === prenom.trim().toLocaleLowerCase("fr"));
+  const ok = prenom.trim().length > 0 && !double;
   return (
     <main class="ecran" data-cycle="2">
       <div class="bienvenue">
@@ -287,7 +332,12 @@ function NouveauProfil({ premier, onValider, onAnnuler }: { premier: boolean; on
           }}
         >
           <label for="prenom">Prénom de l'enfant</label>
-          <input id="prenom" value={prenom} maxLength={20} autoComplete="off" onInput={(e) => setPrenom((e.target as HTMLInputElement).value)} />
+          <input id="prenom" value={prenom} maxLength={20} autoComplete="off" aria-describedby={double ? "prenom-double" : undefined} onInput={(e) => setPrenom((e.target as HTMLInputElement).value)} />
+          {double && (
+            <p id="prenom-double" class="erreur">
+              Ce prénom existe déjà. Ajoutez une initiale pour les distinguer (par exemple « {prenom.trim()} B. »).
+            </p>
+          )}
           <span class="etiquette">Sa classe</span>
           <div class="choix-classes" role="group" aria-label="Classe">
             {CLASSES.map((c) => (
@@ -344,6 +394,14 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest }: 
       {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} /> : <BientotDisponible classe={profil.classe} />}
     </main>
   );
+}
+
+/**
+ * Le jeu de l'épreuve : un jeu à choix ou de calcul de préférence ; le tracé au
+ * doigt dépend trop de l'écran pour décider d'une ceinture.
+ */
+function jeuPourEpreuve(jeux: string[]): string | undefined {
+  return jeux.find((j) => estJouable(j) && MOTEURS[j]?.type !== "trace") ?? jeuJouable(jeux);
 }
 
 /** Le premier jeu jouable d'une ceinture, s'il y en a un. */
@@ -405,7 +463,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
           <span class="defi-go" aria-hidden="true"><Jouer /></span>
         </button>
       ) : pret && pret.c && (
-        <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuJouable(pret.c!.jeux)!)}>
+        <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuPourEpreuve(pret.c!.jeux)!)}>
           <span class="ceinture-pastille grande">
             <Ceinture couleur={pret.c.couleur} largeur={52} />
           </span>
@@ -512,10 +570,24 @@ function Jouer() {
 
 /* ---------- renommer ou supprimer un profil ---------- */
 
-function GererProfil({ profil, onRenommer, onSupprimer }: { profil: Profil; onRenommer: (id: string, p: string) => void; onSupprimer: (id: string) => void }) {
+function GererProfil({
+  profil,
+  prenomsPris,
+  onRenommer,
+  onChangerClasse,
+  onSupprimer,
+}: {
+  profil: Profil;
+  prenomsPris: string[];
+  onRenommer: (id: string, p: string) => void;
+  onChangerClasse: (id: string, c: Classe) => void;
+  onSupprimer: (id: string) => void;
+}) {
   const [prenom, setPrenom] = useState(profil.prenom);
   const [confirmer, setConfirmer] = useState(false);
-  const change = prenom.trim() && prenom.trim() !== profil.prenom;
+  const [classe, setClasse] = useState<Classe>(profil.classe);
+  const double = prenomsPris.some((p) => p.toLocaleLowerCase("fr") === prenom.trim().toLocaleLowerCase("fr"));
+  const change = prenom.trim() && prenom.trim() !== profil.prenom && !double;
   return (
     <details class="gerer-profil">
       <summary>Modifier le profil {de(profil.prenom)}</summary>
@@ -532,6 +604,30 @@ function GererProfil({ profil, onRenommer, onSupprimer }: { profil: Profil; onRe
           Renommer
         </button>
       </form>
+      {double && <p class="erreur">Un autre profil porte déjà ce prénom.</p>}
+      <div class="changer-classe">
+        <span class="etiquette">Classe</span>
+        <div class="choix-classes" role="group" aria-label="Classe">
+          {CLASSES.map((c) => (
+            <button type="button" key={c} class="puce" aria-pressed={c === classe} onClick={() => setClasse(c)}>
+              {c}
+            </button>
+          ))}
+        </div>
+        {classe !== profil.classe && (
+          <div class="confirmation">
+            <p>
+              Passer {profil.prenom} en {classe} ? Le chemin de {profil.classe} est remplacé par celui de {classe}, et le test de départ sera proposé.
+            </p>
+            <button class="bouton principal" onClick={() => onChangerClasse(profil.id, classe)}>
+              Passer en {classe}
+            </button>
+            <button class="bouton discret" onClick={() => setClasse(profil.classe)}>
+              Annuler
+            </button>
+          </div>
+        )}
+      </div>
       {confirmer ? (
         <div class="confirmation">
           <p>Tout le chemin {de(profil.prenom)} sera effacé de cet appareil.</p>
@@ -599,6 +695,7 @@ function EspaceParent({
   onChoisir,
   onAjouter,
   onRenommer,
+  onChangerClasse,
   onSupprimer,
   onFermer,
 }: {
@@ -607,11 +704,13 @@ function EspaceParent({
   onChoisir: (id: string) => void;
   onAjouter: () => void;
   onRenommer: (id: string, prenom: string) => void;
+  onChangerClasse: (id: string, classe: Classe) => void;
   onSupprimer: (id: string) => void;
   onFermer: () => void;
 }) {
   const prog = programmeDe(profil.classe);
-  const etat = donnees.progression[profil.id];
+  // Un profil dont l'état manque (données réparées) repart d'un état neuf.
+  const etat = donnees.progression[profil.id] ?? (prog ? etatInitial(prog) : undefined);
   const pos = positionScolaire(new Date());
   return (
     <main class="ecran parent">
@@ -639,7 +738,7 @@ function EspaceParent({
               + Ajouter
             </button>
           </div>
-          <GererProfil key={profil.id} profil={profil} onRenommer={onRenommer} onSupprimer={onSupprimer} />
+          <GererProfil key={profil.id} profil={profil} prenomsPris={donnees.profils.filter((p) => p.id !== profil.id).map((p) => p.prenom)} onRenommer={onRenommer} onChangerClasse={onChangerClasse} onSupprimer={onSupprimer} />
         </section>
         {prog && etat ? (
           <>

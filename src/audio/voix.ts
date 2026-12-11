@@ -19,15 +19,25 @@ let disponibles: Set<string> = new Set();
 let audioEnCours: HTMLAudioElement | null = null;
 let muet = false;
 
+let chargement: Promise<void> | null = null;
+let charge = false;
+
 /** Charge la liste des fichiers générés. Sans manifeste, la voix du téléphone prend le relais. */
-export async function chargerVoix(base = "voix/"): Promise<void> {
-  try {
-    const r = await fetch(`${base}manifest.json`);
-    if (r.ok) disponibles = new Set((await r.json()) as string[]);
-  } catch {
-    disponibles = new Set();
-  }
+export function chargerVoix(base = "voix/"): Promise<void> {
+  chargement ??= (async () => {
+    try {
+      const r = await fetch(`${base}manifest.json`);
+      if (r.ok) disponibles = new Set((await r.json()) as string[]);
+    } catch {
+      disponibles = new Set();
+    }
+    charge = true;
+  })();
+  return chargement;
 }
+
+/** Numéro de la dernière phrase demandée : une phrase en attente est oubliée si une autre arrive. */
+let derniere = 0;
 
 export function couperSon(v: boolean) {
   muet = v;
@@ -47,6 +57,20 @@ export function taire() {
 /** Dit une phrase. N'attend pas la fin : l'enfant peut répondre pendant que le renard parle. */
 export function dire(texte: string, base = "voix/") {
   if (muet || !texte) return;
+  // Au tout début, la liste des fichiers n'est pas encore là : on l'attend (au plus 1,5 s)
+  // plutôt que de faire parler la voix du téléphone.
+  if (!charge && chargement) {
+    const n = ++derniere;
+    Promise.race([chargement, new Promise((r) => setTimeout(r, 1500))]).then(() => {
+      if (n === derniere) direMaintenant(texte, base);
+    });
+    return;
+  }
+  derniere++;
+  direMaintenant(texte, base);
+}
+
+function direMaintenant(texte: string, base: string) {
   taire();
   const cle = cleVoix(texte);
   if (disponibles.has(cle)) {

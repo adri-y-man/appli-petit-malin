@@ -28,16 +28,30 @@ interface Props {
   domaineId?: string;
 }
 
-/** Pas deux fois la même question d'affilée : on échange avec une question plus loin. */
+/**
+ * Pas deux fois la même question d'affilée : on reconstruit la série en prenant
+ * à chaque fois la première question différente de la précédente. Si la fin ne
+ * contient plus que des doublons, on les glisse plus haut, entre deux questions
+ * différentes.
+ */
 export function eviterRepetitions<T extends QuestionChoix>(qs: T[]): T[] {
-  const r = [...qs];
   const cle = (q: T) => `${q.phrase}|${q.reponse}|${JSON.stringify(q.donnees)}`;
-  for (let k = 1; k < r.length; k++) {
-    if (cle(r[k]) !== cle(r[k - 1])) continue;
-    const j = r.findIndex((q, m) => m > k && cle(q) !== cle(r[k - 1]) && (m + 1 >= r.length || cle(r[m + 1]) !== cle(r[k])));
-    if (j > 0) [r[k], r[j]] = [r[j], r[k]];
+  const reste = [...qs];
+  const res: T[] = [];
+  while (reste.length) {
+    const avant = res.length ? cle(res[res.length - 1]) : null;
+    let k = reste.findIndex((q) => cle(q) !== avant);
+    if (k < 0) {
+      // Il ne reste que des doublons de la dernière : on cherche une place ailleurs.
+      const q = reste.shift()!;
+      const place = res.findIndex((x, m) => cle(x) !== cle(q) && (m === 0 || cle(res[m - 1]) !== cle(q)));
+      if (place >= 0) res.splice(place, 0, q);
+      else res.push(q);
+      continue;
+    }
+    res.push(reste.splice(k, 1)[0]);
   }
-  return r;
+  return res;
 }
 
 /** Tests de bout en bout seulement : marque la bonne réponse (jamais activé dans l'appli). */
@@ -79,7 +93,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     const res = [...resultats, ok];
     setResultats(res);
     setTouche(x);
-    if (!epreuve) onReponse?.(ok);
+    onReponse?.(ok);
     if (!neutre) dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
     setTimeout(
       () => {

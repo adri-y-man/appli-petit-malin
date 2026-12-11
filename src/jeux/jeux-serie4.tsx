@@ -139,14 +139,23 @@ const RIMES: Array<{ modele: string; avec: ObjetDessin[] }> = [
 ];
 const TOUS: ObjetDessin[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
 export const phraseRime = (m: string) => `Touche le dessin qui rime avec ${m}.`;
+export const CORRECTION_INTRUS = "Presque ! Celui-ci ne rime pas.";
+export const phraseIntrus = (m: string) => `Touche le dessin qui ne rime pas avec ${m}.`;
 const correctionRime = (o: ObjetDessin, m: string) => `Presque ! ${NOM[o][0].toUpperCase()}${NOM[o].slice(1)} rime avec ${m}.`;
 
-export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string }, ObjetDessin> = {
+export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, ObjetDessin> = {
   id: "mots-qui-riment",
   ecoute: true,
   titre: "Les mots qui riment",
-  generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
+  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
+      // Ceinture rouge : deux dessins riment, il faut trouver celui qui ne rime pas.
+      if (couleur === "rouge") {
+        const r = RIMES[Math.floor(rand() * 2)]; // mouton ou camion : 4 dessins en « on »
+        const deux = melanger(r.avec, rand).slice(0, 2);
+        const intrus = melanger(TOUS.filter((o) => !r.avec.includes(o)), rand)[0];
+        return { phrase: phraseIntrus(r.modele), reponse: intrus, choix: melanger([intrus, ...deux], rand), donnees: { modele: r.modele, intrus: true } };
+      }
       const r = RIMES[Math.floor(rand() * RIMES.length)];
       const reponse = r.avec[Math.floor(rand() * r.avec.length)];
       const autres = melanger(TOUS.filter((o) => !r.avec.includes(o)), rand).slice(0, 2);
@@ -155,8 +164,8 @@ export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string }, ObjetDessin> = {
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
   rendreChoix: (x) => <Objet id={x} taille={72} />,
   libelle: (x) => NOM[x],
-  correction: (q) => correctionRime(q.reponse, q.donnees.modele),
-  phrases: () => RIMES.flatMap((r) => [phraseRime(r.modele), ...r.avec.map((o) => correctionRime(o, r.modele))]),
+  correction: (q) => (q.donnees.intrus ? CORRECTION_INTRUS : correctionRime(q.reponse, q.donnees.modele)),
+  phrases: () => [...RIMES.flatMap((r) => [phraseRime(r.modele), ...r.avec.map((o) => correctionRime(o, r.modele))]), ...RIMES.slice(0, 2).map((r) => phraseIntrus(r.modele)), CORRECTION_INTRUS],
 };
 
 /* ---------- Reforme le mot (GS, sons et lettres) ---------- */
@@ -195,11 +204,11 @@ export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDessin> = {
 // Choisir la forme du mot qui s'accorde : singulier, pluriel, masculin, féminin.
 
 const ACCORDS: Array<{ avant: string; apres: string; reponse: string; leurres: string[] }> = [
-  { avant: "Les", apres: "dorment.", reponse: "chats", leurres: ["chat", "chate"] },
+  { avant: "Les", apres: "aboient.", reponse: "chiens", leurres: ["chien", "chienne"] },
   { avant: "Une", apres: "chante.", reponse: "amie", leurres: ["ami", "amis"] },
   { avant: "Des", apres: "volent.", reponse: "oiseaux", leurres: ["oiseau", "oiseaus"] },
-  { avant: "Mes", apres: "sont rouges.", reponse: "ballons", leurres: ["ballon", "ballont"] },
-  { avant: "La petite", apres: "rit.", reponse: "fille", leurres: ["filles", "fil"] },
+  { avant: "Mes", apres: "sont gentilles.", reponse: "amies", leurres: ["amie", "ami"] },
+  { avant: "La", apres: "arrose ses fleurs.", reponse: "voisine", leurres: ["voisin", "voisines"] },
   { avant: "Les poules", apres: "dans la cour.", reponse: "picorent", leurres: ["picore", "picores"] },
   { avant: "Le chat", apres: "sur le lit.", reponse: "dort", leurres: ["dorment", "dors"] },
   { avant: "Deux", apres: "courent.", reponse: "lapins", leurres: ["lapin", "lapine"] },
@@ -208,14 +217,25 @@ const ACCORDS: Array<{ avant: string; apres: string; reponse: string; leurres: s
   { avant: "Mon frère est", apres: ".", reponse: "content", leurres: ["contente", "contents"] },
   { avant: "Les enfants", apres: "au ballon.", reponse: "jouent", leurres: ["joue", "joues"] },
 ];
+/** Ceinture rouge : l'accord porte sur plusieurs mots à la fois, ou loin du nom. */
+const ACCORDS_ROUGE: typeof ACCORDS = [
+  { avant: "Les petites filles", apres: "dans la cour.", reponse: "chantent", leurres: ["chante", "chantes"] },
+  { avant: "Mes deux chattes sont", apres: ".", reponse: "noires", leurres: ["noir", "noire"] },
+  { avant: "Ces pommes sont", apres: ".", reponse: "mûres", leurres: ["mûr", "mûre"] },
+  { avant: "Le chien et le chat", apres: "ensemble.", reponse: "jouent", leurres: ["joue", "joues"] },
+  { avant: "Les vieilles maisons sont", apres: ".", reponse: "grandes", leurres: ["grande", "grands"] },
+  { avant: "Ma tante et ma cousine sont", apres: ".", reponse: "contentes", leurres: ["content", "contents"] },
+  { avant: "Des oiseaux bleus", apres: "dans le ciel.", reponse: "volent", leurres: ["vole", "voles"] },
+  { avant: "Toutes les", apres: "sont ouvertes.", reponse: "fenêtres", leurres: ["fenêtre", "fenêtrent"] },
+];
 export const PHRASE_ACCORDE = "Choisis le mot bien accordé.";
 
 export const ACCORDE: JeuChoixDef<{ avant: string; apres: string }, string> = {
   id: "accorde",
   titre: "Accorde !",
   texte: true,
-  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
-    const b = melanger(ACCORDS, rand);
+  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+    const b = melanger(couleur === "rouge" ? ACCORDS_ROUGE : ACCORDS, rand);
     return Array.from({ length: n }, (_, k) => {
       const a = b[k % b.length];
       return { phrase: PHRASE_ACCORDE, reponse: a.reponse, choix: melanger([a.reponse, ...a.leurres], rand), donnees: { avant: a.avant, apres: a.apres } };

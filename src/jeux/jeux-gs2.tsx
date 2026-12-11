@@ -14,7 +14,7 @@ const NOM: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon
 // Le wagon « premier » est celui qui suit la locomotive.
 
 export const ORDINAUX = ["premier", "deuxième", "troisième", "quatrième", "cinquième", "sixième", "septième", "huitième"];
-export const phraseWagon = (k: number) => `Qui est dans le ${ORDINAUX[k]} wagon ?`;
+export const phraseWagon = (k: number) => `Qu'y a-t-il dans le ${ORDINAUX[k]} wagon ?`;
 const correctionWagon = (k: number, o: ObjetDessin) => `Presque ! Dans le ${ORDINAUX[k]} wagon, il y a ${NOM[o]}.`;
 
 export const TRAIN_DES_ANIMAUX: JeuChoixDef<{ passagers: ObjetDessin[]; rang: number }, ObjetDessin> = {

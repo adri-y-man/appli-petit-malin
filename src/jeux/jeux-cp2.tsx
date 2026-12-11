@@ -9,7 +9,7 @@ import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type
 const SONS: Array<{ son: string; modele: string; avec: string[]; sans: string[]; niveau: "orange" | "bleue" }> = [
   { son: "ou", modele: "loup", avec: ["poule", "moulin", "bouton"], sans: ["pile", "mule", "lune"], niveau: "orange" },
   { son: "on", modele: "bonbon", avec: ["mouton", "ballon", "savon"], sans: ["moto", "robot", "domino"], niveau: "orange" },
-  { son: "an", modele: "maman", avec: ["dans", "lampe", "pantalon"], sans: ["lama", "tapis", "salade"], niveau: "orange" },
+  { son: "an", modele: "maman", avec: ["lampe", "pantalon", "banc"], sans: ["lama", "tapis", "salade"], niveau: "orange" },
   { son: "oi", modele: "roi", avec: ["poisson", "voiture", "étoile"], sans: ["poli", "pomme", "robe"], niveau: "orange" },
   { son: "in", modele: "lapin", avec: ["sapin", "matin", "jardin"], sans: ["lime", "pile", "mine"], niveau: "orange" },
   { son: "gn", modele: "montagne", avec: ["champignon", "peigne", "ligne"], sans: ["montre", "nage", "mine"], niveau: "bleue" },

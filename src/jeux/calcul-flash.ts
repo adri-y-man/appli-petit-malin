@@ -62,7 +62,7 @@ export const PROCEDURES: Record<string, Procedure> = {
     nom: "Doubles et moitiés jusqu'à 20",
     generer: (r) => {
       const n = entre(r, 1, 10);
-      return r() < 0.5 ? q(`le double de ${n} = ?`, 2 * n, "doubles-moities") : q(`la moitié de ${2 * n} = ?`, n, "doubles-moities");
+      return r() < 0.5 ? q(`Le double de ${n} = ?`, 2 * n, "doubles-moities") : q(`La moitié de ${2 * n} = ?`, n, "doubles-moities");
     },
   },
   "plus-10": {
@@ -123,7 +123,7 @@ export const PROCEDURES: Record<string, Procedure> = {
     nom: "Doubles et moitiés jusqu'à 100",
     generer: (r) => {
       const n = entre(r, 11, 50);
-      return r() < 0.5 ? q(`le double de ${n} = ?`, 2 * n, "doubles-50") : q(`la moitié de ${2 * n} = ?`, n, "doubles-50");
+      return r() < 0.5 ? q(`Le double de ${n} = ?`, 2 * n, "doubles-50") : q(`La moitié de ${2 * n} = ?`, n, "doubles-50");
     },
   },
   "complement-100": {
@@ -154,16 +154,38 @@ export const PROCEDURES_PAR_CEINTURE: Record<Exclude<Couleur, "blanche">, string
 };
 
 /** Une série de n questions pour une ceinture, sans deux questions identiques d'affilée. */
-export function serie(couleur: Exclude<Couleur, "blanche">, n: number, rand: Rand = Math.random): QuestionCalcul[] {
+/**
+ * Variantes du calcul mental, pour que chaque jeu ait son caractère :
+ * - « equations » : le nombre à trouver est un terme du calcul (7 + ? = 12) ;
+ * - « deux-termes » : seulement des calculs « a + b = ? » ou « a − b = ? ».
+ */
+export type VarianteCalcul = "equations" | "deux-termes";
+
+const CALCUL_SIMPLE = /^(\d+) ([+−]) (\d+) = \?$/;
+
+/** « 7 + 5 = ? » devient « 7 + ? = 12 » ou « ? + 5 = 12 ». */
+export function enEquation(question: QuestionCalcul, rand: Rand): QuestionCalcul {
+  const m = question.enonce.match(CALCUL_SIMPLE);
+  if (!m) return question;
+  const [a, op, b] = [Number(m[1]), m[2], Number(m[3])];
+  const resultat = question.reponse;
+  return rand() < 0.5 ? { ...question, enonce: `${a} ${op} ? = ${resultat}`, reponse: b } : { ...question, enonce: `? ${op} ${b} = ${resultat}`, reponse: a };
+}
+
+export function serie(couleur: Exclude<Couleur, "blanche">, n: number, rand: Rand = Math.random, variante?: VarianteCalcul): QuestionCalcul[] {
   const procs = PROCEDURES_PAR_CEINTURE[couleur];
   const res: QuestionCalcul[] = [];
   let essais = 0;
-  while (res.length < n && essais < n * 20) {
+  while (res.length < n && essais < n * 40) {
     essais++;
     const proc = PROCEDURES[procs[Math.floor(rand() * procs.length)]];
-    const question = proc.generer(rand);
+    let question = proc.generer(rand);
+    if (variante === "deux-termes" && !CALCUL_SIMPLE.test(question.enonce)) continue;
+    if (variante === "equations") question = enEquation(question, rand);
     if (res.length && res[res.length - 1].enonce === question.enonce) continue;
     res.push(question);
   }
-  return res;
+  // Ceinture sans calcul simple (rare) : on complète avec la série ordinaire.
+  while (res.length < n) res.push(...serie(couleur, n - res.length, rand).filter((q, k, a) => k === 0 || q.enonce !== a[k - 1].enonce));
+  return res.slice(0, n);
 }

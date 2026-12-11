@@ -28,8 +28,15 @@ const ECART = 16; // éloignement toléré (unités du carré 100 × 100)
  */
 export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onReponse, onFin, onQuitter, domaineId }: Props) {
   const [lettres] = useState<LettreTrace[]>(() => {
+    // Toutes les lettres de la ceinture, mélangées, sans la même deux fois de suite.
     const base = lettresPour(couleur);
-    return Array.from({ length: n }, (_, k) => melanger(base, Math.random)[k % base.length]);
+    const suite: LettreTrace[] = [];
+    while (suite.length < n) {
+      let tour = melanger(base, Math.random);
+      if (suite.length && tour[0] === suite[suite.length - 1]) tour = [...tour.slice(1), tour[0]];
+      suite.push(...tour);
+    }
+    return suite.slice(0, n);
   });
   const [i, setI] = useState(0);
   const [trace, setTrace] = useState<Array<[number, number]>>([]);
@@ -118,7 +125,7 @@ export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onRepons
       if (ok) bonnes.current += 1;
       resultatsRef.current = [...resultatsRef.current, ok];
       setResultats(resultatsRef.current);
-      if (!epreuve) onReponse?.(ok);
+      onReponse?.(ok);
     }
     if (ok) {
       setEtat("juste");
@@ -126,7 +133,7 @@ export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onRepons
       setTimeout(suivante, 900);
     } else {
       setEtat("rate");
-      dire("Essaie encore, suis bien le chemin.");
+      if (!epreuve) dire("Essaie encore, suis bien le chemin.");
       // En épreuve, on passe à la lettre suivante ; à l'entraînement, le renard montre le geste.
       setTimeout(epreuve ? suivante : montrer, 1300);
     }

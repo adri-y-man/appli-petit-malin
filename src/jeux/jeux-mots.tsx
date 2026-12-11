@@ -82,7 +82,7 @@ export const MOTS_DECOUPES: string[][] = [
   ["a", "ni", "mal"], ["pa", "ra", "chu", "te"], ["sa", "la", "mi"], ["tu", "li", "pe"], ["a", "na", "nas"], ["mi", "mo", "sa"], ["pi", "ra", "te"], ["fa", "ri", "ne"],
 ];
 
-export const phraseMot = (mot: string) => `Écris le mot : ${mot}.`;
+export const phraseMot = (mot: string) => `Écoute : ${mot}. Trouve le morceau qui manque.`;
 
 interface Trou {
   syllabes: string[];
@@ -103,7 +103,7 @@ export const COMPOSE_LE_MOT: JeuChoixDef<Trou, string> = {
       const s = syllabes[manque];
       const pieges = leurresSyllabeEcrite(s, rand);
       const mot = syllabes.join("");
-      res.push({ phrase: phraseMot(mot), affiche: "Écoute le mot et complète-le.", reponse: s, choix: melanger([s, ...pieges], rand), donnees: { syllabes, manque } });
+      res.push({ phrase: phraseMot(mot), affiche: "Écoute le mot et trouve le morceau qui manque.", reponse: s, choix: melanger([s, ...pieges], rand), donnees: { syllabes, manque } });
     }
     return res;
   },

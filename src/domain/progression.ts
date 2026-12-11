@@ -162,6 +162,8 @@ export interface EtatTest {
   sansSaut: string[];
   /** Rang validé juste avant un saut en cours. */
   sauts: Record<string, number>;
+  /** Rang raté juste après un saut : on ne le repasse pas. */
+  rates?: Record<string, number>;
 }
 
 export const etatTestInitial = (): EtatTest => ({ valides: {}, termines: [], testes: [], forces: {}, sansSaut: [], sauts: {} });
@@ -200,6 +202,8 @@ export function avancerTest(programme: ProgrammeClasse, t: EtatTest, palier: Pal
   if (bonnes >= SEUIL_PALIER) {
     delete sauts[d];
     res.valides = { ...t.valides, [d]: palier.couleur };
+    // La ceinture suivante vient d'être ratée (avant le retour en arrière) : le domaine est fini.
+    if (t.rates?.[d] === r + 1) return { ...res, termines: [...t.termines, d] };
     const cible = liste[r + 1]; // rang r + 2
     if (bonnes === QUESTIONS_PAR_PALIER && !t.sansSaut.includes(d) && cible && testable(cible) && testable(liste[r])) {
       forces[d] = r + 2;
@@ -211,7 +215,7 @@ export function avancerTest(programme: ProgrammeClasse, t: EtatTest, palier: Pal
   if (t.sauts[d] !== undefined && t.sauts[d] === r - 2) {
     delete sauts[d];
     forces[d] = r - 1;
-    return { ...res, sansSaut: [...t.sansSaut, d] };
+    return { ...res, sansSaut: [...t.sansSaut, d], rates: { ...t.rates, [d]: r } };
   }
   return { ...res, termines: [...t.termines, d] };
 }
@@ -262,6 +266,7 @@ export function rythmeDomaine(etat: EtatProgression, domaineId: string, periode:
 
 export function rythmeGlobal(programme: ProgrammeClasse, etat: EtatProgression, periode: Periode): Rythme {
   const r = programme.domaines.filter((d) => !etat.domaines[d.id]?.estime).map((d) => rythmeDomaine(etat, d.id, periode));
+  if (r.length === 0) return "dans le rythme"; // rien de mesuré pour l'instant
   if (r.includes("à renforcer")) return "à renforcer";
   if (r.every((x) => x === "en avance")) return "en avance";
   return "dans le rythme";
