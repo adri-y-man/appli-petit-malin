@@ -204,6 +204,8 @@ const VIGNETTES: Record<string, Def> = {
   "premieres-lectures": { objet: "lune" },
   "les-couleurs": { objet: "ballon" },
   "mon-prenom": { texte: "LÉA" },
+  "premieres-lettres": { texte: "Ff" },
+  "autant-que": { texte: "3=3" },
   "lecture-flash": { texte: "lit" },
   "compose-le-mot": { texte: "_le" },
   "complete-la-suite": { texte: "1 2 _" },

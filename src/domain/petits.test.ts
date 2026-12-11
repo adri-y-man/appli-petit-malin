@@ -72,3 +72,25 @@ describe("format des séances", () => {
     expect(ORDRE_AUTOCOLLANTS).not.toContain("momie");
   });
 });
+
+import { AUTANT_QUE } from "../jeux/autant-que";
+import { COMPTINE_DU_RENARD } from "../jeux/jeux-serie4";
+describe("jeux des petits", () => {
+  const g = (k: number) => () => ((k = (k * 16807) % 2147483647) / 2147483647);
+  it("Autant que : jamais plus de 4 en PS, 6 en MS ; trois groupes différents", () => {
+    for (const [classe, max] of [["PS", 4], ["MS", 6]] as const)
+      for (const q of AUTANT_QUE.generer(classe, "jaune", 100, g(3))) {
+        expect(q.reponse).toBeLessThanOrEqual(max);
+        expect(new Set(q.choix).size).toBe(3);
+        expect(Math.max(...q.choix)).toBeLessThanOrEqual(max + 1);
+      }
+  });
+  it("La comptine : jusqu'à 5 en PS, 10 en MS, toujours le nombre d'après", () => {
+    for (const [classe, max] of [["PS", 5], ["MS", 10]] as const)
+      for (const q of COMPTINE_DU_RENARD.generer(classe, "jaune", 100, g(5))) {
+        expect(q.phrase).toMatch(/après/);
+        expect(Math.max(...q.choix)).toBeLessThanOrEqual(max);
+        expect(Math.min(...q.choix)).toBeGreaterThanOrEqual(1);
+      }
+  });
+});

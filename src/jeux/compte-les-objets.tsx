@@ -7,7 +7,7 @@ import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type
 // Plafonds du programme de maternelle : 3 ou 4 (PS), 6 (MS), 10 et au-delà (GS).
 // Le programme demande de varier la taille et la disposition des objets.
 
-const OBJETS: Array<{ id: ObjetDessin; pluriel: string }> = [
+export const OBJETS: Array<{ id: ObjetDessin; pluriel: string }> = [
   { id: "pomme", pluriel: "pommes" },
   { id: "ballon", pluriel: "ballons" },
   { id: "poisson", pluriel: "poissons" },

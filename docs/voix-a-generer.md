@@ -7,8 +7,8 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 1812
-- **Phrases sans fichier audio : 25**
+- Phrases que l'appli peut dire : 1959
+- **Phrases sans fichier audio : 172**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
@@ -38,6 +38,153 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 - `00947529` Presque ! Voici ton prénom.
 - `2ab9a8c6` Presque ! Ton prénom commence par cette lettre.
 - `43a509d2` Presque ! Voici la lettre qui manque.
+- `88e02887` Par quelle lettre commence le mot pomme ?
+- `29e189ab` Presque ! Pomme commence par la lettre pé.
+- `3132769d` Par quelle lettre commence le mot ballon ?
+- `fb692bf9` Presque ! Ballon commence par la lettre bé.
+- `9fc9dc82` Par quelle lettre commence le mot poisson ?
+- `2d66f494` Presque ! Poisson commence par la lettre pé.
+- `e93c496b` Par quelle lettre commence le mot étoile ?
+- `76b8c32d` Presque ! Étoile commence par la lettre é.
+- `82e28637` Par quelle lettre commence le mot fraise ?
+- `ab54b5b3` Presque ! Fraise commence par la lettre èfe.
+- `be62f5c4` Par quelle lettre commence le mot papillon ?
+- `92f951c8` Presque ! Papillon commence par la lettre pé.
+- `9a42120e` Par quelle lettre commence le mot nounours ?
+- `d355eba2` Presque ! Nounours commence par la lettre ène.
+- `f07955c7` Par quelle lettre commence le mot lapin ?
+- `6348760f` Presque ! Lapin commence par la lettre èle.
+- `259f2a0a` Par quelle lettre commence le mot poule ?
+- `44cff664` Presque ! Poule commence par la lettre pé.
+- `ba31f079` Par quelle lettre commence le mot mouton ?
+- `3ec69fd8` Presque ! Mouton commence par la lettre ème.
+- `9326c490` Par quelle lettre commence le mot vache ?
+- `a6c210b4` Presque ! Vache commence par la lettre vé.
+- `d34c5380` Par quelle lettre commence le mot souris ?
+- `e7d152ba` Presque ! Souris commence par la lettre èsse.
+- `e088d938` Par quelle lettre commence le mot banane ?
+- `4df23df6` Presque ! Banane commence par la lettre bé.
+- `693db938` Par quelle lettre commence le mot poire ?
+- `ad72b36a` Presque ! Poire commence par la lettre pé.
+- `081a2479` Par quelle lettre commence le mot tomate ?
+- `ff9d7b17` Presque ! Tomate commence par la lettre té.
+- `b3d36324` Par quelle lettre commence le mot moto ?
+- `f8e696d5` Presque ! Moto commence par la lettre ème.
+- `72777515` Par quelle lettre commence le mot vélo ?
+- `26165da1` Presque ! Vélo commence par la lettre vé.
+- `126ab195` Par quelle lettre commence le mot voiture ?
+- `8ee013ff` Presque ! Voiture commence par la lettre vé.
+- `4fa7db19` Par quelle lettre commence le mot bateau ?
+- `83072319` Presque ! Bateau commence par la lettre bé.
+- `eebdf0fa` Par quelle lettre commence le mot avion ?
+- `69d7f362` Presque ! Avion commence par la lettre a.
+- `59d854b6` Par quelle lettre commence le mot maison ?
+- `faad73c7` Presque ! Maison commence par la lettre ème.
+- `ad7e401b` Par quelle lettre commence le mot livre ?
+- `080fd053` Presque ! Livre commence par la lettre èle.
+- `a26abb44` Par quelle lettre commence le mot sac ?
+- `ba52d02c` Presque ! Sac commence par la lettre èsse.
+- `4dd85827` Par quelle lettre commence le mot lune ?
+- `0611a0b9` Presque ! Lune commence par la lettre èle.
+- `cef7b18d` Par quelle lettre commence le mot soleil ?
+- `992f2739` Presque ! Soleil commence par la lettre èsse.
+- `bcc31499` Par quelle lettre commence le mot nuage ?
+- `9f53ec1b` Presque ! Nuage commence par la lettre ène.
+- `b8f6c62f` Par quelle lettre commence le mot fleur ?
+- `d23a80f5` Presque ! Fleur commence par la lettre èfe.
+- `9c20008b` Par quelle lettre commence le mot arbre ?
+- `e52729d3` Presque ! Arbre commence par la lettre a.
+- `8ba13173` Par quelle lettre commence le mot feuille ?
+- `4ff8c1ed` Presque ! Feuille commence par la lettre èfe.
+- `85d6ea94` Par quelle lettre commence le mot tortue ?
+- `632b54c4` Presque ! Tortue commence par la lettre té.
+- `81e5bfb0` Par quelle lettre commence le mot ruche ?
+- `c5c14b9e` Presque ! Ruche commence par la lettre èrre.
+- `9b79e49a` Par quelle lettre commence le mot tulipe ?
+- `fc0eb7a6` Presque ! Tulipe commence par la lettre té.
+- `bc8784f9` Par quelle lettre commence le mot ananas ?
+- `fcbceedb` Presque ! Ananas commence par la lettre a.
+- `651ec568` Par quelle lettre commence le mot piano ?
+- `ea058dde` Presque ! Piano commence par la lettre pé.
+- `231c92d0` Par quelle lettre commence le mot lama ?
+- `68c1a9ea` Presque ! Lama commence par la lettre èle.
+- `d276d870` Par quelle lettre commence le mot niche ?
+- `b3f92c62` Presque ! Niche commence par la lettre ène.
+- `c96fb304` Par quelle lettre commence le mot pirate ?
+- `58e5d288` Presque ! Pirate commence par la lettre pé.
+- `af46fdb1` Par quelle lettre commence le mot mur ?
+- `538e90a6` Presque ! Mur commence par la lettre ème.
+- `a9f6d861` Par quelle lettre commence le mot tipi ?
+- `6b62fb9f` Presque ! Tipi commence par la lettre té.
+- `21c5e001` Par quelle lettre commence le mot fée ?
+- `8e861723` Presque ! Fée commence par la lettre èfe.
+- `5ae74f65` Par quelle lettre commence le mot tasse ?
+- `9680a931` Presque ! Tasse commence par la lettre té.
+- `d089e2fd` Par quelle lettre commence le mot pile ?
+- `fd08697f` Presque ! Pile commence par la lettre pé.
+- `01b81736` Par quelle lettre commence le mot pull ?
+- `d2d0624e` Presque ! Pull commence par la lettre pé.
+- `d554bb9a` Par quelle lettre commence le mot mamie ?
+- `23680c4d` Presque ! Mamie commence par la lettre ème.
+- `f5e502ad` Par quelle lettre commence le mot papi ?
+- `f1a52317` Presque ! Papi commence par la lettre pé.
+- `97231c98` Par quelle lettre commence le mot marmite ?
+- `607132b3` Presque ! Marmite commence par la lettre ème.
+- `3ad6d215` Par quelle lettre commence le mot épi ?
+- `3108b785` Presque ! Épi commence par la lettre é.
+- `5cd3aea2` Par quelle lettre commence le mot râpe ?
+- `e956d822` Presque ! Râpe commence par la lettre èrre.
+- `fe2e5425` Par quelle lettre commence le mot tutu ?
+- `6609de8b` Presque ! Tutu commence par la lettre té.
+- `78f4a44f` Par quelle lettre commence le mot lasso ?
+- `77421bcb` Presque ! Lasso commence par la lettre èle.
+- `ca5680a0` Par quelle lettre commence le mot tapis ?
+- `4c815ada` Presque ! Tapis commence par la lettre té.
+- `347154e2` Par quelle lettre commence le mot rat ?
+- `cda924bc` Presque ! Rat commence par la lettre èrre.
+- `34bc0aa4` Par quelle lettre commence le mot mule ?
+- `2b2b75bd` Presque ! Mule commence par la lettre ème.
+- `9b3cae9d` Touche le groupe où il y a autant de points que de pommes.
+- `e04145ab` Touche le groupe où il y a autant de points que de ballons.
+- `fa35285c` Touche le groupe où il y a autant de points que de poissons.
+- `920d9a77` Touche le groupe où il y a autant de points que d'étoiles.
+- `d19cd7a9` Touche le groupe où il y a autant de points que de fraises.
+- `74fbd8d1` Touche le groupe où il y a autant de points que de carottes.
+- `a292736e` Touche le groupe où il y a autant de points que de coccinelles.
+- `e32a2392` Touche le groupe où il y a autant de points que de papillons.
+- `32ee5285` Touche le groupe où il y a autant de points que de champignons.
+- `ca14962d` Touche le groupe où il y a autant de points que de nounours.
+- `35a60ec9` Touche le groupe où il y a autant de points que de chats.
+- `69e5f392` Touche le groupe où il y a autant de points que de chiens.
+- `53389e25` Touche le groupe où il y a autant de points que de lapins.
+- `5b66ecc7` Touche le groupe où il y a autant de points que de moutons.
+- `7c811f72` Touche le groupe où il y a autant de points que de vaches.
+- `62996c94` Touche le groupe où il y a autant de points que de poules.
+- `f69df47c` Touche le groupe où il y a autant de points que de canards.
+- `e584421b` Touche le groupe où il y a autant de points que de souris.
+- `ec115a91` Touche le groupe où il y a autant de points que d'escargots.
+- `a41d7fe8` Touche le groupe où il y a autant de points que d'oiseaux.
+- `bff7ccda` Touche le groupe où il y a autant de points que de bananes.
+- `02623572` Touche le groupe où il y a autant de points que de poires.
+- `f976020f` Touche le groupe où il y a autant de points que de tomates.
+- `168ca0cc` Touche le groupe où il y a autant de points que de citrons.
+- `e9396eff` Touche le groupe où il y a autant de points que de voitures.
+- `f9a1be57` Touche le groupe où il y a autant de points que de vélos.
+- `993cf532` Touche le groupe où il y a autant de points que de motos.
+- `b71d1df0` Touche le groupe où il y a autant de points que de bateaux.
+- `a68e5652` Touche le groupe où il y a autant de points que d'avions.
+- `898756a4` Touche le groupe où il y a autant de points que de maisons.
+- `99c6891d` Touche le groupe où il y a autant de points que de livres.
+- `4663439d` Touche le groupe où il y a autant de points que de crayons.
+- `bf4e1753` Touche le groupe où il y a autant de points que de chapeaux.
+- `bde3f69e` Touche le groupe où il y a autant de points que de sacs.
+- `dd6e0d59` Touche le groupe où il y a autant de points que de clés.
+- `415f1de9` Touche le groupe où il y a autant de points que de cadeaux.
+- `8a4f51c1` Touche le groupe où il y a autant de points que de fleurs.
+- `4f3a5697` Touche le groupe où il y a autant de points que d'arbres.
+- `f1b6cf61` Touche le groupe où il y a autant de points que de feuilles.
+- `e12ffdb7` Touche le groupe où il y a autant de points que de nuages.
+- `1ec13bc1` Presque ! Compte bien : un point pour chaque dessin.
 
 ## Fichiers qui ne servent plus
 

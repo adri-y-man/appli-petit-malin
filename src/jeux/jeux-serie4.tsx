@@ -124,15 +124,18 @@ export const COMPTINE_DU_RENARD: JeuChoixDef<null, number> = {
   id: "comptine-du-renard",
   ecoute: true,
   titre: "La comptine du renard",
-  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+  generer: (classe, couleur, n, rand: Rand = Math.random) => {
     const res: QuestionChoix<null, number>[] = [];
+    // PS : comptine jusqu'à 5, MS : jusqu'à 10, toujours « le nombre d'après » ; GS : jusqu'à 30.
+    const petit = classe === "PS" || classe === "MS";
+    const plafond = classe === "PS" ? 5 : classe === "MS" ? 10 : 30;
     while (res.length < n) {
-      const apres = couleur === "jaune" || couleur === "orange" ? rand() < 0.8 : rand() < 0.5;
-      const v = apres ? entre(rand, 1, 29) : entre(rand, 2, 30);
+      const apres = petit ? true : couleur === "jaune" || couleur === "orange" ? rand() < 0.8 : rand() < 0.5;
+      const v = apres ? entre(rand, 1, plafond - 1) : entre(rand, 2, plafond);
       const reponse = apres ? v + 1 : v - 1;
       // Pièges : le nombre dit, l'autre voisin, et l'inversion (12 / 21) quand elle existe.
       const inverse = reponse >= 10 ? (reponse % 10) * 10 + Math.floor(reponse / 10) : -1;
-      res.push({ phrase: phraseComptine(v, apres), reponse, choix: troisChoix(reponse, 0, 30, rand, [v, apres ? v - 1 : v + 1, inverse].filter((x) => x >= 0 && x <= 30 && x !== reponse)), donnees: null });
+      res.push({ phrase: phraseComptine(v, apres), reponse, choix: troisChoix(reponse, petit ? 1 : 0, plafond, rand, [v, apres ? v - 1 : v + 1, inverse].filter((x) => x >= (petit ? 1 : 0) && x <= plafond && x !== reponse)), donnees: null });
     }
     return res;
   },

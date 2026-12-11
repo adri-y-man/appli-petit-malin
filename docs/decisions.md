@@ -435,3 +435,10 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **MS** : trouver son prénom parmi des prénoms qui commencent par la même lettre, ou toucher sa première lettre.
 - **GS** (ceinture prévue au programme) : quelle lettre manque dans son prénom ? Elle se révèle après une erreur.
 - Les générateurs reçoivent un contexte (`{ prenom }`) transmis par JeuChoix.
+
+## Maternelle enrichie (11 décembre 2026)
+
+- **Les premières lettres** (GS, ceinture verte de sons et lettres) : un dessin, « Par quelle lettre commence le mot… ? », trois lettres en capitale et en script. On ne garde que les mots dont la première lettre se lit comme le premier son (« fleur » oui, « cerise » ou « chat » non). Avant la verte, seulement les sons simples ; à partir de la verte, b / d et p / q, avec des leurres en miroir.
+- **Autant que** (PS, MS et GS jaune) : une rangée de dessins, trois groupes de points éparpillés (pas une constellation de dé). C'est la correspondance un pour un, jusqu'à 4 en PS, 6 en MS, 10 en GS.
+- **La comptine** s'adapte : jusqu'à 5 en PS, 10 en MS, toujours « le nombre d'après ».
+- Les séances des petits tournent maintenant sur 9 jeux en PS et 11 en MS.

@@ -13,7 +13,7 @@ export const PROGRAMME_GS: ProgrammeClasse = {
       id: "nombres",
       nom: "Nombres",
       ceintures: ceintures([
-        { objectifs: ["Compter jusqu'à 10", "Lire et écrire 1 à 6", "Comparer deux collections"], jeux: ["compte-les-objets", "qui-en-a-le-plus"] },
+        { objectifs: ["Compter jusqu'à 10", "Lire et écrire 1 à 6", "Comparer deux collections"], jeux: ["compte-les-objets", "qui-en-a-le-plus", "autant-que"] },
         { objectifs: ["Faire 6 de plein de façons", "Comptine jusqu'à 30", "Rang jusqu'à 10"], jeux: ["maisons-du-nombre", "train-des-animaux", "comptine-du-renard"] },
         { objectifs: ["Faire 10, les doubles", "Écrire 1 à 10", "Surcompter"], jeux: ["maisons-du-nombre", "somme-de-fruits", "sous-le-chapeau"] },
         { objectifs: ["Bande des nombres jusqu'à 10", "Avancer, reculer", "Comptine à rebours, de 2 en 2"], jeux: ["jeu-de-l-oie", "complete-la-suite"] },
