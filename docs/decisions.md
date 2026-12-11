@@ -281,3 +281,10 @@ Suite à une revue plus exigeante (notes de 4,5 à 6,5 / 10 selon les axes) :
 - **Contenu par ceinture** : dictée, Remets la phrase (ponctuation ? !), Lis et comprends (textes longs noire/rouge), Accorde (rouge), Rimes rouge (trouve l'intrus), variantes de calcul (équations, deux termes) ; plus aucun choix au-delà de 100 en CP.
 - **Robustesse** : données locales abîmées réparées au chargement (`reparer`), bouton retour du navigateur géré (pause du test de départ sans perdre la question), pas de re-test d'une ceinture ratée après un saut, prénoms en double refusés, changement de classe depuis l'espace parents (remet la progression à zéro), rythme vide affiché « dans le rythme ».
 - **Affichage** : typographie française automatique (espaces insécables avant ? ! : ;), polices embarquées (@fontsource, plus aucun appel à Google Fonts), téléphone en paysage, tracé en paysage.
+
+## Renard animé en code (11 décembre 2026)
+
+- En attendant une animation faite à la main (Rive), le renard est animé en CSS, sans dépendance : son SVG est découpé en groupes (corps, oreilles, yeux, « z »).
+- Au repos : respiration, clignement des yeux, oreille qui frémit de temps en temps (rythmes décalés pour ne pas paraître mécanique).
+- Réactions : saut avec écrasement à une bonne réponse (content), hochement d'encouragement, tête penchée quand il réfléchit, sommeil lent avec « z » qui s'envolent.
+- « Réduire les animations » du système coupe tout (règle globale existante).

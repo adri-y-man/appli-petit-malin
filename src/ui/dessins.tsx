@@ -58,11 +58,14 @@ export function Renard({ taille = 48, coach = false, humeur = "neutre" }: { tail
     dort: <circle cx="50" cy="74" r="3" fill="#2C2C2A" />,
   }[humeur];
   return (
-    <svg viewBox="0 0 100 100" width={taille} height={taille} aria-hidden="true" class={`renard humeur-${humeur}`}>
-      <path d="M14 14 L42 34 L20 50 Z M86 14 L58 34 L80 50 Z" fill="#E8743B" />
+    <svg viewBox="0 0 100 100" width={taille} height={taille} aria-hidden="true" class={`renard humeur-${humeur}`} overflow="visible">
+      {/* Chaque partie est un groupe animé en CSS (respiration, oreilles, clignement, réactions). */}
+      <g class="r-corps">
+      <path class="r-oreille r-oreille-g" d="M14 14 L42 34 L20 50 Z" fill="#E8743B" />
+      <path class="r-oreille r-oreille-d" d="M86 14 L58 34 L80 50 Z" fill="#E8743B" />
       <path d="M50 30 C24 30 14 48 14 60 C14 76 32 88 50 88 C68 88 86 76 86 60 C86 48 76 30 50 30 Z" fill="#E8743B" />
       <path d="M14 60 C22 74 36 80 50 88 C64 80 78 74 86 60 C76 66 62 66 50 76 C38 66 24 66 14 60 Z" fill="#FDFBF6" />
-      {yeux}
+      <g class="r-yeux">{yeux}</g>
       {bouche}
       {(humeur === "content" || humeur === "encourage") && (
         <>
@@ -71,13 +74,14 @@ export function Renard({ taille = 48, coach = false, humeur = "neutre" }: { tail
         </>
       )}
       {humeur === "dort" && (
-        <text x="80" y="28" font-family="Grandstander, sans-serif" font-weight="900" font-size="18" fill="#3f7fe0">
+        <text class="r-z" x="80" y="28" font-family="Grandstander, sans-serif" font-weight="900" font-size="18" fill="#3f7fe0">
           z
           <tspan font-size="13" dx="1" dy="-8">
             z
           </tspan>
         </text>
       )}
+      </g>
     </svg>
   );
 }

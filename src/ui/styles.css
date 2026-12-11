@@ -415,7 +415,6 @@ svg.lettre-modele { vertical-align: middle; }
 /* Le renard accompagne chaque question, et réagit à la réponse. */
 .renard-jeu { position: absolute; right: 8px; bottom: 6px; pointer-events: none; }
 .renard-jeu svg { display: block; transition: transform 0.2s; }
-.reponse-juste .renard-jeu svg { animation: saut 0.45s ease-out; }
 @keyframes saut { 40% { transform: translateY(-10px); } }
 /* Sans dessin : le renard au centre, en grand, à l'écoute. */
 .question-choix:has(.consigne-seule) .renard-jeu { position: static; align-self: center; margin: auto 0; }
@@ -528,3 +527,29 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
   .contenu-jeu > .zone-trace { grid-column: 1 / -1; }
   .zone-trace svg.trace { max-width: min(100%, 640px); }
 }
+
+/* Le renard vivant : respiration, oreilles, clignement, et une réaction à chaque humeur.
+   Tout est en CSS sur les groupes du SVG ; « réduire les animations » coupe tout (règle globale). */
+.renard .r-corps, .renard .r-oreille, .renard .r-yeux, .renard .r-z { transform-box: view-box; }
+.renard .r-corps { transform-origin: 50px 88px; animation: renard-respire 3.6s ease-in-out infinite; }
+.renard .r-oreille-g { transform-origin: 30px 44px; animation: renard-oreille-g 6.2s ease-in-out infinite; }
+.renard .r-oreille-d { transform-origin: 70px 44px; animation: renard-oreille-d 7.7s ease-in-out 1.3s infinite; }
+.renard .r-yeux { transform-origin: 50px 55px; animation: renard-cligne 4.7s ease-in-out 0.8s infinite; }
+.renard.humeur-content .r-corps { animation: renard-joie 0.7s cubic-bezier(.3,1.6,.5,1), renard-respire 3.6s ease-in-out 0.7s infinite; }
+.renard.humeur-content .r-oreille { animation: renard-oreilles-joie 0.7s ease-out; }
+.renard.humeur-content .r-yeux, .renard.humeur-dort .r-yeux { animation: none; }
+.renard.humeur-encourage .r-corps { animation: renard-hoche 0.9s ease-in-out, renard-respire 3.6s ease-in-out 0.9s infinite; }
+.renard.humeur-reflechit .r-corps { animation: renard-penche 4.8s ease-in-out infinite; }
+.renard.humeur-dort .r-corps { animation: renard-dort 4.6s ease-in-out infinite; }
+.renard.humeur-dort .r-oreille { animation: none; transform: rotate(0deg); }
+.renard.humeur-dort .r-z { transform-origin: 84px 24px; animation: renard-z 2.8s ease-in-out infinite; }
+@keyframes renard-respire { 50% { transform: translateY(-0.8px) scale(1.012, 0.99); } }
+@keyframes renard-oreille-g { 0%, 84%, 100% { transform: rotate(0); } 88% { transform: rotate(-11deg); } 92% { transform: rotate(2deg); } 95% { transform: rotate(-6deg); } }
+@keyframes renard-oreille-d { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(10deg); } 94% { transform: rotate(-2deg); } }
+@keyframes renard-cligne { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+@keyframes renard-joie { 0% { transform: translateY(0) scale(1); } 25% { transform: translateY(2px) scale(1.06, 0.92); } 55% { transform: translateY(-12px) scale(0.96, 1.05); } 80% { transform: translateY(0) scale(1.04, 0.96); } 100% { transform: none; } }
+@keyframes renard-oreilles-joie { 40% { transform: rotate(0); } 60% { transform: scaleY(1.12); } }
+@keyframes renard-hoche { 20% { transform: rotate(-5deg); } 45% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
+@keyframes renard-penche { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-3deg) translateY(-0.6px); } }
+@keyframes renard-dort { 50% { transform: scale(1.03, 0.97); } }
+@keyframes renard-z { 0% { transform: translate(0, 2px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translate(4px, -6px); opacity: 0; } }
