@@ -68,36 +68,41 @@ export const DICTEE_DE_NOMBRES: JeuChoixDef<null, number> = {
 
 export const PHRASE_DROITE = "Quel nombre montre la flèche ?";
 
-export const DROITE_GRADUEE: JeuChoixDef<{ valeur: number; pas: number }, number> = {
+export const DROITE_GRADUEE: JeuChoixDef<{ valeur: number; pas: number; max: number }, number> = {
   id: "droite-graduee",
   titre: "La droite graduée",
-  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+  generer: (classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
-      // Graduée de 10 en 10 ; la flèche tombe sur une dizaine (ou à mi-chemin en ceinture rouge).
-      const pas = couleur === "rouge" ? 5 : 10;
-      const valeur = entre(rand, 1, 100 / pas - 1) * pas;
-      return { phrase: PHRASE_DROITE, reponse: valeur, choix: troisChoix(valeur, 0, 100, rand, [valeur + 10, valeur - 10, valeur + pas].filter((x) => x !== valeur)), donnees: { valeur, pas } };
+      // CP : de 0 à 100, graduée de 10 en 10. CE1 : de 0 à 1 000, graduée de 100 en 100.
+      // La flèche tombe sur une graduation (ou à mi-chemin en ceinture rouge).
+      const max = classe === "CE1" ? 1000 : 100;
+      const grand = max / 10;
+      const pas = couleur === "rouge" ? grand / 2 : grand;
+      const valeur = entre(rand, 1, max / pas - 1) * pas;
+      return { phrase: PHRASE_DROITE, reponse: valeur, choix: troisChoix(valeur, 0, max, rand, [valeur + grand, valeur - grand, valeur + pas, valeur / 10].filter((x) => x !== valeur && x > 0 && x < max)), donnees: { valeur, pas, max } };
     }),
-  dessin: (q, _cache, apres) => <Droite valeur={q.donnees.valeur} corrige={apres === "faux"} />,
-  // Après une erreur, des bonds de 10 en 10 depuis 0 jusqu'à la flèche.
-  dureeCorrection: (q) => dureeEtapes(bondsDroite(q.donnees.valeur).length, 320),
+  dessin: (q, _cache, apres) => <Droite valeur={q.donnees.valeur} max={q.donnees.max} corrige={apres === "faux"} />,
+  // Après une erreur, des bonds de graduation en graduation depuis 0 jusqu'à la flèche.
+  dureeCorrection: (q) => dureeEtapes(bondsDroite(q.donnees.valeur, q.donnees.max / 10).length, 320),
   phrases: () => [PHRASE_DROITE],
 };
 
-/** Les bonds de la correction : de 10 en 10, puis un demi-bond de 5 s'il le faut. */
-const bondsDroite = (v: number) => [...Array.from({ length: Math.floor(v / 10) }, (_, k) => (k + 1) * 10), ...(v % 10 ? [v] : [])];
+/** Les bonds de la correction : d'une grande graduation à l'autre, puis un demi-bond s'il le faut. */
+const bondsDroite = (v: number, grand = 10) => [...Array.from({ length: Math.floor(v / grand) }, (_, k) => (k + 1) * grand), ...(v % grand ? [v] : [])];
 
-function Droite({ valeur, corrige = false }: { valeur: number; corrige?: boolean }) {
-  const x = (v: number) => 14 + (v / 100) * 312;
-  const bonds = bondsDroite(valeur);
+function Droite({ valeur, max = 100, corrige = false }: { valeur: number; max?: number; corrige?: boolean }) {
+  const marge = max > 100 ? 24 : 14; // « 1000 » est plus large que « 100 »
+  const x = (v: number) => marge + (v / max) * (340 - 2 * marge);
+  const grand = max / 10;
+  const bonds = bondsDroite(valeur, grand);
   const etape = useEtape(corrige, bonds.length, 320);
   return (
-    <svg viewBox="0 0 340 86" width="100%" class="illustration" role="img" aria-label="Une droite graduée de 0 à 100">
+    <svg viewBox="0 0 340 86" width="100%" class="illustration" role="img" aria-label={`Une droite graduée de 0 à ${max}`}>
       <line x1={x(0)} y1="50" x2={x(100)} y2="50" stroke="#1f2a3c" stroke-width="2.5" />
       {Array.from({ length: 21 }, (_, k) => (
-        <line key={k} x1={x(k * 5)} x2={x(k * 5)} y1={k % 2 ? 45 : 40} y2={k % 2 ? 55 : 60} stroke="#1f2a3c" stroke-width={k % 2 ? 1.2 : 2} />
+        <line key={k} x1={x((k * max) / 20)} x2={x((k * max) / 20)} y1={k % 2 ? 45 : 40} y2={k % 2 ? 55 : 60} stroke="#1f2a3c" stroke-width={k % 2 ? 1.2 : 2} />
       ))}
-      {[0, 50, 100].map((v) => (
+      {[0, max / 2, max].map((v) => (
         <text key={v} x={x(v)} y="80" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="18" fill="#1f2a3c">
           {v}
         </text>
@@ -106,9 +111,9 @@ function Droite({ valeur, corrige = false }: { valeur: number; corrige?: boolean
         const a = k ? bonds[k - 1] : 0;
         return (
           <g key={b} class="bond">
-            <path d={`M${x(a)} 48 Q${(x(a) + x(b)) / 2} ${b - a < 10 ? 34 : 26} ${x(b)} 48`} fill="none" stroke="#21805a" stroke-width="2.6" stroke-linecap="round" />
-            {b !== valeur && b !== 50 && (
-              <text x={x(b)} y="72" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="16" fill="#1d7350">
+            <path d={`M${x(a)} 48 Q${(x(a) + x(b)) / 2} ${b - a < grand ? 34 : 26} ${x(b)} 48`} fill="none" stroke="#21805a" stroke-width="2.6" stroke-linecap="round" />
+            {b !== valeur && b !== max / 2 && (
+              <text x={x(b)} y="72" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size={max > 100 ? 12 : 16} fill="#1d7350">
                 {b}
               </text>
             )}

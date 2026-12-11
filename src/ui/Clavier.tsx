@@ -3,7 +3,7 @@ import { useEffect } from "preact/hooks";
 /** Pavé numérique tactile, utilisable aussi au clavier de l'ordinateur. */
 export function Clavier({ valeur, onChange, onValider, desactive = false }: { valeur: string; onChange: (v: string) => void; onValider: () => void; desactive?: boolean }) {
   const ajouter = (c: string) => {
-    if (!desactive && valeur.length < 3) onChange(valeur + c);
+    if (!desactive && valeur.length < 4) onChange(valeur + c);
   };
   const effacer = () => !desactive && onChange(valeur.slice(0, -1));
   const valider = () => !desactive && valeur !== "" && onValider();

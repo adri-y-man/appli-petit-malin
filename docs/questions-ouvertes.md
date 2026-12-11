@@ -29,6 +29,17 @@ domaine, stores, réseaux sociaux.
   lecture par période (`src/jeux/lecture.ts`).
 - Le découpage des ceintures par période (`src/data/programme-*.ts`).
 
+## Repères officiels du CE1 (à vérifier)
+
+Le programme du CE1 (`src/data/programme-ce1.ts`, 11 décembre 2026) a été écrit
+sans pouvoir relire le texte du BO n°41 du 31 octobre 2024 : les sites
+education.gouv.fr et eduscol.education.gouv.fr répondent 403 depuis
+l'environnement de travail, et legifrance.gouv.fr n'y est pas autorisé.
+Un seul repère est marqué officiel (« nombres jusqu'à 1 000, fin de CE1 »).
+À faire dès que l'accès est ouvert : relire les repères annuels du CE1 (tables de
+multiplication, fractions, opérations posées, fluence de lecture, conjugaison),
+marquer « ! » ceux que le texte date ou chiffre, et ajuster les ceintures.
+
 ## Durée du test de départ
 
 Réglé le 10 décembre 2026 : après un sans-faute, le test saute une ceinture

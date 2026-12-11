@@ -7,185 +7,442 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 1960
-- **Phrases sans fichier audio : 173**
+- Phrases que l'appli peut dire : 2390
+- **Phrases sans fichier audio : 430**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
 
-- `b1d96994` Coucou ! Tu viens jouer avec moi ? Demande à un grand de rester à côté de toi.
-- `fc329d4a` Chut… le renard dort. On rejouera demain !
-- `09276959` Bravo ! Voici un autocollant pour ton album.
-- `8a7c72ec` Bravo ! Le renard est fatigué, il va dormir. À demain !
-- `21d8af1f` Voici ton album d'autocollants.
-- `81b3db81` C'est la rentrée ! Demande à un grand de venir choisir ta nouvelle classe.
-- `b6d1c016` Touche le ballon rouge.
-- `bada9010` Presque ! Voici le ballon rouge.
-- `aa6aebf8` Touche le ballon bleu.
-- `3a1cd18e` Presque ! Voici le ballon bleu.
-- `291d277b` Touche le ballon jaune.
-- `bdb7a559` Presque ! Voici le ballon jaune.
-- `17a025dd` Touche le ballon vert.
-- `65981bcf` Presque ! Voici le ballon vert.
-- `4f6977e2` Touche le ballon orange.
-- `10a4a914` Presque ! Voici le ballon orange.
-- `32989e05` Touche le ballon violet.
-- `83036a2f` Presque ! Voici le ballon violet.
-- `f2bf5835` Touche le ballon rose.
-- `93579243` Presque ! Voici le ballon rose.
-- `44383827` Où est écrit ton prénom ? Touche-le.
-- `8206e497` Touche la première lettre de ton prénom.
-- `2adc35e1` Quelle lettre manque dans ton prénom ?
-- `00947529` Presque ! Voici ton prénom.
-- `2ab9a8c6` Presque ! Ton prénom commence par cette lettre.
-- `43a509d2` Presque ! Voici la lettre qui manque.
-- `88e02887` Par quelle lettre commence le mot pomme ?
-- `29e189ab` Presque ! Pomme commence par la lettre pé.
-- `3132769d` Par quelle lettre commence le mot ballon ?
-- `fb692bf9` Presque ! Ballon commence par la lettre bé.
-- `9fc9dc82` Par quelle lettre commence le mot poisson ?
-- `2d66f494` Presque ! Poisson commence par la lettre pé.
-- `e93c496b` Par quelle lettre commence le mot étoile ?
-- `76b8c32d` Presque ! Étoile commence par la lettre é.
-- `82e28637` Par quelle lettre commence le mot fraise ?
-- `ab54b5b3` Presque ! Fraise commence par la lettre èfe.
-- `be62f5c4` Par quelle lettre commence le mot papillon ?
-- `92f951c8` Presque ! Papillon commence par la lettre pé.
-- `9a42120e` Par quelle lettre commence le mot nounours ?
-- `d355eba2` Presque ! Nounours commence par la lettre ène.
-- `f07955c7` Par quelle lettre commence le mot lapin ?
-- `6348760f` Presque ! Lapin commence par la lettre èle.
-- `259f2a0a` Par quelle lettre commence le mot poule ?
-- `44cff664` Presque ! Poule commence par la lettre pé.
-- `ba31f079` Par quelle lettre commence le mot mouton ?
-- `3ec69fd8` Presque ! Mouton commence par la lettre ème.
-- `9326c490` Par quelle lettre commence le mot vache ?
-- `a6c210b4` Presque ! Vache commence par la lettre vé.
-- `d34c5380` Par quelle lettre commence le mot souris ?
-- `e7d152ba` Presque ! Souris commence par la lettre èsse.
-- `e088d938` Par quelle lettre commence le mot banane ?
-- `4df23df6` Presque ! Banane commence par la lettre bé.
-- `693db938` Par quelle lettre commence le mot poire ?
-- `ad72b36a` Presque ! Poire commence par la lettre pé.
-- `081a2479` Par quelle lettre commence le mot tomate ?
-- `ff9d7b17` Presque ! Tomate commence par la lettre té.
-- `b3d36324` Par quelle lettre commence le mot moto ?
-- `f8e696d5` Presque ! Moto commence par la lettre ème.
-- `72777515` Par quelle lettre commence le mot vélo ?
-- `26165da1` Presque ! Vélo commence par la lettre vé.
-- `126ab195` Par quelle lettre commence le mot voiture ?
-- `8ee013ff` Presque ! Voiture commence par la lettre vé.
-- `4fa7db19` Par quelle lettre commence le mot bateau ?
-- `83072319` Presque ! Bateau commence par la lettre bé.
-- `eebdf0fa` Par quelle lettre commence le mot avion ?
-- `69d7f362` Presque ! Avion commence par la lettre a.
-- `59d854b6` Par quelle lettre commence le mot maison ?
-- `faad73c7` Presque ! Maison commence par la lettre ème.
-- `ad7e401b` Par quelle lettre commence le mot livre ?
-- `080fd053` Presque ! Livre commence par la lettre èle.
-- `a26abb44` Par quelle lettre commence le mot sac ?
-- `ba52d02c` Presque ! Sac commence par la lettre èsse.
-- `4dd85827` Par quelle lettre commence le mot lune ?
-- `0611a0b9` Presque ! Lune commence par la lettre èle.
-- `cef7b18d` Par quelle lettre commence le mot soleil ?
-- `992f2739` Presque ! Soleil commence par la lettre èsse.
-- `bcc31499` Par quelle lettre commence le mot nuage ?
-- `9f53ec1b` Presque ! Nuage commence par la lettre ène.
-- `b8f6c62f` Par quelle lettre commence le mot fleur ?
-- `d23a80f5` Presque ! Fleur commence par la lettre èfe.
-- `9c20008b` Par quelle lettre commence le mot arbre ?
-- `e52729d3` Presque ! Arbre commence par la lettre a.
-- `8ba13173` Par quelle lettre commence le mot feuille ?
-- `4ff8c1ed` Presque ! Feuille commence par la lettre èfe.
-- `85d6ea94` Par quelle lettre commence le mot tortue ?
-- `632b54c4` Presque ! Tortue commence par la lettre té.
-- `81e5bfb0` Par quelle lettre commence le mot ruche ?
-- `c5c14b9e` Presque ! Ruche commence par la lettre èrre.
-- `9b79e49a` Par quelle lettre commence le mot tulipe ?
-- `fc0eb7a6` Presque ! Tulipe commence par la lettre té.
-- `bc8784f9` Par quelle lettre commence le mot ananas ?
-- `fcbceedb` Presque ! Ananas commence par la lettre a.
-- `651ec568` Par quelle lettre commence le mot piano ?
-- `ea058dde` Presque ! Piano commence par la lettre pé.
-- `231c92d0` Par quelle lettre commence le mot lama ?
-- `68c1a9ea` Presque ! Lama commence par la lettre èle.
-- `d276d870` Par quelle lettre commence le mot niche ?
-- `b3f92c62` Presque ! Niche commence par la lettre ène.
-- `c96fb304` Par quelle lettre commence le mot pirate ?
-- `58e5d288` Presque ! Pirate commence par la lettre pé.
-- `af46fdb1` Par quelle lettre commence le mot mur ?
-- `538e90a6` Presque ! Mur commence par la lettre ème.
-- `a9f6d861` Par quelle lettre commence le mot tipi ?
-- `6b62fb9f` Presque ! Tipi commence par la lettre té.
-- `21c5e001` Par quelle lettre commence le mot fée ?
-- `8e861723` Presque ! Fée commence par la lettre èfe.
-- `5ae74f65` Par quelle lettre commence le mot tasse ?
-- `9680a931` Presque ! Tasse commence par la lettre té.
-- `d089e2fd` Par quelle lettre commence le mot pile ?
-- `fd08697f` Presque ! Pile commence par la lettre pé.
-- `01b81736` Par quelle lettre commence le mot pull ?
-- `d2d0624e` Presque ! Pull commence par la lettre pé.
-- `d554bb9a` Par quelle lettre commence le mot mamie ?
-- `23680c4d` Presque ! Mamie commence par la lettre ème.
-- `f5e502ad` Par quelle lettre commence le mot papi ?
-- `f1a52317` Presque ! Papi commence par la lettre pé.
-- `97231c98` Par quelle lettre commence le mot marmite ?
-- `607132b3` Presque ! Marmite commence par la lettre ème.
-- `3ad6d215` Par quelle lettre commence le mot épi ?
-- `3108b785` Presque ! Épi commence par la lettre é.
-- `5cd3aea2` Par quelle lettre commence le mot râpe ?
-- `e956d822` Presque ! Râpe commence par la lettre èrre.
-- `fe2e5425` Par quelle lettre commence le mot tutu ?
-- `6609de8b` Presque ! Tutu commence par la lettre té.
-- `78f4a44f` Par quelle lettre commence le mot lasso ?
-- `77421bcb` Presque ! Lasso commence par la lettre èle.
-- `ca5680a0` Par quelle lettre commence le mot tapis ?
-- `4c815ada` Presque ! Tapis commence par la lettre té.
-- `347154e2` Par quelle lettre commence le mot rat ?
-- `cda924bc` Presque ! Rat commence par la lettre èrre.
-- `34bc0aa4` Par quelle lettre commence le mot mule ?
-- `2b2b75bd` Presque ! Mule commence par la lettre ème.
-- `9b3cae9d` Touche le groupe où il y a autant de points que de pommes.
-- `e04145ab` Touche le groupe où il y a autant de points que de ballons.
-- `fa35285c` Touche le groupe où il y a autant de points que de poissons.
-- `920d9a77` Touche le groupe où il y a autant de points que d'étoiles.
-- `d19cd7a9` Touche le groupe où il y a autant de points que de fraises.
-- `74fbd8d1` Touche le groupe où il y a autant de points que de carottes.
-- `a292736e` Touche le groupe où il y a autant de points que de coccinelles.
-- `e32a2392` Touche le groupe où il y a autant de points que de papillons.
-- `32ee5285` Touche le groupe où il y a autant de points que de champignons.
-- `ca14962d` Touche le groupe où il y a autant de points que de nounours.
-- `35a60ec9` Touche le groupe où il y a autant de points que de chats.
-- `69e5f392` Touche le groupe où il y a autant de points que de chiens.
-- `53389e25` Touche le groupe où il y a autant de points que de lapins.
-- `5b66ecc7` Touche le groupe où il y a autant de points que de moutons.
-- `7c811f72` Touche le groupe où il y a autant de points que de vaches.
-- `62996c94` Touche le groupe où il y a autant de points que de poules.
-- `f69df47c` Touche le groupe où il y a autant de points que de canards.
-- `e584421b` Touche le groupe où il y a autant de points que de souris.
-- `ec115a91` Touche le groupe où il y a autant de points que d'escargots.
-- `a41d7fe8` Touche le groupe où il y a autant de points que d'oiseaux.
-- `bff7ccda` Touche le groupe où il y a autant de points que de bananes.
-- `02623572` Touche le groupe où il y a autant de points que de poires.
-- `f976020f` Touche le groupe où il y a autant de points que de tomates.
-- `168ca0cc` Touche le groupe où il y a autant de points que de citrons.
-- `e9396eff` Touche le groupe où il y a autant de points que de voitures.
-- `f9a1be57` Touche le groupe où il y a autant de points que de vélos.
-- `993cf532` Touche le groupe où il y a autant de points que de motos.
-- `b71d1df0` Touche le groupe où il y a autant de points que de bateaux.
-- `a68e5652` Touche le groupe où il y a autant de points que d'avions.
-- `898756a4` Touche le groupe où il y a autant de points que de maisons.
-- `99c6891d` Touche le groupe où il y a autant de points que de livres.
-- `4663439d` Touche le groupe où il y a autant de points que de crayons.
-- `bf4e1753` Touche le groupe où il y a autant de points que de chapeaux.
-- `bde3f69e` Touche le groupe où il y a autant de points que de sacs.
-- `dd6e0d59` Touche le groupe où il y a autant de points que de clés.
-- `415f1de9` Touche le groupe où il y a autant de points que de cadeaux.
-- `8a4f51c1` Touche le groupe où il y a autant de points que de fleurs.
-- `4f3a5697` Touche le groupe où il y a autant de points que d'arbres.
-- `f1b6cf61` Touche le groupe où il y a autant de points que de feuilles.
-- `e12ffdb7` Touche le groupe où il y a autant de points que de nuages.
-- `1ec13bc1` Presque ! Compte bien : un point pour chaque dessin.
+- `2d399576` Presque ! Regarde bien la bonne réponse.
+- `6f864f03` Presque ! C'était anniversaire.
+- `d70b2b2c` Presque ! C'était bibliothèque.
+- `1051d53a` Presque ! C'était crocodile.
+- `ae0a5644` Presque ! C'était dinosaure.
+- `828607df` Presque ! C'était hélicoptère.
+- `9d6c209b` Presque ! C'était ordinateur.
+- `7c3bf8c2` Presque ! C'était pyjama.
+- `3cec022a` Presque ! C'était récréation.
+- `b4b0ab02` Presque ! C'était sauterelle.
+- `4ac57daf` Presque ! C'était trampoline.
+- `d4fbd076` Presque ! C'était escargot.
+- `57afccb0` Presque ! C'était marionnette.
+- `f3c4c6af` Presque ! C'était chocolat.
+- `4ed91d7b` Presque ! C'était kangourou.
+- `e17eb938` Presque ! C'était coquillage.
+- `6546ff62` Presque ! C'était citrouille.
+- `b6fc4506` Presque ! C'était bicyclette.
+- `ee3cf2a0` Presque ! C'était maîtresse.
+- `367f23a3` Presque ! C'était toboggan.
+- `564f4d02` Presque ! C'était hippopotame.
+- `41edbc1f` Presque ! C'était perroquet.
+- `68a9d658` Presque ! C'était femme.
+- `bdd90504` Presque ! C'était monsieur.
+- `b599770a` Presque ! C'était oignon.
+- `62dcb88a` Presque ! C'était sept.
+- `af69d03f` Presque ! C'était doigt.
+- `35daa55e` Presque ! C'était second.
+- `2ed2985b` Presque ! C'était automne.
+- `d6c59536` Presque ! C'était œil.
+- `f481e1f1` Presque ! C'était écho.
+- `a65e8518` Presque ! C'était chorale.
+- `9ef0d467` Presque ! C'était août.
+- `30f2a094` Presque ! C'était pied.
+- `10b4aa4b` Presque ! C'était temps.
+- `5d7aefc1` Presque ! C'était longtemps.
+- `623f892e` Presque ! C'était beaucoup.
+- `e31f6f89` Presque ! C'était toujours.
+- `c7c6422b` Presque ! C'était aujourd'hui.
+- `f59f53b1` Presque ! C'était maintenant.
+- `ac4a2516` Presque ! C'était pourquoi.
+- `fcb129e9` Presque ! C'était comment.
+- `5bd1bee3` Presque ! C'était un gros chien.
+- `f7ca781c` Presque ! C'était la petite fille.
+- `e65bf7a9` Presque ! C'était mon grand frère.
+- `ef069a0d` Presque ! C'était sous la table.
+- `73c0b6ed` Presque ! C'était dans le jardin.
+- `2cfd35d5` Presque ! C'était au bord de la mer.
+- `a95241c3` Presque ! C'était une tarte aux pommes.
+- `0d155e65` Presque ! C'était le chat noir.
+- `54c6de3f` Presque ! C'était sur le toit.
+- `f20414a0` Presque ! C'était à la piscine.
+- `c78519fe` Presque ! C'était les belles fleurs.
+- `6164edf7` Presque ! C'était un ballon rouge.
+- `4ae9e0ce` Presque ! Regarde bien chaque mot.
+- `1666ecb9` Presque ! Compare les centaines, puis les dizaines, puis les unités.
+- `f08d7fb3` Lou a 56 fraises. On lui en donne 7. Combien de fraises a-t-elle maintenant ?
+- `c58a8cb5` Léo a 100 pommes. Il en donne 43. Combien de pommes lui reste-t-il ?
+- `5713e604` Dans un panier, il y a 21 carottes. Dans l'autre, il y en a 18. Combien de carottes en tout ?
+- `d7cb2773` Noé a 52 pommes. Léo en a 7 de plus. Combien de pommes a Léo ?
+- `058ab708` Léo a 11 pommes. On lui en donne 22. Combien de pommes a-t-il maintenant ?
+- `2feba98f` Léo a 33 fraises. Il en donne 28. Combien de fraises lui reste-t-il ?
+- `ff6f41dd` Dans un panier, il y a 15 carottes. Dans l'autre, il y en a 12. Combien de carottes en tout ?
+- `3d26663c` Noé a 44 pommes. Léo en a 12 de plus. Combien de pommes a Léo ?
+- `0618b36d` Sam a 46 carottes. On lui en donne 8. Combien de carottes a-t-il maintenant ?
+- `08bf4c18` Jade a 57 étoiles. Elle en donne 53. Combien d'étoiles lui reste-t-il ?
+- `d78e72be` Dans un panier, il y a 21 pommes. Dans l'autre, il y en a 5. Combien de pommes en tout ?
+- `75da973c` Léo a 62 étoiles. Inès en a 27 de plus. Combien d'étoiles a Inès ?
+- `99f6763d` Sam a 13 ballons. On lui en donne 48. Combien de ballons a-t-il maintenant ?
+- `87844450` Lou a 68 étoiles. Elle en donne 42. Combien d'étoiles lui reste-t-il ?
+- `589d3707` Dans un panier, il y a 25 champignons. Dans l'autre, il y en a 15. Combien de champignons en tout ?
+- `62956fe9` Inès a 44 ballons. Léo en a 4 de plus. Combien de ballons a Léo ?
+- `9045a52e` Jade a 5 fraises. On lui en donne 71. Combien de fraises a-t-elle maintenant ?
+- `53c05799` Sam a 39 carottes. Il en donne 16. Combien de carottes lui reste-t-il ?
+- `51b60ddc` Dans un panier, il y a 15 pommes. Dans l'autre, il y en a 22. Combien de pommes en tout ?
+- `a0fa9357` Inès a 55 fraises. Léo en a 11 de plus. Combien de fraises a Léo ?
+- `6bba39e8` Léo a 34 fraises. On lui en donne 49. Combien de fraises a-t-il maintenant ?
+- `aa6356d0` Sam a 72 carottes. Il en donne 32. Combien de carottes lui reste-t-il ?
+- `35234743` Dans un panier, il y a 77 champignons. Dans l'autre, il y en a 9. Combien de champignons en tout ?
+- `bd67c72b` Léo a 37 ballons. Inès en a 22 de plus. Combien de ballons a Inès ?
+- `f36c2df1` Noé a 15 carottes. On lui en donne 76. Combien de carottes a-t-il maintenant ?
+- `00ccb499` Jade a 57 carottes. Elle en donne 16. Combien de carottes lui reste-t-il ?
+- `2670af5b` Dans un panier, il y a 4 carottes. Dans l'autre, il y en a 70. Combien de carottes en tout ?
+- `25646c72` Sam a 53 carottes. Léo en a 11 de plus. Combien de carottes a Léo ?
+- `edabee05` Jade a 23 fraises. On lui en donne 38. Combien de fraises a-t-elle maintenant ?
+- `e625a19f` Jade a 30 pommes. Elle en donne 17. Combien de pommes lui reste-t-il ?
+- `7198c005` Sam a 14 fraises. On lui en donne 36. Combien de fraises a-t-il maintenant ?
+- `7e3f012f` Lou a 28 fraises. Elle en donne 14. Combien de fraises lui reste-t-il ?
+- `a4e6688d` Lou a 11 étoiles. Léo en a 15 de plus. Combien d'étoiles a Léo ?
+- `2e7aac5e` Jade a 6 planches de 10 étoiles. Combien d'étoiles en tout ?
+- `bef36caf` Léo a 29 champignons. On lui en donne 33. Combien de champignons a-t-il maintenant ?
+- `fa24d16f` Inès a 48 champignons. Elle en donne 5. Combien de champignons lui reste-t-il ?
+- `1183c3d0` Inès a 50 champignons. Léo en a 22 de plus. Combien de champignons a Léo ?
+- `f6492e9c` Inès a 2 planches de 3 étoiles. Combien d'étoiles en tout ?
+- `3d9bc937` Inès a 19 carottes. On lui en donne 11. Combien de carottes a-t-elle maintenant ?
+- `f8913882` Noé a 91 champignons. Il en donne 23. Combien de champignons lui reste-t-il ?
+- `4708cacc` Jade a 37 carottes. Léo en a 27 de plus. Combien de carottes a Léo ?
+- `7ec5bcba` Lou a 2 sacs de 10 pommes. Combien de pommes en tout ?
+- `23558361` Lou a 34 champignons. On lui en donne 12. Combien de champignons a-t-elle maintenant ?
+- `5232474c` Lou a 72 pommes. Elle en donne 25. Combien de pommes lui reste-t-il ?
+- `0345d569` Inès a 5 fraises. Léo en a 16 de plus. Combien de fraises a Léo ?
+- `7178c2de` Léo a 3 paniers de 4 champignons. Combien de champignons en tout ?
+- `c2b9a404` Noé a 12 ballons. On lui en donne 32. Combien de ballons a-t-il maintenant ?
+- `ded33cd9` Noé a 36 fraises. Il en donne 7. Combien de fraises lui reste-t-il ?
+- `19715c9d` Noé a 46 carottes. Léo en a 4 de plus. Combien de carottes a Léo ?
+- `31960124` Lou a 7 barquettes de 4 fraises. Combien de fraises en tout ?
+- `dd723e1d` Jade a 22 carottes. On lui en donne 77. Combien de carottes a-t-elle maintenant ?
+- `fa397bd5` Lou a 58 pommes. Elle en donne 22. Combien de pommes lui reste-t-il ?
+- `a627428b` Inès a 40 étoiles. Léo en a 28 de plus. Combien d'étoiles a Léo ?
+- `adf0fe0e` Inès a 9 sacs de 2 pommes. Combien de pommes en tout ?
+- `1d513337` Noé a 6 carottes. On lui en donne 49. Combien de carottes a-t-il maintenant ?
+- `242996d7` Noé a 23 champignons. Il en donne 10. Combien de champignons lui reste-t-il ?
+- `dd2124df` Léo a 79 fraises. Inès en a 8 de plus. Combien de fraises a Inès ?
+- `5bedc94b` Lou a 3 barquettes de 5 fraises. Combien de fraises en tout ?
+- `15f5e97d` Jade a 42 pommes. On lui en donne 22. Combien de pommes a-t-elle maintenant ?
+- `3479e5af` Léo a 39 carottes. Il en donne 19. Combien de carottes lui reste-t-il ?
+- `12d107d5` Léo a 2 filets de 3 ballons. Combien de ballons en tout ?
+- `a7c7f207` Noé partage 10 pommes entre 2 amis. Chacun en reçoit autant. Combien de pommes chaque ami reçoit-il ?
+- `4059ae34` Sam a 57 fraises. On lui en donne 32. Combien de fraises a-t-il maintenant ?
+- `423c8fcc` Sam a 88 fraises. Il en donne 31. Combien de fraises lui reste-t-il ?
+- `9772e21b` Jade a 2 barquettes de 4 fraises. Combien de fraises en tout ?
+- `425aef9e` Noé partage 12 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `cb4075d8` Léo a 44 carottes. On lui en donne 20. Combien de carottes a-t-il maintenant ?
+- `a2e733bd` Sam a 78 champignons. Il en donne 44. Combien de champignons lui reste-t-il ?
+- `46166ec9` Lou a 4 filets de 5 ballons. Combien de ballons en tout ?
+- `d613a6d3` Léo partage 35 carottes entre 5 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `e019445a` Jade a 25 champignons. On lui en donne 19. Combien de champignons a-t-elle maintenant ?
+- `e9b2709e` Inès a 20 étoiles. Elle en donne 8. Combien d'étoiles lui reste-t-il ?
+- `a123ecad` Sam a 4 paniers de 3 champignons. Combien de champignons en tout ?
+- `84902362` Léo a 23 fraises. On lui en donne 29. Combien de fraises a-t-il maintenant ?
+- `3aafcc44` Inès a 93 pommes. Elle en donne 28. Combien de pommes lui reste-t-il ?
+- `f82c3625` Inès a 9 paniers de 3 champignons. Combien de champignons en tout ?
+- `4bd5e53b` Lou partage 10 ballons entre 2 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
+- `4cff31b8` Jade a 8 carottes. On lui en donne 18. Combien de carottes a-t-elle maintenant ?
+- `299ce407` Sam a 100 champignons. Il en donne 57. Combien de champignons lui reste-t-il ?
+- `5892b83d` Noé a 2 filets de 5 ballons. Combien de ballons en tout ?
+- `681e9b94` Lou partage 50 carottes entre 5 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `a7ddaf1e` Jade a 39 champignons. On lui en donne 45. Combien de champignons a-t-elle maintenant ?
+- `ac792e34` Lou a 42 champignons. Elle en donne 13. Combien de champignons lui reste-t-il ?
+- `74b3d50e` Léo a 6 filets de 2 ballons. Combien de ballons en tout ?
+- `8d8ec6db` Jade partage 40 fraises entre 5 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
+- `4f808338` Lou a 36 étoiles. On lui en donne 46. Combien d'étoiles a-t-elle maintenant ?
+- `eb4a1061` Jade a 40 pommes. Elle en donne 12. Combien de pommes lui reste-t-il ?
+- `60dcd8f9` Jade a 3 barquettes de 10 fraises. Combien de fraises en tout ?
+- `c6d9f2e2` Inès partage 21 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `8360a515` Léo a 4 champignons. On lui en donne 21. Combien de champignons a-t-il maintenant ?
+- `5c362d33` Léo a 89 points. Il en gagne 21, puis en donne 41. Combien de points a-t-il maintenant ?
+- `716f7c21` Lou a 4 planches de 4 étoiles. Combien d'étoiles en tout ?
+- `89e6e480` Léo partage 28 fraises entre 4 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
+- `dcc01bfc` Inès a 112 points. Léo en a 10 de plus. Combien de points a Léo ?
+- `3fe40fd8` Léo a 66 points. Il en gagne 27, puis en donne 3. Combien de points a-t-il maintenant ?
+- `3b16e602` Jade a 2 sacs de 5 pommes. Combien de pommes en tout ?
+- `0cce8c16` Sam partage 15 carottes entre 5 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `43db71fd` Léo a 47 points. Inès en a 23 de plus. Combien de points a Inès ?
+- `35a4ea7a` Noé a 34 points. Il en gagne 51, puis en donne 43. Combien de points a-t-il maintenant ?
+- `287e4113` Lou a 8 bottes de 5 carottes. Combien de carottes en tout ?
+- `dad76551` Sam partage 8 étoiles entre 4 amis. Chacun en reçoit autant. Combien d'étoiles chaque ami reçoit-il ?
+- `3379239a` Inès a 51 autocollants. Léo en a 25 de plus. Combien d'autocollants a Léo ?
+- `2b9474dc` Jade a 69 points. Elle en gagne 38, puis en donne 64. Combien de points a-t-elle maintenant ?
+- `1627d8a0` Léo a 2 sacs de 3 pommes. Combien de pommes en tout ?
+- `76886196` Jade partage 50 étoiles entre 5 amis. Chacun en reçoit autant. Combien d'étoiles chaque ami reçoit-il ?
+- `020d5ff5` Inès a 173 autocollants. Léo en a 18 de plus. Combien d'autocollants a Léo ?
+- `6d37ea58` Noé a 34 autocollants. Il en gagne 22, puis en donne 14. Combien d'autocollants a-t-il maintenant ?
+- `273f850b` Sam a 5 barquettes de 2 fraises. Combien de fraises en tout ?
+- `381b279d` Inès partage 16 fraises entre 2 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
+- `f21efb80` Noé a 25 images. Léo en a 13 de plus. Combien d'images a Léo ?
+- `527dc4ac` Noé a 76 autocollants. Il en gagne 54, puis en donne 37. Combien d'autocollants a-t-il maintenant ?
+- `e2666a3c` Jade a 7 sacs de 2 pommes. Combien de pommes en tout ?
+- `3a4f9848` Inès partage 28 fraises entre 4 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
+- `72a0969f` Jade a 149 points. Léo en a 22 de plus. Combien de points a Léo ?
+- `27c8fa09` Noé a 74 autocollants. Il en gagne 24, puis en donne 11. Combien d'autocollants a-t-il maintenant ?
+- `2eddf77b` Inès a 7 paniers de 3 champignons. Combien de champignons en tout ?
+- `5bb7811c` Noé partage 45 ballons entre 5 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
+- `d6b40da0` Jade a 46 images. Léo en a 25 de plus. Combien d'images a Léo ?
+- `9cbae88d` Inès a 75 images. Elle en gagne 29, puis en donne 31. Combien d'images a-t-elle maintenant ?
+- `8ea2f00e` Lou a 6 bottes de 4 carottes. Combien de carottes en tout ?
+- `bd439269` Lou a 118 images. Elle en gagne 158, puis en donne 133. Combien d'images a-t-elle maintenant ?
+- `b925bcf4` Lou a 7 filets de 5 ballons. Combien de ballons en tout ?
+- `7b8a6972` Sam partage 36 ballons entre 4 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
+- `a0ea8355` Inès a 214 images. Elle en donne 169. Combien d'images lui reste-t-il ?
+- `a2a2efe3` Noé a 241 autocollants. On lui en donne 228. Combien d'autocollants a-t-il maintenant ?
+- `b23ccbc6` Noé a 163 autocollants. Il en gagne 19, puis en donne 118. Combien d'autocollants a-t-il maintenant ?
+- `f3514b4b` Sam a 3 bottes de 3 carottes. Combien de carottes en tout ?
+- `e4270e62` Inès partage 9 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `e6f3dec1` Léo a 333 points. Il en donne 322. Combien de points lui reste-t-il ?
+- `860e9356` Noé a 180 points. On lui en donne 5. Combien de points a-t-il maintenant ?
+- `b4370e6b` Noé a 134 points. Il en gagne 19, puis en donne 63. Combien de points a-t-il maintenant ?
+- `1a14d166` Léo a 4 barquettes de 10 fraises. Combien de fraises en tout ?
+- `b4002fee` Jade partage 18 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `5073419b` Noé a 430 images. Il en donne 328. Combien d'images lui reste-t-il ?
+- `3c223822` Sam a 138 autocollants. On lui en donne 119. Combien d'autocollants a-t-il maintenant ?
+- `67eb6e7a` Inès a 110 images. Elle en gagne 130, puis en donne 116. Combien d'images a-t-elle maintenant ?
+- `20df6bac` Léo a 3 bottes de 3 carottes. Combien de carottes en tout ?
+- `914c80be` Sam partage 14 carottes entre 2 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `7dc0b00d` Jade a 64 autocollants. Elle en donne 61. Combien d'autocollants lui reste-t-il ?
+- `db8faf64` Jade a 60 autocollants. On lui en donne 9. Combien d'autocollants a-t-elle maintenant ?
+- `920cc335` Lou a 79 points. Elle en gagne 137, puis en donne 40. Combien de points a-t-elle maintenant ?
+- `d78a0172` Jade a 8 bottes de 2 carottes. Combien de carottes en tout ?
+- `d8928c84` Inès partage 28 champignons entre 4 amis. Chacun en reçoit autant. Combien de champignons chaque ami reçoit-il ?
+- `6e84b182` Inès a 410 images. Elle en donne 155. Combien d'images lui reste-t-il ?
+- `eea18f30` Noé a 27 autocollants. On lui en donne 234. Combien d'autocollants a-t-il maintenant ?
+- `08b4f8e8` Léo a 56 autocollants. Il en gagne 105, puis en donne 113. Combien d'autocollants a-t-il maintenant ?
+- `31d60dc5` Sam a 7 planches de 2 étoiles. Combien d'étoiles en tout ?
+- `b0ae1627` Lou partage 18 champignons entre 2 amis. Chacun en reçoit autant. Combien de champignons chaque ami reçoit-il ?
+- `ef3cdc54` Noé a 328 images. Il en donne 208. Combien d'images lui reste-t-il ?
+- `c7145662` Noé a 102 images. On lui en donne 373. Combien d'images a-t-il maintenant ?
+- `30255bc2` Lou a 481 points. Elle en gagne 272, puis en donne 307. Lou a aussi 3 billes. Combien de points a-t-elle maintenant ?
+- `d4faabf7` Inès a 4 bottes de 10 carottes. Inès a aussi 3 billes. Combien de carottes en tout ?
+- `89a8dbb8` Noé partage 10 étoiles entre 2 amis. Chacun en reçoit autant. Noé a aussi 4 billes. Combien d'étoiles chaque ami reçoit-il ?
+- `01a3e38d` Inès a 672 autocollants. Elle en donne 7. Inès a aussi 4 billes. Combien d'autocollants lui reste-t-il ?
+- `96114724` Inès a 292 points. Elle en gagne 297, puis en donne 283. Inès a aussi 5 billes. Combien de points a-t-elle maintenant ?
+- `4caaf314` Lou a 5 paniers de 4 champignons. Lou a aussi 3 billes. Combien de champignons en tout ?
+- `7acea08f` Lou partage 35 champignons entre 5 amis. Chacun en reçoit autant. Lou a aussi 7 billes. Combien de champignons chaque ami reçoit-il ?
+- `dd38bcdd` Sam a 584 images. Il en donne 492. Sam a aussi 9 billes. Combien d'images lui reste-t-il ?
+- `954e198b` Inès a 291 autocollants. Elle en gagne 232, puis en donne 274. Inès a aussi 6 billes. Combien d'autocollants a-t-elle maintenant ?
+- `81bef816` Noé a 2 bottes de 10 carottes. Noé a aussi 8 billes. Combien de carottes en tout ?
+- `64a38ea6` Jade partage 12 étoiles entre 2 amis. Chacun en reçoit autant. Jade a aussi 4 billes. Combien d'étoiles chaque ami reçoit-il ?
+- `0cb4c85b` Inès a 811 points. Elle en donne 381. Inès a aussi 4 billes. Combien de points lui reste-t-il ?
+- `da24f17d` Sam a 148 autocollants. Il en gagne 262, puis en donne 322. Sam a aussi 2 billes. Combien d'autocollants a-t-il maintenant ?
+- `6fcfe6a6` Inès a 5 bottes de 4 carottes. Inès a aussi 6 billes. Combien de carottes en tout ?
+- `b3ee3624` Jade partage 8 carottes entre 4 amis. Chacun en reçoit autant. Jade a aussi 7 billes. Combien de carottes chaque ami reçoit-il ?
+- `01d406d6` Noé a 900 points. Il en donne 358. Noé a aussi 9 billes. Combien de points lui reste-t-il ?
+- `23e15a58` Sam a 448 points. Il en gagne 288, puis en donne 216. Sam a aussi 2 billes. Combien de points a-t-il maintenant ?
+- `0b329247` Léo a 8 paniers de 10 champignons. Léo a aussi 6 billes. Combien de champignons en tout ?
+- `4658e2f3` Noé partage 6 ballons entre 3 amis. Chacun en reçoit autant. Noé a aussi 9 billes. Combien de ballons chaque ami reçoit-il ?
+- `7598d8c9` Jade a 445 points. Elle en donne 110. Jade a aussi 5 billes. Combien de points lui reste-t-il ?
+- `0562efed` Sam a 229 points. Il en gagne 298, puis en donne 12. Sam a aussi 5 billes. Combien de points a-t-il maintenant ?
+- `c8dc9171` Inès a 7 bottes de 5 carottes. Inès a aussi 2 billes. Combien de carottes en tout ?
+- `55c1e963` Jade partage 32 ballons entre 4 amis. Chacun en reçoit autant. Jade a aussi 5 billes. Combien de ballons chaque ami reçoit-il ?
+- `5eefca47` Lou a 615 points. Elle en donne 269. Lou a aussi 5 billes. Combien de points lui reste-t-il ?
+- `6306f2bb` Inès a 300 images. Elle en gagne 52, puis en donne 306. Inès a aussi 3 billes. Combien d'images a-t-elle maintenant ?
+- `a127c6b6` Inès a 2 filets de 2 ballons. Inès a aussi 7 billes. Combien de ballons en tout ?
+- `f9c53ca9` Sam partage 24 pommes entre 3 amis. Chacun en reçoit autant. Sam a aussi 3 billes. Combien de pommes chaque ami reçoit-il ?
+- `9001df99` Léo a 477 points. Il en donne 338. Léo a aussi 5 billes. Combien de points lui reste-t-il ?
+- `796d1641` Léo a 138 images. Il en gagne 91, puis en donne 74. Léo a aussi 9 billes. Combien d'images a-t-il maintenant ?
+- `7272368f` Jade a 2 sacs de 4 pommes. Jade a aussi 3 billes. Combien de pommes en tout ?
+- `58251b69` Écoute : toujours. Touche le mot bien écrit.
+- `23f360c0` Presque ! toujours s'écrit comme ça.
+- `5ea1de7a` Écoute : beaucoup. Touche le mot bien écrit.
+- `4719543d` Presque ! beaucoup s'écrit comme ça.
+- `3f8bf5b1` Écoute : maintenant. Touche le mot bien écrit.
+- `1e756468` Presque ! maintenant s'écrit comme ça.
+- `3665fa3b` Écoute : aujourd'hui. Touche le mot bien écrit.
+- `43ddbea4` Presque ! aujourd'hui s'écrit comme ça.
+- `8ad79370` Écoute : demain. Touche le mot bien écrit.
+- `278991d7` Presque ! demain s'écrit comme ça.
+- `87489506` Écoute : hier. Touche le mot bien écrit.
+- `929851b9` Presque ! hier s'écrit comme ça.
+- `24579aec` Écoute : souvent. Touche le mot bien écrit.
+- `77587d61` Presque ! souvent s'écrit comme ça.
+- `56e0e6f3` Écoute : jamais. Touche le mot bien écrit.
+- `385e46c2` Presque ! jamais s'écrit comme ça.
+- `0272f295` Écoute : dehors. Touche le mot bien écrit.
+- `8fe5e9c8` Presque ! dehors s'écrit comme ça.
+- `6b8fa8c9` Écoute : ensuite. Touche le mot bien écrit.
+- `8693df1e` Presque ! ensuite s'écrit comme ça.
+- `ff0d5b34` Écoute : pendant. Touche le mot bien écrit.
+- `5759f6a1` Presque ! pendant s'écrit comme ça.
+- `615e4fe3` Écoute : avec. Touche le mot bien écrit.
+- `46433c5e` Presque ! avec s'écrit comme ça.
+- `0acbec68` Écoute : sous. Touche le mot bien écrit.
+- `db4f1efb` Presque ! sous s'écrit comme ça.
+- `bca70d7b` Écoute : très. Touche le mot bien écrit.
+- `6fb3f2f6` Presque ! très s'écrit comme ça.
+- `26a6b738` Écoute : loin. Touche le mot bien écrit.
+- `9d8b1437` Presque ! loin s'écrit comme ça.
+- `f98100ce` Écoute : encore. Touche le mot bien écrit.
+- `ddb7b681` Presque ! encore s'écrit comme ça.
+- `5adb3d01` Écoute : déjà. Touche le mot bien écrit.
+- `4e0b4b4c` Presque ! déjà s'écrit comme ça.
+- `37a8677c` Presque ! Il est 1 heure et quart.
+- `b93f5fc5` Presque ! Il est 1 heure et demie.
+- `cc7a861b` Presque ! Il est 1 heure 45.
+- `65ffeac6` Presque ! Il est 2 heures et quart.
+- `063f1d3b` Presque ! Il est 2 heures et demie.
+- `3b118a21` Presque ! Il est 2 heures 45.
+- `aa0fb967` Presque ! Il est 3 heures et quart.
+- `f45515aa` Presque ! Il est 3 heures et demie.
+- `ba32dbbc` Presque ! Il est 3 heures 45.
+- `5d785fe8` Presque ! Il est 4 heures et quart.
+- `2fa71d01` Presque ! Il est 4 heures et demie.
+- `ffe3e1a7` Presque ! Il est 4 heures 45.
+- `e19c7159` Presque ! Il est 5 heures et quart.
+- `a3f03c78` Presque ! Il est 5 heures et demie.
+- `5ad92f62` Presque ! Il est 5 heures 45.
+- `f75ab962` Presque ! Il est 6 heures et quart.
+- `065d5ed7` Presque ! Il est 6 heures et demie.
+- `552d7dcd` Presque ! Il est 6 heures 45.
+- `88b4f803` Presque ! Il est 7 heures et quart.
+- `367363e6` Presque ! Il est 7 heures et demie.
+- `94583058` Presque ! Il est 7 heures 45.
+- `67dffd64` Presque ! Il est 8 heures et quart.
+- `cb8f2ccd` Presque ! Il est 8 heures et demie.
+- `a30f5783` Presque ! Il est 8 heures 45.
+- `18769025` Presque ! Il est 9 heures et quart.
+- `8daea304` Presque ! Il est 9 heures et demie.
+- `6512228e` Presque ! Il est 9 heures 45.
+- `83059d8f` Presque ! Il est 10 heures et quart.
+- `ee5a9352` Presque ! Il est 10 heures et demie.
+- `1cc842c4` Presque ! Il est 10 heures 45.
+- `af83538e` Presque ! Il est 11 heures et quart.
+- `12ac8a63` Presque ! Il est 11 heures et demie.
+- `b8939889` Presque ! Il est 11 heures 45.
+- `17ce6a05` Presque ! Il est 12 heures et quart.
+- `45004de4` Presque ! Il est 12 heures et demie.
+- `2d23eeee` Presque ! Il est 12 heures 45.
+- `debf9037` Calcule la soustraction posée.
+- `33ceb36e` Quel mot veut dire le contraire de grand ?
+- `e2e88518` Presque ! Le contraire de grand, c'est petit.
+- `4f041aef` Quel mot veut dire le contraire de chaud ?
+- `3515ba4d` Presque ! Le contraire de chaud, c'est froid.
+- `2d309b2f` Quel mot veut dire le contraire de lent ?
+- `1a7c41ba` Presque ! Le contraire de lent, c'est rapide.
+- `381cba31` Quel mot veut dire le contraire de le jour ?
+- `55cb544c` Presque ! Le contraire de le jour, c'est la nuit.
+- `07c65bf1` Quel mot veut dire le contraire d'ouvrir ?
+- `4a8f9af8` Presque ! Le contraire d'ouvrir, c'est fermer.
+- `326acad3` Quel mot veut dire le contraire de monter ?
+- `2fc998ca` Presque ! Le contraire de monter, c'est descendre.
+- `b57dfb8d` Quel mot veut dire le contraire de gentil ?
+- `40aaf91b` Presque ! Le contraire de gentil, c'est méchant.
+- `0a8d6bb8` Quel mot veut dire le contraire de plein ?
+- `9915f6d4` Presque ! Le contraire de plein, c'est vide.
+- `45f242c2` Quel mot veut dire le contraire de lourd ?
+- `18325b7d` Presque ! Le contraire de lourd, c'est léger.
+- `68cdec86` Quel mot veut dire le contraire de propre ?
+- `5c357393` Presque ! Le contraire de propre, c'est sale.
+- `af1807d7` Quel mot veut dire le contraire de triste ?
+- `e12fda49` Presque ! Le contraire de triste, c'est joyeux.
+- `ea4be258` Quel mot veut dire le contraire d'entrer ?
+- `c728cae3` Presque ! Le contraire d'entrer, c'est sortir.
+- `a0df5f1f` Quel mot veut dire le contraire de toujours ?
+- `84b5d7dc` Presque ! Le contraire de toujours, c'est jamais.
+- `9a59108c` Quel mot veut dire le contraire de gagner ?
+- `45db1f44` Presque ! Le contraire de gagner, c'est perdre.
+- `2b150b60` Quel mot veut dire le contraire d'avant ?
+- `e87f3804` Presque ! Le contraire d'avant, c'est après.
+- `0112930c` Quel mot veut dire le contraire de long ?
+- `e9cb06d9` Presque ! Le contraire de long, c'est court.
+- `1f2bcac5` Quel mot veut dire le contraire de jeune ?
+- `7e79f058` Presque ! Le contraire de jeune, c'est vieux.
+- `dbaa6e8e` Quel mot veut dire le contraire d'allumer ?
+- `cf7a4dd6` Presque ! Le contraire d'allumer, c'est éteindre.
+- `8a2eec27` Quel mot veut dire presque la même chose que joli ?
+- `075c6245` Presque ! Joli et beau veulent dire presque la même chose.
+- `00a7a4da` Quel mot veut dire presque la même chose que content ?
+- `59d161a1` Presque ! Content et heureux veulent dire presque la même chose.
+- `86afcd84` Quel mot veut dire presque la même chose que commencer ?
+- `45e546ac` Presque ! Commencer et débuter veulent dire presque la même chose.
+- `8adb8058` Quel mot veut dire presque la même chose qu'un vélo ?
+- `494259f7` Presque ! Un vélo et une bicyclette veulent dire presque la même chose.
+- `2d702b2c` Quel mot veut dire presque la même chose que crier ?
+- `a6afea15` Presque ! Crier et hurler veulent dire presque la même chose.
+- `253c0b64` Quel mot veut dire presque la même chose qu'un enfant ?
+- `87d02582` Presque ! Un enfant et un gamin veulent dire presque la même chose.
+- `87227bef` Quel mot veut dire presque la même chose que regarder ?
+- `181d009c` Presque ! Regarder et observer veulent dire presque la même chose.
+- `9f246d04` Quel mot veut dire presque la même chose que gros ?
+- `97cc4c61` Presque ! Gros et énorme veulent dire presque la même chose.
+- `5acc202e` Quel mot veut dire presque la même chose que malin ?
+- `d0661c04` Presque ! Malin et rusé veulent dire presque la même chose.
+- `874301c9` Quel mot veut dire presque la même chose que finir ?
+- `599ce608` Presque ! Finir et terminer veulent dire presque la même chose.
+- `e6cd26b9` Quel mot veut dire presque la même chose que facile ?
+- `924ec53a` Presque ! Facile et simple veulent dire presque la même chose.
+- `2389892a` Quel mot veut dire presque la même chose que se dépêcher ?
+- `db1f4d05` Presque ! Se dépêcher et se presser veulent dire presque la même chose.
+- `ccdcdbcf` Quel mot veut dire presque la même chose que le visage ?
+- `5c46c821` Presque ! Le visage et la figure veulent dire presque la même chose.
+- `b6e2c63d` Quel mot veut dire presque la même chose que fâché ?
+- `a56bb340` Presque ! Fâché et en colère veulent dire presque la même chose.
+- `b1399545` Quel mot veut dire presque la même chose que parler ?
+- `9ef6e63b` Presque ! Parler et discuter veulent dire presque la même chose.
+- `f52f053e` Quel mot vient en premier dans l'ordre alphabétique ?
+- `8a643cf9` Presque ! Compare les mots lettre par lettre, depuis le début.
+- `3d30de07` Quel mot est de la même famille que jardin ?
+- `11e97b24` Presque ! Jardinier est de la famille de jardin.
+- `e9461926` Quel mot est de la même famille que dent ?
+- `a2916347` Presque ! Dentiste est de la famille de dent.
+- `8393e799` Quel mot est de la même famille que lait ?
+- `23179958` Presque ! Laitier est de la famille de lait.
+- `22c70649` Quel mot est de la même famille que fleur ?
+- `ba9e864b` Presque ! Fleuriste est de la famille de fleur.
+- `3fd12863` Quel mot est de la même famille que chant ?
+- `9daf1a22` Presque ! Chanteur est de la famille de chant.
+- `8888994d` Quel mot est de la même famille que dessin ?
+- `b79ddca3` Presque ! Dessiner est de la famille de dessin.
+- `7a1f852d` Quel mot est de la même famille que terre ?
+- `e6723fcb` Presque ! Terrain est de la famille de terre.
+- `7c3f7ab8` Quel mot est de la même famille que poisson ?
+- `3ad44b58` Presque ! Poissonnier est de la famille de poisson.
+- `8ba43361` Quel mot est de la même famille que glace ?
+- `635db4d3` Presque ! Glacier est de la famille de glace.
+- `57ff6b33` Quel mot est de la même famille que neige ?
+- `9288ebcc` Presque ! Neiger est de la famille de neige.
+- `cce809a1` Quel mot est de la même famille que long ?
+- `40d5f295` Presque ! Longueur est de la famille de long.
+- `371a9dfb` Quel mot est de la même famille que froid ?
+- `7e7db1e0` Presque ! Refroidir est de la famille de froid.
+- `aea37b8f` Quel mot est de la même famille que mer ?
+- `b5e28e17` Presque ! Marin est de la famille de mer.
+- `8e618027` Quel mot est de la même famille que jour ?
+- `377590dc` Presque ! Journée est de la famille de jour.
+- `7ccd6a75` Quel mot est de la même famille que porte ?
+- `2500a149` Presque ! Portail est de la famille de porte.
+- `6e9c3be4` Quel mot est de la même famille que sale ?
+- `35f1951c` Presque ! Salir est de la famille de sale.
+- `11907046` Quel mot est un nom ?
+- `0cc69de2` Presque ! Le nom désigne une personne, un animal ou une chose.
+- `0b52b440` Quel mot est un verbe ?
+- `395923d6` Presque ! Le verbe dit ce que l'on fait.
+- `7d657eaa` Quel mot est un adjectif ?
+- `f32770e5` Presque ! L'adjectif dit comment est le nom.
+- `21f51f53` Quel mot est un déterminant ?
+- `ee8bc1c9` Presque ! Le déterminant se place devant le nom.
+- `d839d181` Quel est le verbe de cette phrase ?
+- `92e0f440` Quel est le sujet du verbe ?
+- `d721781f` Presque ! Le verbe change quand on dit hier ou demain.
+- `301d017b` Presque ! Le sujet, c'est qui fait l'action.
+- `fa11e116` Choisis le petit mot qui va dans la phrase.
+- `74fc3c07` Presque ! On écrit a quand on peut dire avait.
+- `eac0e4b6` Presque ! On écrit est quand on peut dire était.
+- `9c688e9f` Presque ! On écrit sont quand on peut dire étaient.
+- `6f9b39cc` Presque ! On écrit ont quand on peut dire avaient.
+- `d56f41a2` Choisis le verbe au futur.
+- `560c2ece` Combien de jetons en tout ?
+- `350ade92` Quelle fraction de la figure est coloriée ?
+- `985bdd98` Presque ! Compte toutes les parts égales, puis les parts coloriées.
+- `8695526d` Quelle moitié complète la figure par symétrie ?
+- `f2ea6fbb` Presque ! Chaque case a sa jumelle de l'autre côté de l'axe, à la même distance.
 
 ## Fichiers qui ne servent plus
 

@@ -325,6 +325,7 @@ export function App() {
         <JeuCalcul
           key={`${partie.jeuId}-${partie.epreuve}`}
           cycle={cycleDe(profil.classe)}
+          classe={profil.classe}
           variante={moteur?.type === "calcul" ? moteur.variante : undefined}
           titre={JEUX[partie.jeuId]?.nom ?? ""}
           couleur={cible.couleur}

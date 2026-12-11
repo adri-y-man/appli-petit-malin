@@ -1,4 +1,5 @@
 import { MOTEURS } from "./registre";
+import { correctionDefaut } from "./types";
 import { toutesLesPhrases } from "../audio/phrases";
 import { CLASSES } from "../domain/types";
 import { DIZAINES_ET_UNITES, leurresDizaines, plafondDizaines, QUELLE_FORME } from "./jeux-nombres";
@@ -19,7 +20,7 @@ describe("tous les jeux à choix", () => {
             expect(new Set(q.choix).size).toBe(q.choix.length);
             expect(q.choix).toContain(q.reponse);
             expect(phrases.has(q.phrase)).toBe(true);
-            const correction = m.def.correction ? m.def.correction(q) : `Presque ! C'était ${q.reponse}.`;
+            const correction = m.def.correction ? m.def.correction(q) : correctionDefaut(q.reponse);
             expect(phrases.has(correction)).toBe(true);
           }
     });

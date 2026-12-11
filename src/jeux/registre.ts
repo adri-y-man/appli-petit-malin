@@ -18,6 +18,8 @@ import { MON_PRENOM } from "./mon-prenom";
 import { PREMIERES_LETTRES } from "./premieres-lettres";
 import { AUTANT_QUE } from "./autant-que";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
+import { DETECTIVE_DE_LA_PHRASE, FAMILLES_DE_MOTS, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LES_VERBES_DU_RENARD, ORDRE_ALPHABETIQUE, TRI_DES_MOTS } from "./jeux-ce1-langue";
+import { CENTAINES_DIZAINES_UNITES, FRACTIONS_EN_PARTS, SYMETRIE, TABLES_DU_RENARD } from "./jeux-ce1-nombres";
 import { CONJUGUE, DICTEE_DU_RENARD, LIS_ET_COMPRENDS, QUELLE_HEURE, REMETS_LA_PHRASE, TROUVE_LE_BON_ARTICLE } from "./jeux-cp";
 
 /** Comment se joue chaque jeu disponible. */
@@ -80,6 +82,18 @@ export const MOTEURS: Record<string, Moteur> = {
   "repete-avec-moi": { type: "choix", def: REPETE_AVEC_MOI },
   "puzzles-tangram": { type: "choix", def: PUZZLES_TANGRAM },
   "trace-la-lettre": { type: "trace" },
+  // CE1
+  "le-mot-juste": { type: "choix", def: LE_MOT_JUSTE },
+  "ordre-alphabetique": { type: "choix", def: ORDRE_ALPHABETIQUE },
+  "familles-de-mots": { type: "choix", def: FAMILLES_DE_MOTS },
+  "tri-des-mots": { type: "choix", def: TRI_DES_MOTS },
+  "detective-de-la-phrase": { type: "choix", def: DETECTIVE_DE_LA_PHRASE },
+  "le-bon-petit-mot": { type: "choix", def: LE_BON_PETIT_MOT },
+  "les-verbes-du-renard": { type: "choix", def: LES_VERBES_DU_RENARD },
+  "centaines-dizaines-unites": { type: "choix", def: CENTAINES_DIZAINES_UNITES },
+  "tables-du-renard": { type: "choix", def: TABLES_DU_RENARD },
+  "fractions-en-parts": { type: "choix", def: FRACTIONS_EN_PARTS },
+  symetrie: { type: "choix", def: SYMETRIE },
 };
 
 export function estJouable(jeuId: string): boolean {

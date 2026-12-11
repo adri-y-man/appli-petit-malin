@@ -3,7 +3,7 @@ import { useMinuteurs } from "./minuteurs";
 import type { Classe } from "../domain/types";
 import { cycleDe } from "../domain/types";
 import { dire, taire } from "../audio/voix";
-import type { CouleurVisee, JeuChoixDef, QuestionChoix, Reponse } from "../jeux/types";
+import { correctionDefaut, type CouleurVisee, type JeuChoixDef, type QuestionChoix, type Reponse } from "../jeux/types";
 import { EnteteJeu, GrandeEcoute, HautParleur, Progression, sansCoupure } from "./CadreJeu";
 import { varsDomaine } from "./domaines";
 import { Renard } from "./renard";
@@ -102,7 +102,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     setTouche(x);
     onReponse?.(ok);
     const duree = !ok && !neutre ? def.dureeCorrection?.(q) : undefined;
-    const direCorrection = () => dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
+    const direCorrection = () => dire(ok ? "Bravo !" : def.correction ? def.correction(q) : correctionDefaut(q.reponse));
     if (duree) {
       setRevele(false);
       plusTard(() => {

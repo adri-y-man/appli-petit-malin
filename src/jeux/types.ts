@@ -56,6 +56,10 @@ export interface JeuChoixDef<D = unknown, R extends Reponse = Reponse> {
   phrases: () => string[];
 }
 
+/** Correction dite par défaut. Au-delà de 100, on montre la réponse sans la dire (sinon, des centaines de phrases à enregistrer). */
+export const PRESQUE_REGARDE = "Presque ! Regarde bien la bonne réponse.";
+export const correctionDefaut = (r: Reponse) => (typeof r === "number" && r > 100 ? PRESQUE_REGARDE : `Presque ! C'était ${r}.`);
+
 export const entre = (rand: Rand, min: number, max: number) => min + Math.floor(rand() * (max - min + 1));
 
 /** Mélange (Fisher-Yates). */

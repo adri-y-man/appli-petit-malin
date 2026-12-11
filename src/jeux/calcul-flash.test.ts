@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PROCEDURES, PROCEDURES_PAR_CEINTURE, serie } from "./calcul-flash";
+import { PROCEDURES, PROCEDURES_CE1, PROCEDURES_PAR_CEINTURE, serie } from "./calcul-flash";
 
 /** Remplace « ? » par la réponse et vérifie que l'égalité est vraie. */
 function egaliteVraie(enonce: string, reponse: number): boolean {
@@ -10,9 +10,9 @@ function egaliteVraie(enonce: string, reponse: number): boolean {
   if (m) return Number(m[1]) === 2 * Number(m[2]);
   const [g, d] = t.split(" = ");
   const val = (s: string) => {
-    const x = s.match(/^(\d+) ([+-]) (\d+)$/);
+    const x = s.match(/^(\d+) ([+×-]) (\d+)$/);
     if (!x) return Number(s);
-    return x[2] === "+" ? Number(x[1]) + Number(x[3]) : Number(x[1]) - Number(x[3]);
+    return x[2] === "+" ? Number(x[1]) + Number(x[3]) : x[2] === "×" ? Number(x[1]) * Number(x[3]) : Number(x[1]) - Number(x[3]);
   };
   return val(g) === val(d);
 }
@@ -23,15 +23,16 @@ function graine(s: number) {
 }
 
 describe("Calcul flash", () => {
-  it("chaque procédure produit des égalités justes, entre 0 et 100", () => {
+  it("chaque procédure produit des égalités justes, entre 0 et 100 au CP et 1 000 au CE1", () => {
     const r = graine(42);
+    const duCP = new Set(Object.values(PROCEDURES_PAR_CEINTURE).flat());
     for (const [id, p] of Object.entries(PROCEDURES)) {
       for (let i = 0; i < 300; i++) {
         const qn = p.generer(r);
         expect(qn.enonce, id).toContain("?");
         expect(Number.isInteger(qn.reponse), qn.enonce).toBe(true);
         expect(qn.reponse, qn.enonce).toBeGreaterThanOrEqual(0);
-        expect(qn.reponse, qn.enonce).toBeLessThanOrEqual(100);
+        expect(qn.reponse, qn.enonce).toBeLessThanOrEqual(duCP.has(id) ? 100 : 1000);
         expect(egaliteVraie(qn.enonce, qn.reponse), `${qn.enonce} → ${qn.reponse}`).toBe(true);
       }
     }
@@ -69,5 +70,12 @@ describe("variantes du calcul", () => {
   it("deux termes : seulement a + b = ? ou a − b = ?", () => {
     for (const c of ["jaune", "orange", "verte", "bleue", "noire"] as const)
       for (const q of serie(c, 30, r, "deux-termes")) expect(q.enonce).toMatch(/^\d+ [+−] \d+ = \?$/);
+  });
+
+  it("CE1 : les procédures de chaque ceinture existent, et la série reste au CE1", () => {
+    for (const procs of Object.values(PROCEDURES_CE1)) for (const id of procs) expect(PROCEDURES[id], id).toBeDefined();
+    const r = graine(7);
+    for (const q of serie("orange", 60, r, undefined, "CE1")) expect(PROCEDURES_CE1.orange).toContain(q.procedure);
+    for (const q of serie("bleue", 60, r, "equations", "CE1")) expect(egaliteVraie(q.enonce, q.reponse), q.enonce).toBe(true);
   });
 });

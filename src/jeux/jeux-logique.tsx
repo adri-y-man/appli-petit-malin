@@ -14,11 +14,15 @@ const graine = (s: number): Rand => () => ((s = (s * 16807) % 2147483647) / 2147
 // Des problèmes courts, dits par le renard et écrits à l'écran. Les énoncés
 // viennent d'une banque fixe par niveau, pour que la voix soit générée à l'avance.
 
-type Sorte = "ajout" | "retrait" | "reunir" | "comparer" | "fois";
+type Sorte = "ajout" | "retrait" | "reunir" | "comparer" | "fois" | "partage" | "etapes";
 const ENFANTS: Array<[string, "il" | "elle"]> = [["Léo", "il"], ["Inès", "elle"], ["Sam", "il"], ["Lou", "elle"], ["Noé", "il"], ["Jade", "elle"]];
 const CHOSES: Array<[ObjetDessin, string, string]> = [
   // dessin, pluriel, « paquets » pour les problèmes multiplicatifs
   ["pomme", "pommes", "sacs"], ["ballon", "ballons", "filets"], ["fraise", "fraises", "barquettes"], ["carotte", "carottes", "bottes"], ["etoile", "étoiles", "planches"], ["champignon", "champignons", "paniers"],
+];
+
+const GRANDES_CHOSES: Array<[ObjetDessin, string, string]> = [
+  ["etoile", "points", "séries"], ["etoile", "images", "pochettes"], ["etoile", "autocollants", "planches"],
 ];
 
 interface Probleme {
@@ -34,6 +38,15 @@ function niveau(classe: Classe, couleur: CouleurVisee): { sortes: Sorte[]; max: 
     if (couleur === "rouge") return { sortes: ["ajout", "retrait", "comparer"], max: 10, inutile: true };
     return { sortes: ["ajout", "retrait", "reunir"], max: couleur === "noire" ? 10 : 6, inutile: false };
   }
+  if (classe === "CE1") {
+    // CE1 : groupes égaux dès la période 2, partage en période 3, deux étapes en période 4.
+    if (couleur === "jaune") return { sortes: ["ajout", "retrait", "reunir", "comparer"], max: 100, inutile: false };
+    if (couleur === "orange") return { sortes: ["ajout", "retrait", "comparer", "fois"], max: 100, inutile: false };
+    if (couleur === "verte") return { sortes: ["fois", "partage", "ajout", "retrait"], max: 100, inutile: false };
+    if (couleur === "bleue") return { sortes: ["etapes", "fois", "partage", "comparer"], max: 200, inutile: false };
+    if (couleur === "noire") return { sortes: ["etapes", "fois", "partage", "retrait", "ajout"], max: 500, inutile: false };
+    return { sortes: ["etapes", "fois", "partage", "retrait"], max: 999, inutile: true };
+  }
   // CP, période 1 : nombres jusqu'à 10 (le calcul mental s'arrête à 5 + 5) ; période 2 : jusqu'à 20.
   if (couleur === "jaune") return { sortes: ["ajout", "reunir"], max: 10, inutile: false };
   if (couleur === "orange") return { sortes: ["ajout", "reunir"], max: 20, inutile: false };
@@ -42,15 +55,34 @@ function niveau(classe: Classe, couleur: CouleurVisee): { sortes: Sorte[]; max: 
   return { sortes: ["retrait", "comparer", "fois"], max: 100, inutile: true };
 }
 
-function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionChoix<Probleme, number> {
+function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand, ce1 = false): QuestionChoix<Probleme, number> {
   const [nom, il] = ENFANTS[Math.floor(r() * ENFANTS.length)];
-  const [objet, choses, paquets] = CHOSES[Math.floor(r() * CHOSES.length)];
+  // Au-delà de 100, des choses que l'on compte par centaines (on n'a pas 292 ballons).
+  const liste = ce1 && max > 100 && sorte !== "fois" && sorte !== "partage" ? GRANDES_CHOSES : CHOSES;
+  const [objet, choses, paquets] = liste[Math.floor(r() * liste.length)];
   const Il = il === "il" ? "Il" : "Elle";
   const lui = "lui";
   let texte: string, reponse: number, pieges: number[], groupes: number[];
-  if (sorte === "fois") {
-    const k = [2, 5, 10, 20][Math.floor(r() * 4)];
-    const n = entre(r, 2, Math.min(5, Math.floor(max / k)));
+  if (sorte === "partage") {
+    // Partage équitable : 24 fraises entre 4 enfants.
+    const k = entre(r, 2, 5);
+    const part = entre(r, 2, 10);
+    const t = k * part;
+    texte = `${nom} partage ${t} ${choses} entre ${k} amis. Chacun en reçoit autant. Combien ${de(choses)} chaque ami reçoit-il ?`;
+    reponse = part;
+    pieges = [t - k, k, part + 1, part * 2];
+    groupes = Array(k).fill(part);
+  } else if (sorte === "etapes") {
+    const a = entre(r, 10, Math.floor(max / 2));
+    const b = entre(r, 5, Math.floor(max / 3));
+    const c = entre(r, 3, Math.min(a + b - 1, Math.floor(max / 3)));
+    texte = `${nom} a ${a} ${choses}. ${Il} en gagne ${b}, puis en donne ${c}. Combien ${de(choses)} a-t-${il} maintenant ?`;
+    reponse = a + b - c;
+    pieges = [a + b + c, a + b, a - c];
+    groupes = [a, b, c];
+  } else if (sorte === "fois") {
+    const k = ce1 ? [2, 3, 4, 5, 10][Math.floor(r() * 5)] : [2, 5, 10, 20][Math.floor(r() * 4)];
+    const n = entre(r, 2, ce1 ? 9 : Math.min(5, Math.floor(max / k)));
     texte = `${nom} a ${n} ${paquets} de ${k} ${choses}. Combien ${de(choses)} en tout ?`;
     reponse = n * k;
     pieges = [n + k, n * k + k, n * k - k];
@@ -58,12 +90,14 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
   } else {
     // Le résultat est tiré uniformément : avant, les sommes se tassaient près du maximum.
     let a: number, b: number;
+    // Au CE1, pas de « 2 étoiles, j'en donne 1 » : des nombres à deux chiffres au moins.
+    const bas = ce1 ? Math.min(20, max - 5) : 2;
     if (sorte === "retrait") {
-      a = entre(r, 2, max);
-      b = entre(r, 1, a - 1);
+      a = entre(r, bas, max);
+      b = entre(r, ce1 ? 4 : 1, a - 1);
     } else {
-      const total = entre(r, 3, max);
-      b = entre(r, 1, Math.min(total - 2, sorte === "comparer" ? 9 : max));
+      const total = entre(r, bas + 1, max);
+      b = entre(r, ce1 ? 4 : 1, Math.min(total - 2, sorte === "comparer" ? (ce1 ? 30 : 9) : max));
       a = total - b;
     }
     if (sorte === "ajout") {
@@ -97,20 +131,21 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
     pieges = [n, ...pieges];
   }
   const ok = pieges.filter((x) => x >= 0 && x !== reponse);
-  return { phrase: texte, reponse, choix: troisChoix(reponse, 0, max <= 10 ? 10 : Math.min(100, Math.max(reponse + 3, max)), r, ok), donnees: { sorte, objet, groupes } };
+  return { phrase: texte, reponse, choix: troisChoix(reponse, 0, max <= 10 ? 10 : Math.min(ce1 ? 999 : 100, Math.max(reponse + 3, max)), r, ok), donnees: { sorte, objet, groupes } };
 }
 
 const banques = new Map<string, QuestionChoix<Probleme, number>[]>();
 /** La banque fixe d'un niveau : 30 énoncés, toujours les mêmes. */
 export function banqueProblemes(classe: Classe, couleur: CouleurVisee): QuestionChoix<Probleme, number>[] {
   const cycle1 = classe === "PS" || classe === "MS" || classe === "GS";
-  const cle = `${cycle1 ? "GS" : "CP"}-${couleur}`;
+  const ce1 = classe === "CE1";
+  const cle = `${cycle1 ? "GS" : ce1 ? "CE1" : "CP"}-${couleur}`;
   if (!banques.has(cle)) {
     const { sortes, max, inutile } = niveau(classe, couleur);
     const r = graine(cle.split("").reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 2147483646 || 1);
     const b: QuestionChoix<Probleme, number>[] = [];
     for (let k = 0; b.length < 30 && k < 300; k++) {
-      const q = ecrire(sortes[k % sortes.length], max, inutile, r);
+      const q = ecrire(sortes[k % sortes.length], max, inutile, r, ce1);
       if (!b.some((x) => x.phrase === q.phrase)) b.push(q);
     }
     banques.set(cle, b);
@@ -129,7 +164,7 @@ export const PROBLEMES_DU_RENARD: JeuChoixDef<Probleme, number> = {
   dessin: (q) => <Illustration p={q.donnees} />,
   phrases: () => {
     const p = new Set<string>();
-    for (const classe of ["GS", "CP"] as const) for (const c of ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as const) banqueProblemes(classe, c).forEach((q) => p.add(q.phrase));
+    for (const classe of ["GS", "CP", "CE1"] as const) for (const c of ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as const) banqueProblemes(classe, c).forEach((q) => p.add(q.phrase));
     return [...p];
   },
 };
@@ -137,7 +172,7 @@ export const PROBLEMES_DU_RENARD: JeuChoixDef<Probleme, number> = {
 /** Quelques objets pour se représenter l'histoire (petits nombres seulement). */
 function Illustration({ p }: { p: Probleme }) {
   const total = p.groupes.reduce((s, x) => s + x, 0);
-  if (total > 20 || p.sorte === "fois") return <ObjetSeul objet={p.objet} />;
+  if (total > 20 || p.sorte === "fois" || p.sorte === "partage" || p.sorte === "etapes") return <ObjetSeul objet={p.objet} />;
   return (
     <div class="illustration-probleme" aria-hidden="true">
       {p.groupes.map((n, g) => (

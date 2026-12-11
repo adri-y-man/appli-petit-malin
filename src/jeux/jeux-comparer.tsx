@@ -13,11 +13,37 @@ export function plafondCrocodile(couleur: string): number {
   return couleur === "jaune" ? 30 : couleur === "orange" ? 59 : 100;
 }
 
-export const CROCODILE: JeuChoixDef<{ a: number; b: number }, Signe> = {
+export const CORRECTION_CROCODILE_CE1 = "Presque ! Compare les centaines, puis les dizaines, puis les unités.";
+/** CE1 : jusqu'à 100 en début d'année, 500 en période 2, puis 1 000. */
+export const plafondCrocodileCE1 = (couleur: string) => (couleur === "jaune" ? 100 : couleur === "orange" ? 500 : 999);
+
+/** Deux nombres à trois chiffres qui se ressemblent : mêmes chiffres dans un autre ordre, même centaine, très proches. */
+function pairesCE1(couleur: string, rand: Rand): [number, number] {
+  const max = plafondCrocodileCE1(couleur);
+  const a = entre(rand, 100, max);
+  const t = rand();
+  const [c, d, u] = [Math.floor(a / 100), Math.floor(a / 10) % 10, a % 10];
+  if (t < 0.12) return [a, a];
+  if (couleur === "rouge" || t < 0.3) return [a, a + (rand() < 0.5 ? -1 : 1) * entre(rand, 1, 9)];
+  if (t < 0.55) return [a, rand() < 0.5 ? c * 100 + u * 10 + d : d * 100 + c * 10 + u];
+  if (t < 0.8) return [a, c * 100 + entre(rand, 0, 99)];
+  return [a, entre(rand, 100, max)];
+}
+
+export const CROCODILE: JeuChoixDef<{ a: number; b: number; ce1?: boolean }, Signe> = {
   id: "crocodile",
   titre: "Le crocodile",
-  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
-    const max = plafondCrocodile(couleur);
+  generer: (classe, couleur, n, rand: Rand = Math.random) => {
+    if (classe === "CE1" && couleur !== "jaune") {
+      const res: QuestionChoix<{ a: number; b: number; ce1?: boolean }, Signe>[] = [];
+      while (res.length < n) {
+        const [a, b] = pairesCE1(couleur, rand);
+        if (b < 100 || b > 999) continue;
+        res.push({ phrase: PHRASE_CROCODILE, reponse: a < b ? "<" : a > b ? ">" : "=", choix: ["<", "=", ">"], donnees: { a, b, ce1: true } });
+      }
+      return res;
+    }
+    const max = classe === "CE1" ? 100 : plafondCrocodile(couleur);
     const res: QuestionChoix<{ a: number; b: number }, Signe>[] = [];
     while (res.length < n) {
       const a = entre(rand, 10, max);
@@ -42,8 +68,8 @@ export const CROCODILE: JeuChoixDef<{ a: number; b: number }, Signe> = {
     </div>
   ),
   libelle: (x) => (x === "<" ? "plus petit que" : x === ">" ? "plus grand que" : "égal à"),
-  correction: () => CORRECTION_CROCODILE,
-  phrases: () => [PHRASE_CROCODILE, CORRECTION_CROCODILE],
+  correction: (q) => (q.donnees.ce1 ? CORRECTION_CROCODILE_CE1 : CORRECTION_CROCODILE),
+  phrases: () => [PHRASE_CROCODILE, CORRECTION_CROCODILE, CORRECTION_CROCODILE_CE1],
 };
 
 /* ---------- Qui en a le plus ? (GS, nombres) ---------- */

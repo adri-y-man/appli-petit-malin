@@ -65,6 +65,18 @@ const liste: JeuDef[] = [
   { id: "dictee-de-nombres", nom: "La dictée de nombres", disponible: true },
   { id: "diagramme-du-renard", nom: "Le diagramme du renard", disponible: true },
   { id: "accorde", nom: "Accorde !", disponible: true },
+  // CE1
+  { id: "le-mot-juste", nom: "Le mot juste", disponible: true },
+  { id: "ordre-alphabetique", nom: "L'ordre alphabétique", disponible: true },
+  { id: "familles-de-mots", nom: "Les familles de mots", disponible: true },
+  { id: "tri-des-mots", nom: "Le tri des mots", disponible: true },
+  { id: "detective-de-la-phrase", nom: "Le détective de la phrase", disponible: true },
+  { id: "le-bon-petit-mot", nom: "Le bon petit mot", disponible: true },
+  { id: "les-verbes-du-renard", nom: "Les verbes du renard", disponible: true },
+  { id: "centaines-dizaines-unites", nom: "Centaines, dizaines, unités", disponible: true },
+  { id: "tables-du-renard", nom: "Les tables du renard", disponible: true },
+  { id: "fractions-en-parts", nom: "Les fractions en parts", disponible: true },
+  { id: "symetrie", nom: "La symétrie", disponible: true },
 ];
 
 export const JEUX: Record<string, JeuDef> = Object.fromEntries(liste.map((j) => [j.id, j]));

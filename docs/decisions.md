@@ -468,3 +468,17 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **Boutique** (`src/boutique/boutique.ts`) : l'appli publiée passera par StoreKit et Play Billing, via l'enveloppe native (`__BOUTIQUE_NATIVE__`). En attendant, la boutique de démonstration démarre l'essai sans paiement.
 - L'abonnement est **propre à l'appareil** : il n'est pas synchronisé, et le store fait foi (« Restaurer » sur le deuxième téléphone).
 - **Tests de bout en bout** : abonnés d'office. `window.__TEST_SANS_ABONNEMENT__ = true` les remet dans l'état gratuit.
+
+## CE1 (11 décembre 2026)
+
+- **4 domaines**, comme prévu : Lecture, Langue, Calcul mental, Nombres et problèmes (`src/data/programme-ce1.ts`). 5 ceintures et la rouge dans chacun ; chaque ceinture a au moins un jeu jouable et un jeu pour le test de départ.
+- **Repères officiels** : un seul est marqué pour l'instant (nombres jusqu'à 1 000 en fin de CE1). Le reste est une proposition, à vérifier avec le texte du BO (voir `questions-ouvertes.md`).
+- **Calcul mental** : on reprend le CP en période 1, puis les tables de 2, 5 et 10 (période 2), les calculs à deux chiffres et les compléments à 100 (période 3), les tables de 3 et 4 (période 4) ; ceinture noire : 10 résultats en 3 minutes. Épreuves chronométrées, seuils croissants.
+- **Nouveaux jeux** :
+  - lecture : Le mot juste (contraires, synonymes), L'ordre alphabétique (deuxième lettre en bleue, troisième en rouge), Les familles de mots ;
+  - langue : Le tri des mots (nom, verbe, adjectif, déterminant), Le détective de la phrase (verbe, puis sujet), Le bon petit mot (a/à, et/est, son/sont, on/ont, avec le truc « avait, était… »), Les verbes du renard (présent, futur en rouge) ;
+  - nombres : Centaines, dizaines, unités (plaques de cent), Les tables du renard (jetons en rangées), Les fractions en parts, La symétrie (quadrillage).
+- **Jeux du CP adaptés au CE1** : Lecture flash (mots longs, mots irréguliers, groupes de mots, phrases), Lis et comprends (textes plus longs, implicite, documentaires), La dictée du renard (mots invariables), le Crocodile (jusqu'à 1 000), La droite graduée (0 à 1 000), Quelle heure est-il ? (demi-heures, puis quarts d'heure), Les opérations posées (trois chiffres, soustraction), Les problèmes du renard (groupes égaux, partage, deux étapes).
+- **Pièges choisis** : le zéro oublié (305 lu 35), la soustraction colonne par colonne à l'envers (72 − 35 → 43), la petite aiguille qui a avancé (3 h 30 lu 4 h 30), les parts coloriées comptées contre les parts blanches (1/3 lu 1/2), la moitié recopiée sans être retournée (symétrie).
+- **Voix** : au-delà de 100, le renard ne lit pas la réponse (« Presque ! Regarde bien la bonne réponse. »), elle s'affiche. Cela évite près de 900 phrases à enregistrer.
+- **Réglage parent de la soustraction posée** (« en cassant une dizaine » ou « avec les retenues ») : pas encore nécessaire, les opérations posées se jouent en choisissant le résultat. Il viendra avec une saisie chiffre par chiffre.

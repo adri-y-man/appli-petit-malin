@@ -1,5 +1,6 @@
 import { sansCoupure } from "../ui/CadreJeu";
 import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+import { INVARIABLES, textesCE1 } from "./jeux-ce1-langue";
 
 const tirer = <T,>(t: T[], rand: Rand) => t[Math.floor(rand() * t.length)];
 
@@ -25,8 +26,12 @@ export const DICTEE_DU_RENARD: JeuChoixDef<null, string> = {
   ecoute: true,
   titre: "La dictée du renard",
   texte: true,
-  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
-    const banque = DICTEE.filter(([, , niveau]) => (couleur === "noire" || couleur === "rouge" ? niveau === "noire" : niveau === "orange"));
+  generer: (classe, couleur, n, rand: Rand = Math.random) => {
+    // Au CE1, les mots invariables : les dix premiers d'abord, puis tous.
+    const banque =
+      classe === "CE1"
+        ? INVARIABLES.slice(0, couleur === "noire" || couleur === "rouge" ? undefined : 10).map(([m, l]) => [m, l, "noire"] as [string, string[], "noire"])
+        : DICTEE.filter(([, , niveau]) => (couleur === "noire" || couleur === "rouge" ? niveau === "noire" : niveau === "orange"));
     return Array.from({ length: n }, () => banque[Math.floor(rand() * banque.length)]).map(([mot, leurres]) => ({
       phrase: phraseDictee(mot),
       affiche: "Écoute le mot et touche celui qui est bien écrit.",
@@ -37,7 +42,7 @@ export const DICTEE_DU_RENARD: JeuChoixDef<null, string> = {
   },
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
   correction: (q) => `Presque ! ${q.reponse} s'écrit comme ça.`,
-  phrases: () => DICTEE.flatMap(([m]) => [phraseDictee(m), `Presque ! ${m} s'écrit comme ça.`]),
+  phrases: () => [...DICTEE.map(([m]) => m), ...INVARIABLES.map(([m]) => m)].flatMap((m) => [phraseDictee(m), `Presque ! ${m} s'écrit comme ça.`]),
 };
 
 /* ---------- Remets la phrase (CP, écriture) ---------- */
@@ -218,8 +223,8 @@ export const LIS_ET_COMPRENDS: JeuChoixDef<{ texte: string; question: string }, 
   id: "lis-et-comprends",
   titre: "Lis et comprends",
   texte: true,
-  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
-    const b = melanger(couleur === "noire" || couleur === "rouge" ? TEXTES_LONGS : TEXTES, rand);
+  generer: (classe, couleur, n, rand: Rand = Math.random) => {
+    const b = melanger(classe === "CE1" ? textesCE1(couleur) : couleur === "noire" || couleur === "rouge" ? TEXTES_LONGS : TEXTES, rand);
     return Array.from({ length: n }, (_, k) => {
       const t = b[k % b.length];
       return { phrase: PHRASE_LIS, reponse: t.reponse, choix: melanger([t.reponse, ...t.leurres], rand), donnees: { texte: t.texte, question: t.question } };
@@ -240,12 +245,35 @@ export const LIS_ET_COMPRENDS: JeuChoixDef<{ texte: string; question: string }, 
 
 export const PHRASE_HEURE = "Quelle heure est-il ?";
 
-export const QUELLE_HEURE: JeuChoixDef<{ heure: number }, string> = {
+/** CE1 : les demi-heures (ceinture verte), puis les quarts d'heure (noire et rouge). */
+export const minutesCE1 = (couleur: string): number[] => (couleur === "noire" || couleur === "rouge" ? [0, 15, 30, 45] : couleur === "verte" || couleur === "bleue" ? [0, 30, 30] : [0]);
+export const ecrireHeure = (h: number, m: number) => (m ? `${h} h ${m}` : `${h} h`);
+export function correctionHeure(h: number, m: number): string {
+  const heures = `${h} heure${h > 1 ? "s" : ""}`;
+  if (m === 30) return `Presque ! Il est ${heures} et demie.`;
+  if (m === 15) return `Presque ! Il est ${heures} et quart.`;
+  if (m === 45) return `Presque ! Il est ${heures} 45.`;
+  return `Presque ! Il est ${heures}.`;
+}
+
+export const QUELLE_HEURE: JeuChoixDef<{ heure: number; minutes?: number }, string> = {
   id: "quelle-heure",
   titre: "Quelle heure est-il ?",
-  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
-    const res: QuestionChoix<{ heure: number }, string>[] = [];
+  generer: (classe, couleur, n, rand: Rand = Math.random) => {
+    const res: QuestionChoix<{ heure: number; minutes?: number }, string>[] = [];
+    const minutes = classe === "CE1" ? minutesCE1(couleur) : [0];
     while (res.length < n) {
+      const m = minutes[Math.floor(rand() * minutes.length)];
+      if (m) {
+        // Pièges : la petite aiguille a avancé vers l'heure suivante (3 h 30 lu « 4 h 30 »),
+        // ou les minutes confondues (et quart, et demie, 45).
+        const h = entre(rand, 1, 12);
+        const suivante = (h % 12) + 1;
+        const autresMinutes = [15, 30, 45].filter((x) => x !== m && minutes.includes(x));
+        const leurres = [ecrireHeure(suivante, m), autresMinutes.length ? ecrireHeure(h, autresMinutes[Math.floor(rand() * autresMinutes.length)]) : ecrireHeure(h, 0)];
+        res.push({ phrase: PHRASE_HEURE, reponse: ecrireHeure(h, m), choix: melanger([ecrireHeure(h, m), ...leurres], rand), donnees: { heure: h, minutes: m } });
+        continue;
+      }
       const h = entre(rand, 1, 12);
       // Piège classique : confondre les deux aiguilles (3 h et 12 h 15 se ressemblent) ; ici, heure voisine et heure « en miroir ».
       const miroir = ((12 - h) % 12) || 12;
@@ -255,23 +283,28 @@ export const QUELLE_HEURE: JeuChoixDef<{ heure: number }, string> = {
     }
     return res;
   },
-  dessin: (q) => <Horloge heure={q.donnees.heure} />,
-  correction: (q) => `Presque ! Il est ${q.donnees.heure} heure${q.donnees.heure > 1 ? "s" : ""}.`,
-  phrases: () => [PHRASE_HEURE, ...Array.from({ length: 12 }, (_, k) => `Presque ! Il est ${k + 1} heure${k + 1 > 1 ? "s" : ""}.`)],
+  dessin: (q) => <Horloge heure={q.donnees.heure} minutes={q.donnees.minutes ?? 0} />,
+  correction: (q) => correctionHeure(q.donnees.heure, q.donnees.minutes ?? 0),
+  phrases: () => [PHRASE_HEURE, ...Array.from({ length: 12 }, (_, k) => [0, 15, 30, 45].map((m) => correctionHeure(k + 1, m))).flat()],
 };
 
-function Horloge({ heure }: { heure: number }) {
-  const a = ((heure % 12) / 12) * 2 * Math.PI;
+function Horloge({ heure, minutes = 0 }: { heure: number; minutes?: number }) {
+  // La petite aiguille avance avec les minutes (à 3 h 30, elle est entre le 3 et le 4).
+  const a = (((heure % 12) + minutes / 60) / 12) * 2 * Math.PI;
+  const am = (minutes / 60) * 2 * Math.PI;
   return (
     <svg viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Une horloge">
       <circle cx="60" cy="60" r="54" fill="#fff" stroke="#1f2a3c" stroke-width="4" />
-      <line x1="60" y1="60" x2="60" y2="27" stroke="#4a8be8" stroke-width="3.5" stroke-linecap="round" />
-      <line x1="60" y1="60" x2={60 + 27 * Math.sin(a)} y2={60 - 27 * Math.cos(a)} stroke="#e0453a" stroke-width="5.5" stroke-linecap="round" />
+      {Array.from({ length: 60 }, (_, k) => (
+        <line key={`t${k}`} x1={60 + 50 * Math.sin((k / 60) * 2 * Math.PI)} y1={60 - 50 * Math.cos((k / 60) * 2 * Math.PI)} x2={60 + (k % 5 ? 47.5 : 45.5) * Math.sin((k / 60) * 2 * Math.PI)} y2={60 - (k % 5 ? 47.5 : 45.5) * Math.cos((k / 60) * 2 * Math.PI)} stroke="#1f2a3c" stroke-width={k % 5 ? 0.8 : 1.6} />
+      ))}
+      <line x1="60" y1="60" x2={60 + 33 * Math.sin(am)} y2={60 - 33 * Math.cos(am)} stroke="#4a8be8" stroke-width="3.5" stroke-linecap="round" />
+      <line x1="60" y1="60" x2={60 + 22 * Math.sin(a)} y2={60 - 22 * Math.cos(a)} stroke="#e0453a" stroke-width="5.5" stroke-linecap="round" />
       <circle cx="60" cy="60" r="4" fill="#1f2a3c" />
       {Array.from({ length: 12 }, (_, k) => {
         const t = ((k + 1) / 12) * 2 * Math.PI;
         return (
-          <text key={k} x={60 + 42 * Math.sin(t)} y={60 - 42 * Math.cos(t) + 5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="13" fill="#1f2a3c">
+          <text key={k} x={60 + 38.5 * Math.sin(t)} y={60 - 38.5 * Math.cos(t) + 4.5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="13" fill="#1f2a3c">
             {k + 1}
           </text>
         );

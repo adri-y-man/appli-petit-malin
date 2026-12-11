@@ -286,11 +286,47 @@ export const ACCORDE: JeuChoixDef<{ avant: string; apres: string }, string> = {
 
 export const PHRASE_POSEE = "Calcule l'addition posée.";
 
-export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number }, number> = {
+export const PHRASE_POSEE_MOINS = "Calcule la soustraction posée.";
+
+/** L'erreur classique de la soustraction : dans chaque colonne, le plus grand chiffre moins le plus petit (72 − 35 → 43). */
+export function soustractionColonnes(a: number, b: number): number {
+  let res = 0;
+  for (let rang = 1; a >= rang; rang *= 10) res += Math.abs((Math.floor(a / rang) % 10) - (Math.floor(b / rang) % 10)) * rang;
+  return res;
+}
+
+/**
+ * CE1 : additions à trois chiffres (verte), soustractions à deux chiffres (bleue),
+ * puis à trois chiffres (noire et rouge). Avec ou sans retenue.
+ */
+function poseeCE1(couleur: string, rand: Rand): { a: number; b: number; op: "+" | "−"; reponse: number; pieges: number[] } {
+  const retenue = rand() < 0.65;
+  if (couleur === "jaune" || couleur === "orange" || couleur === "verte") {
+    let a: number, b: number;
+    do {
+      a = entre(rand, 105, 789);
+      b = entre(rand, 12, Math.min(199, 999 - a));
+    } while ((a % 10) + (b % 10) >= 10 !== retenue);
+    return { a, b, op: "+", reponse: a + b, pieges: [retenue ? a + b - 10 : a + b + 10, a + b + 100, a + b + 1] };
+  }
+  const trois = couleur !== "bleue";
+  let a: number, b: number;
+  do {
+    a = trois ? entre(rand, 210, 999) : entre(rand, 31, 99);
+    b = trois ? entre(rand, 101, a - 50) : entre(rand, 12, a - 8);
+  } while ((a % 10) < (b % 10) !== retenue);
+  return { a, b, op: "−", reponse: a - b, pieges: [soustractionColonnes(a, b), a - b + 10, a - b - 10] };
+}
+
+export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number; op?: "+" | "−" }, number> = {
   id: "operations-posees",
   titre: "Les opérations posées",
-  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+  generer: (classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
+      if (classe === "CE1") {
+        const { a, b, op, reponse, pieges } = poseeCE1(couleur, rand);
+        return { phrase: op === "+" ? PHRASE_POSEE : PHRASE_POSEE_MOINS, reponse, choix: troisChoix(reponse, 0, 999, rand, pieges.filter((x) => x !== reponse && x >= 0 && x <= 999)), donnees: { a, b, op } };
+      }
       const retenue = couleur !== "verte" && rand() < 0.6;
       let a: number, b: number;
       do {
@@ -301,19 +337,31 @@ export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number }, number> = 
       // Piège : oublier la retenue (10 de moins).
       return { phrase: PHRASE_POSEE, reponse, choix: troisChoix(reponse, 0, 100, rand, [retenue ? reponse - 10 : reponse + 10, reponse + 1].filter((x) => x <= 100)), donnees: { a, b } };
     }),
-  dessin: (q) => (
-    <div class="posee" aria-label={`${q.donnees.a} plus ${q.donnees.b}`}>
-      <span />
-      <span>{Math.floor(q.donnees.a / 10)}</span>
-      <span>{q.donnees.a % 10}</span>
-      <span>+</span>
-      <span>{Math.floor(q.donnees.b / 10)}</span>
-      <span>{q.donnees.b % 10}</span>
-      <span class="barre-posee" />
-      <span />
-      <span class="trou-case">?</span>
-      <span class="trou-case">?</span>
-    </div>
-  ),
-  phrases: () => [PHRASE_POSEE],
+  dessin: (q) => <Posee a={q.donnees.a} b={q.donnees.b} op={q.donnees.op ?? "+"} />,
+  phrases: () => [PHRASE_POSEE, PHRASE_POSEE_MOINS],
 };
+
+/** Une opération posée en colonnes, chiffres alignés à droite. */
+function Posee({ a, b, op }: { a: number; b: number; op: "+" | "−" }) {
+  const n = Math.max(String(a).length, String(b).length, String(op === "+" ? a + b : a - b).length);
+  const chiffres = (x: number) => String(x).padStart(n, " ").split("");
+  return (
+    <div class="posee" style={{ gridTemplateColumns: `repeat(${n + 1}, 48px)` }} aria-label={`${a} ${op === "+" ? "plus" : "moins"} ${b}`}>
+      <span />
+      {chiffres(a).map((c, i) => (
+        <span key={`a${i}`}>{c.trim()}</span>
+      ))}
+      <span>{op}</span>
+      {chiffres(b).map((c, i) => (
+        <span key={`b${i}`}>{c.trim()}</span>
+      ))}
+      <span class="barre-posee" style={{ gridColumn: `1 / ${n + 2}` }} />
+      <span />
+      {Array.from({ length: n }, (_, i) => (
+        <span key={`r${i}`} class="trou-case">
+          ?
+        </span>
+      ))}
+    </div>
+  );
+}

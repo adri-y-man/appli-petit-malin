@@ -9,6 +9,27 @@ const E = "#1f2a3c";
 const t = { stroke: E, "stroke-width": 2, "stroke-linejoin": "round" as const, "stroke-linecap": "round" as const };
 
 const PICTOS: Record<string, JSX.Element> = {
+  fraction: (
+    <g>
+      <circle cx="24" cy="24" r="18" fill="#fff" {...t} />
+      <path d="M24 24 V6 A18 18 0 0 1 42 24 Z" fill="#e8743b" {...t} />
+      <path d="M6 24 H42 M24 6 V42" {...t} />
+    </g>
+  ),
+  symetrie: (
+    <g>
+      <path d="M24 10 C14 4 4 10 8 20 C10 26 18 26 24 24 Z" fill="#4a8be8" {...t} />
+      <path d="M24 24 C18 26 10 30 12 38 C14 44 22 40 24 34 Z" fill="#4a8be8" {...t} />
+      <path d="M24 10 C34 4 44 10 40 20 C38 26 30 26 24 24 Z" fill="#7cc6ee" {...t} />
+      <path d="M24 24 C30 26 38 30 36 38 C34 44 26 40 24 34 Z" fill="#7cc6ee" {...t} />
+      <path d="M24 3 V45" stroke="#e0453a" stroke-width="2.4" stroke-dasharray="4 3" />
+    </g>
+  ),
+  jetons: (
+    <g>
+      {[0, 1, 2].map((l) => [0, 1, 2, 3].map((c) => <circle key={`${l}${c}`} cx={9 + c * 10} cy={14 + l * 10} r="4" fill="#e8743b" {...t} stroke-width="1.5" />))}
+    </g>
+  ),
   chrono: (
     <g>
       <rect x="20" y="4" width="8" height="6" rx="2" fill="#e8743b" {...t} />
@@ -240,6 +261,17 @@ const VIGNETTES: Record<string, Def> = {
   "repete-avec-moi": { picto: "motif" },
   "puzzles-tangram": { picto: "tangram" },
   "trace-la-lettre": { picto: "cursive" },
+  "le-mot-juste": { texte: "≠" },
+  "ordre-alphabetique": { texte: "abc" },
+  "familles-de-mots": { texte: "-ier" },
+  "tri-des-mots": { texte: "nom" },
+  "detective-de-la-phrase": { texte: "Qui ?" },
+  "le-bon-petit-mot": { texte: "a à" },
+  "les-verbes-du-renard": { texte: "-ent" },
+  "centaines-dizaines-unites": { texte: "347" },
+  "tables-du-renard": { picto: "jetons" },
+  "fractions-en-parts": { picto: "fraction" },
+  symetrie: { picto: "symetrie" },
 };
 
 export function Vignette({ jeuId, taille = 48 }: { jeuId: string; taille?: number }) {

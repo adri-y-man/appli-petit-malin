@@ -2,6 +2,8 @@ import { Renard } from "../ui/renard";
 import { dire } from "../audio/voix";
 import { banquePour, DUREE_FLASH, leurres, leurresSyllabe, MOTS, GROUPES, SYLLABES_P1 } from "./lecture";
 import { melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+import { FLASH_CE1, banqueFlashCE1 } from "./jeux-ce1-langue";
+import { motsJusqua } from "./lecture";
 
 /* ---------- Le jeu des syllabes (CP, ceinture jaune) ---------- */
 // Le renard dit une syllabe ; l'enfant touche celle qui est écrite.
@@ -42,14 +44,17 @@ export const LECTURE_FLASH: JeuChoixDef<{ mot: string }, string> = {
   id: "lecture-flash",
   titre: "Lecture flash",
   texte: true,
-  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
-    const tirage = melanger(banquePour(couleur), rand);
+  generer: (classe, couleur, n, rand: Rand = Math.random) => {
+    const ce1 = classe === "CE1";
+    const tirage = melanger(ce1 ? banqueFlashCE1(couleur, motsJusqua(4)) : banquePour(couleur), rand);
     const res: QuestionChoix<{ mot: string }, string>[] = [];
     for (let k = 0; res.length < n; k++) {
       const mot = tirage[k % tirage.length];
       const l = leurres(mot, rand);
       if (l.length < 2) continue;
-      res.push({ phrase: PHRASE_FLASH, reponse: mot, choix: melanger([mot, ...l], rand), flash: DUREE_FLASH[couleur], donnees: { mot } });
+      // Au CE1, les groupes de mots et les phrases restent affichés un peu plus longtemps.
+      const flash = DUREE_FLASH[couleur] + (ce1 ? 70 * Math.max(0, mot.length - 8) : 0);
+      res.push({ phrase: PHRASE_FLASH, reponse: mot, choix: melanger([mot, ...l], rand), flash, donnees: { mot } });
     }
     return res;
   },
@@ -64,10 +69,13 @@ export const LECTURE_FLASH: JeuChoixDef<{ mot: string }, string> = {
       )}
     </div>
   ),
-  phrases: () => [PHRASE_FLASH],
+  // Une phrase entière n'est pas relue par le renard : on montre la bonne réponse.
+  correction: (q) => (/[.!?]$/.test(q.reponse) ? CORRECTION_FLASH_PHRASE : `Presque ! C'était ${q.reponse}.`),
+  phrases: () => [PHRASE_FLASH, CORRECTION_FLASH_PHRASE],
 };
+export const CORRECTION_FLASH_PHRASE = "Presque ! Regarde bien chaque mot.";
 
 /** Mots que le renard peut prononcer en correction (« Presque ! C'était… »). */
 export function motsACorriger(): string[] {
-  return [...SYLLABES_P1, ...Object.values(MOTS).flat(), ...GROUPES];
+  return [...SYLLABES_P1, ...Object.values(MOTS).flat(), ...GROUPES, ...FLASH_CE1.longs, ...FLASH_CE1.irreguliers, ...FLASH_CE1.groupes];
 }

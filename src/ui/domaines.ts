@@ -21,6 +21,7 @@ const PAR_DOMAINE: Record<string, Teinte> = {
   "sons-lettres": VIOLET,
   lecture: VIOLET,
   ecriture: FRAMBOISE,
+  langue: FRAMBOISE,
   "formes-motifs": VERT,
 };
 
