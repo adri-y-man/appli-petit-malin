@@ -18,6 +18,7 @@ export const phraseDictee = (mot: string) => `Écris le mot : ${mot}.`;
 
 export const DICTEE_DU_RENARD: JeuChoixDef<null, string> = {
   id: "dictee-du-renard",
+  ecoute: true,
   titre: "La dictée du renard",
   texte: true,
   generer: (_classe, _couleur, n, rand: Rand = Math.random) =>

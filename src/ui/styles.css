@@ -273,3 +273,134 @@ svg.trace { width: 100%; max-width: 340px; aspect-ratio: 1; touch-action: none; 
 .trace .demo { fill: #e8743b; stroke: #fff; stroke-width: 1.5; }
 .zone-trace.juste svg.trace { border-color: #2f9e6e; background: #eefaf3; }
 .zone-trace.rate svg.trace { border-color: #e8743b; background: #fdf3ea; }
+
+/* =====================================================================
+   Refonte UX/UI (11 décembre 2026) : suite à la revue de design.
+   ===================================================================== */
+:root {
+  --orange-fonce: #c4561f; /* fonds qui portent du texte blanc (contraste ≥ 4,5:1) */
+  --vert-fonce: #21805a;
+  --juste: #2f9e6e;
+  --faux: #c4561f;
+}
+
+/* ----- boutons et contraste ----- */
+.principal { background: var(--orange-fonce); }
+.principal.fonce { background: #1f2a3c; }
+.principal:disabled, .bouton:disabled { background: #e1e7ef; color: #6f7d92; opacity: 1; cursor: default; }
+.defi-go { background: var(--orange-fonce); }
+.badge.go { background: var(--domaine-fonce, var(--orange-fonce)); font-size: 13px; padding: 3px 12px; }
+.bouton-parents { width: 44px; padding: 0; justify-content: center; border: none; opacity: 0.7; }
+.retour { display: grid; place-items: center; color: #1f2a3c; }
+
+/* ----- en-tête des jeux : couleur du domaine, titre sur une ligne ----- */
+.entete-jeu { background: var(--domaine-fonce, var(--vert-fonce)); }
+.entete-jeu .entete-texte { min-width: 0; }
+.entete-jeu strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(17px, 5vw, 21px); }
+.entete-jeu .entete-texte span { font-size: 14px; font-weight: 800; }
+.ceinture-pastille { flex: none; display: grid; place-items: center; background: #fff; border-radius: 12px; padding: 4px 6px; }
+
+/* ----- progression : grandes pastilles, juste / faux, repère du seuil ----- */
+.point { width: 16px; height: 16px; flex: none; }
+.point.fait { background: #b9c6d4; }
+.point.fait.juste { background: var(--juste); }
+.point.fait.rate { background: #f2c6a8; box-shadow: inset 0 0 0 2px var(--faux); }
+.point.courant { background: var(--domaine, var(--accent)); outline: 3px solid var(--encre); outline-offset: 1px; }
+.point.seuil { box-shadow: 0 0 0 3px #f6c343; }
+.point.fait.rate.seuil { box-shadow: inset 0 0 0 2px var(--faux), 0 0 0 3px #f6c343; }
+.progres-jeu .objectif { font-size: 14px; color: var(--doux); }
+.points.grands { justify-content: center; }
+.points.grands .point { width: 20px; height: 20px; }
+
+/* ----- retour visuel : bordure et pastille plutôt qu'un aplat ----- */
+.choix-bouton { position: relative; }
+.choix-bouton.juste { background: var(--carte); color: var(--encre); border-color: var(--juste); border-width: 5px; box-shadow: 0 5px 0 var(--vert-fonce); animation: pop 0.28s ease-out; }
+.choix-bouton.faux { background: var(--carte); border-color: var(--faux); border-width: 5px; box-shadow: 0 5px 0 var(--faux); animation: non 0.32s ease-in-out; }
+.choix-bouton.juste::after, .choix-bouton.faux::after {
+  position: absolute; top: -10px; right: -10px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font: 900 20px/1 Nunito, sans-serif; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+.choix-bouton.juste::after { content: "✓"; background: var(--juste); }
+.choix-bouton.faux::after { content: "✗"; background: var(--faux); }
+[data-cycle="1"] .choix-bouton.juste::after, [data-cycle="1"] .choix-bouton.faux::after { top: 0; right: 0; }
+.choix-bouton.eteint { opacity: 0.35; }
+.choix-bouton.touche { background: var(--carte); border-color: var(--domaine, var(--accent)); border-width: 5px; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes non { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+.question.juste { background: #e6f6ee; box-shadow: inset 0 0 0 4px var(--juste); }
+.question.faux { background: #fdf3ea; box-shadow: inset 0 0 0 4px var(--faux); }
+
+/* ----- mise en page des jeux : le dessin au centre, les réponses sous le pouce ----- */
+.jeu .contenu-jeu { flex: 1; }
+.contenu-jeu .question-choix, .contenu-jeu .zone-trace { flex: 1; justify-content: center; }
+.contenu-jeu .choix, .contenu-jeu .clavier { margin-top: auto; }
+.contenu-jeu .question { flex: 1; }
+.dessin svg { max-height: 40vh; }
+.choix:not(.texte) .choix-bouton { font-size: clamp(28px, 9vw, 40px); }
+[data-cycle="1"] .choix:not(.texte) .choix-bouton { font-size: clamp(32px, 10vw, 46px); }
+[data-cycle="1"] .choix.texte.courts .choix-bouton { border-radius: 50%; aspect-ratio: 1; min-height: 0; font-size: clamp(34px, 11vw, 48px); }
+.choix.jeu-puzzles-tangram .choix-bouton svg { max-width: 62%; }
+.enonce .trou { vertical-align: -0.08em; min-width: 1.2em; }
+.touche:disabled { background: #e1e7ef; border-color: #e1e7ef; color: #6f7d92; opacity: 1; }
+.consigne { font-size: clamp(17px, 4.6vw, 19px); }
+
+/* ----- chemin du jour : vignette, couleur du domaine, rangées alignées ----- */
+.tuile { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; gap: 4px; padding: 10px 6px 10px; }
+.tuile.jouable { background: var(--domaine-clair, #fdf0e6); box-shadow: inset 0 0 0 2px var(--domaine, var(--orange)); }
+.tuile .vignette { width: 48px; height: 48px; }
+[data-cycle="1"] .tuile { padding: 12% 10%; }
+[data-cycle="1"] .tuile .vignette { width: 42px; height: 42px; }
+[data-cycle="1"] .tuile-nom { font-size: clamp(11.5px, 3.2vw, 14px); }
+.defi-ligne { flex-direction: row; align-items: center; gap: 12px; }
+.barre i { background: var(--prochaine, var(--orange)); }
+
+/* ----- écrans de résultat : un vrai moment ----- */
+.victoire { background: var(--fond); color: var(--encre); }
+.carte-resultat { align-items: center; text-align: center; gap: 12px; padding: 26px 20px; width: 100%; }
+.carte-resultat h1 { font-size: clamp(28px, 8vw, 36px); }
+.remise { position: relative; display: grid; justify-items: center; }
+.ceinture-qui-tombe { margin-top: -26px; animation: tombe 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; animation-delay: 0.15s; }
+@keyframes tombe { from { transform: translateY(-70px) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.confettis { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.confettis i { position: absolute; top: -24px; width: 9px; height: 15px; border-radius: 2px; animation: chute linear both; }
+@keyframes chute { to { top: 110vh; transform: rotate(560deg); } }
+.resultat .bienvenue { position: relative; z-index: 2; }
+
+/* ----- verrou et espace parent ----- */
+.verrou { margin-inline: 16px; }
+@media (min-width: 460px) { .verrou { margin-inline: auto; } }
+.verrou h1, .verrou h2, .parent h1, .parent h2 { font-family: "Nunito", system-ui, sans-serif; font-weight: 900; }
+.gerer-profil summary { min-height: 44px; display: flex; align-items: center; }
+.objectifs .officiel { order: -1; }
+
+/* ----- tablette : utiliser la place ----- */
+@media (min-width: 768px) {
+  .contenu { max-width: 900px; }
+  .entete { padding-inline: max(18px, calc((100% - 900px) / 2 + 18px)); }
+  .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tuile-nom, [data-cycle="1"] .tuile-nom { font-size: 16px; }
+  .tuile .vignette, [data-cycle="1"] .tuile .vignette { width: 64px; height: 64px; }
+  .choix { gap: 20px; }
+  .choix-bouton { min-height: 120px; }
+  .choix:not(.texte) .choix-bouton { font-size: 52px; }
+  .choix.images .choix-bouton svg { max-width: 140px; }
+  .dessin svg { max-height: 46vh; }
+  .consigne { font-size: 22px; }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  .jeu .contenu-jeu { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch; column-gap: 24px; max-width: 1180px; }
+  .contenu-jeu > .progres-jeu { grid-column: 1 / -1; }
+  .contenu-jeu .choix { grid-template-columns: 1fr; align-content: center; margin-top: 0; }
+  .contenu-jeu .choix.images, .contenu-jeu .choix.courts { grid-template-columns: repeat(3, 1fr); }
+  .contenu-jeu .clavier { margin-top: 0; align-self: center; }
+  [data-cycle="1"] .contenu-jeu .choix:not(.texte) { grid-template-columns: repeat(3, 1fr); }
+}
+svg.trace.haute { aspect-ratio: 100 / 84; }
+svg.trace.courte { aspect-ratio: 100 / 66; }
+svg.trace { max-width: 380px; }
+.trace .complement { fill: none; stroke: #c9d6e2; stroke-width: 7; stroke-linecap: round; }
+.trace .fleche { fill: #2f9e6e; }
+svg.lettre-modele { vertical-align: middle; }
+/* Sans dessin, la carte de la question reste compacte. */
+.contenu-jeu .question-choix:has(.consigne-seule) { flex: none; }
+.contenu-jeu .question-choix:has(.consigne-seule) + .choix { margin-top: 18px; }

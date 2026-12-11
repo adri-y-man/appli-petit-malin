@@ -53,20 +53,34 @@ export const JEU_DE_L_OIE: JeuChoixDef<{ depart: number; de: number; avance: boo
   phrases: () => [1, 2, 3, 4, 5, 6].flatMap((d) => [phraseOie(d, true), phraseOie(d, false)]),
 };
 
+/** Piste en serpentin : 0 à 6 de gauche à droite, puis 7 à 12 de droite à gauche. */
 function Piste({ depart, de }: { depart: number; de: number }) {
-  const c = 25;
+  const c = 48;
+  const pos = (k: number) => (k <= 6 ? { x: 4 + k * c, y: 4 } : { x: 4 + (12 - k) * c, y: 4 + c + 14 });
+  const p = pos(depart);
   return (
     <div class="oie">
-      <svg viewBox={`0 0 ${13 * c + 4} 66`} width="100%" style={{ maxWidth: "380px" }} role="img" aria-label={`Le pion est sur la case ${depart}`}>
-        {Array.from({ length: 13 }, (_, k) => (
-          <g key={k}>
-            <rect x={2 + k * c} y="22" width={c - 2} height={c - 2} rx="4" fill={k === depart ? "#fdf0e6" : k % 2 ? "#e3f3fc" : "#fff"} stroke="#1f2a3c" stroke-width="1.2" />
-            <text x={2 + k * c + (c - 2) / 2} y="60" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="11" fill="#1f2a3c">
-              {k}
-            </text>
-          </g>
-        ))}
-        <circle cx={2 + depart * c + (c - 2) / 2} cy="33" r="8" fill="#e8743b" stroke="#1f2a3c" stroke-width="1.4" />
+      <svg viewBox={`0 0 ${7 * c + 8} ${2 * c + 22}`} width="100%" style={{ maxWidth: "420px" }} role="img" aria-label={`Le pion est sur la case ${depart}`}>
+        <path d={`M${4 + 6 * c + c / 2} ${4 + c} v14`} stroke="#9bb6cc" stroke-width="4" stroke-linecap="round" />
+        {Array.from({ length: 13 }, (_, k) => {
+          const { x, y } = pos(k);
+          return (
+            <g key={k}>
+              <rect x={x} y={y} width={c - 4} height={c - 4} rx="8" fill={k === depart ? "#fdf0e6" : k % 2 ? "#e3f3fc" : "#fff"} stroke={k === depart ? "#e8743b" : "#1f2a3c"} stroke-width={k === depart ? 3 : 1.6} />
+              <text x={x + (c - 4) / 2} y={y + (c - 4) / 2 + 7} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="20" fill="#1f2a3c" opacity={k === depart ? 0.25 : 1}>
+                {k}
+              </text>
+            </g>
+          );
+        })}
+        {/* le pion : une tête de renard */}
+        <g transform={`translate(${p.x + 4} ${p.y + 2}) scale(0.36)`}>
+          <path d="M14 14 L42 34 L20 50 Z M86 14 L58 34 L80 50 Z" fill="#E8743B" stroke="#1f2a3c" stroke-width="3" />
+          <path d="M50 30 C24 30 14 48 14 60 C14 76 32 88 50 88 C68 88 86 76 86 60 C86 48 76 30 50 30 Z" fill="#E8743B" stroke="#1f2a3c" stroke-width="3" />
+          <path d="M14 60 C22 74 36 80 50 88 C64 80 78 74 86 60 C76 66 62 66 50 76 C38 66 24 66 14 60 Z" fill="#FDFBF6" />
+          <circle cx="38" cy="56" r="6" fill="#2C2C2A" />
+          <circle cx="62" cy="56" r="6" fill="#2C2C2A" />
+        </g>
       </svg>
       <De valeur={de} />
     </div>
@@ -77,7 +91,7 @@ const POINTS: Record<number, Array<[number, number]>> = {
   1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]],
 };
 const De = ({ valeur }: { valeur: number }) => (
-  <svg viewBox="0 0 40 40" width="54" height="54" role="img" aria-label={`Dé : ${valeur}`}>
+  <svg viewBox="0 0 40 40" width="64" height="64" role="img" aria-label={`Dé : ${valeur}`}>
     <rect x="2" y="2" width="36" height="36" rx="8" fill="#fff" stroke="#1f2a3c" stroke-width="2" />
     {POINTS[valeur].map(([x, y], i) => (
       <circle key={i} cx={x * 9 + 2} cy={y * 9 + 2} r="3.4" fill="#1f2a3c" />
@@ -92,6 +106,7 @@ export const phraseComptine = (n: number, apres: boolean) => `Quel nombre vient 
 
 export const COMPTINE_DU_RENARD: JeuChoixDef<null, number> = {
   id: "comptine-du-renard",
+  ecoute: true,
   titre: "La comptine du renard",
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
     const res: QuestionChoix<null, number>[] = [];
@@ -128,6 +143,7 @@ const correctionRime = (o: ObjetDessin, m: string) => `Presque ! ${NOM[o][0].toU
 
 export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string }, ObjetDessin> = {
   id: "mots-qui-riment",
+  ecoute: true,
   titre: "Les mots qui riment",
   generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
@@ -158,6 +174,7 @@ export const phraseReforme = (o: ObjetDessin) => `Écoute bien : ${DITES[o]}. Qu
 
 export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDessin> = {
   id: "reforme-le-mot",
+  ecoute: true,
   titre: "Reforme le mot",
   generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {

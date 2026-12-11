@@ -8,7 +8,9 @@ import { JEUX } from "./data/jeux";
 import { PHRASES_APP, de } from "./audio/phrases-app";
 import { dire } from "./audio/voix";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
-import { Cadenas, Ceinture, Renard } from "./ui/dessins";
+import { COULEUR_HEX, Cadenas, Ceinture, Renard } from "./ui/dessins";
+import { varsDomaine } from "./ui/domaines";
+import { Vignette } from "./ui/vignettes";
 import { JeuCalcul } from "./ui/JeuCalcul";
 import { JeuChoix } from "./ui/JeuChoix";
 import { JeuTrace } from "./ui/JeuTrace";
@@ -32,6 +34,9 @@ interface Resultat {
   couleur?: Couleur;
   bonnes: number;
   total: number;
+  /** Juste ou faux, question par question. */
+  resultats?: boolean[];
+  seuil?: number;
 }
 
 
@@ -110,21 +115,21 @@ export function App() {
 
   if (resultat && prog) {
     const dom = prog.domaines.find((d) => d.id === resultat.domaineId);
-    return <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} onContinuer={() => setResultat(null)} />;
+    return <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} cycle={cycleDe(profil.classe)} onContinuer={() => setResultat(null)} />;
   }
 
   if (partie && prog && etat) {
     const cible = partie.epreuve ? prochaineCeinture(prog, etat, partie.domaineId) : ceintureDeTravail(prog, etat, partie.domaineId);
     if (cible) {
       const onReponse = (ok: boolean) => majEtat((e) => enregistrerEssai(e, partie.domaineId, ok, jour));
-      const onFin = (bonnes: number, total: number) => {
+      const onFin = (bonnes: number, total: number, resultats?: boolean[]) => {
         if (partie.epreuve) {
           // Pendant une épreuve, aucun essai n'est enregistré : l'état affiché est à jour.
           const r = resultatEpreuve(prog, etat, partie.domaineId, bonnes, jour);
           majEtat((e) => resultatEpreuve(prog, e, partie.domaineId, bonnes, jour).etat);
-          setResultat({ domaineId: partie.domaineId, epreuve: true, gagne: r.gagne, couleur: r.couleur, bonnes, total });
+          setResultat({ domaineId: partie.domaineId, epreuve: true, gagne: r.gagne, couleur: r.couleur, bonnes, total, resultats, seuil: cible.epreuve.seuil });
         } else {
-          setResultat({ domaineId: partie.domaineId, epreuve: false, gagne: false, bonnes, total });
+          setResultat({ domaineId: partie.domaineId, epreuve: false, gagne: false, bonnes, total, resultats });
         }
         setPartie(null);
       };
@@ -146,6 +151,7 @@ export function App() {
             seuil={ep?.seuil}
             onReponse={onReponse}
             onFin={onFin}
+          domaineId={partie.domaineId}
             onQuitter={onQuitter}
           />
         );
@@ -164,6 +170,7 @@ export function App() {
             seuil={ep?.seuil}
             onReponse={onReponse}
             onFin={onFin}
+          domaineId={partie.domaineId}
             onQuitter={onQuitter}
           />
         );
@@ -177,6 +184,7 @@ export function App() {
           mode={partie.epreuve ? { type: "epreuve", def: cible.epreuve } : { type: "entrainement", questions: 10, secondes: chronoEntrainement }}
           onReponse={onReponse}
           onFin={onFin}
+          domaineId={partie.domaineId}
           onQuitter={onQuitter}
         />
       );
@@ -197,29 +205,63 @@ export function App() {
 
 /* ---------- résultat d'une partie ---------- */
 
-function EcranResultat({ r, domaine, prenom, onContinuer }: { r: Resultat; domaine: string; prenom: string; onContinuer: () => void }) {
-  const titre = r.epreuve ? (r.gagne ? `Ceinture ${r.couleur} !` : "Presque !") : "Série terminée";
+function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat; domaine: string; prenom: string; cycle: 1 | 2 | 3; onContinuer: () => void }) {
   const bonnes = `${r.bonnes} bonne${r.bonnes > 1 ? "s" : ""} réponse${r.bonnes > 1 ? "s" : ""}`;
+  const victoire = r.epreuve && r.gagne && r.couleur;
+  // Loin du seuil, « Presque ! » sonnerait faux.
+  const loin = r.epreuve && !r.gagne && r.bonnes < (r.seuil ?? 8) / 2;
+  const titre = victoire ? `Ceinture ${r.couleur} !` : r.epreuve ? (loin ? "On s'entraîne encore !" : "Presque !") : r.bonnes >= r.total * 0.8 ? "Super série !" : "Série terminée";
   useEffect(() => {
-    dire(r.epreuve ? (r.gagne && r.couleur ? PHRASES_APP.epreuveGagnee(r.couleur) : PHRASES_APP.epreuveRatee) : PHRASES_APP.serieFinie);
+    dire(r.epreuve ? (victoire ? PHRASES_APP.epreuveGagnee(r.couleur!) : PHRASES_APP.epreuveRatee) : PHRASES_APP.serieFinie);
   }, []);
   return (
-    <main class={`ecran resultat ${r.epreuve && r.gagne ? "victoire" : ""}`} data-cycle="2">
+    <main class={`ecran resultat ${victoire ? "victoire" : ""}`} data-cycle={cycle} style={victoire ? { "--ceinture": COULEUR_HEX[r.couleur!] } : undefined}>
+      {victoire && <Confettis couleur={COULEUR_HEX[r.couleur!]} />}
       <div class="bienvenue">
-        {r.epreuve && r.gagne && r.couleur ? <Ceinture couleur={r.couleur} largeur={180} /> : <Renard taille={120} />}
-        <h1>{titre}</h1>
-        <p class="grand">
-          {r.epreuve
-            ? r.gagne
+        <div class="carte carte-resultat">
+          {victoire ? (
+            <div class="remise">
+              <Renard taille={110} humeur="content" coach={cycle === 3} />
+              <span class="ceinture-qui-tombe">
+                <Ceinture couleur={r.couleur!} largeur={150} />
+              </span>
+            </div>
+          ) : (
+            <Renard taille={120} humeur={r.epreuve ? "dort" : r.bonnes >= r.total * 0.8 ? "content" : "encourage"} coach={cycle === 3} />
+          )}
+          <h1>{titre}</h1>
+          {r.resultats && r.resultats.length <= 12 && (
+            <span class="points grands" role="img" aria-label={bonnes}>
+              {r.resultats.map((ok, k) => (
+                <span key={k} class={`point fait ${ok ? "juste" : "rate"}`} />
+              ))}
+            </span>
+          )}
+          <p class="grand">
+            {victoire
               ? `Bravo ${prenom}, tu as gagné la ceinture ${r.couleur} en ${domaine.toLowerCase()} avec ${bonnes}.`
-              : `${bonnes}. Le renard te prépare un entraînement, et tu pourras réessayer demain.`
-            : `${bonnes} sur ${r.total}.`}
-        </p>
-        <button class="bouton principal large" onClick={onContinuer}>
-          Continuer
-        </button>
+              : r.epreuve
+                ? `${bonnes}. Le renard te prépare un entraînement, et tu pourras réessayer demain.`
+                : `${bonnes} sur ${r.total}.`}
+          </p>
+          <button class="bouton principal fonce large" onClick={onContinuer}>
+            Continuer
+          </button>
+        </div>
       </div>
     </main>
+  );
+}
+
+/** Des confettis de la couleur de la ceinture (et quelques touches de couleur en plus). */
+function Confettis({ couleur }: { couleur: string }) {
+  const teintes = [couleur, couleur, "#e8743b", "#4a8be8", "#f6c343", "#2f9e6e"];
+  return (
+    <div class="confettis" aria-hidden="true">
+      {Array.from({ length: 36 }, (_, k) => (
+        <i key={k} style={{ left: `${(k * 37) % 100}%`, background: teintes[k % teintes.length], animationDelay: `${(k % 9) * 0.12}s`, animationDuration: `${2.2 + (k % 5) * 0.35}s`, transform: `rotate(${k * 29}deg)` }} />
+      ))}
+    </div>
   );
 }
 
@@ -294,7 +336,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest }: 
           </span>
         </div>
         <button class="bouton-parents" onClick={onParents} aria-label="Espace parents, protégé">
-          <Cadenas /> Parents
+          <Cadenas />
         </button>
       </header>
       {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} /> : <BientotDisponible classe={profil.classe} />}
@@ -341,7 +383,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
   return (
     <div class="contenu">
       {toutGagne && (
-        <div class="carte defi">
+        <div class="carte defi defi-ligne">
           <Ceinture couleur="rouge" largeur={56} />
           <span class="defi-texte">
             <strong>Toutes les ceintures !</strong>
@@ -375,12 +417,13 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
         <div class="tuiles">
           {(tous ? jeuxDuJour : jeuxDuJour.slice(0, 6)).map(({ jeuId, domaineId }) =>
             estJouable(jeuId) ? (
-              <button class="tuile jouable" key={jeuId} onClick={() => onJouer(jeuId, domaineId)}>
+              <button class="tuile jouable" key={jeuId} onClick={() => onJouer(jeuId, domaineId)} style={varsDomaine(domaineId)}>
+                <Vignette jeuId={jeuId} />
                 <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
                 <span class="badge go">Jouer</span>
               </button>
             ) : (
-              <div class="tuile" key={jeuId}>
+              <div class="tuile" key={jeuId} style={varsDomaine(domaineId)}>
                 <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
                 <span class="badge">bientôt</span>
               </div>
@@ -401,7 +444,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
             const prochaine = prochaineCeinture(prog, etat, d.id);
             const pct = avancement(etat, d.id, jour);
             return (
-              <li key={d.id}>
+              <li key={d.id} style={{ ...varsDomaine(d.id), "--prochaine": prochaine ? COULEUR_HEX[prochaine.couleur] : COULEUR_HEX[actuelle] }}>
                 <Ceinture couleur={actuelle} />
                 <div class="ceinture-texte">
                   <span class="ceinture-nom">{d.nom}</span>

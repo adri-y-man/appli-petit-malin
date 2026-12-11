@@ -49,6 +49,7 @@ export const phraseLettre = (l: string) => `Touche la lettre ${l}.`;
 
 export const LETTRES_JUMELLES: JeuChoixDef<null, string> = {
   id: "lettres-jumelles",
+  ecoute: true,
   titre: "Lettres jumelles",
   texte: true,
   generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
@@ -79,6 +80,7 @@ const correctionDebut = (d: ObjetDessin, modele: string) => `Presque ! ${NOM_DES
 
 export const SON_CACHE: JeuChoixDef<{ modele: string }, ObjetDessin> = {
   id: "son-cache",
+  ecoute: true,
   titre: "Le son caché",
   generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {

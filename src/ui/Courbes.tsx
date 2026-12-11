@@ -62,7 +62,7 @@ export function ActiviteSemaine({ activite, jour }: { activite: Record<string, n
     const d = new Date(`${jour}T12:00:00`);
     d.setDate(d.getDate() - (6 - k));
     const cle = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    return { cle, n: activite[cle] ?? 0, lettre: "dlmmjvs"[d.getDay()].toUpperCase() };
+    return { cle, n: activite[cle] ?? 0, lettre: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"][d.getDay()] };
   });
   const max = Math.max(10, ...jours.map((j) => j.n));
   const joues = jours.filter((j) => j.n > 0).length;

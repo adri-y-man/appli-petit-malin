@@ -3,7 +3,8 @@ import type { Classe } from "../domain/types";
 import { cycleDe } from "../domain/types";
 import { dire, taire } from "../audio/voix";
 import type { CouleurVisee, JeuChoixDef, QuestionChoix, Reponse } from "../jeux/types";
-import { Ceinture } from "./dessins";
+import { EnteteJeu, GrandeEcoute, HautParleur, Progression, sansCoupure } from "./CadreJeu";
+import { varsDomaine } from "./domaines";
 
 interface Props {
   def: JeuChoixDef<any, any>;
@@ -17,11 +18,13 @@ interface Props {
   /** Remplace le titre et la ceinture de l'en-tête. */
   entete?: { titre: string; sousTitre: string };
   onReponse?: (reussi: boolean) => void;
-  onFin: (bonnes: number, total: number) => void;
+  onFin: (bonnes: number, total: number, resultats?: boolean[]) => void;
   /** Reçoit le nombre de réponses déjà données (une épreuve commencée puis quittée compte). */
   onQuitter: (repondues: number) => void;
   /** Nom du jeu dans l'en-tête (celui du catalogue) ; sinon le titre du jeu. */
   titre?: string;
+  /** Domaine du jeu : donne sa couleur à l'écran. */
+  domaineId?: string;
 }
 
 /** Pas deux fois la même question d'affilée : on échange avec une question plus loin. */
@@ -40,11 +43,12 @@ export function eviterRepetitions<T extends QuestionChoix>(qs: T[]): T[] {
 const MODE_TEST = (globalThis as { __TEST_BOUT_EN_BOUT__?: boolean }).__TEST_BOUT_EN_BOUT__ === true;
 
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
-export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre }: Props) {
+export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre, domaineId }: Props) {
   const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n)));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
   const [touche, setTouche] = useState<Reponse | null>(null);
+  const [resultats, setResultats] = useState<boolean[]>([]);
   const [cache, setCache] = useState(false);
   const fini = useRef(false);
   // Verrou contre les doubles appuis : une seule réponse par question.
@@ -71,6 +75,8 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     const ok = x === q.reponse;
     const b = bonnes + (ok ? 1 : 0);
     setBonnes(b);
+    const res = [...resultats, ok];
+    setResultats(res);
     setTouche(x);
     if (!epreuve) onReponse?.(ok);
     if (!neutre) dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
@@ -81,7 +87,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
         if (i + 1 >= questions.length) {
           if (!fini.current) {
             fini.current = true;
-            onFin(b, questions.length);
+            onFin(b, questions.length, res);
           }
         } else setI(i + 1);
       },
@@ -90,32 +96,22 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
   }
 
   return (
-    <main class="ecran jeu" data-cycle={cycleDe(classe)}>
-      <header class="entete-jeu">
-        <button class="retour" onClick={() => onQuitter(repondues.current)} aria-label="Quitter le jeu">
-          ‹
-        </button>
-        <div class="entete-texte">
-          <strong>{entete?.titre ?? (epreuve ? "Épreuve" : (titre ?? def.titre))}</strong>
-          <span>{entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}</span>
-        </div>
-        {!entete && <Ceinture couleur={couleur} largeur={44} />}
-      </header>
-      <div class="contenu">
-        <div class={`carte progres-jeu ${epreuve ? "avec-objectif" : ""}`}>
-          <span class="points" aria-label={`Question ${i + 1} sur ${questions.length}`}>
-            {questions.map((_, k) => (
-              <span key={k} class={`point ${k < i ? "fait" : k === i ? "courant" : ""}`} />
-            ))}
-          </span>
-          {epreuve && <span>{seuil} bonnes réponses pour gagner</span>}
-        </div>
+    <main class={`ecran jeu ${touche !== null && !neutre ? (touche === q?.reponse ? "reponse-juste" : "reponse-fausse") : ""}`} data-cycle={cycleDe(classe)} style={varsDomaine(domaineId)}>
+      <EnteteJeu
+        titre={entete?.titre ?? (epreuve ? "Épreuve" : (titre ?? def.titre))}
+        sousTitre={entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}
+        couleur={entete ? undefined : couleur}
+        onRetour={() => onQuitter(repondues.current)}
+      />
+      <div class="contenu contenu-jeu">
+        <Progression total={questions.length} i={i} resultats={resultats} seuil={seuil} neutre={neutre} />
         {q && (
           <div class="carte question-choix">
             <button class="consigne" onClick={() => dire(q.phrase)} aria-label="Réécouter la consigne">
               <HautParleur />
-              <span>{q.affiche ?? q.phrase}</span>
+              <span>{sansCoupure(q.affiche ?? q.phrase)}</span>
             </button>
+            {def.ecoute && <GrandeEcoute phrase={q.phrase} />}
             <div class="dessin">{def.dessin(q, cache)}</div>
           </div>
         )}
@@ -136,11 +132,3 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
   );
 }
 
-function HautParleur() {
-  return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-      <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-    </svg>
-  );
-}

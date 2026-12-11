@@ -217,22 +217,7 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
     }
     return res;
   },
-  dessin: (q) => (
-    <svg viewBox={`0 0 ${q.donnees.perles.length * 34 + 60} 60`} width="100%" style={{ maxWidth: "380px" }} role="img" aria-label="Un collier de perles">
-      <line x1="4" y1="30" x2={q.donnees.perles.length * 34 + 56} y2="30" stroke="#1f2a3c" stroke-width="2" />
-      {q.donnees.perles.map((p, i) => (
-        <g key={i} transform={`translate(${8 + i * 34} 13)`}>
-          <DessinPerle perle={p} />
-        </g>
-      ))}
-      <g transform={`translate(${8 + q.donnees.perles.length * 34} 13)`}>
-        <rect width="34" height="34" rx="10" fill="#fdf0e6" stroke="#e8743b" stroke-width="2" stroke-dasharray="4 3" />
-        <text x="17" y="25" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="20" fill="#e8743b">
-          ?
-        </text>
-      </g>
-    </svg>
-  ),
+  dessin: (q) => <Collier perles={q.donnees.perles.slice(-8)} />,
   rendreChoix: (x) => (
     <svg viewBox="0 0 34 34">
       <DessinPerle perle={x} />
@@ -246,6 +231,27 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
   correction: () => CORRECTION_COLLIER,
   phrases: () => [PHRASE_COLLIER, CORRECTION_COLLIER],
 };
+
+/** Les 8 dernières perles suffisent à voir le motif, et restent assez grosses. */
+function Collier({ perles }: { perles: Perle[] }) {
+  const W = perles.length * 38 + 56;
+  return (
+    <svg viewBox={`0 0 ${W} 56`} width="100%" style={{ maxWidth: "420px" }} role="img" aria-label="Un collier de perles">
+      <line x1="2" y1="28" x2={W - 2} y2="28" stroke="#1f2a3c" stroke-width="2" />
+      {perles.map((p, i) => (
+        <g key={i} transform={`translate(${6 + i * 38} 10) scale(1.06)`}>
+          <DessinPerle perle={p} />
+        </g>
+      ))}
+      <g transform={`translate(${6 + perles.length * 38} 9)`}>
+        <rect width="38" height="38" rx="11" fill="#fdf0e6" stroke="#e8743b" stroke-width="2.4" stroke-dasharray="5 3" />
+        <text x="19" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="22" fill="#e8743b">
+          ?
+        </text>
+      </g>
+    </svg>
+  );
+}
 
 function DessinPerle({ perle }: { perle: Perle }) {
   const [t, f] = perle.split("-");

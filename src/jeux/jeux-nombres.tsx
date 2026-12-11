@@ -48,24 +48,26 @@ export const DIZAINES_ET_UNITES: JeuChoixDef<{ dizaines: number; unites: number 
   phrases: () => [PHRASE_DIZAINES],
 };
 
+/** Barres de dix à gauche, cubes seuls à droite, l'ensemble centré. */
 function Cubes({ dizaines, unites }: { dizaines: number; unites: number }) {
-  const c = 15; // côté d'un cube
-  const W = 330,
-    H = 10 * c + 20;
-  const barres = Array.from({ length: dizaines }, (_, i) => i);
-  const pasBarre = Math.min(c + 9, (W - 106) / Math.max(dizaines, 1));
+  const c = 18; // côté d'un cube
+  const pasBarre = c + 8;
+  const colonnes = Math.min(4, Math.max(1, Math.ceil(unites / 5)));
+  const largeurUnites = unites ? colonnes * (c + 5) : 0;
+  const W = 8 + dizaines * pasBarre + (unites ? 18 + largeurUnites : 0);
+  const H = 10 * c + 16;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: "360px" }} role="img" aria-label={`${dizaines} barres de dix et ${unites} cubes`}>
-      {barres.map((i) => (
-        <g key={i} transform={`translate(${10 + i * pasBarre} 10)`}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: `${Math.min(400, W * 1.7)}px` }} role="img" aria-label={`${dizaines} barres de dix et ${unites} cubes`}>
+      {Array.from({ length: dizaines }, (_, i) => (
+        <g key={i} transform={`translate(${6 + i * pasBarre} 8)`}>
           <rect width={c} height={10 * c} rx="3" fill="#4a8be8" stroke="#1f2a3c" stroke-width="1.6" />
           {Array.from({ length: 9 }, (_, k) => (
-            <line key={k} x1="0" x2={c} y1={(k + 1) * c} y2={(k + 1) * c} stroke="#1f2a3c" stroke-width="1" opacity=".55" />
+            <line key={k} x1="0" x2={c} y1={(k + 1) * c} y2={(k + 1) * c} stroke="#1f2a3c" stroke-width="1.2" opacity=".7" />
           ))}
         </g>
       ))}
       {Array.from({ length: unites }, (_, k) => (
-        <rect key={k} x={W - 86 + (k % 4) * (c + 4)} y={10 + 10 * c - c - Math.floor(k / 4) * (c + 4)} width={c} height={c} rx="3" fill="#f6c343" stroke="#1f2a3c" stroke-width="1.6" />
+        <rect key={k} x={6 + dizaines * pasBarre + 18 + (k % colonnes) * (c + 5)} y={8 + 10 * c - c - Math.floor(k / colonnes) * (c + 5)} width={c} height={c} rx="3" fill="#f6c343" stroke="#1f2a3c" stroke-width="1.6" />
       ))}
     </svg>
   );

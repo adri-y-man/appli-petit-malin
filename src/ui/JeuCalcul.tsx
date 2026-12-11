@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Couleur, EpreuveDef } from "../domain/types";
 import { serie, type QuestionCalcul } from "../jeux/calcul-flash";
 import { Clavier } from "./Clavier";
-import { Ceinture } from "./dessins";
+import { EnteteJeu, Progression } from "./CadreJeu";
+import { varsDomaine } from "./domaines";
 
 export type ModeJeu = { type: "entrainement"; questions: number; secondes?: number } | { type: "epreuve"; def: EpreuveDef };
 
@@ -16,17 +17,20 @@ interface Props {
   neutre?: boolean;
   /** Remplace le titre et la ceinture de l'en-tête. */
   entete?: { titre: string; sousTitre: string };
-  onFin: (bonnes: number, total: number) => void;
+  onFin: (bonnes: number, total: number, resultats?: boolean[]) => void;
   onQuitter: (repondues: number) => void;
+  /** Domaine du jeu : donne sa couleur à l'écran. */
+  domaineId?: string;
 }
 
-export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter }: Props) {
+export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter, domaineId }: Props) {
   const chrono = mode.type === "epreuve" ? (mode.def.type === "chrono" ? mode.def.secondes : 0) : (mode.secondes ?? 0);
   const nbQuestions = chrono ? 200 : mode.type === "entrainement" ? mode.questions : mode.def.type === "questions" ? mode.def.questions : 200;
   const [questions] = useState<QuestionCalcul[]>(() => serie(couleur, nbQuestions));
   const [i, setI] = useState(0);
   const [saisie, setSaisie] = useState("");
   const [bonnes, setBonnes] = useState(0);
+  const resultats = useRef<boolean[]>([]);
   const [retour, setRetour] = useState<null | { ok: boolean; correction: string }>(null);
   const [reste, setReste] = useState(chrono);
   const fini = useRef(false);
@@ -38,10 +42,10 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
     if (!retour) verrou.current = false;
   }, [i, retour]);
 
-  function terminer(b: number, total: number) {
+  function terminer(b: number, total: number, res?: boolean[]) {
     if (fini.current) return;
     fini.current = true;
-    onFin(b, total);
+    onFin(b, total, res);
   }
 
   // Compte à rebours des épreuves chronométrées.
@@ -71,11 +75,12 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
     setBonnes(b);
     bonnesRef.current = b;
     repondues.current += 1;
+    resultats.current = [...resultats.current, ok];
     if (mode.type === "entrainement") onReponse?.(ok);
     const suivant = () => {
       setRetour(null);
       setSaisie("");
-      if (i + 1 >= questions.length) terminer(b, questions.length);
+      if (i + 1 >= questions.length) terminer(b, questions.length, resultats.current);
       else setI(i + 1);
     };
     // En épreuve chronométrée, on enchaîne sans s'arrêter.
@@ -91,36 +96,27 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
   const epreuve = mode.type === "epreuve";
   const seuil = epreuve ? mode.def.seuil : 0;
   return (
-    <main class="ecran jeu" data-cycle="2">
-      <header class="entete-jeu">
-        <button class="retour" onClick={() => onQuitter(repondues.current)} aria-label="Quitter le jeu">
-          ‹
-        </button>
-        <div class="entete-texte">
-          <strong>{entete?.titre ?? (epreuve ? "Épreuve" : titre)}</strong>
-          <span>{entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}</span>
-        </div>
-        {!entete && <Ceinture couleur={couleur} largeur={44} />}
-      </header>
-      <div class="contenu">
-        <div class="carte progres-jeu">
-          {chrono ? (
-            <>
-              <span class="chrono" aria-live="off">
-                {Math.floor(reste / 60)}:{String(reste % 60).padStart(2, "0")}
-              </span>
-              <span>
-                {bonnes} bonne{bonnes > 1 ? "s" : ""} réponse{bonnes > 1 ? "s" : ""}
-                {epreuve && ` · objectif ${seuil}`}
-              </span>
-            </>
-          ) : (
-            <span>
-              Question {Math.min(i + 1, questions.length)} sur {questions.length}
-              {epreuve && ` · ${seuil} bonnes réponses pour gagner`}
+    <main class="ecran jeu" data-cycle="2" style={varsDomaine(domaineId)}>
+      <EnteteJeu
+        titre={entete?.titre ?? (epreuve ? "Épreuve" : titre)}
+        sousTitre={entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}
+        couleur={entete ? undefined : couleur}
+        onRetour={() => onQuitter(repondues.current)}
+      />
+      <div class="contenu contenu-jeu">
+        {chrono ? (
+          <div class="carte progres-jeu">
+            <span class="chrono" aria-live="off">
+              {Math.floor(reste / 60)}:{String(reste % 60).padStart(2, "0")}
             </span>
-          )}
-        </div>
+            <span>
+              {bonnes} bonne{bonnes > 1 ? "s" : ""} réponse{bonnes > 1 ? "s" : ""}
+              {epreuve && ` · objectif ${seuil}`}
+            </span>
+          </div>
+        ) : (
+          <Progression total={questions.length} i={i} resultats={resultats.current} seuil={epreuve ? seuil : undefined} neutre={neutre} />
+        )}
         <div class={`carte question ${retour && !neutre ? (retour.ok ? "juste" : "faux") : ""}`} aria-live="polite">
           {retour && neutre ? (
             <span class="retour-texte">C'est noté</span>

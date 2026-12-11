@@ -219,3 +219,30 @@ Laissé tel quel : le Défi chrono d'entraînement n'affiche pas de correction
 - Seul le premier essai de chaque lettre compte. Après un essai manqué, le
   renard montre le geste (point qui suit le chemin) et l'enfant réessaie.
 - Pas utilisé par le test de départ (trop long, trop dépendant de l'écran).
+
+## Refonte UX/UI (11 décembre 2026)
+
+Suite à la revue de design (points 1 et 2) :
+- Une couleur par domaine (Nombres et calcul bleu, Nombres et problèmes
+  turquoise, Lecture et sons violet, Écriture framboise, Formes vert), reprise
+  dans les tuiles, l'en-tête des jeux et les barres des ceintures.
+- Une vignette illustrée par jeu dans le chemin du jour (`src/ui/vignettes.tsx`).
+- Réponses : bordure et pastille ✓ / ✗ (plus d'aplat vert qui efface les
+  réponses vertes), petit « pop » sur le juste, secousse sur le faux.
+- Progression : grandes pastilles vertes (juste) ou orangées (faux), repère
+  jaune du seuil en épreuve ; mêmes pastilles dans tous les jeux.
+- Mise en page des jeux : dessin au centre (jusqu'à 40 % de la hauteur),
+  réponses en bas, sous le pouce ; tablette en grand, paysage en deux colonnes.
+- Écran de ceinture gagnée : le renard content porte la ceinture qui tombe,
+  confettis de sa couleur ; renard qui dort après une épreuve ratée ; « On
+  s'entraîne encore ! » loin du seuil ; style de l'âge de l'enfant conservé.
+- Renard à 5 humeurs (neutre, content, encourage, réfléchit, dort).
+- Contraste : orange foncé pour les fonds qui portent du texte blanc,
+  boutons désactivés lisibles, ceinture posée sur une pastille blanche.
+- Dessins agrandis : jeu de l'oie en serpentin avec un pion renard, droite
+  graduée, pièces et billets, règle, diagramme (barres de la couleur de leur
+  objet), collier (8 dernières perles), dizaines centrées.
+- Trace la lettre : point du i et barre du t en gris, flèche de départ, cadre
+  resserré, modèle en cursive dans la consigne.
+- Divers : flèche de retour dessinée, bouton parents réduit au cadenas, titres
+  sans coupure, « a‑t‑il » insécable, verrou avec marges, police parent.

@@ -44,6 +44,7 @@ export const phraseNombreDit = (n: number) => `Touche le nombre ${n}.`;
 
 export const DICTEE_DE_NOMBRES: JeuChoixDef<null, number> = {
   id: "dictee-de-nombres",
+  ecoute: true,
   titre: "La dictée de nombres",
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
     const res: QuestionChoix<null, number>[] = [];
@@ -83,13 +84,13 @@ export const DROITE_GRADUEE: JeuChoixDef<{ valeur: number; pas: number }, number
 function Droite({ valeur }: { valeur: number }) {
   const x = (v: number) => 14 + (v / 100) * 312;
   return (
-    <svg viewBox="0 0 340 80" width="100%" style={{ maxWidth: "380px" }} role="img" aria-label="Une droite graduée de 0 à 100">
+    <svg viewBox="0 0 340 86" width="100%" style={{ maxWidth: "420px" }} role="img" aria-label="Une droite graduée de 0 à 100">
       <line x1={x(0)} y1="50" x2={x(100)} y2="50" stroke="#1f2a3c" stroke-width="2.5" />
       {Array.from({ length: 21 }, (_, k) => (
         <line key={k} x1={x(k * 5)} x2={x(k * 5)} y1={k % 2 ? 45 : 40} y2={k % 2 ? 55 : 60} stroke="#1f2a3c" stroke-width={k % 2 ? 1.2 : 2} />
       ))}
       {[0, 50, 100].map((v) => (
-        <text key={v} x={x(v)} y="76" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="13" fill="#1f2a3c">
+        <text key={v} x={x(v)} y="80" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="18" fill="#1f2a3c">
           {v}
         </text>
       ))}
@@ -125,16 +126,16 @@ export const BOUTIQUE_DU_RENARD: JeuChoixDef<{ argent: number[] }, number> = {
 };
 
 const Piece = ({ v }: { v: number }) => (
-  <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+  <svg viewBox="0 0 44 44" width="58" height="58" aria-hidden="true">
     <circle cx="22" cy="22" r="20" fill={v === 2 ? "#d9dde3" : "#f6c343"} stroke="#1f2a3c" stroke-width="1.6" />
     <circle cx="22" cy="22" r="13" fill={v === 2 ? "#f6c343" : "#d9dde3"} />
-    <text x="22" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="14" fill="#1f2a3c">
+    <text x="22" y="28" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#1f2a3c">
       {v}€
     </text>
   </svg>
 );
 const Billet = ({ v }: { v: number }) => (
-  <svg viewBox="0 0 76 40" width="76" height="40" aria-hidden="true">
+  <svg viewBox="0 0 76 40" width="112" height="59" aria-hidden="true">
     <rect x="1" y="1" width="74" height="38" rx="5" fill={v === 5 ? "#c9d6e2" : v === 10 ? "#f2a6a0" : "#a8c8f0"} stroke="#1f2a3c" stroke-width="1.6" />
     <text x="38" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="18" fill="#1f2a3c">
       {v} €
@@ -174,7 +175,7 @@ function Regle({ debut, longueur }: { debut: number; longueur: number }) {
       {Array.from({ length: 16 }, (_, k) => (
         <g key={k}>
           <line x1={x(k)} x2={x(k)} y1="38" y2="54" stroke="#1f2a3c" stroke-width="1.6" />
-          <text x={x(k)} y="72" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="12" fill="#1f2a3c">
+          <text x={x(k)} y="74" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#1f2a3c">
             {k}
           </text>
         </g>
@@ -206,6 +207,9 @@ export const DIAGRAMME_DU_RENARD: JeuChoixDef<{ barres: Array<[ObjetDessin, numb
   phrases: () => FRUITS.map(([, p]) => phraseCompte(p)),
 };
 
+/** Chaque barre a la couleur de son objet : l'enfant associe la couleur à la chose. */
+const COULEUR_OBJET: Partial<Record<ObjetDessin, string>> = { pomme: "#e0453a", fraise: "#e5383b", carotte: "#f29a3a", champignon: "#bf342b", ballon: "#4a8be8" };
+
 function Diagramme({ barres }: { barres: Array<[ObjetDessin, number]> }) {
   const H = 150,
     y = (v: number) => 10 + (10 - v) * 13;
@@ -215,7 +219,7 @@ function Diagramme({ barres }: { barres: Array<[ObjetDessin, number]> }) {
         <g key={v}>
           <line x1="30" x2="296" y1={y(v)} y2={y(v)} stroke="#d5e4ef" stroke-width={v % 5 ? 1 : 1.6} />
           {v % 2 === 0 && (
-            <text x="22" y={y(v) + 4} text-anchor="end" font-family="Grandstander, sans-serif" font-weight="900" font-size="11" fill="#3d4b60">
+            <text x="24" y={y(v) + 5} text-anchor="end" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#3d4b60">
               {v}
             </text>
           )}
@@ -223,7 +227,7 @@ function Diagramme({ barres }: { barres: Array<[ObjetDessin, number]> }) {
       ))}
       {barres.map(([o, v], i) => (
         <g key={o}>
-          <rect x={46 + i * 64} y={y(v)} width="40" height={y(0) - y(v)} rx="3" fill={["#e0453a", "#4a8be8", "#f6c343", "#5cbf60"][i]} stroke="#1f2a3c" stroke-width="1.4" />
+          <rect x={46 + i * 64} y={y(v)} width="40" height={y(0) - y(v)} rx="3" fill={COULEUR_OBJET[o]} stroke="#1f2a3c" stroke-width="1.4" />
           <svg x={50 + i * 64} y={y(0) + 4} width="32" height="32" viewBox="0 0 64 64" dangerouslySetInnerHTML={{ __html: contenuObjet(o) }} />
         </g>
       ))}

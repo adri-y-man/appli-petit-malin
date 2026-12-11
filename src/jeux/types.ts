@@ -28,6 +28,8 @@ export interface JeuChoixDef<D = unknown, R extends Reponse = Reponse> {
   generer: (classe: Classe, couleur: CouleurVisee, n: number, rand?: Rand) => QuestionChoix<D, R>[];
   /** Dessine la question ; « cache » est vrai une fois le temps de flash écoulé. */
   dessin: (q: QuestionChoix<D, R>, cache: boolean) => JSX.Element;
+  /** La consigne passe uniquement par l'oreille : grand bouton « réécouter » à l'écran. */
+  ecoute?: boolean;
   /** Réponses en lettres (mots, syllabes) : police de lecture, taille adaptée. */
   texte?: boolean;
   /** Réponses en images : dessin de chaque choix (sinon, la valeur écrite). */
