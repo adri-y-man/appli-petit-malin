@@ -13,6 +13,8 @@ export const PHRASES_APP = {
   testAccueil: "Montre-moi ce que tu sais déjà faire ! Réponds comme tu peux, ce n'est pas grave si tu ne sais pas.",
   testFin: "Merci ! Je sais maintenant par où commencer.",
   toutGagne: "Tu as toutes les ceintures ! Tu peux continuer à t'entraîner.",
+  armoire: "Voici ton armoire à ceintures !",
+  armoireNouvelle: "Ta nouvelle ceinture est rangée dans ton armoire !",
 };
 
 export function phrasesApp(): string[] {

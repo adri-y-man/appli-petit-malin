@@ -288,3 +288,11 @@ Suite à une revue plus exigeante (notes de 4,5 à 6,5 / 10 selon les axes) :
 - Au repos : respiration, clignement des yeux, oreille qui frémit de temps en temps (rythmes décalés pour ne pas paraître mécanique).
 - Réactions : saut avec écrasement à une bonne réponse (content), hochement d'encouragement, tête penchée quand il réfléchit, sommeil lent avec « z » qui s'envolent.
 - « Réduire les animations » du système coupe tout (règle globale existante).
+
+## Trois dessins de ceinture et l'armoire (11 décembre 2026)
+
+Choix de l'utilisateur sur la planche des cinq ceintures :
+- **A, la nouée** : partout où une ceinture est petite (en-têtes de jeux, Mes ceintures, cartes, espace parents).
+- **B, la portée** (vue autour de la taille) : écran de victoire, avec les pans qui flottent.
+- **C, la pliée** : l'armoire à ceintures, nouvel écran ouvert par « Mon armoire » (accueil) ou « Ranger dans mon armoire » (victoire). Une étagère par domaine ; les ceintures gagnées sont pliées, celles qui restent sont en pointillé ; la nouvelle arrive avec une animation.
+- Deux nouvelles phrases du renard (armoire, armoireNouvelle) sont à générer par la session voix.

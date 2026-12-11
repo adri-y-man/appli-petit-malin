@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { CLASSES, COULEURS, cycleDe, type Classe, type Couleur, type ProgrammeClasse } from "./domain/types";
+import { CLASSES, COULEURS, cycleDe, rangCouleur, type Classe, type Couleur, type ProgrammeClasse } from "./domain/types";
 import { NOMS_PERIODES, jourLocal, positionScolaire } from "./domain/calendrier";
 import { avancement, ceintureDeTravail, enregistrerEssai, epreuvePrete, etatInitial, phraseRythme, resultatEpreuve, prochaineCeinture, rythmeDomaine, rythmeGlobal, type EtatProgression, type Rythme } from "./domain/progression";
 import { questionVerrou, verifierVerrou } from "./domain/verrou";
@@ -8,7 +8,8 @@ import { JEUX } from "./data/jeux";
 import { PHRASES_APP, de } from "./audio/phrases-app";
 import { dire } from "./audio/voix";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
-import { COULEUR_HEX, Cadenas, Ceinture, Renard } from "./ui/dessins";
+import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee, CeinturePortee, Renard } from "./ui/dessins";
+import { Armoire } from "./ui/Armoire";
 import { varsDomaine } from "./ui/domaines";
 import { FlecheRetour } from "./ui/CadreJeu";
 import { Vignette } from "./ui/vignettes";
@@ -19,7 +20,7 @@ import { TestDepart, testPossible } from "./ui/TestDepart";
 import { ActiviteSemaine, CourbeAnnee } from "./ui/Courbes";
 import { MOTEURS, estJouable } from "./jeux/registre";
 
-type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test";
+type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test" | "armoire";
 
 /** Une partie en cours : entraînement dans un jeu, ou épreuve de ceinture. */
 interface Partie {
@@ -48,6 +49,8 @@ export function App() {
 
   const [partie, setPartie] = useState<Partie | null>(null);
   const [resultat, setResultat] = useState<Resultat | null>(null);
+  /** La ceinture qu'on vient de gagner, pour l'accueillir dans l'armoire. */
+  const [nouvelle, setNouvelle] = useState<{ domaineId: string; couleur: Couleur } | undefined>();
   const profil = donnees.profils.find((p) => p.id === donnees.profilActif) ?? donnees.profils[0];
   const jour = jourLocal(new Date());
 
@@ -150,7 +153,15 @@ export function App() {
 
   if (resultat && prog) {
     const dom = prog.domaines.find((d) => d.id === resultat.domaineId);
-    return <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} cycle={cycleDe(profil.classe)} onContinuer={() => setResultat(null)} />;
+    return (
+      <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} cycle={cycleDe(profil.classe)} onContinuer={() => setResultat(null)}
+        onArmoire={() => {
+          setNouvelle(resultat.couleur ? { domaineId: resultat.domaineId, couleur: resultat.couleur } : undefined);
+          setResultat(null);
+          setEcran("armoire");
+        }}
+      />
+    );
   }
 
   if (partie && prog && etat) {
@@ -237,6 +248,21 @@ export function App() {
     }
   }
 
+  if (ecran === "armoire" && prog && etat) {
+    return (
+      <Armoire
+        prog={prog}
+        etat={etat}
+        classe={profil.classe}
+        nouvelle={nouvelle}
+        onRetour={() => {
+          setNouvelle(undefined);
+          setEcran("enfant");
+        }}
+      />
+    );
+  }
+
   return (
     <AccueilEnfant
       profil={profil}
@@ -245,13 +271,14 @@ export function App() {
       onJouer={(jeuId, domaineId) => setPartie({ jeuId, domaineId, epreuve: false })}
       onEpreuve={(domaineId, jeuId) => setPartie({ jeuId, domaineId, epreuve: true })}
       onTest={() => setEcran("test")}
+      onArmoire={() => setEcran("armoire")}
     />
   );
 }
 
 /* ---------- résultat d'une partie ---------- */
 
-function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat; domaine: string; prenom: string; cycle: 1 | 2 | 3; onContinuer: () => void }) {
+function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { r: Resultat; domaine: string; prenom: string; cycle: 1 | 2 | 3; onContinuer: () => void; onArmoire: () => void }) {
   const bonnes = `${r.bonnes} bonne${r.bonnes > 1 ? "s" : ""} réponse${r.bonnes > 1 ? "s" : ""}`;
   const victoire = r.epreuve && r.gagne && r.couleur;
   // Loin du seuil, « Presque ! » sonnerait faux.
@@ -269,7 +296,7 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat
             <div class="remise">
               <Renard taille={110} humeur="content" coach={cycle === 3} />
               <span class="ceinture-qui-tombe">
-                <Ceinture couleur={r.couleur!} largeur={150} />
+                <CeinturePortee couleur={r.couleur!} largeur={180} />
               </span>
             </div>
           ) : (
@@ -290,9 +317,21 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat
                 ? `${r.bonnes > 0 && !loin ? `${bonnes}. ` : ""}Le renard te prépare un entraînement, et tu pourras réessayer demain.`
                 : `${bonnes} sur ${r.total}.`}
           </p>
-          <button class="bouton principal fonce large" onClick={onContinuer}>
-            Continuer
-          </button>
+          {victoire ? (
+            <>
+              <button class="bouton principal fonce large bouton-armoire" onClick={onArmoire}>
+                <CeinturePliee couleur={r.couleur!} largeur={40} />
+                Ranger dans mon armoire
+              </button>
+              <button class="bouton discret" onClick={onContinuer}>
+                Continuer
+              </button>
+            </>
+          ) : (
+            <button class="bouton principal fonce large" onClick={onContinuer}>
+              Continuer
+            </button>
+          )}
         </div>
       </div>
     </main>
@@ -368,9 +407,10 @@ interface ActionsJeu {
   onJouer: (jeuId: string, domaineId: string) => void;
   onEpreuve: (domaineId: string, jeuId: string) => void;
   onTest: () => void;
+  onArmoire: () => void;
 }
 
-function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
+function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest, onArmoire }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
   const cycle = cycleDe(profil.classe);
   const prog = programmeDe(profil.classe);
   const pos = positionScolaire(new Date());
@@ -391,7 +431,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest }: 
           <Cadenas />
         </button>
       </header>
-      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} /> : <BientotDisponible classe={profil.classe} />}
+      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} onArmoire={onArmoire} /> : <BientotDisponible classe={profil.classe} />}
     </main>
   );
 }
@@ -409,7 +449,7 @@ function jeuJouable(jeux: string[]): string | undefined {
   return jeux.find((j) => estJouable(j));
 }
 
-function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
+function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
   const [tous, setTous] = useState(false);
   // Une épreuve n'est proposée que si un jeu de la ceinture est jouable.
   const pret = prog.domaines
@@ -435,6 +475,8 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
   }, [prog, etat]);
   const proposeTest = !etat.place && testPossible(prog);
   const toutGagne = prog.domaines.every((d) => !prochaineCeinture(prog, etat, d.id));
+  // La plus belle ceinture de l'enfant, pour le bouton de l'armoire.
+  const meilleure = prog.domaines.map((d) => etat.domaines[d.id]?.couleur ?? "blanche").reduce<Couleur>((a, c) => (rangCouleur(c) > rangCouleur(a) ? c : a), "blanche");
   useEffect(() => {
     if (proposeTest) dire(PHRASES_APP.testPropose);
     else if (pret) dire(PHRASES_APP.defiPret);
@@ -501,7 +543,13 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
         )}
       </section>
       <section class="carte">
-        <h2>Mes ceintures</h2>
+        <div class="titre-section">
+          <h2>Mes ceintures</h2>
+          <button class="bouton-armoire-accueil" onClick={onArmoire}>
+            <CeinturePliee couleur={meilleure} largeur={34} />
+            Mon armoire
+          </button>
+        </div>
         <ul class="ceintures">
           {prog.domaines.map((d) => {
             const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";

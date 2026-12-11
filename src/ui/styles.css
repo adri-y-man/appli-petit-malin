@@ -553,3 +553,30 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 @keyframes renard-penche { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-3deg) translateY(-0.6px); } }
 @keyframes renard-dort { 50% { transform: scale(1.03, 0.97); } }
 @keyframes renard-z { 0% { transform: translate(0, 2px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translate(4px, -6px); opacity: 0; } }
+
+/* Ceintures : la portée sur la victoire (les pans flottent), la pliée dans l'armoire. */
+.ceinture-portee .ceinture-pans { transform-box: view-box; transform-origin: 60px 58px; animation: pans 2.4s ease-in-out 0.9s infinite; }
+@keyframes pans { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg) skewX(-3deg); } }
+.bouton-armoire { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.bouton-armoire svg { flex: none; background: #fff; border-radius: 10px; padding: 2px 4px; }
+
+.titre-section { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.titre-section h2 { margin: 0; }
+.bouton-armoire-accueil { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 2px solid #e6d3bd; background: #fbf3e8; color: #6b4426; font: 800 16px var(--texte, Nunito), sans-serif; cursor: pointer; }
+.bouton-armoire-accueil:active { transform: scale(0.97); }
+.bouton-armoire-accueil:focus-visible { outline: 3px solid #6b4426; outline-offset: 2px; }
+
+/* L'armoire : un meuble en bois clair, une étagère par domaine. */
+.entete-armoire { background: #8a5a35; }
+.armoire { margin: 18px auto 28px; width: min(100% - 24px, 864px); background: #f6ead9; border: 10px solid #b98256; border-radius: 22px; box-shadow: inset 0 0 0 3px #a46f45, 0 10px 24px #6b442622; padding: 6px 12px 0; display: flex; flex-direction: column; }
+.etagere { padding: 12px 2px 0; }
+.etagere h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 800 15px var(--texte, Nunito), sans-serif; color: #6b4426; letter-spacing: 0.01em; }
+.etagere h2 i { width: 12px; height: 12px; border-radius: 50%; background: var(--domaine, #2f9e6e); flex: none; }
+.etagere ul { list-style: none; margin: 0; padding: 0 2px 4px; display: grid; gap: 4px; align-items: end; color: #8a5a35; border-bottom: 9px solid #b98256; box-shadow: 0 6px 0 -2px #a46f45; border-radius: 0 0 3px 3px; }
+.etagere:last-child { padding-bottom: 14px; }
+.etagere li { display: grid; place-items: end center; }
+.etagere li svg { width: 100%; height: auto; max-width: 96px; }
+.etagere li.nouvelle svg { animation: rangee 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.25s both; filter: drop-shadow(0 0 6px #ffd76a); }
+@keyframes rangee { 0% { transform: translateY(-40px) scale(1.4); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+@media (min-width: 700px) { .etagere h2 { font-size: 18px; } .armoire { padding: 10px 22px 0; } }
+.remise .ceinture-qui-tombe:has(.ceinture-portee) { margin-top: -6px; }
