@@ -1,18 +1,18 @@
 import { dire } from "../audio/voix";
-import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { contenuObjet, type ObjetDeBase } from "../ui/objets-svg";
 import { DessinForme, type Forme } from "./jeux-nombres";
 import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
-const Objet = ({ id, taille = 72 }: { id: ObjetDessin; taille?: number }) => (
+const Objet = ({ id, taille = 72 }: { id: ObjetDeBase; taille?: number }) => (
   <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(id) }} />
 );
-const NOM: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
+const NOM: Record<ObjetDeBase, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
 
 /* ---------- Les histoires du renard (GS et CP, compréhension orale) ---------- */
 // Le renard raconte une courte histoire, puis pose une question ; l'enfant
 // répond en touchant un dessin.
 
-export const HISTOIRES: Array<{ texte: string; reponse: ObjetDessin; leurres: ObjetDessin[] }> = [
+export const HISTOIRES: Array<{ texte: string; reponse: ObjetDeBase; leurres: ObjetDeBase[] }> = [
   { texte: "Le renard va au marché. Il achète trois pommes et une carotte. En rentrant, il mange la carotte. Que reste-t-il dans son panier ?", reponse: "pomme", leurres: ["carotte", "fraise"] },
   { texte: "Lou cherche son ballon bleu. Il n'est pas sous le lit. Il est dans le jardin, à côté des fraises. Que cherche Lou ?", reponse: "ballon", leurres: ["fraise", "nounours"] },
   { texte: "Sam dort avec son nounours. Un papillon entre par la fenêtre et se pose sur son nez. Qui s'est posé sur le nez de Sam ?", reponse: "papillon", leurres: ["nounours", "coccinelle"] },
@@ -37,7 +37,7 @@ function BoutonEcoute({ phrase }: { phrase: string }) {
   );
 }
 
-export const HISTOIRES_DU_RENARD: JeuChoixDef<null, ObjetDessin> = {
+export const HISTOIRES_DU_RENARD: JeuChoixDef<null, ObjetDeBase> = {
   id: "histoires-du-renard",
   titre: "Les histoires du renard",
   generer: (_classe, _couleur, n, rand: Rand = Math.random) => {

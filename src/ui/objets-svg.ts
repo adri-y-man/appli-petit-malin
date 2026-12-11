@@ -3,6 +3,8 @@
 // couleurs de l'appli. Généré depuis la planche de comparaison ; chaque dessin
 // tient dans un carré 64 × 64.
 
+import { OBJETS_NOUVEAUX } from "./objets-nouveaux";
+
 const E = "#1f2a3c";
 const OPA = 0.4; // ombre discrète : l'enfant reconnaît d'abord la forme
 const f = `stroke="${E}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
@@ -31,8 +33,11 @@ const faire = () => {
 };
 };
 
-export const OBJETS_SVG = faire();
+/** Les 10 premiers objets, plus les 28 choisis sur la planche des nouveaux dessins. */
+export const OBJETS_SVG = { ...faire(), ...OBJETS_NOUVEAUX };
 export type ObjetDessin = keyof typeof OBJETS_SVG;
+/** Les 10 premiers objets (des jeux ont un mot ou une syllabe pour chacun). */
+export type ObjetDeBase = keyof ReturnType<typeof faire>;
 
 let compteur = 0;
 /** Contenu SVG d'un objet, avec des identifiants de masque uniques dans la page. */

@@ -18,6 +18,33 @@ const OBJETS: Array<{ id: ObjetDessin; pluriel: string }> = [
   { id: "papillon", pluriel: "papillons" },
   { id: "champignon", pluriel: "champignons" },
   { id: "nounours", pluriel: "nounours" },
+  // Nouveaux dessins (11 décembre 2026). Pas le soleil ni la lune (on n'en compte
+  // pas plusieurs), ni les cerises (dessinées par paires : on ne sait plus quoi compter).
+  { id: "chat", pluriel: "chats" },
+  { id: "poule", pluriel: "poules" },
+  { id: "canard", pluriel: "canards" },
+  { id: "souris", pluriel: "souris" },
+  { id: "escargot", pluriel: "escargots" },
+  { id: "oiseau", pluriel: "oiseaux" },
+  { id: "banane", pluriel: "bananes" },
+  { id: "poire", pluriel: "poires" },
+  { id: "tomate", pluriel: "tomates" },
+  { id: "citron", pluriel: "citrons" },
+  { id: "voiture", pluriel: "voitures" },
+  { id: "velo", pluriel: "vélos" },
+  { id: "moto", pluriel: "motos" },
+  { id: "bateau", pluriel: "bateaux" },
+  { id: "avion", pluriel: "avions" },
+  { id: "maison", pluriel: "maisons" },
+  { id: "livre", pluriel: "livres" },
+  { id: "crayon", pluriel: "crayons" },
+  { id: "chapeau", pluriel: "chapeaux" },
+  { id: "cle", pluriel: "clés" },
+  { id: "cadeau", pluriel: "cadeaux" },
+  { id: "fleur", pluriel: "fleurs" },
+  { id: "arbre", pluriel: "arbres" },
+  { id: "feuille", pluriel: "feuilles" },
+  { id: "nuage", pluriel: "nuages" },
 ];
 
 interface Collection {

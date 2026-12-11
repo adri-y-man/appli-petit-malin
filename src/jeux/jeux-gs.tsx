@@ -1,7 +1,7 @@
-import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { contenuObjet, type ObjetDeBase } from "../ui/objets-svg";
 import { entre, melanger, troisChoix, type CouleurVisee, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
-const Objet = ({ id, taille = 64 }: { id: ObjetDessin; taille?: number }) => (
+const Objet = ({ id, taille = 64 }: { id: ObjetDeBase; taille?: number }) => (
   <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(id) }} />
 );
 
@@ -65,7 +65,7 @@ export const LETTRES_JUMELLES: JeuChoixDef<null, string> = {
 /* ---------- Le son caché (GS, sons et lettres) ---------- */
 // « Touche le dessin qui commence comme bateau » : entendre le son du début d'un mot.
 
-const DEBUTS: Array<{ son: string; modele: string; dessins: ObjetDessin[] }> = [
+const DEBUTS: Array<{ son: string; modele: string; dessins: ObjetDeBase[] }> = [
   { son: "p", modele: "pirate", dessins: ["pomme", "poisson", "papillon"] },
   { son: "b", modele: "bateau", dessins: ["ballon"] },
   { son: "f", modele: "fusée", dessins: ["fraise"] },
@@ -74,11 +74,11 @@ const DEBUTS: Array<{ son: string; modele: string; dessins: ObjetDessin[] }> = [
   { son: "n", modele: "nez", dessins: ["nounours"] },
   { son: "é", modele: "éléphant", dessins: ["etoile"] },
 ];
-const NOM_DESSIN: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
+const NOM_DESSIN: Record<ObjetDeBase, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
 export const phraseDebut = (modele: string) => `Touche le dessin qui commence comme ${modele}.`;
-const correctionDebut = (d: ObjetDessin, modele: string) => `Presque ! ${NOM_DESSIN[d][0].toUpperCase()}${NOM_DESSIN[d].slice(1)} commence comme ${modele}.`;
+const correctionDebut = (d: ObjetDeBase, modele: string) => `Presque ! ${NOM_DESSIN[d][0].toUpperCase()}${NOM_DESSIN[d].slice(1)} commence comme ${modele}.`;
 
-export const SON_CACHE: JeuChoixDef<{ modele: string }, ObjetDessin> = {
+export const SON_CACHE: JeuChoixDef<{ modele: string }, ObjetDeBase> = {
   id: "son-cache",
   ecoute: true,
   titre: "Le son caché",
@@ -151,7 +151,7 @@ function DessinCrayon({ c }: { c: Crayon }) {
 /* ---------- Lettre manquante (GS, sons et lettres) ---------- */
 // Un dessin, son nom écrit avec la première lettre manquante : laquelle ?
 
-const MOTS_DESSINS: Array<{ id: ObjetDessin; mot: string; leurres: string[] }> = [
+const MOTS_DESSINS: Array<{ id: ObjetDeBase; mot: string; leurres: string[] }> = [
   { id: "pomme", mot: "pomme", leurres: ["b", "q"] },
   { id: "ballon", mot: "ballon", leurres: ["d", "p"] },
   { id: "poisson", mot: "poisson", leurres: ["b", "d"] },
@@ -163,7 +163,7 @@ const MOTS_DESSINS: Array<{ id: ObjetDessin; mot: string; leurres: string[] }> =
 ];
 export const phraseLettreManquante = (mot: string) => `Quelle lettre manque au début du mot ${mot} ?`;
 
-export const LETTRE_MANQUANTE: JeuChoixDef<{ id: ObjetDessin; mot: string }, string> = {
+export const LETTRE_MANQUANTE: JeuChoixDef<{ id: ObjetDeBase; mot: string }, string> = {
   id: "lettre-manquante",
   titre: "Lettre manquante",
   texte: true,

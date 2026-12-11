@@ -1,17 +1,17 @@
 import { useEtape, dureeEtapes } from "../ui/correction";
-import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { contenuObjet, type ObjetDeBase } from "../ui/objets-svg";
 import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
-const Objet = ({ id, taille = 48 }: { id: ObjetDessin; taille?: number }) => (
+const Objet = ({ id, taille = 48 }: { id: ObjetDeBase; taille?: number }) => (
   <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(id) }} />
 );
-const NOM: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
+const NOM: Record<ObjetDeBase, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
 
 /* ---------- Somme de fruits (GS, nombres) ---------- */
 
 export const PHRASE_SOMME = "Combien de fruits en tout ?";
 
-export const SOMME_DE_FRUITS: JeuChoixDef<{ a: number; b: number; fruit: ObjetDessin }, number> = {
+export const SOMME_DE_FRUITS: JeuChoixDef<{ a: number; b: number; fruit: ObjetDeBase }, number> = {
   id: "somme-de-fruits",
   titre: "Somme de fruits",
   generer: (_classe, couleur, n, rand: Rand = Math.random) =>
@@ -19,7 +19,7 @@ export const SOMME_DE_FRUITS: JeuChoixDef<{ a: number; b: number; fruit: ObjetDe
       const max = couleur === "rouge" ? 10 : couleur === "verte" ? 10 : 6;
       const a = entre(rand, 1, max - 1),
         b = entre(rand, 1, max - a);
-      const fruit = (["pomme", "fraise", "carotte"] as ObjetDessin[])[Math.floor(rand() * 3)];
+      const fruit = (["pomme", "fraise", "carotte"] as ObjetDeBase[])[Math.floor(rand() * 3)];
       return { phrase: PHRASE_SOMME, reponse: a + b, choix: troisChoix(a + b, 1, 10, rand, [a, b, a + b + 1]), donnees: { a, b, fruit } };
     }),
   dessin: (q) => (
@@ -140,7 +140,7 @@ export const COMPTINE_DU_RENARD: JeuChoixDef<null, number> = {
 /* ---------- Les mots qui riment (GS, sons et lettres) ---------- */
 // « Touche le dessin qui rime avec mouton » : trois dessins, un seul qui rime.
 
-const RIMES: Array<{ modele: string; avec: ObjetDessin[] }> = [
+const RIMES: Array<{ modele: string; avec: ObjetDeBase[] }> = [
   { modele: "mouton", avec: ["ballon", "poisson", "champignon", "papillon"] },
   { modele: "camion", avec: ["ballon", "poisson", "champignon", "papillon"] },
   { modele: "botte", avec: ["carotte"] },
@@ -150,13 +150,13 @@ const RIMES: Array<{ modele: string; avec: ObjetDessin[] }> = [
   { modele: "chaise", avec: ["fraise"] },
   { modele: "voile", avec: ["etoile"] },
 ];
-const TOUS: ObjetDessin[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
+const TOUS: ObjetDeBase[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
 export const phraseRime = (m: string) => `Touche le dessin qui rime avec ${m}.`;
 export const CORRECTION_INTRUS = "Presque ! Celui-ci ne rime pas.";
 export const phraseIntrus = (m: string) => `Touche le dessin qui ne rime pas avec ${m}.`;
-const correctionRime = (o: ObjetDessin, m: string) => `Presque ! ${NOM[o][0].toUpperCase()}${NOM[o].slice(1)} rime avec ${m}.`;
+const correctionRime = (o: ObjetDeBase, m: string) => `Presque ! ${NOM[o][0].toUpperCase()}${NOM[o].slice(1)} rime avec ${m}.`;
 
-export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, ObjetDessin> = {
+export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, ObjetDeBase> = {
   id: "mots-qui-riment",
   ecoute: true,
   titre: "Les mots qui riment",
@@ -184,17 +184,17 @@ export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, 
 /* ---------- Reforme le mot (GS, sons et lettres) ---------- */
 // Le renard dit un mot syllabe par syllabe ; l'enfant touche le dessin.
 
-const SYLLABES: Record<ObjetDessin, string[]> = {
+const SYLLABES: Record<ObjetDeBase, string[]> = {
   pomme: ["po", "mme"], ballon: ["ba", "llon"], poisson: ["poi", "sson"], etoile: ["é", "toile"], fraise: ["frai", "se"],
   carotte: ["ca", "ro", "tte"], coccinelle: ["co", "cci", "ne", "lle"], papillon: ["pa", "pi", "llon"], champignon: ["cham", "pi", "gnon"], nounours: ["nou", "nours"],
 };
 /** Écrit pour être dit : des points de suspension marquent les pauses entre syllabes. */
-const DITES: Record<ObjetDessin, string> = {
+const DITES: Record<ObjetDeBase, string> = {
   pomme: "po… me", ballon: "ba… lon", poisson: "poi… son", etoile: "é… toile", fraise: "frè… ze", carotte: "ka… ro… te", coccinelle: "ko… ksi… nè… le", papillon: "pa… pi… yon", champignon: "chan… pi… gnon", nounours: "nou… nourse",
 };
-export const phraseReforme = (o: ObjetDessin) => `Écoute bien : ${DITES[o]}. Quel mot as-tu entendu ?`;
+export const phraseReforme = (o: ObjetDeBase) => `Écoute bien : ${DITES[o]}. Quel mot as-tu entendu ?`;
 
-export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDessin> = {
+export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDeBase> = {
   id: "reforme-le-mot",
   ecoute: true,
   titre: "Reforme le mot",

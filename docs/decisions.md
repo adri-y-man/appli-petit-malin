@@ -323,3 +323,10 @@ Après une erreur, la bonne réponse est montrée en mouvement, pas seulement su
 - **Dizaines et unités** : on compte 10, 20, 30… sur les barres, puis 31, 32… sur les cubes.
 
 Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après une erreur ; `useEtape` fait avancer l'animation ; `dureeCorrection` fait attendre la question suivante jusqu'à la fin. « Réduire les animations » affiche directement l'état final.
+
+## Nouveaux dessins choisis (11 décembre 2026)
+
+- Sur la planche « Nouveaux dessins », l'utilisateur a choisi, dessin par dessin, 28 des 33 dessins : la 2e version pour l'oiseau, la banane, les cerises, la moto et le chapeau, la 1re pour les autres. Ils sont dans `src/ui/objets-nouveaux.ts` (généré depuis la planche).
+- « Compte les objets » passe de 10 à 36 objets. Le soleil et la lune n'en font pas partie, puisqu'on n'en compte jamais plusieurs. Les cerises non plus : elles sont dessinées par paires, on ne saurait pas quoi compter.
+- Les jeux qui ont un mot ou une syllabe pour chaque objet gardent les 10 objets de départ (`ObjetDeBase`).
+- Une 3e version est proposée pour le chien, le lapin, le mouton, la vache et le lit, encore à choisir.

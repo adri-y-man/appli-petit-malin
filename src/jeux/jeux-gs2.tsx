@@ -1,13 +1,13 @@
 import type { Classe } from "../domain/types";
-import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { contenuObjet, type ObjetDeBase } from "../ui/objets-svg";
 import { DessinForme, FORMES, type Forme } from "./jeux-nombres";
 import { entre, melanger, troisChoix, type CouleurVisee, type JeuChoixDef, type Rand } from "./types";
 
-const Objet = ({ id, taille = 48 }: { id: ObjetDessin; taille?: number }) => (
+const Objet = ({ id, taille = 48 }: { id: ObjetDeBase; taille?: number }) => (
   <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(id) }} />
 );
-const TOUS: ObjetDessin[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
-const NOM: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
+const TOUS: ObjetDeBase[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
+const NOM: Record<ObjetDeBase, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
 
 /* ---------- Le train des animaux (GS et CP, rang) ---------- */
 // Un train de wagons, chacun avec un passager : qui est dans le 3e wagon ?
@@ -15,9 +15,9 @@ const NOM: Record<ObjetDessin, string> = { pomme: "la pomme", ballon: "le ballon
 
 export const ORDINAUX = ["premier", "deuxième", "troisième", "quatrième", "cinquième", "sixième", "septième", "huitième"];
 export const phraseWagon = (k: number) => `Qu'y a-t-il dans le ${ORDINAUX[k]} wagon ?`;
-const correctionWagon = (k: number, o: ObjetDessin) => `Presque ! Dans le ${ORDINAUX[k]} wagon, il y a ${NOM[o]}.`;
+const correctionWagon = (k: number, o: ObjetDeBase) => `Presque ! Dans le ${ORDINAUX[k]} wagon, il y a ${NOM[o]}.`;
 
-export const TRAIN_DES_ANIMAUX: JeuChoixDef<{ passagers: ObjetDessin[]; rang: number }, ObjetDessin> = {
+export const TRAIN_DES_ANIMAUX: JeuChoixDef<{ passagers: ObjetDeBase[]; rang: number }, ObjetDeBase> = {
   id: "train-des-animaux",
   titre: "Le train des animaux",
   generer: (classe: Classe, _couleur, n, rand: Rand = Math.random) =>
@@ -27,7 +27,7 @@ export const TRAIN_DES_ANIMAUX: JeuChoixDef<{ passagers: ObjetDessin[]; rang: nu
       const rang = entre(rand, 0, nb - 1);
       const reponse = passagers[rang];
       // Pièges : les voisins (erreur d'un rang) quand ils existent.
-      const voisins = [passagers[rang - 1], passagers[rang + 1]].filter(Boolean) as ObjetDessin[];
+      const voisins = [passagers[rang - 1], passagers[rang + 1]].filter(Boolean) as ObjetDeBase[];
       const autres = melanger([...voisins, ...passagers.filter((p) => p !== reponse && !voisins.includes(p))], rand);
       return { phrase: phraseWagon(rang), reponse, choix: melanger([reponse, ...[...voisins, ...autres].filter((x, i, a) => a.indexOf(x) === i).slice(0, 2)], rand), donnees: { passagers, rang } };
     }),
@@ -38,7 +38,7 @@ export const TRAIN_DES_ANIMAUX: JeuChoixDef<{ passagers: ObjetDessin[]; rang: nu
   phrases: () => ORDINAUX.flatMap((_, k) => [phraseWagon(k), ...TOUS.map((o) => correctionWagon(k, o))]),
 };
 
-function Train({ passagers }: { passagers: ObjetDessin[] }) {
+function Train({ passagers }: { passagers: ObjetDeBase[] }) {
   const w = 46;
   const W = 70 + passagers.length * (w + 4);
   return (
@@ -70,7 +70,7 @@ function Train({ passagers }: { passagers: ObjetDessin[] }) {
 
 export const phraseChapeau = (t: number) => `Il y en a ${t} en tout. Combien sont sous le chapeau ?`;
 
-export const SOUS_LE_CHAPEAU: JeuChoixDef<{ total: number; visibles: number; objet: ObjetDessin }, number> = {
+export const SOUS_LE_CHAPEAU: JeuChoixDef<{ total: number; visibles: number; objet: ObjetDeBase }, number> = {
   id: "sous-le-chapeau",
   titre: "Sous le chapeau",
   generer: (_classe, couleur, n, rand: Rand = Math.random) =>
@@ -78,7 +78,7 @@ export const SOUS_LE_CHAPEAU: JeuChoixDef<{ total: number; visibles: number; obj
       const total = entre(rand, couleur === "rouge" ? 8 : 4, 10);
       const visibles = entre(rand, 1, total - 1);
       const reponse = total - visibles;
-      return { phrase: phraseChapeau(total), reponse, choix: troisChoix(reponse, 0, total, rand, [visibles, total]), donnees: { total, visibles, objet: (["pomme", "fraise", "etoile", "ballon"] as ObjetDessin[])[Math.floor(rand() * 4)] } };
+      return { phrase: phraseChapeau(total), reponse, choix: troisChoix(reponse, 0, total, rand, [visibles, total]), donnees: { total, visibles, objet: (["pomme", "fraise", "etoile", "ballon"] as ObjetDeBase[])[Math.floor(rand() * 4)] } };
     }),
   dessin: (q) => (
     <div class="chapeau-scene">
