@@ -296,3 +296,9 @@ Choix de l'utilisateur sur la planche des cinq ceintures :
 - **B, la portée** (vue autour de la taille) : écran de victoire, avec les pans qui flottent.
 - **C, la pliée** : l'armoire à ceintures, nouvel écran ouvert par « Mon armoire » (accueil) ou « Ranger dans mon armoire » (victoire). Une étagère par domaine ; les ceintures gagnées sont pliées, celles qui restent sont en pointillé ; la nouvelle arrive avec une animation.
 - Deux nouvelles phrases du renard (armoire, armoireNouvelle) sont à générer par la session voix.
+
+## Tablette, troisième passe (11 décembre 2026)
+
+- Les dessins des jeux, bridés à la largeur d'un téléphone, grandissent sur tablette (jusqu'à 640 px de large, 52 % de la hauteur en portrait, 62 % en paysage).
+- Paysage : dessin à gauche (60 %), réponses centrées verticalement à droite (elles étaient collées en bas) ; en-têtes alignés sur le contenu.
+- Portrait maternelle : les pastilles rondes ne dépassent plus 600 px de large à elles trois ; le renard des questions sans dessin passe à 180 px.

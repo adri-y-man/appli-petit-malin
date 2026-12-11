@@ -580,3 +580,21 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 @keyframes rangee { 0% { transform: translateY(-40px) scale(1.4); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
 @media (min-width: 700px) { .etagere h2 { font-size: 18px; } .armoire { padding: 10px 22px 0; } }
 .remise .ceinture-qui-tombe:has(.ceinture-portee) { margin-top: -6px; }
+
+/* ----- tablette, troisième passe : les dessins prennent la place, les réponses au milieu ----- */
+@media (min-width: 768px) {
+  /* Les dessins ont une largeur maximale pensée pour le téléphone : sur tablette, ils grandissent. */
+  .contenu-jeu .question-choix .dessin { width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .contenu-jeu .question-choix .dessin > svg { width: 100%; max-width: min(100%, 640px) !important; max-height: min(52vh, 560px); }
+  /* Les grosses pastilles rondes de la maternelle : pas plus grandes que nécessaire. */
+  [data-cycle="1"] .contenu-jeu .choix { width: 100%; max-width: 600px; margin-inline: auto; }
+  .question-choix:has(.consigne-seule) .renard-jeu svg { width: 180px; height: 180px; }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  .jeu .contenu-jeu { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .contenu-jeu .choix, .contenu-jeu .clavier { margin-top: 0; align-self: center; }
+  .contenu-jeu .question-choix .dessin > svg { max-height: min(62vh, 600px); }
+  /* En-têtes alignés sur le contenu qu'ils surmontent. */
+  .entete { padding-inline: max(18px, calc((100% - 1100px) / 2 + 18px)); }
+  .entete-jeu { padding-inline: max(18px, calc((100% - 1180px) / 2 + 18px)); }
+}
