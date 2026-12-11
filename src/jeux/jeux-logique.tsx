@@ -251,7 +251,7 @@ function Collier({ perles, reponse }: { perles: Perle[]; reponse?: Perle }) {
   const etape = useEtape(!!reponse, 1, 300);
   const W = perles.length * 38 + 56;
   return (
-    <svg viewBox={`0 0 ${W} 56`} width="100%" style={{ maxWidth: "420px" }} role="img" aria-label="Un collier de perles">
+    <svg viewBox={`0 0 ${W} 56`} width="100%" class="illustration" role="img" aria-label="Un collier de perles">
       <line x1="2" y1="28" x2={W - 2} y2="28" stroke="#1f2a3c" stroke-width="2" />
       {perles.map((p, i) => (
         <g key={i} transform={`translate(${6 + i * 38} 10) scale(1.06)`}>

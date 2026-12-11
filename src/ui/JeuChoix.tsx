@@ -67,6 +67,9 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
   const [touche, setTouche] = useState<Reponse | null>(null);
   const [resultats, setResultats] = useState<boolean[]>([]);
   const [cache, setCache] = useState(false);
+  // Pendant une correction animée, la bonne réponse n'est montrée (en vert, et dite)
+  // qu'à la fin de l'animation : sinon l'enfant a la réponse avant d'avoir vu pourquoi.
+  const [revele, setRevele] = useState(true);
   const fini = useRef(false);
   // Verrou contre les doubles appuis : une seule réponse par question.
   const verrou = useRef(false);
@@ -96,7 +99,18 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     setResultats(res);
     setTouche(x);
     onReponse?.(ok);
-    if (!neutre) dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
+    const duree = !ok && !neutre ? def.dureeCorrection?.(q) : undefined;
+    const direCorrection = () => dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
+    if (duree) {
+      setRevele(false);
+      plusTard(() => {
+        setRevele(true);
+        direCorrection();
+      }, duree);
+    } else {
+      setRevele(true);
+      if (!neutre) direCorrection();
+    }
     plusTard(
       () => {
         setTouche(null);
@@ -108,7 +122,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
           }
         } else setI(i + 1);
       },
-      neutre ? 500 : ok ? 900 : Math.max(1800, (def.dureeCorrection?.(q) ?? 0) + 1200),
+      neutre ? 500 : ok ? 900 : duree ? duree + 2400 : 1800,
     );
   }
 
@@ -140,7 +154,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
         {q && choixVisibles && (
           <div class={`choix jeu-${def.id} ${def.texte ? "texte" : ""} ${def.rendreChoix ? "images" : ""} ${q.choix.length === 2 ? "deux" : ""} ${def.texte && q.choix.every((x) => String(x).length <= 4) ? "courts" : ""}`} role="group" aria-label="Réponses">
             {q.choix.map((x) => {
-              const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? "juste" : x === touche ? "faux" : "eteint";
+              const etat = touche === null ? "" : neutre ? (x === touche ? "touche" : "eteint") : x === q.reponse ? (revele ? "juste" : "eteint") : x === touche ? "faux" : "eteint";
               return (
                 <button key={x} class={`choix-bouton ${etat}`} onClick={() => choisir(x)} disabled={touche !== null} aria-label={def.libelle?.(x)} data-bon={MODE_TEST && x === q.reponse ? "" : undefined}>
                   {def.rendreChoix ? def.rendreChoix(x, q) : x}

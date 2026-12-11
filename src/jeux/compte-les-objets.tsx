@@ -108,7 +108,7 @@ function DessinCollection({ c, corrige = false }: { c: Collection; corrige?: boo
     cw = W / 4,
     ch = H / 3;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: "360px" }} role="img" aria-label="Des objets à compter">
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" class="illustration" role="img" aria-label="Des objets à compter">
       <rect width={W} height={H} rx="18" fill="#f2f7fb" />
       {c.places.map((p, i) => {
         const taille = 56 * p.t;

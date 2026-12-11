@@ -8,7 +8,7 @@ import { JEUX } from "./data/jeux";
 import { PHRASES_APP, de } from "./audio/phrases-app";
 import { dire } from "./audio/voix";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
-import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee, CeinturePortee } from "./ui/dessins";
+import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee } from "./ui/dessins";
 import { FournisseurRenard, Renard } from "./ui/renard";
 import { Armoire } from "./ui/Armoire";
 import { varsDomaine } from "./ui/domaines";
@@ -313,11 +313,8 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { 
         <div class="carte carte-resultat">
           {victoire ? (
             <div class="remise">
-              {/* Le judoka porte encore l'ancienne ceinture : la nouvelle tombe sous lui, elle va lui être remise. */}
-              <Renard taille={150} humeur="content" ceinture={r.couleur === "rouge" ? "noire" : COULEURS[Math.max(0, COULEURS.indexOf(r.couleur as (typeof COULEURS)[number]) - 1)]} />
-              <span class="ceinture-qui-tombe">
-                <CeinturePortee couleur={r.couleur!} largeur={180} />
-              </span>
+              {/* Une seule ceinture : celle que le renard reçoit, nouée à sa taille (animée en CSS). */}
+              <Renard taille={170} humeur="content" ceinture={r.couleur} ceintureNouee />
             </div>
           ) : (
             <Renard taille={120} humeur={r.epreuve ? "dort" : r.bonnes >= r.total * 0.8 ? "content" : "encourage"} />
@@ -334,7 +331,7 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { 
             {victoire
               ? `Bravo ${prenom}, tu as gagné la ceinture ${r.couleur} en ${domaine.toLowerCase()} avec ${bonnes}.`
               : r.epreuve
-                ? `${r.bonnes > 0 && !loin ? `${bonnes}. ` : ""}Le renard te prépare un entraînement, et tu pourras réessayer demain.`
+                ? `${r.bonnes > 0 && !loin ? `${bonnes}. ` : ""}Entraîne-toi encore un peu : tu pourras réessayer demain.`
                 : `${bonnes} sur ${r.total}.`}
           </p>
           {victoire ? (
@@ -491,7 +488,9 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
         const id = jeux[rang];
         if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
       }
-    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId)));
+    // Après une épreuve ratée, les jeux de ce domaine passent en tête : c'est l'entraînement promis.
+    const rate = (id: string) => (etat.domaines[id]?.epreuveRateeLe === jour ? 1 : 0);
+    return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId)) || rate(b.domaineId) - rate(a.domaineId));
   }, [prog, etat]);
   const proposeTest = !etat.place && testPossible(prog);
   const toutGagne = prog.domaines.every((d) => !prochaineCeinture(prog, etat, d.id));
@@ -590,7 +589,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
                     <div class="barre" role="progressbar" aria-valuenow={prochaine ? pct : 100} aria-valuemin={0} aria-valuemax={100}>
                       <i style={{ width: `${prochaine ? pct : 100}%` }} />
                     </div>
-                    {prochaine && <Ceinture couleur={prochaine.couleur} largeur={26} estompee={pct < 100} />}
+                    {prochaine && <Ceinture couleur={prochaine.couleur} largeur={36} estompee={pct < 100} />}
                   </div>
                   <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
                 </div>
@@ -682,12 +681,12 @@ function GererProfil({
             </button>
           ))}
         </div>
-        {classe !== profil.classe && (
+        {classe !== profil.classe && !confirmer && (
           <div class="confirmation">
             <p>
-              Passer {profil.prenom} en {classe} ? Le chemin de {profil.classe} est remplacé par celui de {classe}, et le test de départ sera proposé.
+              Passer {profil.prenom} en {classe} ? <strong>Ses ceintures de {profil.classe} seront effacées</strong>, et le test de départ lui sera proposé en {classe}.
             </p>
-            <button class="bouton principal" onClick={() => onChangerClasse(profil.id, classe)}>
+            <button class="bouton danger" onClick={() => onChangerClasse(profil.id, classe)}>
               Passer en {classe}
             </button>
             <button class="bouton discret" onClick={() => setClasse(profil.classe)}>

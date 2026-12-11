@@ -660,3 +660,24 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
   .choix.jeu-premieres-lectures .choix-bouton:has(.mot-choix) { min-height: 56px; padding-block: 2px; }
   .contenu-jeu .choix:has(.mot-choix) { gap: 8px; }
 }
+
+/* Victoire : la ceinture gagnée vient se nouer à la taille du renard. */
+.victoire .renard .r-ceinture { transform-box: fill-box; transform-origin: center; animation: ceinture-nouee 0.9s cubic-bezier(0.25, 1.4, 0.5, 1) 0.35s both; }
+@keyframes ceinture-nouee { 0% { transform: translateY(-46px) scale(1.6); opacity: 0; } 55% { opacity: 1; } 75% { transform: translateY(3px) scale(0.96); } 100% { transform: none; } }
+/* Les dessins des jeux prennent toute la largeur de leur carte (ils étaient bridés à
+   la largeur d'un vieux téléphone) ; la hauteur reste plafonnée pour garder les réponses visibles. */
+.illustration { display: block; width: 100%; height: auto; max-width: 640px; margin-inline: auto; max-height: min(46vh, 420px); }
+.oie { width: 100%; }
+@media (orientation: landscape) and (max-height: 540px) { .illustration { max-height: 56vh; } }
+
+/* Armoire : les places libres montrent la couleur à venir ; un renard et un bouton pour continuer. */
+.etagere li.a-venir svg { opacity: 0.2; filter: grayscale(0.5); }
+.etagere li.a-venir.prochaine svg { opacity: 0.45; filter: none; }
+.pied-armoire { display: flex; align-items: flex-end; justify-content: center; gap: 16px; width: min(100% - 24px, 864px); margin: 0 auto 28px; flex-wrap: wrap; }
+.pied-armoire .bouton { flex: 1 1 220px; max-width: 360px; }
+
+.mot-a-lire .allumee { background: #ffe08a; box-shadow: inset 0 -4px 0 #e3a51f; }
+.mot-a-lire.entier { animation: mot-entier 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes mot-entier { 50% { transform: scale(1.12); } }
+.mot-a-lire.petit { font-size: clamp(36px, 10vw, 52px); padding: 4px; }
+.objet-a-lire-bloc { display: grid; justify-items: center; gap: 4px; }

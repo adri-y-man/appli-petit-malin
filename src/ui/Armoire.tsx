@@ -5,6 +5,7 @@ import { PHRASES_APP } from "../audio/phrases-app";
 import { dire } from "../audio/voix";
 import { CeinturePliee } from "./dessins";
 import { FlecheRetour } from "./CadreJeu";
+import { Renard } from "./renard";
 import { varsDomaine } from "./domaines";
 
 /** Toutes les ceintures d'un domaine, de la blanche (donnée au départ) à la rouge s'il y en a une. */
@@ -64,14 +65,25 @@ export function Armoire({
               {d.nom}
             </h2>
             <ul style={{ gridTemplateColumns: `repeat(${liste.length}, minmax(0, 1fr))` }}>
-              {liste.map(({ c, gagnee }) => (
-                <li key={c} class={nouvelle && nouvelle.domaineId === d.id && nouvelle.couleur === c ? "nouvelle" : ""}>
-                  <CeinturePliee couleur={c} vide={!gagnee} largeur={64} />
-                </li>
-              ))}
+              {liste.map(({ c, gagnee }, k) => {
+                // Les places libres montrent la couleur à venir, en transparence ; la prochaine un peu plus.
+                const prochaine = !gagnee && (k === 0 || liste[k - 1].gagnee);
+                const classe = nouvelle && nouvelle.domaineId === d.id && nouvelle.couleur === c ? "nouvelle" : !gagnee ? (prochaine ? "a-venir prochaine" : "a-venir") : "";
+                return (
+                  <li key={c} class={classe}>
+                    <CeinturePliee couleur={c} largeur={64} />
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}
+      </div>
+      <div class="pied-armoire">
+        <Renard taille={110} humeur={nouvelle ? "content" : "neutre"} />
+        <button class="bouton principal fonce large" onClick={onRetour}>
+          Continuer
+        </button>
       </div>
     </main>
   );

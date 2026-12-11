@@ -37,7 +37,7 @@ const traitCeinture = { stroke: ENCRE, "stroke-width": 2.4, "stroke-linejoin": "
 export function Ceinture({ couleur, largeur = 48, estompee = false }: { couleur: Couleur; largeur?: number; estompee?: boolean }) {
   const p = teintes(couleur);
   return (
-    <svg viewBox="2 11 116 66" width={largeur} height={(largeur * 66) / 116} aria-label={`ceinture ${couleur}`} role="img" opacity={estompee ? 0.3 : 1}>
+    <svg viewBox="2 11 116 66" width={largeur} height={(largeur * 66) / 116} aria-label={`ceinture ${couleur}`} role="img" style={estompee ? { opacity: 0.55, filter: "grayscale(0.55)" } : undefined}>
       <path d="M54 40 L37 71 L50 74 L61 46 Z" fill={p.fonce} {...traitCeinture} />
       <path d="M66 40 L83 71 L70 74 L59 46 Z" fill={p.f} {...traitCeinture} />
       <rect x="5" y="20" width="110" height="20" rx="5" fill={p.f} {...traitCeinture} />

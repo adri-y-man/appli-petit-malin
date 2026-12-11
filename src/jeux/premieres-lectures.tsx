@@ -105,11 +105,17 @@ export const PREMIERES_LECTURES: JeuChoixDef<Donnees, string> = {
     }
     return res;
   },
-  dessin: (q, _cache, apres) => (q.donnees.sens === "lis" ? <MotAlire m={q.donnees.mot} apres={apres ?? null} /> : <div class="objet-a-lire"><Dessin objet={q.donnees.mot.objet} /></div>),
+  dessin: (q, _cache, apres) => (q.donnees.sens === "lis" ? <MotAlire m={q.donnees.mot} apres={apres ?? null} /> : (
+          <div class="objet-a-lire-bloc">
+            <div class="objet-a-lire"><Dessin objet={q.donnees.mot.objet} /></div>
+            {/* Après une erreur, le mot apparaît sous le dessin et le renard le relit. */}
+            {apres === "faux" && <MotAlire m={q.donnees.mot} apres="faux" petit />}
+          </div>
+        )),
   rendreChoix: (x, q) => (q.donnees.sens === "lis" ? <Dessin objet={parMot(x)!.objet} /> : <span class="mot-choix">{x}</span>),
   libelle: (x) => x,
   correction: (q) => correctionLecture(q.donnees.mot),
-  dureeCorrection: (q) => 350 + q.donnees.mot.syllabes.length * 650,
+  dureeCorrection: (q) => 350 + (q.donnees.mot.syllabes.length + 1) * 650,
   phrases: () => [PHRASE_LIS, PHRASE_REGARDE, ...PREMIERS_MOTS.map(correctionLecture)],
 };
 
@@ -118,12 +124,15 @@ function Dessin({ objet, taille }: { objet: ObjetDessin; taille?: number }) {
 }
 
 /** Le mot, en syllabes de deux couleurs. Après une erreur, chaque syllabe s'allume à son tour. */
-function MotAlire({ m, apres }: { m: MotIllustre; apres: Apres }) {
-  const etape = useEtape(apres === "faux", m.syllabes.length, 650);
+function MotAlire({ m, apres, petit = false }: { m: MotIllustre; apres: Apres; petit?: boolean }) {
+  // Une syllabe allumée à la fois, puis le mot entier (étape finale).
+  const n = m.syllabes.length;
+  const etape = useEtape(apres === "faux", n + 1, 650);
+  const entier = apres === "faux" && etape > n;
   return (
-    <p class={`mot-a-lire ${apres === "faux" ? "relu" : ""}`} aria-label={m.mot}>
+    <p class={`mot-a-lire ${petit ? "petit" : ""} ${entier ? "entier" : ""}`} aria-label={m.mot}>
       {m.syllabes.map((s, k) => (
-        <span key={k} class={`syllabe s${k % 2} ${apres === "faux" && k < etape ? "allumee" : ""}`}>
+        <span key={k} class={`syllabe s${k % 2} ${apres === "faux" && !entier && k === etape - 1 ? "allumee" : ""}`}>
           {s}
         </span>
       ))}

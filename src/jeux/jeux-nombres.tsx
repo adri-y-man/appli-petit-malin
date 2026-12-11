@@ -61,7 +61,7 @@ function Cubes({ dizaines, unites, corrige = false }: { dizaines: number; unites
   const W = 8 + dizaines * pasBarre + (unites ? 18 + largeurUnites : 0);
   const H = 10 * c + 16;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: `${Math.min(400, W * 1.7)}px` }} role="img" aria-label={`${dizaines} barres de dix et ${unites} cubes`}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" class="illustration" role="img" aria-label={`${dizaines} barres de dix et ${unites} cubes`}>
       {Array.from({ length: dizaines }, (_, i) => (
         <g key={i} transform={`translate(${6 + i * pasBarre} 8)`}>
           <rect width={c} height={10 * c} rx="3" fill="#4a8be8" stroke="#1f2a3c" stroke-width="1.6" />

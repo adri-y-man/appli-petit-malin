@@ -68,7 +68,7 @@ function Piste({ depart, de, avance = true, corrige = false }: { depart: number;
   const pas = (k: number) => (etape > 0 && (k - depart) * sens > 0 && (k - depart) * sens <= etape ? (k - depart) * sens : 0);
   return (
     <div class="oie">
-      <svg viewBox={`0 0 ${7 * c + 8} ${2 * c + 22}`} width="100%" style={{ maxWidth: "420px" }} role="img" aria-label={`Le pion est sur la case ${depart}`}>
+      <svg viewBox={`0 0 ${7 * c + 8} ${2 * c + 22}`} width="100%" class="illustration" role="img" aria-label={`Le pion est sur la case ${depart}`}>
         <path d={`M${4 + 6 * c + c / 2} ${4 + c} v14`} stroke="#9bb6cc" stroke-width="4" stroke-linecap="round" />
         {Array.from({ length: 13 }, (_, k) => {
           const { x, y } = pos(k);

@@ -92,7 +92,7 @@ function Droite({ valeur, corrige = false }: { valeur: number; corrige?: boolean
   const bonds = bondsDroite(valeur);
   const etape = useEtape(corrige, bonds.length, 320);
   return (
-    <svg viewBox="0 0 340 86" width="100%" style={{ maxWidth: "420px" }} role="img" aria-label="Une droite graduée de 0 à 100">
+    <svg viewBox="0 0 340 86" width="100%" class="illustration" role="img" aria-label="Une droite graduée de 0 à 100">
       <line x1={x(0)} y1="50" x2={x(100)} y2="50" stroke="#1f2a3c" stroke-width="2.5" />
       {Array.from({ length: 21 }, (_, k) => (
         <line key={k} x1={x(k * 5)} x2={x(k * 5)} y1={k % 2 ? 45 : 40} y2={k % 2 ? 55 : 60} stroke="#1f2a3c" stroke-width={k % 2 ? 1.2 : 2} />
@@ -187,7 +187,7 @@ function Regle({ debut, longueur }: { debut: number; longueur: number }) {
   const cm = 21;
   const x = (v: number) => 14 + v * cm;
   return (
-    <svg viewBox="0 0 348 96" width="100%" style={{ maxWidth: "380px" }} role="img" aria-label="Un crayon posé sur une règle">
+    <svg viewBox="0 0 348 96" width="100%" class="illustration" role="img" aria-label="Un crayon posé sur une règle">
       <g transform="translate(0 6)">
         <polygon points={`${x(debut)},14 ${x(debut) + 10},6 ${x(debut) + 10},22`} fill="#f2d3a8" stroke="#1f2a3c" stroke-width="1.2" />
         <rect x={x(debut) + 10} y="6" width={longueur * cm - 10} height="16" fill="#4a8be8" stroke="#1f2a3c" stroke-width="1.2" />
@@ -235,7 +235,7 @@ function Diagramme({ barres }: { barres: Array<[ObjetDessin, number]> }) {
   const H = 150,
     y = (v: number) => 10 + (10 - v) * 13;
   return (
-    <svg viewBox={`0 0 300 ${H + 40}`} width="100%" style={{ maxWidth: "440px" }} role="img" aria-label="Un diagramme en barres">
+    <svg viewBox={`0 0 300 ${H + 40}`} width="100%" class="illustration" role="img" aria-label="Un diagramme en barres">
       {Array.from({ length: 11 }, (_, v) => (
         <g key={v}>
           <line x1="30" x2="296" y1={y(v)} y2={y(v)} stroke={v % 5 ? "#dfe8f0" : "#b9c6d4"} stroke-width={v % 5 ? 1 : 1.8} />

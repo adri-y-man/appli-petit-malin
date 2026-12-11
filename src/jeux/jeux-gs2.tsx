@@ -43,7 +43,7 @@ function Train({ passagers }: { passagers: ObjetDessin[] }) {
   const w = 46;
   const W = 70 + passagers.length * (w + 4);
   return (
-    <svg viewBox={`0 0 ${W} 86`} width="100%" style={{ maxWidth: `${Math.min(W * 1.15, 380)}px` }} role="img" aria-label="Un train">
+    <svg viewBox={`0 0 ${W} 86`} width="100%" class="illustration" role="img" aria-label="Un train">
       <line x1="0" y1="76" x2={W} y2="76" stroke="#7a4a2a" stroke-width="3" />
       {/* locomotive à gauche */}
       <g transform="translate(4 22)">

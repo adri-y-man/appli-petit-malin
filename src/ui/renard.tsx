@@ -212,7 +212,21 @@ function Queue({ gauche = false, pied = 128 }: { gauche?: boolean; pied?: number
 const ombre = (cx: number, cy: number, rx: number) => <ellipse cx={cx} cy={cy} rx={rx} ry="4" fill={ENCRE} opacity=".12" />;
 
 /** Le corps en pied (repère 120 × 142) ; la tête est posée dessus dans son propre repère. */
-function Corps({ modele, ceinture, tete }: { modele: "renardeau" | "judoka" | "grand"; ceinture: Couleur; tete: preact.JSX.Element }) {
+/** Une ceinture nouée à la taille, centrée en (60, y) : pour la remise de la ceinture. */
+function CeintureTaille({ couleur, y, largeur }: { couleur: Couleur; y: number; largeur: number }) {
+  const c = COULEUR_HEX[couleur];
+  const g = 60 - largeur / 2;
+  return (
+    <g class="r-ceinture">
+      <rect x={g} y={y} width={largeur} height="8" rx="3" fill={c} {...trait} />
+      <path d={`M57 ${y + 8} L52 ${y + 19} L57 ${y + 20} L61 ${y + 11} Z`} fill={c} {...trait} />
+      <path d={`M63 ${y + 8} L68 ${y + 19} L63 ${y + 20} L59 ${y + 11} Z`} fill={c} {...trait} />
+      <rect x="54.5" y={y - 3} width="11" height="13" rx="3.5" fill={c} {...trait} />
+    </g>
+  );
+}
+
+function Corps({ modele, ceinture, tete, nouee = false }: { modele: "renardeau" | "judoka" | "grand"; ceinture: Couleur; tete: preact.JSX.Element; nouee?: boolean }) {
   const poseTete = (x: number, y: number, k = 1) => (
     <svg x={x} y={y} width={100 * k} height={100 * k} viewBox="0 0 100 100" overflow="visible">
       {tete}
@@ -231,6 +245,7 @@ function Corps({ modele, ceinture, tete }: { modele: "renardeau" | "judoka" | "g
         <path d="M40 96 C32 108 34 126 42 133 L78 133 C86 126 88 108 80 96" fill="none" {...trait} />
         <ellipse cx="50" cy="133" rx="8" ry="4.6" fill={BRUN} {...trait} />
         <ellipse cx="70" cy="133" rx="8" ry="4.6" fill={BRUN} {...trait} />
+        {nouee && <CeintureTaille couleur={ceinture} y={112} largeur={50} />}
         {poseTete(3, -4, 1.14)}
       </>
     );
@@ -279,6 +294,7 @@ function Corps({ modele, ceinture, tete }: { modele: "renardeau" | "judoka" | "g
       <path d="M40 114 H80" stroke={KIMONO} stroke-width="3" />
       <path d="M50 86 C52 98 58 104 60 106 C62 104 68 98 70 86" fill="none" stroke="#f2c94c" stroke-width="2" />
       <rect x="55" y="104" width="11" height="7" rx="3.5" fill="#c9ced8" {...trait} stroke-width="2" />
+      {nouee && <CeintureTaille couleur={ceinture} y={106} largeur={46} />}
       {poseTete(10, -4)}
     </>
   );
@@ -295,12 +311,15 @@ export function Renard({
   ceinture,
   enPied,
   cycle,
+  ceintureNouee = false,
 }: {
   taille?: number;
   humeur?: Humeur;
   ceinture?: Couleur;
   enPied?: boolean;
   cycle?: Cycle;
+  /** Écran de victoire : le renardeau et le grand frère portent eux aussi la ceinture gagnée. */
+  ceintureNouee?: boolean;
 }) {
   const ctx = useContext(ContexteRenard);
   const c = cycle ?? ctx.cycle;
@@ -319,7 +338,7 @@ export function Renard({
   return (
     <svg viewBox="0 0 120 142" width={taille} height={(taille * 142) / 120} aria-hidden="true" class={classe} overflow="visible">
       <g class="r-pied">
-        <Corps modele={modele} ceinture={ceinture ?? ctx.ceinture} tete={tete} />
+        <Corps modele={modele} ceinture={ceinture ?? ctx.ceinture} tete={tete} nouee={ceintureNouee} />
       </g>
     </svg>
   );

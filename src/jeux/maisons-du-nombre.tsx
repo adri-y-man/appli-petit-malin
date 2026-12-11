@@ -83,7 +83,7 @@ function DessinMaison({ total, bas, corrige = false }: { total: number; bas: num
   const pas = Math.min(2.3 * r, (W - 40) / Math.max(bas, 1));
   const x0 = W / 2 - ((bas - 1) * pas) / 2;
   return (
-    <svg viewBox="0 0 320 250" width="100%" style={{ maxWidth: "340px" }} role="img" aria-label={`Maison du ${total}, ${bas} renardeaux en bas`}>
+    <svg viewBox="0 0 320 250" width="100%" class="illustration" role="img" aria-label={`Maison du ${total}, ${bas} renardeaux en bas`}>
       <path d="M20 86 L160 12 L300 86 Z" fill="#e8743b" stroke="#1f2a3c" stroke-width="4" stroke-linejoin="round" />
       <text x="160" y="74" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="36" fill="#fff">
         {total}

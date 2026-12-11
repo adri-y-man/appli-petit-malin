@@ -372,3 +372,14 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - Victoire : le judoka porte l'ancienne ceinture, la nouvelle tombe sous lui ; la ceinture portée n'est plus coupée. L'armoire ne compte plus les blanches.
 - Consignes écrites alignées sur la voix (Trace la lettre, Trouve le bon son). Plus de « bouton Go », et « C'est l'heure de l'épreuve ! » à la place de « Tu es prêt ! ».
 - Téléphone en paysage et écrans de 360 px : renard masqué, mots et dessins réduits, plus aucun défilement dans Mes premières lectures.
+
+## Revue UX/UI, suite (11 décembre 2026)
+
+- **Victoire** : une seule ceinture, celle que le renard porte. Elle vient se nouer à sa taille avec une animation. Le renardeau et le grand frère portent eux aussi une ceinture sur cet écran (choix de l'utilisateur, qui remplace la ceinture « portée » posée sous le renard).
+- **Dessins des jeux** : ils prennent toute la largeur de leur carte (classe `illustration`, jusqu'à 640 px), au lieu d'être bridés à 340–440 px.
+- **Corrections animées** : la bonne réponse passe au vert, et le renard la dit, seulement à la fin de l'animation. L'état final reste visible 2,4 s.
+- **Mes premières lectures** : une seule syllabe allumée à la fois, puis le mot entier. Après une erreur en « Regarde le dessin », le mot s'affiche sous le dessin et il est relu.
+- **Armoire** : les places libres montrent la couleur à venir en transparence (la prochaine un peu plus). Un renard et un bouton « Continuer » ont été ajoutés.
+- **Après un échec** : les jeux du domaine raté passent en tête du chemin du jour, et le message dit « Entraîne-toi encore un peu : tu pourras réessayer demain. »
+- **Mes ceintures** : la prochaine ceinture passe à 36 px, à demi grisée au lieu d'être presque transparente.
+- **Changement de classe** : bouton rouge, et le message dit clairement que les ceintures seront effacées.
