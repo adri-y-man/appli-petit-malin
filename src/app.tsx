@@ -12,8 +12,10 @@ import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee } from "./ui/dessins";
 import { FournisseurRenard, Renard } from "./ui/renard";
 import { Armoire } from "./ui/Armoire";
 import { Confettis } from "./ui/Confettis";
+import { CarteRentree } from "./ui/CarteRentree";
 import { AccueilPetits, AlbumPetits, ParentPetits, SeancePetits } from "./ui/Petits";
 import { estPetit, etatPetitsVide, type EtatPetits } from "./domain/petits";
+import { anneeCourante, bilanDe, classeSuivante, nouvelleAnnee } from "./domain/annee";
 import { varsDomaine } from "./ui/domaines";
 import { FlecheRetour } from "./ui/CadreJeu";
 import { Vignette } from "./ui/vignettes";
@@ -104,8 +106,13 @@ export function App() {
     });
   }
 
+  // Les profils créés avant le passage d'année n'ont pas d'année : on leur donne l'année en cours.
+  useEffect(() => {
+    if (donnees.profils.some((p) => !p.annee)) setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.annee ? p : { ...p, annee: anneeCourante() })) }));
+  }, [donnees.profils]);
+
   function ajouterProfil(prenom: string, classe: Classe) {
-    const p: Profil = { id: nouvelId(), prenom, classe, avatar: "renard" };
+    const p: Profil = { id: nouvelId(), prenom, classe, avatar: "renard", annee: anneeCourante() };
     const prog = programmeDe(classe);
     setDonnees((d) => ({
       ...d,
@@ -132,9 +139,19 @@ export function App() {
           setDonnees((d) => {
             const prog = programmeDe(classe);
             const { [id]: _ancien, ...progression } = d.progression;
-            return { ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, classe, modifieLe: Date.now() } : p)), progression: prog ? { ...progression, [id]: etatInitial(prog) } : progression };
+            // Le bilan de l'année est gardé avant que le chemin reparte de zéro.
+            const avant = d.profils.find((p) => p.id === id);
+            const bilan = avant ? bilanDe(avant.classe, avant.annee ?? anneeCourante(), d.progression[id], d.petits?.[id]) : undefined;
+            const bilans = bilan ? { ...d.bilans, [id]: [...(d.bilans?.[id] ?? []).filter((b) => !(b.annee === bilan.annee && b.classe === bilan.classe)), bilan] } : d.bilans;
+            return {
+              ...d,
+              profils: d.profils.map((p) => (p.id === id ? { ...p, classe, annee: anneeCourante(), modifieLe: Date.now() } : p)),
+              progression: prog ? { ...progression, [id]: etatInitial(prog) } : progression,
+              ...(bilans ? { bilans } : {}),
+            };
           })
         }
+        onRester={(id) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, annee: anneeCourante(), modifieLe: Date.now() } : p)) }))}
         onSupprimer={(id) => {
           setDonnees((d) => {
             const profils = d.profils.filter((p) => p.id !== id);
@@ -320,6 +337,80 @@ function conseilDomaine(prog: ProgrammeClasse, etat: EtatProgression, domaineId:
   return `À travailler : ${t ? t[0].toLowerCase() + t.slice(1) : "la prochaine ceinture"}.`;
 }
 
+/* ---------- passage à l'année suivante ---------- */
+
+
+const NOMS_CLASSES: Record<Classe, string> = { PS: "petite section", MS: "moyenne section", GS: "grande section", CP: "CP", CE1: "CE1", CE2: "CE2", CM1: "CM1", CM2: "CM2" };
+
+/** Le résumé d'une année : ceintures atteintes, ou autocollants pour les petits. */
+function ResumeAnnee({ b }: { b: NonNullable<ReturnType<typeof bilanDe>> }) {
+  const prog = programmeDe(b.classe);
+  return (
+    <div class="resume-annee">
+      {b.ceintures && prog ? (
+        <ul class="rythmes">
+          {prog.domaines.map((d) => (
+            <li key={d.id}>
+              <Ceinture couleur={b.ceintures![d.id] ?? "blanche"} largeur={32} />
+              <span>{d.nom}</span>
+              <span class="doux">ceinture {b.ceintures![d.id] ?? "blanche"}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          {b.autocollants ?? 0} autocollant{(b.autocollants ?? 0) > 1 ? "s" : ""} dans l'album, {b.seances ?? 0} séance{(b.seances ?? 0) > 1 ? "s" : ""}.
+        </p>
+      )}
+      <p class="doux petit">{b.jours} jour{b.jours > 1 ? "s" : ""} de jeu dans l'année.</p>
+    </div>
+  );
+}
+
+/** À la rentrée : le bilan de l'année passée, et la classe suivante proposée au parent. */
+function Rentree({ profil, donnees, onPasser, onRester }: { profil: Profil; donnees: Donnees; onPasser: (c: Classe) => void; onRester: () => void }) {
+  const suivante = classeSuivante(profil.classe);
+  const bilan = bilanDe(profil.classe, profil.annee ?? "", donnees.progression[profil.id], donnees.petits?.[profil.id]);
+  return (
+    <section class="carte rentree">
+      <h2>C'est la rentrée {anneeCourante()} !</h2>
+      <p>
+        L'an dernier, {profil.prenom} était en {NOMS_CLASSES[profil.classe]}.{" "}
+        {suivante ? `Voulez-vous passer ${profil.prenom} en ${NOMS_CLASSES[suivante]} ?` : "Bravo pour toutes ces années d'école primaire !"}
+      </p>
+      {bilan && <ResumeAnnee b={bilan} />}
+      <div class="actions-rentree">
+        {suivante && (
+          <button class="bouton principal fonce" onClick={() => onPasser(suivante)}>
+            Passer en {NOMS_CLASSES[suivante]}
+          </button>
+        )}
+        <button class="bouton discret" onClick={onRester}>
+          Rester en {NOMS_CLASSES[profil.classe]}
+        </button>
+      </div>
+      <p class="doux petit">Le bilan de l'année est gardé ci-dessous, dans « Les années précédentes ». Le nouveau chemin commence par un test de départ.</p>
+    </section>
+  );
+}
+
+function BilansPasses({ bilans, prenom }: { bilans: NonNullable<ReturnType<typeof bilanDe>>[]; prenom: string }) {
+  if (!bilans.length) return null;
+  return (
+    <section class="carte">
+      <h2>Les années précédentes {de(prenom)}</h2>
+      {[...bilans].reverse().map((b) => (
+        <details key={`${b.annee}-${b.classe}`} class="bilan-passe">
+          <summary>
+            {b.classe} · {b.annee}
+          </summary>
+          <ResumeAnnee b={b} />
+        </details>
+      ))}
+    </section>
+  );
+}
+
 /* ---------- résultat d'une partie ---------- */
 
 function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { r: Resultat; domaine: string; prenom: string; cycle: 1 | 2 | 3; onContinuer: () => void; onArmoire: () => void }) {
@@ -463,6 +554,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest, on
           <Cadenas />
         </button>
       </header>
+      {nouvelleAnnee(profil.annee) && <CarteRentree onParents={onParents} />}
       {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} onArmoire={onArmoire} /> : <BientotDisponible classe={profil.classe} />}
     </main>
   );
@@ -784,8 +876,10 @@ function EspaceParent({
   onSupprimer,
   onFermer,
   onSeanceEnPlus,
+  onRester,
 }: {
   onSeanceEnPlus: (id: string) => void;
+  onRester: (id: string) => void;
   donnees: Donnees;
   profil: Profil;
   onChoisir: (id: string) => void;
@@ -813,6 +907,7 @@ function EspaceParent({
         </div>
       </header>
       <div class="contenu">
+        {nouvelleAnnee(profil.annee) && <Rentree profil={profil} donnees={donnees} onPasser={(c) => onChangerClasse(profil.id, c)} onRester={() => onRester(profil.id)} />}
         <section class="carte">
           <h2>Profils</h2>
           <div class="choix-classes">
@@ -924,6 +1019,7 @@ function EspaceParent({
             <p class="doux">Le chemin de l'année sera disponible pour la classe de {profil.classe} dans une prochaine version.</p>
           </section>
         )}
+        <BilansPasses bilans={donnees.bilans?.[profil.id] ?? []} prenom={profil.prenom} />
         {prog && <p class="doux petit centre">Ceintures de l'année : {COULEURS.join(", ")}. Et la rouge, en bonus, pour aller plus loin.</p>}
       </div>
     </main>

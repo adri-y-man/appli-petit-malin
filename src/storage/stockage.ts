@@ -1,6 +1,7 @@
 import { CLASSES, COULEURS, ROUGE, type Classe } from "../domain/types";
 import type { EtatProgression } from "../domain/progression";
 import type { EtatPetits } from "../domain/petits";
+import type { Bilan } from "../domain/annee";
 
 // Tout reste sur l'appareil (accès ouvert, sans compte). Les données ne
 // contiennent que le prénom, la classe et l'avatar : ni nom ni date de naissance.
@@ -12,6 +13,8 @@ export interface Profil {
   avatar: string;
   /** Dernière modification (ms) du prénom, de la classe ou de l'avatar : la plus récente gagne. */
   modifieLe?: number;
+  /** Année scolaire de sa classe actuelle (« 2026-2027 ») : à la rentrée, la classe suivante est proposée. */
+  annee?: string;
 }
 
 export interface Donnees {
@@ -23,6 +26,8 @@ export interface Donnees {
   supprimes?: Record<string, number>;
   /** Mode Petits (PS, MS) : album et séances, par profil. */
   petits?: Record<string, EtatPetits>;
+  /** Bilans des années passées, par profil. */
+  bilans?: Record<string, Bilan[]>;
 }
 
 export const CLE = "nouvelle-appli:v1";
@@ -90,6 +95,7 @@ export function reparer(d: unknown): Donnees {
     profilActif,
     ...(supprimes ? { supprimes: supprimes as Record<string, number> } : {}),
     ...(Object.keys(petits).length ? { petits } : {}),
+    ...(estObjet(d.bilans) ? { bilans: Object.fromEntries(Object.entries(d.bilans).filter(([id, l]) => profils.some((p) => p.id === id) && Array.isArray(l)).map(([id, l]) => [id, (l as unknown[]).filter((b) => estObjet(b) && typeof b.annee === "string" && (CLASSES as readonly string[]).includes(b.classe as string)) as unknown as Bilan[]])) } : {}),
   };
 }
 

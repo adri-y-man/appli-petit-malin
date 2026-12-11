@@ -7,8 +7,8 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 1959
-- **Phrases sans fichier audio : 172**
+- Phrases que l'appli peut dire : 1960
+- **Phrases sans fichier audio : 173**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
@@ -18,6 +18,7 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 - `09276959` Bravo ! Voici un autocollant pour ton album.
 - `8a7c72ec` Bravo ! Le renard est fatigué, il va dormir. À demain !
 - `21d8af1f` Voici ton album d'autocollants.
+- `81b3db81` C'est la rentrée ! Demande à un grand de venir choisir ta nouvelle classe.
 - `b6d1c016` Touche le ballon rouge.
 - `bada9010` Presque ! Voici le ballon rouge.
 - `aa6aebf8` Touche le ballon bleu.

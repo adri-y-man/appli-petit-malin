@@ -116,6 +116,20 @@ export function fusionner(local: Donnees, distant: Donnees): Donnees {
     if (e) petits[p.id] = e;
   }
   if (Object.keys(petits).length) res.petits = petits;
+  const bilans: NonNullable<Donnees["bilans"]> = {};
+  for (const p of liste) {
+    const tous = [...(local.bilans?.[p.id] ?? []), ...(distant.bilans?.[p.id] ?? [])];
+    // Même année et même classe sur deux appareils : on garde le bilan le plus complet.
+    const par = new Map<string, (typeof tous)[number]>();
+    for (const b of tous) {
+      const k = `${b.annee}|${b.classe}`;
+      const deja = par.get(k);
+      if (!deja || b.jours > deja.jours || (b.jours === deja.jours && JSON.stringify(b) > JSON.stringify(deja))) par.set(k, b);
+    }
+    const uniques = [...par.values()].sort((x, y) => (x.annee < y.annee ? -1 : x.annee > y.annee ? 1 : 0));
+    if (uniques.length) bilans[p.id] = uniques;
+  }
+  if (Object.keys(bilans).length) res.bilans = bilans;
   if (Object.keys(supprimes).length) res.supprimes = supprimes;
   return res;
 }

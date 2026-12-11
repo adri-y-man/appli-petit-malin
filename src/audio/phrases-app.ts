@@ -21,6 +21,7 @@ export const PHRASES_APP = {
   petitsAutocollant: "Bravo ! Voici un autocollant pour ton album.",
   petitsFin: "Bravo ! Le renard est fatigué, il va dormir. À demain !",
   petitsAlbum: "Voici ton album d'autocollants.",
+  rentree: "C'est la rentrée ! Demande à un grand de venir choisir ta nouvelle classe.",
 };
 
 export function phrasesApp(): string[] {

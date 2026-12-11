@@ -748,3 +748,10 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .lettre-double { display: inline-flex; align-items: baseline; gap: 0.25em; font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: clamp(30px, 9vw, 44px); }
 .lettre-double .script { font-size: 0.85em; color: var(--doux); }
 .objet-lettre { max-width: 220px !important; }
+
+/* Rentrée : message sur l'accueil de l'enfant, bandeau et bilans côté parent. */
+.contenu-rentree { padding-bottom: 0; }
+.rentree { border: 2px solid #f2c94c; background: #fffaf0; }
+.actions-rentree { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.resume-annee .rythmes { margin: 6px 0; }
+.bilan-passe summary { min-height: 44px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }

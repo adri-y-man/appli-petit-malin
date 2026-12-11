@@ -442,3 +442,12 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **Autant que** (PS, MS et GS jaune) : une rangée de dessins, trois groupes de points éparpillés (pas une constellation de dé). C'est la correspondance un pour un, jusqu'à 4 en PS, 6 en MS, 10 en GS.
 - **La comptine** s'adapte : jusqu'à 5 en PS, 10 en MS, toujours « le nombre d'après ».
 - Les séances des petits tournent maintenant sur 9 jeux en PS et 11 en MS.
+
+## Passage à l'année suivante (11 décembre 2026)
+
+- Chaque profil retient l'année scolaire de sa classe (`annee`, par exemple « 2026-2027 »). Les profils plus anciens la reçoivent au premier lancement.
+- **À la rentrée** (à partir de septembre, jamais en juillet ni en août) :
+  - côté enfant : une carte « C'est la rentrée ! Demande à un grand de venir choisir ta nouvelle classe », qui ouvre le verrou parental ;
+  - côté parent : un bandeau avec le bilan de l'année et deux boutons, « Passer en … » (la classe suivante) et « Rester en … ».
+- **Bilan** : il est gardé avant chaque changement de classe, à la rentrée ou à la main. On y trouve les ceintures par domaine (ou, chez les petits, les autocollants et les séances) et le nombre de jours de jeu. Il est consultable dans « Les années précédentes », réparé au chargement et fusionné entre appareils (le plus complet est gardé).
+- Le nouveau chemin commence par un test de départ, comme à la création d'un profil.

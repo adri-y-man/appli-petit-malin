@@ -18,6 +18,8 @@ import { FlecheRetour } from "./CadreJeu";
 import { JeuChoix } from "./JeuChoix";
 import { Renard } from "./renard";
 import { Confettis } from "./Confettis";
+import { nouvelleAnnee } from "../domain/annee";
+import { CarteRentree } from "./CarteRentree";
 
 const IDEES_PAR_ID: Record<string, string> = Object.fromEntries(IDEES_SANS_ECRAN.map((i) => [i.id, i.texte]));
 
@@ -48,6 +50,7 @@ export function AccueilPetits({ profil, etat, onSeance, onAlbum, onParents }: { 
           <Cadenas />
         </button>
       </header>
+      {nouvelleAnnee(profil.annee) && <CarteRentree onParents={onParents} />}
       <div class="contenu">
         {possible ? (
           <button class="carte grand-jouer" onClick={onSeance}>
