@@ -329,4 +329,5 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - Sur la planche « Nouveaux dessins », l'utilisateur a choisi, dessin par dessin, 28 des 33 dessins : la 2e version pour l'oiseau, la banane, les cerises, la moto et le chapeau, la 1re pour les autres. Ils sont dans `src/ui/objets-nouveaux.ts` (généré depuis la planche).
 - « Compte les objets » passe de 10 à 36 objets. Le soleil et la lune n'en font pas partie, puisqu'on n'en compte jamais plusieurs. Les cerises non plus : elles sont dessinées par paires, on ne saurait pas quoi compter.
 - Les jeux qui ont un mot ou une syllabe pour chaque objet gardent les 10 objets de départ (`ObjetDeBase`).
-- Une 3e version est proposée pour le chien, le lapin, le mouton, la vache et le lit, encore à choisir.
+- 3e version choisie pour le chien, le lapin et la vache, 2e pour le mouton : 32 nouveaux dessins en tout ; « Compte les objets » passe à 40 objets.
+- Le lit est retiré, à la demande de l'utilisateur. Il est remplacé par le sac (mot court et régulier, s-a-c, utile pour les premières lectures), proposé en 3 versions et encore à choisir.

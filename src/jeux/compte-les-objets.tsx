@@ -21,6 +21,10 @@ const OBJETS: Array<{ id: ObjetDessin; pluriel: string }> = [
   // Nouveaux dessins (11 décembre 2026). Pas le soleil ni la lune (on n'en compte
   // pas plusieurs), ni les cerises (dessinées par paires : on ne sait plus quoi compter).
   { id: "chat", pluriel: "chats" },
+  { id: "chien", pluriel: "chiens" },
+  { id: "lapin", pluriel: "lapins" },
+  { id: "mouton", pluriel: "moutons" },
+  { id: "vache", pluriel: "vaches" },
   { id: "poule", pluriel: "poules" },
   { id: "canard", pluriel: "canards" },
   { id: "souris", pluriel: "souris" },
