@@ -9,6 +9,13 @@ const E = "#1f2a3c";
 const t = { stroke: E, "stroke-width": 2, "stroke-linejoin": "round" as const, "stroke-linecap": "round" as const };
 
 const PICTOS: Record<string, JSX.Element> = {
+  cube: (
+    <g>
+      <path d="M8 40 h24 v-24 h-24 z" fill="#7cc6ee" {...t} />
+      <path d="M8 16 l10 -9 h24 l-10 9 z" fill="#b9e2f7" {...t} />
+      <path d="M32 40 l10 -9 v-24 l-10 9 z" fill="#4fa3d6" {...t} />
+    </g>
+  ),
   fraction: (
     <g>
       <circle cx="24" cy="24" r="18" fill="#fff" {...t} />
@@ -273,6 +280,9 @@ const VIGNETTES: Record<string, Def> = {
   "tables-du-renard": { picto: "jetons" },
   "fractions-en-parts": { picto: "fraction" },
   symetrie: { picto: "symetrie" },
+  "mesurer-et-peser": { picto: "regle" },
+  "les-solides": { picto: "cube" },
+  "rangs-et-suites": { texte: "17e" },
 };
 
 export function Vignette({ jeuId, taille = 48 }: { jeuId: string; taille?: number }) {

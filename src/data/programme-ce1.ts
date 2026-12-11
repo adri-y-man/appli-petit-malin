@@ -28,7 +28,7 @@ export const PROGRAMME_CE1: ProgrammeClasse = {
       nom: "Langue",
       ceintures: ceintures([
         { objectifs: ["Être et avoir au présent", "Mots invariables (toujours, beaucoup, ici…)", "La phrase : majuscule et point"], jeux: ["les-verbes-du-renard", "dictee-du-renard", "remets-la-phrase"] },
-        { objectifs: ["Le nom, le verbe, le déterminant, l'adjectif", "Présent des verbes en -er"], jeux: ["tri-des-mots", "les-verbes-du-renard"] },
+        { objectifs: ["Le nom, le verbe, le déterminant, l'adjectif", "Présent des verbes en -er", "!Reconnaître les lettres dans les quatre écritures (à partir de la période 2)"], jeux: ["tri-des-mots", "les-verbes-du-renard", "majuscule-minuscule"] },
         { objectifs: ["Trouver le verbe et son sujet", "L'imparfait", "Phrase déclarative, interrogative, impérative"], jeux: ["detective-de-la-phrase", "les-verbes-du-renard", "le-type-de-phrase"] },
         { objectifs: ["Le futur", "Les accords dans le groupe du nom", "a ou à, et ou est"], jeux: ["les-verbes-du-renard", "accorde", "le-bon-petit-mot"] },
         { objectifs: ["Le passé composé", "Le nom propre et le pronom", "Le pluriel des verbes : ils chantent"], jeux: ["les-verbes-du-renard", "tri-des-mots", "dictee-du-renard"] },
@@ -51,13 +51,13 @@ export const PROGRAMME_CE1: ProgrammeClasse = {
       id: "nombres-problemes",
       nom: "Nombres et problèmes",
       ceintures: ceintures([
-        { objectifs: ["!Les centaines, dès la période 1", "Problèmes : parties d'un tout, ajouter, retirer"], jeux: ["centaines-dizaines-unites", "problemes-du-renard"] },
+        { objectifs: ["!Les centaines, dès la période 1", "Problèmes : parties d'un tout, ajouter, retirer", "Les nombres ordinaux et les rangs"], jeux: ["centaines-dizaines-unites", "problemes-du-renard", "rangs-et-suites"] },
         { objectifs: ["!Nombres jusqu'à 1 000 (au plus tard en période 2)", "!Fractions d'un tout : un demi, un tiers, un quart… (dès la période 2)", "!Les centimes d'euro (au plus tard en période 2)"], jeux: ["centaines-dizaines-unites", "fractions-en-parts", "boutique-du-renard", "crocodile"] },
-        { objectifs: ["!Soustraction posée (au plus tard en période 3)", "!Écrire les prix avec une virgule (dès la période 3)", "Problèmes de groupes égaux et de partage"], jeux: ["operations-posees", "boutique-du-renard", "problemes-du-renard"] },
-        { objectifs: ["!Comparer des fractions (dès la période 4)", "Fractions comme deux tiers, trois huitièmes", "Lire l'heure : heures et demi-heures", "Problèmes en deux étapes"], jeux: ["fractions-en-parts", "quelle-heure", "problemes-du-renard"] },
-        { objectifs: ["Se repérer sur une demi-droite graduée", "Compléter une figure par symétrie", "Lire l'heure : les quarts d'heure", "Collections avec plus de 9 unités, dizaines ou centaines"], jeux: ["droite-graduee", "symetrie", "quelle-heure", "centaines-dizaines-unites"] },
+        { objectifs: ["!Soustraction posée (au plus tard en période 3)", "!Écrire les prix avec une virgule (dès la période 3)", "Problèmes de groupes égaux et de partage", "Mètres et centimètres : estimer, convertir"], jeux: ["operations-posees", "boutique-du-renard", "problemes-du-renard", "mesurer-et-peser"] },
+        { objectifs: ["!Comparer des fractions (dès la période 4)", "Fractions comme deux tiers, trois huitièmes", "Lire l'heure : heures et demi-heures", "Problèmes en deux étapes", "Grammes et kilogrammes", "Cube, pavé, cylindre, cône, pyramide, boule"], jeux: ["fractions-en-parts", "quelle-heure", "problemes-du-renard", "mesurer-et-peser", "les-solides"] },
+        { objectifs: ["Se repérer sur une demi-droite graduée", "Compléter une figure par symétrie", "Lire l'heure : les quarts d'heure, et l'après-midi (14 h 15)", "Collections avec plus de 9 unités, dizaines ou centaines", "Faces, arêtes et sommets ; comparer des masses"], jeux: ["droite-graduee", "symetrie", "quelle-heure", "centaines-dizaines-unites", "les-solides", "mesurer-et-peser"] },
       ]),
-      rouge: ceintureRouge({ objectifs: ["Comparer des nombres très proches jusqu'à 1 000", "Problèmes avec une donnée inutile", "Ce qui reste d'un tout (3/10 en bleu, le reste en rouge)"], jeux: ["crocodile", "problemes-du-renard", "fractions-en-parts"] }),
+      rouge: ceintureRouge({ objectifs: ["Comparer des nombres très proches jusqu'à 1 000", "Problèmes avec une donnée inutile", "Ce qui reste d'un tout (3/10 en bleu, le reste en rouge)", "Rangs jusqu'à 100 (la 89e lettre de ABAB…)"], jeux: ["crocodile", "problemes-du-renard", "fractions-en-parts", "rangs-et-suites"] }),
     },
   ],
 };

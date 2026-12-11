@@ -256,13 +256,32 @@ export function correctionHeure(h: number, m: number): string {
   return `Presque ! Il est ${heures}.`;
 }
 
-export const QUELLE_HEURE: JeuChoixDef<{ heure: number; minutes?: number }, string> = {
+export const PHRASE_APRES_MIDI = "C'est l'après-midi. Quelle heure est-il ?";
+
+/**
+ * CE1 (programme) : « sachant qu'on parle d'un instant de l'après-midi, l'élève sait
+ * lire sur une horloge à aiguilles qu'il est 14 heures et 15 minutes ». Ceintures
+ * noire et rouge, une fois sur trois. Piège : répondre l'heure du matin (2 h 15).
+ */
+function versApresMidi(q: QuestionChoix<DonneesHeure, string>, rand: Rand): QuestionChoix<DonneesHeure, string> {
+  const { heure: h, minutes: m = 0 } = q.donnees;
+  if (h === 12) return q;
+  const reponse = ecrireHeure(h + 12, m);
+  const voisine = ecrireHeure(m ? ((h % 12) + 1) + 12 : h + 11, m);
+  return { phrase: PHRASE_APRES_MIDI, reponse, choix: melanger([reponse, ecrireHeure(h, m), voisine], rand), donnees: { heure: h, minutes: m || undefined, apresMidi: true } };
+}
+
+type DonneesHeure = { heure: number; minutes?: number; apresMidi?: boolean };
+
+export const QUELLE_HEURE: JeuChoixDef<DonneesHeure, string> = {
   id: "quelle-heure",
   titre: "Quelle heure est-il ?",
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
-    const res: QuestionChoix<{ heure: number; minutes?: number }, string>[] = [];
+    const res: QuestionChoix<DonneesHeure, string>[] = [];
     const minutes = classe === "CE1" ? minutesCE1(couleur) : [0];
+    const apresMidi = classe === "CE1" && (couleur === "noire" || couleur === "rouge");
     while (res.length < n) {
+      const avant = res.length;
       const m = minutes[Math.floor(rand() * minutes.length)];
       if (m) {
         // Pièges : la petite aiguille a avancé vers l'heure suivante (3 h 30 lu « 4 h 30 »),
@@ -272,6 +291,7 @@ export const QUELLE_HEURE: JeuChoixDef<{ heure: number; minutes?: number }, stri
         const autresMinutes = [15, 30, 45].filter((x) => x !== m && minutes.includes(x));
         const leurres = [ecrireHeure(suivante, m), autresMinutes.length ? ecrireHeure(h, autresMinutes[Math.floor(rand() * autresMinutes.length)]) : ecrireHeure(h, 0)];
         res.push({ phrase: PHRASE_HEURE, reponse: ecrireHeure(h, m), choix: melanger([ecrireHeure(h, m), ...leurres], rand), donnees: { heure: h, minutes: m } });
+        if (apresMidi && rand() < 0.35) res[res.length - 1] = versApresMidi(res[res.length - 1], rand);
         continue;
       }
       const h = entre(rand, 1, 12);
@@ -280,12 +300,18 @@ export const QUELLE_HEURE: JeuChoixDef<{ heure: number; minutes?: number }, stri
       const voisine = (h % 12) + 1;
       const autres = [...new Set([miroir, voisine, ((h + 5) % 12) + 1])].filter((x) => x !== h).slice(0, 2);
       res.push({ phrase: PHRASE_HEURE, reponse: `${h} h`, choix: melanger([h, ...autres].map((x) => `${x} h`), rand), donnees: { heure: h } });
+      if (apresMidi && res.length > avant && rand() < 0.35) res[res.length - 1] = versApresMidi(res[res.length - 1], rand);
     }
     return res;
   },
-  dessin: (q) => <Horloge heure={q.donnees.heure} minutes={q.donnees.minutes ?? 0} />,
-  correction: (q) => correctionHeure(q.donnees.heure, q.donnees.minutes ?? 0),
-  phrases: () => [PHRASE_HEURE, ...Array.from({ length: 12 }, (_, k) => [0, 15, 30, 45].map((m) => correctionHeure(k + 1, m))).flat()],
+  dessin: (q) => (
+    <div class="horloge-moment">
+      <Horloge heure={q.donnees.heure} minutes={q.donnees.minutes ?? 0} />
+      {q.donnees.apresMidi && <span class="moment-journee">l'après-midi</span>}
+    </div>
+  ),
+  correction: (q) => correctionHeure(q.donnees.heure + (q.donnees.apresMidi ? 12 : 0), q.donnees.minutes ?? 0),
+  phrases: () => [PHRASE_HEURE, PHRASE_APRES_MIDI, ...Array.from({ length: 23 }, (_, k) => [0, 15, 30, 45].map((m) => correctionHeure(k + 1, m))).flat()],
 };
 
 function Horloge({ heure, minutes = 0 }: { heure: number; minutes?: number }) {

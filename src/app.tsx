@@ -639,7 +639,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire, ac
       return { d, jeux: jeux.length ? jeux : c ? c.jeux.slice(0, 1) : [] };
     });
     const liste: Array<{ jeuId: string; domaineId: string }> = [];
-    for (let rang = 0; rang < 4; rang++)
+    for (let rang = 0; rang < 6; rang++)
       for (const { d, jeux } of parDomaine) {
         const id = jeux[rang];
         if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });

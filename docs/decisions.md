@@ -492,5 +492,15 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
   - la boutique compte en centimes puis en euros avec virgule, avec le piège 2,05 € / 2,50 €.
 - **Pièges choisis** : le zéro oublié (305 lu 35), la soustraction colonne par colonne à l'envers (72 − 35 → 43), la petite aiguille qui a avancé (3 h 30 lu 4 h 30), les parts coloriées comptées contre les parts blanches, 1/8 jugé plus grand que 1/3, la moitié recopiée sans être retournée.
 - **Voix** : au-delà de 100, le renard ne lit pas la réponse (« Presque ! Regarde bien la bonne réponse. »), elle s'affiche.
-- **Pas encore couvert** (à venir) : les heures de l'après-midi (14 h 15), les longueurs et les masses, les solides, les ordinaux jusqu'à 100, le tracé des majuscules cursives (période 2), la soustraction posée chiffre par chiffre avec la méthode de l'école (réglage parent).
+- **Complété le 12 décembre 2026** :
+  - « Mesurer et peser » : estimer (une trousse : 2 cm, 20 cm ou 2 m ?), convertir (1 m 46 cm = 146 cm ; 1 km = 1 000 m ; 1 kg 300 g = 1 300 g), trouver la masse la plus lourde ;
+  - « Les solides » : cube, pavé, cylindre, cône, pyramide, boule ; les objets du quotidien (une boîte de conserve est un cylindre) ; faces, arêtes, sommets ;
+  - « Rangs et suites » : ordinaux jusqu'à 100 (combien de coureurs avant le 48e ?), rang dans une suite répétitive (la 89e lettre de ABAB…) ;
+  - l'heure de l'après-midi (14 h 15) sur une horloge à aiguilles, avec le piège de l'heure du matin ;
+  - « Majuscule ou minuscule ? » pour reconnaître les lettres dans les quatre écritures (période 2) ;
+  - le chemin du jour montre jusqu'à 6 jeux par ceinture (4 avant).
+- **Pas encore couvert** :
+  - le tracé des majuscules cursives (période 2) : la forme normée varie selon les méthodes et la plupart demandent plusieurs gestes ; les modèles seront proposés sur une planche à valider avant d'être intégrés ;
+  - la soustraction posée chiffre par chiffre, avec la méthode de l'école (réglage parent) ;
+  - les tableaux et diagrammes du CE1 et les tracés à la règle et à l'équerre, qui demandent une manipulation difficile à reproduire à l'écran.
 - **CP vérifié** avec le même texte : les repères marqués officiels sont exacts, rien à changer.

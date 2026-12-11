@@ -7,8 +7,8 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 2427
-- **Phrases sans fichier audio : 205**
+- Phrases que l'appli peut dire : 2595
+- **Phrases sans fichier audio : 373**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 168
 
 ## Phrases sans fichier audio
@@ -189,6 +189,51 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 - `cc190cdd` Presque ! bientôt s'écrit comme ça.
 - `f0834c79` Écoute : plutôt. Touche le mot bien écrit.
 - `9d1bdec0` Presque ! plutôt s'écrit comme ça.
+- `b98045b0` C'est l'après-midi. Quelle heure est-il ?
+- `da2bf466` Presque ! Il est 13 heures.
+- `390bf5c4` Presque ! Il est 13 heures et quart.
+- `9cbb252d` Presque ! Il est 13 heures et demie.
+- `d5b1ed63` Presque ! Il est 13 heures 45.
+- `e13b874f` Presque ! Il est 14 heures.
+- `db0a28cb` Presque ! Il est 14 heures et quart.
+- `66a896ae` Presque ! Il est 14 heures et demie.
+- `aab873c0` Presque ! Il est 14 heures 45.
+- `db288c84` Presque ! Il est 15 heures.
+- `4f9ebaea` Presque ! Il est 15 heures et quart.
+- `417be91f` Presque ! Il est 15 heures et demie.
+- `bf273875` Presque ! Il est 15 heures 45.
+- `0c097b4d` Presque ! Il est 16 heures.
+- `1b438a21` Presque ! Il est 16 heures et quart.
+- `edf72060` Presque ! Il est 16 heures et demie.
+- `89b8150a` Presque ! Il est 16 heures 45.
+- `22e95a3a` Presque ! Il est 17 heures.
+- `b195e8b0` Presque ! Il est 17 heures et quart.
+- `97413a89` Presque ! Il est 17 heures et demie.
+- `d6ed01cf` Presque ! Il est 17 heures 45.
+- `bda561d3` Presque ! Il est 18 heures.
+- `eabaccc7` Presque ! Il est 18 heures et quart.
+- `e1788b8a` Presque ! Il est 18 heures et demie.
+- `3226981c` Presque ! Il est 18 heures 45.
+- `f6911f48` Presque ! Il est 19 heures.
+- `29942026` Presque ! Il est 19 heures et quart.
+- `2011269b` Presque ! Il est 19 heures et demie.
+- `f0cf3101` Presque ! Il est 19 heures 45.
+- `2f4712ac` Presque ! Il est 20 heures.
+- `f60a18e2` Presque ! Il est 20 heures et quart.
+- `050cbe57` Presque ! Il est 20 heures et demie.
+- `aa62b94d` Presque ! Il est 20 heures 45.
+- `af0e97f7` Presque ! Il est 21 heures.
+- `87645783` Presque ! Il est 21 heures et quart.
+- `3522c366` Presque ! Il est 21 heures et demie.
+- `e98d6bd8` Presque ! Il est 21 heures 45.
+- `5bd859c2` Presque ! Il est 22 heures.
+- `5c27bf68` Presque ! Il est 22 heures et quart.
+- `2e567c81` Presque ! Il est 22 heures et demie.
+- `55191d27` Presque ! Il est 22 heures 45.
+- `1f064295` Presque ! Il est 23 heures.
+- `e04bd0d9` Presque ! Il est 23 heures et quart.
+- `a29f9bf8` Presque ! Il est 23 heures et demie.
+- `b00e6ae2` Presque ! Il est 23 heures 45.
 - `0710aea4` Combien d'argent y a-t-il ?
 - `4858b297` Presque ! Compte d'abord les euros, puis les centimes.
 - `2f876e62` Quel mot veut dire le contraire de visible ?
@@ -218,6 +263,129 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 - `aa805969` Quelle fraction de la figure n'est pas coloriée ?
 - `5a306532` Presque ! Plus on partage le tout en parts nombreuses, plus chaque part est petite.
 - `0f74fbac` Presque ! Les parts ont la même taille : celle qui en a le plus est la plus grande.
+- `dcdbf2d6` Combien mesure une trousse, à peu près ?
+- `72e9568a` Presque ! Une trousse mesure environ 20 centimètres.
+- `14e48942` Combien mesure un crayon neuf, à peu près ?
+- `e14dd3e3` Presque ! Un crayon neuf mesure environ 18 centimètres.
+- `b9f672c3` Combien mesure une porte, à peu près ?
+- `c531fa62` Presque ! Une porte mesure environ 2 mètres.
+- `82f94a6a` Combien mesure une gomme, à peu près ?
+- `b5cd4618` Presque ! Une gomme mesure environ 4 centimètres.
+- `839028a8` Combien mesure un bus, à peu près ?
+- `aa789c26` Presque ! Un bus mesure environ 12 mètres.
+- `705e5223` Combien mesure une table de classe, à peu près ?
+- `48fcb254` Presque ! Une table de classe mesure environ 1 mètre.
+- `96791689` Combien mesure une fourmi, à peu près ?
+- `04ec19ee` Presque ! Une fourmi mesure environ 5 millimètres.
+- `c61c32a3` Combien mesure un terrain de football, à peu près ?
+- `fa4a7247` Presque ! Un terrain de football mesure environ 100 mètres.
+- `3d3465a0` Combien pèse un paquet de sucre, à peu près ?
+- `1cf2e0c8` Presque ! Un paquet de sucre pèse environ 1 kilo.
+- `ad9d3251` Combien pèse un sachet de levure, à peu près ?
+- `bab4d554` Presque ! Un sachet de levure pèse environ 10 grammes.
+- `6c365004` Combien pèse une pomme, à peu près ?
+- `d64332ba` Presque ! Une pomme pèse environ 150 grammes.
+- `bac3eabb` Combien pèse un enfant de CE1, à peu près ?
+- `eb1e11f0` Presque ! Un enfant de CE1 pèse environ 25 kilos.
+- `ea685cdb` Combien pèse une plume, à peu près ?
+- `ceb9f463` Presque ! Une plume pèse environ 1 gramme.
+- `5ef1ec92` Combien pèse un cartable rempli, à peu près ?
+- `2cc4ce23` Presque ! Un cartable rempli pèse environ 3 kilos.
+- `3b1bc212` Combien pèse une voiture, à peu près ?
+- `0dc3b19f` Presque ! Une voiture pèse environ 1 000 kilos.
+- `3013be21` Combien de centimètres en tout ?
+- `b509b877` Combien de mètres ?
+- `b4847554` Combien de grammes ?
+- `c37e70b5` Quelle masse est la plus lourde ?
+- `18a500a8` Presque ! Un mètre, c'est cent centimètres.
+- `63b05669` Presque ! Un kilomètre, c'est mille mètres.
+- `0f454583` Presque ! Un kilogramme, c'est mille grammes.
+- `6cc01522` Comment s'appelle ce solide ?
+- `2d7aca2c` Presque ! Compte bien, sans oublier ce qui est caché derrière.
+- `291d820e` Quelle forme a une boîte à chaussures ?
+- `38b56dce` Quelle forme a une boîte de conserve ?
+- `451f54ce` Quelle forme a une balle de tennis ?
+- `fbb79d9d` Quelle forme a un dé à jouer ?
+- `4f427383` Quelle forme a un cornet de glace ?
+- `6317b51d` Quelle forme a une brique de lait ?
+- `cc9a0914` Quelle forme a une orange ?
+- `be2e3efe` Quelle forme a un rouleau de papier ?
+- `f025ae80` Quelle forme a un chapeau de clown ?
+- `8004cc40` Quelle forme a un morceau de sucre ?
+- `499124fa` Combien de faces a ce cube ?
+- `a8aa627e` Combien de sommets a ce cube ?
+- `f7281f03` Combien d'arêtes a ce cube ?
+- `9c898f89` Combien de faces a ce pavé ?
+- `5da817d1` Combien de faces a cette pyramide ?
+- `c76e1c8d` Combien de sommets a cette pyramide ?
+- `99a8b6a1` Presque ! C'est un cube.
+- `4297aaf4` Presque ! C'est un pavé.
+- `4a1e8ae2` Presque ! C'est un cylindre.
+- `b9d431fc` Presque ! C'est un cône.
+- `9daa25f0` Presque ! C'est une pyramide.
+- `1ec0f910` Presque ! C'est une boule.
+- `958c49ff` Dans une course de 37 coureurs, Jade arrive 16e. Combien de coureurs sont arrivés avant Jade ?
+- `b3634e0a` Dans cette suite, quelle est la 12e lettre ?
+- `dff02a30` Dans cette suite, quelle est la 18e lettre ?
+- `aaf94a0b` Dans une course de 24 coureurs, Inès arrive 9e. Combien de coureurs sont arrivés avant Inès ?
+- `54963b4d` Dans une course de 22 coureurs, Lou arrive 14e. Combien de coureurs sont arrivés avant Lou ?
+- `a29165d7` Dans cette suite, quelle est la 20e lettre ?
+- `6a08ea0a` Dans une course de 33 coureurs, Sam arrive 22e. Combien de coureurs sont arrivés avant Sam ?
+- `905144e3` Dans une course de 34 coureurs, Inès arrive 22e. Combien de coureurs sont arrivés avant Inès ?
+- `cfd52f16` Dans cette suite, quelle est la 16e lettre ?
+- `1ec92c2f` Dans cette suite, quelle est la 8e lettre ?
+- `17311bff` Dans une course de 23 coureurs, Inès arrive 6e. Combien de coureurs sont arrivés avant Inès ?
+- `1cd778dd` Dans une course de 17 coureurs, Inès arrive 16e. Combien de coureurs sont arrivés avant Inès ?
+- `f05d9218` Dans cette suite, quelle est la 10e lettre ?
+- `9ad98b67` Dans cette suite, quelle est la 15e lettre ?
+- `91c5fc11` Dans une course de 32 coureurs, Jade arrive 31e. Combien de coureurs sont arrivés avant Jade ?
+- `7a4b77e1` Dans une course de 21 coureurs, Noé arrive 6e. Combien de coureurs sont arrivés avant Noé ?
+- `280a7c1c` Dans une course de 39 coureurs, Inès arrive 28e. Combien de coureurs sont arrivés avant Inès ?
+- `314aafcd` Dans cette suite, quelle est la 13e lettre ?
+- `6447b122` Dans une course de 29 coureurs, Léo arrive 14e. Combien de coureurs sont arrivés avant Léo ?
+- `6a9d2ff9` Dans cette suite, quelle est la 17e lettre ?
+- `2839d041` Dans une course de 19 coureurs, Inès arrive 18e. Combien de coureurs sont arrivés avant Inès ?
+- `fa905818` Dans une course de 18 coureurs, Sam arrive 14e. Combien de coureurs sont arrivés avant Sam ?
+- `57bde931` Dans une course de 40 coureurs, Léo arrive 25e. Combien de coureurs sont arrivés avant Léo ?
+- `e9665ba8` Dans une course de 37 coureurs, Sam arrive 11e. Combien de coureurs sont arrivés avant Sam ?
+- `f342800f` Dans une course de 37 coureurs, Lou arrive 21e. Combien de coureurs sont arrivés avant Lou ?
+- `81fa6121` Dans une course de 40 coureurs, Inès arrive 30e. Combien de coureurs sont arrivés avant Inès ?
+- `e93c7c1b` Dans cette suite, quelle est la 11e lettre ?
+- `a0d09ee4` Dans cette suite, quelle est la 14e lettre ?
+- `804955ce` Dans une course de 22 coureurs, Lou arrive 13e. Combien de coureurs sont arrivés avant Lou ?
+- `58aaac59` Dans une course de 30 coureurs, Noé arrive 28e. Combien de coureurs sont arrivés avant Noé ?
+- `3b52f25d` Dans une course de 100 coureurs, Jade arrive 31e. Combien de coureurs sont arrivés avant Jade ?
+- `945b70e1` Dans cette suite, quelle est la 66e lettre ?
+- `fd5110c2` Dans cette suite, quelle est la 49e lettre ?
+- `9573e197` Dans cette suite, quelle est la 82e lettre ?
+- `53ac75d0` Dans cette suite, quelle est la 72e lettre ?
+- `3529c4ac` Dans une course de 82 coureurs, Inès arrive 80e. Combien de coureurs sont arrivés avant Inès ?
+- `7a0f2924` Dans une course de 69 coureurs, Lou arrive 12e. Combien de coureurs sont arrivés avant Lou ?
+- `630d27c7` Dans cette suite, quelle est la 46e lettre ?
+- `9505de9b` Dans une course de 78 coureurs, Jade arrive 31e. Combien de coureurs sont arrivés avant Jade ?
+- `d1d69028` Dans cette suite, quelle est la 98e lettre ?
+- `cbf8a86d` Dans cette suite, quelle est la 79e lettre ?
+- `d74a2424` Dans une course de 76 coureurs, Lou arrive 70e. Combien de coureurs sont arrivés avant Lou ?
+- `1baacec7` Dans cette suite, quelle est la 33e lettre ?
+- `6bf15bae` Dans une course de 73 coureurs, Lou arrive 59e. Combien de coureurs sont arrivés avant Lou ?
+- `be0000cc` Dans cette suite, quelle est la 29e lettre ?
+- `d40872bc` Dans une course de 73 coureurs, Lou arrive 35e. Combien de coureurs sont arrivés avant Lou ?
+- `682c4635` Dans cette suite, quelle est la 62e lettre ?
+- `02a70820` Dans une course de 76 coureurs, Inès arrive 18e. Combien de coureurs sont arrivés avant Inès ?
+- `47222dba` Dans une course de 68 coureurs, Noé arrive 42e. Combien de coureurs sont arrivés avant Noé ?
+- `a0d8a706` Dans une course de 81 coureurs, Inès arrive 9e. Combien de coureurs sont arrivés avant Inès ?
+- `a51bd627` Dans une course de 77 coureurs, Inès arrive 5e. Combien de coureurs sont arrivés avant Inès ?
+- `33f7feb3` Dans une course de 88 coureurs, Léo arrive 41e. Combien de coureurs sont arrivés avant Léo ?
+- `ccc29289` Dans une course de 79 coureurs, Lou arrive 10e. Combien de coureurs sont arrivés avant Lou ?
+- `56570f91` Dans une course de 82 coureurs, Inès arrive 54e. Combien de coureurs sont arrivés avant Inès ?
+- `db147aaa` Dans cette suite, quelle est la 78e lettre ?
+- `85e39755` Dans une course de 92 coureurs, Lou arrive 28e. Combien de coureurs sont arrivés avant Lou ?
+- `46034740` Dans une course de 60 coureurs, Jade arrive 8e. Combien de coureurs sont arrivés avant Jade ?
+- `aa51194e` Dans une course de 85 coureurs, Noé arrive 7e. Combien de coureurs sont arrivés avant Noé ?
+- `a263110b` Dans cette suite, quelle est la 86e lettre ?
+- `d934c82d` Dans cette suite, quelle est la 40e lettre ?
+- `e7db0185` Presque ! Avant le cinquième, il y a quatre coureurs : on enlève toujours un.
+- `b459664f` Presque ! Le motif se répète : compte de motif en motif.
 
 ## Fichiers qui ne servent plus
 

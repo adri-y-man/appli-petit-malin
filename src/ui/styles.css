@@ -816,3 +816,9 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .aide-fractions { margin: 0; font: 700 16px Nunito, sans-serif; color: var(--doux); text-align: center; }
 .bandes-fractions { display: grid; gap: 8px; width: 100%; max-width: 300px; margin: 0 auto; }
 .choix.jeu-boutique-du-renard .choix-bouton { font-size: clamp(22px, 6.4vw, 36px); white-space: nowrap; padding-inline: 2px; }
+.horloge-moment { display: grid; justify-items: center; gap: 6px; }
+.moment-journee { font: 800 16px Nunito, sans-serif; color: var(--doux); background: #fff4d6; border-radius: 99px; padding: 3px 14px; }
+.mot-flash.conversion { font-family: Grandstander, Nunito, sans-serif; font-weight: 900; font-size: clamp(30px, 9vw, 44px); }
+.suite-lettres { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 340px; margin: 0 auto; font: 900 28px Grandstander, sans-serif; }
+.suite-lettres span { width: 34px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #fff8ee; border: 2px solid #f1dcc3; }
+.suite-lettres .suite-fin { background: none; border: none; }

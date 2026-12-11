@@ -78,6 +78,9 @@ const liste: JeuDef[] = [
   { id: "tables-du-renard", nom: "Les tables du renard", disponible: true },
   { id: "fractions-en-parts", nom: "Les fractions en parts", disponible: true },
   { id: "symetrie", nom: "La symétrie", disponible: true },
+  { id: "mesurer-et-peser", nom: "Mesurer et peser", disponible: true },
+  { id: "les-solides", nom: "Les solides", disponible: true },
+  { id: "rangs-et-suites", nom: "Rangs et suites", disponible: true },
 ];
 
 export const JEUX: Record<string, JeuDef> = Object.fromEntries(liste.map((j) => [j.id, j]));

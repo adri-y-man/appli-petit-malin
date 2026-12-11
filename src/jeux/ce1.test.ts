@@ -13,6 +13,7 @@ import { BOUTIQUE_DU_RENARD, ecrirePrix } from "./jeux-cp2";
 import { PROCEDURES_CE1, serie } from "./calcul-flash";
 import { PROBLEMES_DU_RENARD } from "./jeux-logique";
 import { LECTURE_FLASH } from "./jeux-lecture";
+import { LES_SOLIDES, MESURER_ET_PESER, RANGS_ET_SUITES, enMots } from "./jeux-ce1-mesures";
 
 const graine = (s: number) => () => ((s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 const COULEURS = ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as const;
@@ -26,6 +27,9 @@ describe("programme du CE1", () => {
         expect(c.jeux.some(estJouable), `${d.id} ${c.couleur}`).toBe(true);
         expect(jeuDeTest(c), `${d.id} ${c.couleur}`).toBeDefined();
       }
+  });
+  it("au plus 6 jeux par ceinture : le chemin du jour les montre tous", () => {
+    for (const d of PROGRAMME_CE1.domaines) for (const c of ceinturesDe(d)) expect(c.jeux.length, `${d.id} ${c.couleur}`).toBeLessThanOrEqual(6);
   });
   it("les épreuves de calcul sont chronométrées ; la noire suit le programme (12 résultats en 3 minutes)", () => {
     const calcul = PROGRAMME_CE1.domaines.find((d) => d.id === "calcul")!;
@@ -114,7 +118,14 @@ describe("nombres du CE1", () => {
     expect(vertes.every((q) => [0, 30].includes(q.donnees.minutes ?? 0))).toBe(true);
     const noires = QUELLE_HEURE.generer("CE1", "noire", 200, graine(10));
     expect(new Set(noires.map((q) => q.donnees.minutes)).size).toBe(4);
-    for (const q of noires) expect(q.reponse).toBe(q.donnees.minutes ? `${q.donnees.heure} h ${q.donnees.minutes}` : `${q.donnees.heure} h`);
+    for (const q of noires) {
+      const h = q.donnees.heure + (q.donnees.apresMidi ? 12 : 0);
+      expect(q.reponse).toBe(q.donnees.minutes ? `${h} h ${q.donnees.minutes}` : `${h} h`);
+    }
+    // L'après-midi (programme : 14 h 15) ; le piège est l'heure du matin.
+    const apresMidi = noires.filter((q) => q.donnees.apresMidi);
+    expect(apresMidi.length).toBeGreaterThan(20);
+    for (const q of apresMidi) expect(q.choix).toContain(q.donnees.minutes ? `${q.donnees.heure} h ${q.donnees.minutes}` : `${q.donnees.heure} h`);
     expect(QUELLE_HEURE.generer("CP", "noire", 50, graine(10)).every((q) => !q.donnees.minutes)).toBe(true);
   });
   it("opérations posées au CE1 : additions dès le début, soustraction à partir de la période 3", () => {
@@ -232,5 +243,42 @@ describe("langue du CE1", () => {
     const phrase = noire.find((q) => q.reponse.endsWith("."))!;
     expect(phrase.flash!).toBeGreaterThan(1000);
     expect(MOTEURS["lecture-flash"]).toBeDefined();
+  });
+});
+
+describe("grandeurs, solides et rangs du CE1", () => {
+  const n = (x: string) => Number(x.replace(/[^\d]/g, ""));
+  it("mesurer et peser : conversions justes (1 m 46 cm = 146 cm, 1 kg 300 g = 1 300 g)", () => {
+    expect(enMots("20 cm")).toBe("20 centimètres");
+    expect(enMots("1 kg")).toBe("1 kilo");
+    for (const c of COULEURS)
+      for (const q of MESURER_ET_PESER.generer("CE1", c, 60, graine(30))) {
+        expect(new Set(q.choix).size).toBe(3);
+        const e = q.donnees.ecrit;
+        let m;
+        if ((m = e.match(/^(\d) m (\d+) cm = \? cm$/))) expect(n(q.reponse)).toBe(Number(m[1]) * 100 + Number(m[2]));
+        if ((m = e.match(/^(\d) kg(?: (\d+) g)? = \? g$/))) expect(n(q.reponse)).toBe(Number(m[1]) * 1000 + Number(m[2] ?? 0));
+        if (q.donnees.sorte === "plusLourd") {
+          const g = (x: string) => (/kg/.test(x) ? Number(x.match(/(\d+) kg/)![1]) * 1000 + Number(x.match(/kg (\d+) g/)?.[1] ?? 0) : n(x));
+          expect(Math.max(...q.choix.map(g))).toBe(g(q.reponse));
+        }
+      }
+  });
+  it("les solides : objets du quotidien et nombre de faces, d'arêtes, de sommets", () => {
+    const attendu: Record<string, string> = { "Combien de faces a ce cube ?": "6", "Combien de sommets a ce cube ?": "8", "Combien d'arêtes a ce cube ?": "12", "Combien de faces a cette pyramide ?": "5" };
+    for (const q of LES_SOLIDES.generer("CE1", "noire", 120, graine(31))) {
+      if (attendu[q.phrase]) expect(q.reponse).toBe(attendu[q.phrase]);
+      if (q.phrase === "Quelle forme a une boîte de conserve ?") expect(q.reponse).toBe("cylindre");
+      expect(new Set(q.choix).size).toBe(q.choix.length);
+    }
+  });
+  it("rangs et suites : la bonne lettre de la suite, et le nombre de coureurs avant", () => {
+    for (const c of ["jaune", "rouge"] as const)
+      for (const q of RANGS_ET_SUITES.generer("CE1", c, 30, graine(32))) {
+        if (q.donnees.motif) {
+          const k = Number(q.phrase.match(/la (\d+)e lettre/)![1]);
+          expect(q.reponse).toBe(q.donnees.motif[(k - 1) % q.donnees.motif.length]);
+        } else expect(Number(q.reponse)).toBe(q.donnees.course!.rang - 1);
+      }
   });
 });
