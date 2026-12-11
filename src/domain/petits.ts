@@ -2,15 +2,17 @@ import type { Classe } from "./types";
 import type { CouleurVisee } from "../jeux/types";
 
 // Le mode Petits (PS et MS) : pas de ceinture ni d'épreuve (voir docs/decisions.md).
-// - Une séance courte (10 minutes au plus), faite d'activités de quelques questions.
+// - Une séance courte (6 minutes et 3 jeux en PS, 10 minutes et 5 jeux en MS).
 // - Après chaque activité, un autocollant pour l'album (les dessins de l'appli).
 // - Fin de séance : le renard va dormir et propose à l'adulte une activité sans écran.
 // - Une séance par jour ; le parent peut en autoriser une autre depuis son espace.
 // Repère : la commission sur les écrans (2024) déconseille les écrans avant 6 ans,
 // ou au mieux un usage limité, occasionnel et accompagné par un adulte.
 
-export const DUREE_SEANCE_MS = 10 * 60 * 1000;
-export const ACTIVITES_PAR_SEANCE = 5;
+/** Durée et nombre de jeux d'une séance : plus court en petite section. */
+export function formatSeance(classe: Classe): { dureeMs: number; activites: number } {
+  return classe === "PS" ? { dureeMs: 6 * 60 * 1000, activites: 3 } : { dureeMs: 10 * 60 * 1000, activites: 5 };
+}
 
 export interface ActivitePetits {
   jeuId: string;
@@ -75,7 +77,7 @@ export function seancePossible(e: EtatPetits, jour: string): boolean {
 export function activitesDeLaSeance(classe: Classe, e: EtatPetits): ActivitePetits[] {
   const toutes = activitesPetits(classe);
   const depart = e.seances.reduce((n, s) => n + s.activites, 0) % toutes.length;
-  return Array.from({ length: Math.min(ACTIVITES_PAR_SEANCE, toutes.length) }, (_, k) => toutes[(depart + k) % toutes.length]);
+  return Array.from({ length: Math.min(formatSeance(classe).activites, toutes.length) }, (_, k) => toutes[(depart + k) % toutes.length]);
 }
 
 /** Le prochain autocollant : le premier de l'album qui manque encore, page après page. */

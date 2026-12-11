@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Profil } from "../storage/stockage";
 import { cycleDe } from "../domain/types";
 import { jourLocal } from "../domain/calendrier";
-import { DUREE_SEANCE_MS, activitesDeLaSeance, prochainAutocollant, seancePossible, type EtatPetits, type Seance } from "../domain/petits";
+import { formatSeance, activitesDeLaSeance, prochainAutocollant, seancePossible, type EtatPetits, type Seance } from "../domain/petits";
 import { idHorodate } from "../domain/progression";
 import { JEUX } from "../data/jeux";
 import { IDEES_SANS_ECRAN, ideeSansEcran } from "../data/idees-sans-ecran";
@@ -139,7 +139,7 @@ export function SeancePetits({ profil, etat, onEnregistrer, onTerminee }: { prof
   if (phase.type === "autocollant") {
     const suite = () => {
       const faites = phase.k + 1;
-      if (faites >= activites.length || Date.now() - debut.current >= DUREE_SEANCE_MS) finir(faites, gagnes);
+      if (faites >= activites.length || Date.now() - debut.current >= formatSeance(profil.classe).dureeMs) finir(faites, gagnes);
       else setPhase({ type: "jeu", k: faites });
     };
     return (
@@ -261,7 +261,7 @@ export function ParentPetits({ profil, etat, onSeanceEnPlus }: { profil: Profil;
               ))}
           </ul>
         ) : (
-          <p class="doux">Aucune séance pour l'instant. Une séance dure 10 minutes au plus, à faire ensemble.</p>
+          <p class="doux">Aucune séance pour l'instant. Une séance dure {profil.classe === "PS" ? "6 minutes et 3 jeux" : "10 minutes et 5 jeux"} au plus, à faire ensemble.</p>
         )}
         <p class="doux petit">Repère : la commission sur les écrans (2024) déconseille les écrans avant 6 ans, ou au mieux un usage limité, occasionnel et accompagné. Une séance par jour suffit.</p>
         {faiteAujourdhui && etat.seanceEnPlusLe !== jour && (

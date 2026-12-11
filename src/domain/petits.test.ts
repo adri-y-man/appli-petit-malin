@@ -37,7 +37,7 @@ describe("mode Petits", () => {
   it("l'album contient chaque dessin une seule fois, et donne toujours un nouvel autocollant", () => {
     const ids = PAGES_ALBUM.flatMap((p) => p.ids);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.sort()).toEqual(Object.keys(OBJETS_SVG).sort());
+    expect(ids.sort()).toEqual(Object.keys(OBJETS_SVG).filter((id) => id !== "momie").sort());
     let e = etatPetitsVide();
     for (let k = 0; k < ORDRE_AUTOCOLLANTS.length; k++) {
       const a = prochainAutocollant(e, ORDRE_AUTOCOLLANTS)!;
@@ -60,5 +60,15 @@ describe("mode Petits", () => {
     const d = reparer({ version: 1, profils: [{ id: "p", prenom: "Lou", classe: "PS" }], progression: {}, petits: { p: { autocollants: ["chat", 3], seances: [{ id: "x", jour: "2026-12-11", activites: 2, minutes: 4 }, "abîmé"] } } });
     expect(d.petits?.p.autocollants).toEqual(["chat"]);
     expect(d.petits?.p.seances).toHaveLength(1);
+  });
+});
+
+describe("format des séances", () => {
+  it("plus court en PS (3 jeux) qu'en MS (5 jeux)", () => {
+    expect(activitesDeLaSeance("PS", etatPetitsVide())).toHaveLength(3);
+    expect(activitesDeLaSeance("MS", etatPetitsVide())).toHaveLength(5);
+  });
+  it("la momie n'est pas dans l'album", () => {
+    expect(ORDRE_AUTOCOLLANTS).not.toContain("momie");
   });
 });

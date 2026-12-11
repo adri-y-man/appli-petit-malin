@@ -425,3 +425,5 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **Fin de séance** : le renard va dormir, et l'adulte reçoit une idée sans écran liée au dernier jeu (13 idées).
 - **Espace parents** : séances et minutes de la semaine, repère de la commission sur les écrans, bouton « Autoriser une autre séance aujourd'hui », aperçu de l'album, dernières idées sans écran, et ce que travaille l'enfant (repères simplifiés du cycle 1, sans niveau à atteindre).
 - Données : `petits` par profil (autocollants, séances), réparées au chargement et fusionnées entre appareils.
+
+- Ajustements de l'utilisateur : la momie est retirée de l'album (elle pourrait faire peur). La séance dure 10 minutes et 5 jeux au plus en MS, et 6 minutes et 3 jeux en PS.

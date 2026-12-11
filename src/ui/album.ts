@@ -7,7 +7,8 @@ export const PAGES_ALBUM: Array<{ titre: string; ids: ObjetDessin[] }> = [
   { titre: "À la maison", ids: ["nounours", "ballon", "livre", "crayon", "chapeau", "cle", "cadeau", "sac", "tasse", "pile", "pull", "piano", "marmite", "rape", "tapis", "tutu", "maison", "niche", "mur"] },
   { titre: "En promenade", ids: ["moto", "velo", "voiture", "bateau", "avion", "tipi", "lasso", "ruche", "fleur", "tulipe", "arbre", "feuille"] },
   { titre: "Dans le ciel", ids: ["soleil", "lune", "etoile", "nuage"] },
-  { titre: "Les amis du renard", ids: ["fee", "pirate", "mamie", "papi", "momie"] },
+  // Pas de momie : elle pourrait faire peur aux plus petits (choix du 11 décembre).
+  { titre: "Les amis du renard", ids: ["fee", "pirate", "mamie", "papi"] },
 ];
 
 /** L'ordre des autocollants à gagner : une page après l'autre en alternance, pour varier dès le début. */
