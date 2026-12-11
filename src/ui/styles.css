@@ -609,3 +609,13 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .renard.humeur-dort .r-queue { animation: none; }
 @keyframes renard-queue { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
 .remise:has(.en-pied) .ceinture-qui-tombe:has(.ceinture-portee) { margin-top: 6px; }
+
+/* Corrections animées : chaque étape apparaît avec un petit rebond. */
+.pastille-compte, .perle-arrive, .arrive, .bond { transform-box: view-box; animation: etape-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.perle-arrive { transform-box: fill-box; transform-origin: center; animation: perle-tombe 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.arrive { transform-box: fill-box; transform-origin: center; }
+.bond { animation: bond-trace 0.3s ease-out both; }
+.pion { transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes etape-pop { from { transform: scale(0.2); opacity: 0; } }
+@keyframes perle-tombe { from { transform: translateY(-30px) scale(1.3); opacity: 0; } }
+@keyframes bond-trace { from { opacity: 0; } }

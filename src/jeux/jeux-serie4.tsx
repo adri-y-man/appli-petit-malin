@@ -1,3 +1,4 @@
+import { useEtape, dureeEtapes } from "../ui/correction";
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
@@ -49,15 +50,22 @@ export const JEU_DE_L_OIE: JeuChoixDef<{ depart: number; de: number; avance: boo
       const pieges = [avance ? reponse - 1 : reponse + 1, avance ? depart - de : depart + de].filter((x) => x >= 0 && x <= 12);
       return { phrase: phraseOie(de, avance), reponse, choix: troisChoix(reponse, 0, 12, rand, pieges), donnees: { depart, de, avance } };
     }),
-  dessin: (q) => <Piste depart={q.donnees.depart} de={q.donnees.de} />,
+  dessin: (q, _cache, apres) => <Piste depart={q.donnees.depart} de={q.donnees.de} avance={q.donnees.avance} corrige={apres === "faux"} />,
+  // Après une erreur, le pion avance (ou recule) case par case.
+  dureeCorrection: (q) => dureeEtapes(q.donnees.de),
   phrases: () => [1, 2, 3, 4, 5, 6].flatMap((d) => [phraseOie(d, true), phraseOie(d, false)]),
 };
 
 /** Piste en serpentin : 0 à 6 de gauche à droite, puis 7 à 12 de droite à gauche. */
-function Piste({ depart, de }: { depart: number; de: number }) {
+function Piste({ depart, de, avance = true, corrige = false }: { depart: number; de: number; avance?: boolean; corrige?: boolean }) {
   const c = 48;
   const pos = (k: number) => (k <= 6 ? { x: 4 + k * c, y: 4 } : { x: 4 + (12 - k) * c, y: 4 + c + 14 });
-  const p = pos(depart);
+  const etape = useEtape(corrige, de);
+  const sens = avance ? 1 : -1;
+  const ici = depart + sens * etape;
+  const p = pos(ici);
+  // Cases déjà parcourues pendant la correction, et leur numéro de pas (1, 2, 3…).
+  const pas = (k: number) => (etape > 0 && (k - depart) * sens > 0 && (k - depart) * sens <= etape ? (k - depart) * sens : 0);
   return (
     <div class="oie">
       <svg viewBox={`0 0 ${7 * c + 8} ${2 * c + 22}`} width="100%" style={{ maxWidth: "420px" }} role="img" aria-label={`Le pion est sur la case ${depart}`}>
@@ -66,7 +74,12 @@ function Piste({ depart, de }: { depart: number; de: number }) {
           const { x, y } = pos(k);
           return (
             <g key={k}>
-              <rect x={x} y={y} width={c - 4} height={c - 4} rx="8" fill={k === depart ? "#fdf0e6" : k % 2 ? "#e3f3fc" : "#fff"} stroke={k === depart ? "#e8743b" : "#1f2a3c"} stroke-width={k === depart ? 3 : 1.6} />
+              <rect x={x} y={y} width={c - 4} height={c - 4} rx="8" fill={k === depart ? "#fdf0e6" : pas(k) ? (etape === de && k === ici ? "#dff3e8" : "#fff4e8") : k % 2 ? "#e3f3fc" : "#fff"} stroke={etape === de && k === ici ? "#2f9e6e" : k === depart ? "#e8743b" : "#1f2a3c"} stroke-width={k === depart || (etape === de && k === ici) ? 3 : 1.6} />
+              {pas(k) > 0 && (
+                <text x={x + c - 9} y={y + 13} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="11" fill="#e8743b">
+                  {pas(k)}
+                </text>
+              )}
               <text x={x + (c - 4) / 2} y={y + (c - 4) / 2 + 7} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="20" fill="#1f2a3c" opacity={k === depart ? 0.25 : 1}>
                 {k}
               </text>
@@ -74,7 +87,7 @@ function Piste({ depart, de }: { depart: number; de: number }) {
           );
         })}
         {/* le pion : une tête de renard */}
-        <g transform={`translate(${p.x + 4} ${p.y + 2}) scale(0.36)`}>
+        <g class="pion" style={{ transform: `translate(${p.x + 4}px, ${p.y + 2}px) scale(0.36)` }}>
           <path d="M14 14 L42 34 L20 50 Z M86 14 L58 34 L80 50 Z" fill="#E8743B" stroke="#1f2a3c" stroke-width="3" />
           <path d="M50 30 C24 30 14 48 14 60 C14 76 32 88 50 88 C68 88 86 76 86 60 C86 48 76 30 50 30 Z" fill="#E8743B" stroke="#1f2a3c" stroke-width="3" />
           <path d="M14 60 C22 74 36 80 50 88 C64 80 78 74 86 60 C76 66 62 66 50 76 C38 66 24 66 14 60 Z" fill="#FDFBF6" />

@@ -1,3 +1,4 @@
+import { useEtape, dureeEtapes } from "../ui/correction";
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { phraseCompte } from "./compte-les-objets";
 import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
@@ -77,12 +78,19 @@ export const DROITE_GRADUEE: JeuChoixDef<{ valeur: number; pas: number }, number
       const valeur = entre(rand, 1, 100 / pas - 1) * pas;
       return { phrase: PHRASE_DROITE, reponse: valeur, choix: troisChoix(valeur, 0, 100, rand, [valeur + 10, valeur - 10, valeur + pas].filter((x) => x !== valeur)), donnees: { valeur, pas } };
     }),
-  dessin: (q) => <Droite valeur={q.donnees.valeur} />,
+  dessin: (q, _cache, apres) => <Droite valeur={q.donnees.valeur} corrige={apres === "faux"} />,
+  // Après une erreur, des bonds de 10 en 10 depuis 0 jusqu'à la flèche.
+  dureeCorrection: (q) => dureeEtapes(bondsDroite(q.donnees.valeur).length, 320),
   phrases: () => [PHRASE_DROITE],
 };
 
-function Droite({ valeur }: { valeur: number }) {
+/** Les bonds de la correction : de 10 en 10, puis un demi-bond de 5 s'il le faut. */
+const bondsDroite = (v: number) => [...Array.from({ length: Math.floor(v / 10) }, (_, k) => (k + 1) * 10), ...(v % 10 ? [v] : [])];
+
+function Droite({ valeur, corrige = false }: { valeur: number; corrige?: boolean }) {
   const x = (v: number) => 14 + (v / 100) * 312;
+  const bonds = bondsDroite(valeur);
+  const etape = useEtape(corrige, bonds.length, 320);
   return (
     <svg viewBox="0 0 340 86" width="100%" style={{ maxWidth: "420px" }} role="img" aria-label="Une droite graduée de 0 à 100">
       <line x1={x(0)} y1="50" x2={x(100)} y2="50" stroke="#1f2a3c" stroke-width="2.5" />
@@ -94,6 +102,19 @@ function Droite({ valeur }: { valeur: number }) {
           {v}
         </text>
       ))}
+      {bonds.slice(0, etape).map((b, k) => {
+        const a = k ? bonds[k - 1] : 0;
+        return (
+          <g key={b} class="bond">
+            <path d={`M${x(a)} 48 Q${(x(a) + x(b)) / 2} ${b - a < 10 ? 34 : 26} ${x(b)} 48`} fill="none" stroke="#2f9e6e" stroke-width="2.6" stroke-linecap="round" />
+            {b !== valeur && b !== 50 && (
+              <text x={x(b)} y="72" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="12.5" fill="#2f9e6e">
+                {b}
+              </text>
+            )}
+          </g>
+        );
+      })}
       <path d={`M${x(valeur)} 38 l-7 -14 h14 z`} fill="#e8743b" stroke="#1f2a3c" stroke-width="1.4" stroke-linejoin="round" />
       <rect x={x(valeur) - 3} y="4" width="6" height="22" rx="2" fill="#e8743b" />
     </svg>

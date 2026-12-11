@@ -1,3 +1,4 @@
+import { useEtape, dureeEtapes } from "../ui/correction";
 import type { Classe } from "../domain/types";
 import { entre, troisChoix, type CouleurVisee, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
@@ -44,7 +45,9 @@ export const MAISONS_DU_NOMBRE: JeuChoixDef<Maison, number> = {
     }
     return res;
   },
-  dessin: (q) => <DessinMaison total={q.donnees.total} bas={q.donnees.bas} />,
+  dessin: (q, _cache, apres) => <DessinMaison total={q.donnees.total} bas={q.donnees.bas} corrige={apres === "faux"} />,
+  // Après une erreur, les renardeaux du haut arrivent un par un.
+  dureeCorrection: (q) => dureeEtapes(q.donnees.total - q.donnees.bas),
   phrases: () => {
     const p: string[] = [];
     for (let total = 2; total <= 10; total++) for (let bas = 1; bas < total; bas++) p.push(phraseMaison(total, bas));
@@ -65,8 +68,13 @@ function TeteRenard({ x, y, r }: { x: number; y: number; r: number }) {
   );
 }
 
-function DessinMaison({ total, bas }: { total: number; bas: number }) {
+function DessinMaison({ total, bas, corrige = false }: { total: number; bas: number; corrige?: boolean }) {
   const W = 320;
+  const haut = total - bas;
+  const etape = useEtape(corrige, haut);
+  const rh = haut > 5 ? 15 : 19;
+  const pasH = Math.min(2.3 * rh, (W - 40) / Math.max(haut, 1));
+  const xh = W / 2 - ((haut - 1) * pasH) / 2;
   const r = bas > 5 ? 15 : 19;
   const pas = Math.min(2.3 * r, (W - 40) / Math.max(bas, 1));
   const x0 = W / 2 - ((bas - 1) * pas) / 2;
@@ -77,9 +85,17 @@ function DessinMaison({ total, bas }: { total: number; bas: number }) {
         {total}
       </text>
       <rect x="36" y="86" width="248" height="76" fill="#fff8ee" stroke="#1f2a3c" stroke-width="4" />
-      <text x="160" y="140" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="44" fill="#c9d6e2">
-        ?
-      </text>
+      {etape === 0 ? (
+        <text x="160" y="140" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="44" fill="#c9d6e2">
+          ?
+        </text>
+      ) : (
+        Array.from({ length: etape }, (_, i) => (
+          <g key={`h${i}`} class="arrive">
+            <TeteRenard x={xh + i * pasH} y={124} r={rh} />
+          </g>
+        ))
+      )}
       <rect x="36" y="162" width="248" height="80" fill="#fff8ee" stroke="#1f2a3c" stroke-width="4" />
       <line x1="36" y1="162" x2="284" y2="162" stroke="#c9d6e2" stroke-width="3" stroke-dasharray="8 6" />
       {Array.from({ length: bas }, (_, i) => (

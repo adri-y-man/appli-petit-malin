@@ -106,7 +106,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
           }
         } else setI(i + 1);
       },
-      neutre ? 500 : ok ? 900 : 1800,
+      neutre ? 500 : ok ? 900 : Math.max(1800, (def.dureeCorrection?.(q) ?? 0) + 1200),
     );
   }
 
@@ -127,7 +127,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
               <span>{sansCoupure(q.affiche ?? q.phrase)}</span>
             </button>
             {def.ecoute && <GrandeEcoute phrase={q.phrase} />}
-            <div class="dessin">{def.dessin(q, cache)}</div>
+            <div class="dessin">{def.dessin(q, cache, touche === null || neutre ? null : touche === q.reponse ? "juste" : "faux")}</div>
             {!neutre && (
               <span class="renard-jeu" aria-hidden="true">
                 <Renard taille={52} humeur={touche === null ? "reflechit" : touche === q.reponse ? "content" : "encourage"} />

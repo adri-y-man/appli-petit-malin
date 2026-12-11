@@ -1,3 +1,4 @@
+import { useEtape, dureeEtapes } from "../ui/correction";
 import { entre, melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 /* ---------- Dizaines et unités (CP, nombres) ---------- */
@@ -44,12 +45,15 @@ export const DIZAINES_ET_UNITES: JeuChoixDef<{ dizaines: number; unites: number 
     }
     return res;
   },
-  dessin: (q) => <Cubes dizaines={q.donnees.dizaines} unites={q.donnees.unites} />,
+  dessin: (q, _cache, apres) => <Cubes dizaines={q.donnees.dizaines} unites={q.donnees.unites} corrige={apres === "faux"} />,
+  // Après une erreur, le renard compte : 10, 20, 30… puis 31, 32…
+  dureeCorrection: (q) => dureeEtapes(q.donnees.dizaines + q.donnees.unites, 260),
   phrases: () => [PHRASE_DIZAINES],
 };
 
 /** Barres de dix à gauche, cubes seuls à droite, l'ensemble centré. */
-function Cubes({ dizaines, unites }: { dizaines: number; unites: number }) {
+function Cubes({ dizaines, unites, corrige = false }: { dizaines: number; unites: number; corrige?: boolean }) {
+  const etape = useEtape(corrige, dizaines + unites, 260);
   const c = 18; // côté d'un cube
   const pasBarre = c + 8;
   const colonnes = Math.min(4, Math.max(1, Math.ceil(unites / 5)));
@@ -64,11 +68,31 @@ function Cubes({ dizaines, unites }: { dizaines: number; unites: number }) {
           {Array.from({ length: 9 }, (_, k) => (
             <line key={k} x1="0" x2={c} y1={(k + 1) * c} y2={(k + 1) * c} stroke="#1f2a3c" stroke-width="1.2" opacity=".7" />
           ))}
+          {i < etape && (
+            <g class="pastille-compte" style={{ transformOrigin: `${c / 2}px ${5 * c}px` }}>
+              <circle cx={c / 2} cy={5 * c} r="13" fill="#2f9e6e" stroke="#fff" stroke-width="2" />
+              <text x={c / 2} y={5 * c + 4.5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="12" fill="#fff">
+                {(i + 1) * 10}
+              </text>
+            </g>
+          )}
         </g>
       ))}
-      {Array.from({ length: unites }, (_, k) => (
-        <rect key={k} x={6 + dizaines * pasBarre + 18 + (k % colonnes) * (c + 5)} y={8 + 10 * c - c - Math.floor(k / colonnes) * (c + 5)} width={c} height={c} rx="3" fill="#f6c343" stroke="#1f2a3c" stroke-width="1.6" />
-      ))}
+      {Array.from({ length: unites }, (_, k) => {
+        const x = 6 + dizaines * pasBarre + 18 + (k % colonnes) * (c + 5);
+        const y = 8 + 10 * c - c - Math.floor(k / colonnes) * (c + 5);
+        const compte = dizaines + k < etape;
+        return (
+          <g key={k}>
+            <rect x={x} y={y} width={c} height={c} rx="3" fill={compte ? "#2f9e6e" : "#f6c343"} stroke="#1f2a3c" stroke-width="1.6" />
+            {compte && (
+              <text x={x + c / 2} y={y + c / 2 + 3.5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size={dizaines * 10 + k + 1 >= 100 ? 7 : 9.5} fill="#fff">
+                {dizaines * 10 + k + 1}
+              </text>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }

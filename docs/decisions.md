@@ -311,3 +311,15 @@ Choix de l'utilisateur sur la planche des cinq renards :
 - **CM1, CM2** : le grand frère (plus élancé, yeux en amande, tenue de sport) ; il remplace l'ancien renard « coach » géométrique.
 - En dessous de 100 px on ne montre que la tête ; au-dessus, le renard est en pied. Le cycle et la ceinture passent par un contexte (`FournisseurRenard`) : plus besoin de les transmettre à chaque appel.
 - Animations : celles de la tête (respiration, oreilles, clignement, réactions) plus, en pied, la queue qui remue et un saut de tout le corps quand il est content.
+
+## Corrections animées (11 décembre 2026)
+
+Après une erreur, la bonne réponse est montrée en mouvement, pas seulement surlignée. On voit comment on y arrive :
+- **Compte les objets** : le renard numérote les objets un par un, dans l'ordre de lecture.
+- **Jeu de l'oie** : le pion avance (ou recule) case par case, chaque pas est numéroté et la case d'arrivée devient verte.
+- **Collier de perles** : la bonne perle vient se glisser dans le trou.
+- **Maisons du nombre** : les renardeaux du haut arrivent un par un à la place du « ? ».
+- **Droite graduée** : des bonds de 10 en 10 depuis 0, jusqu'à la flèche (demi-bond de 5 en ceinture rouge).
+- **Dizaines et unités** : on compte 10, 20, 30… sur les barres, puis 31, 32… sur les cubes.
+
+Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après une erreur ; `useEtape` fait avancer l'animation ; `dureeCorrection` fait attendre la question suivante jusqu'à la fin. « Réduire les animations » affiche directement l'état final.

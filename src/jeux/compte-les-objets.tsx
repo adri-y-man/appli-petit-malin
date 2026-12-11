@@ -1,5 +1,6 @@
 import type { Classe } from "../domain/types";
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { useEtape, dureeEtapes } from "../ui/correction";
 import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 // Compte les objets : dénombrer une collection.
@@ -60,11 +61,16 @@ export const COMPTE_LES_OBJETS: JeuChoixDef<Collection, number> = {
     }
     return res;
   },
-  dessin: (q) => <DessinCollection c={q.donnees} />,
+  dessin: (q, _cache, apres) => <DessinCollection c={q.donnees} corrige={apres === "faux"} />,
+  // Après une erreur, le renard compte les objets un par un.
+  dureeCorrection: (q) => dureeEtapes(q.reponse),
   phrases: () => OBJETS.map((o) => phraseCompte(o.pluriel)),
 };
 
-function DessinCollection({ c }: { c: Collection }) {
+function DessinCollection({ c, corrige = false }: { c: Collection; corrige?: boolean }) {
+  // Ordre de lecture : ligne par ligne, de gauche à droite.
+  const ordre = c.places.map((p, i) => ({ p, i })).sort((a, b) => a.p.l - b.p.l || a.p.c - b.p.c);
+  const etape = useEtape(corrige, c.places.length);
   const W = 320,
     H = 220,
     cw = W / 4,
@@ -85,6 +91,18 @@ function DessinCollection({ c }: { c: Collection }) {
             viewBox="0 0 64 64"
             dangerouslySetInnerHTML={{ __html: contenuObjet(c.objet) }}
           />
+        );
+      })}
+      {ordre.slice(0, etape).map(({ p }, k) => {
+        const x = (p.c + 0.5 + p.dx) * cw;
+        const y = (p.l + 0.5 + p.dy) * ch;
+        return (
+          <g key={`n${k}`} class="pastille-compte" style={{ transformOrigin: `${x}px ${y - 16}px` }}>
+            <circle cx={x} cy={y - 16} r="12" fill="#2f9e6e" stroke="#fff" stroke-width="2.5" />
+            <text x={x} y={y - 10.5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#fff">
+              {k + 1}
+            </text>
+          </g>
         );
       })}
     </svg>

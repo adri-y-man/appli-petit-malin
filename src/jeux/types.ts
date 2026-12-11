@@ -20,14 +20,23 @@ export interface QuestionChoix<D = unknown, R extends Reponse = Reponse> {
   donnees: D;
 }
 
+/** Juste après la réponse de l'enfant (null tant qu'il n'a pas répondu). */
+export type Apres = "juste" | "faux" | null;
+
 /** Un jeu à choix : un générateur de questions et une façon de les dessiner. */
 export interface JeuChoixDef<D = unknown, R extends Reponse = Reponse> {
   id: string;
   titre: string;
   /** Génère n questions adaptées à la classe et à la ceinture visée. */
   generer: (classe: Classe, couleur: CouleurVisee, n: number, rand?: Rand) => QuestionChoix<D, R>[];
-  /** Dessine la question ; « cache » est vrai une fois le temps de flash écoulé. */
-  dessin: (q: QuestionChoix<D, R>, cache: boolean) => JSX.Element;
+  /**
+   * Dessine la question ; « cache » est vrai une fois le temps de flash écoulé.
+   * « apres » vaut « faux » juste après une erreur : le dessin peut alors montrer
+   * la bonne réponse en mouvement (correction animée).
+   */
+  dessin: (q: QuestionChoix<D, R>, cache: boolean, apres?: Apres) => JSX.Element;
+  /** Durée de la correction animée (ms) : la question suivante attend la fin de l'animation. */
+  dureeCorrection?: (q: QuestionChoix<D, R>) => number;
   /** La consigne passe uniquement par l'oreille : grand bouton « réécouter » à l'écran. */
   ecoute?: boolean;
   /** Réponses en lettres (mots, syllabes) : police de lecture, taille adaptée. */

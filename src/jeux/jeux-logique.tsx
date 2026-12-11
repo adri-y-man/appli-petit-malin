@@ -1,3 +1,4 @@
+import { useEtape } from "../ui/correction";
 import type { Classe } from "../domain/types";
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { Renard } from "../ui/renard";
@@ -217,7 +218,9 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
     }
     return res;
   },
-  dessin: (q) => <Collier perles={q.donnees.perles.slice(-7)} />,
+  dessin: (q, _cache, apres) => <Collier perles={q.donnees.perles.slice(-7)} reponse={apres === "faux" ? q.reponse : undefined} />,
+  // Après une erreur, la bonne perle vient se glisser dans le trou.
+  dureeCorrection: () => 900,
   rendreChoix: (x) => (
     <svg viewBox="0 0 34 34">
       <DessinPerle perle={x} />
@@ -233,7 +236,8 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
 };
 
 /** Les 7 dernières perles suffisent à voir le motif, et restent assez grosses. */
-function Collier({ perles }: { perles: Perle[] }) {
+function Collier({ perles, reponse }: { perles: Perle[]; reponse?: Perle }) {
+  const etape = useEtape(!!reponse, 1, 300);
   const W = perles.length * 38 + 56;
   return (
     <svg viewBox={`0 0 ${W} 56`} width="100%" style={{ maxWidth: "420px" }} role="img" aria-label="Un collier de perles">
@@ -245,9 +249,15 @@ function Collier({ perles }: { perles: Perle[] }) {
       ))}
       <g transform={`translate(${6 + perles.length * 38} 9)`}>
         <rect width="38" height="38" rx="11" fill="#fdf0e6" stroke="#e8743b" stroke-width="2.4" stroke-dasharray="5 3" />
-        <text x="19" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="22" fill="#e8743b">
-          ?
-        </text>
+        {etape > 0 && reponse ? (
+          <g class="perle-arrive" transform="translate(2 1) scale(1.06)">
+            <DessinPerle perle={reponse} />
+          </g>
+        ) : (
+          <text x="19" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="22" fill="#e8743b">
+            ?
+          </text>
+        )}
       </g>
     </svg>
   );
