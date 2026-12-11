@@ -1,9 +1,10 @@
 // Génère les fichiers audio de la voix du renard avec Google Cloud Text-to-Speech.
 //   npm run voix              → génère les phrases manquantes
 //   npm run voix -- --liste   → affiche seulement les phrases et leur clé
+//   Les fichiers qui ne correspondent plus à aucune phrase sont supprimés.
 // La clé d'API est lue dans la variable d'environnement GOOGLE_TTS_API_KEY.
 // Les fichiers vont dans public/voix/<clé>.mp3 et la liste dans public/voix/manifest.json.
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { toutesLesPhrases } from "../src/audio/phrases";
 import { cleVoix } from "../src/audio/voix";
 
@@ -39,6 +40,15 @@ for (const p of phrases) {
   writeFileSync(fichier, await synthetiser(p));
   nouvelles++;
 }
+// Supprime les fichiers dont la phrase n'existe plus.
+const utiles = new Set(phrases.map((p) => cleVoix(p)));
+let supprimes = 0;
+for (const f of readdirSync(DOSSIER).filter((f) => f.endsWith(".mp3"))) {
+  if (!utiles.has(f.slice(0, -4))) {
+    unlinkSync(`${DOSSIER}/${f}`);
+    supprimes++;
+  }
+}
 const presentes = readdirSync(DOSSIER).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4));
 writeFileSync(`${DOSSIER}/manifest.json`, JSON.stringify(presentes.sort()));
-console.log(`${phrases.length} phrases, ${nouvelles} nouvelles, ${presentes.length} fichiers.`);
+console.log(`${phrases.length} phrases, ${nouvelles} nouvelles, ${supprimes} supprimées, ${presentes.length} fichiers.`);
