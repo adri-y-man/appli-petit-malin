@@ -340,3 +340,13 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - Les syllabes sont écrites en bleu et rouge, comme dans les manuels de CP. Après une erreur, le renard relit le mot en détachant les syllabes (« pom… me… pomme ! ») pendant que chacune s'allume à son tour.
 - Comme c'est le premier jeu de la ceinture, c'est aussi lui qui sert à l'épreuve de la ceinture jaune de lecture.
 - Enrichi le jour même : 20 mots dessinés pour le jeu et choisis par l'utilisateur sur la planche « Dessins pour lire » (tortue, ruche, tulipe, ananas, piano, lama, niche, pirate, mur, tipi, fée, tasse, pile, pull, momie, mamie, papi, marmite, épi, râpe), soit 25 mots. Salami retiré. Puis 5 autres mots choisis en 3 versions (tutu, lasso, tapis, rat, mule) : 30 mots en tout.
+
+## Jeux de sons et de mots élargis à tous les dessins (11 décembre 2026)
+
+- `src/ui/noms-objets.ts` décrit les 68 dessins : nom avec article, premier son entendu, rime, découpage en syllabes orales, animal ou non. Oublier un dessin empêche la compilation.
+- **Le son caché** : 14 sons de début (p, b, f, k, ch, n, é, m, l, t, s, v, r, a). Le mot modèle n'est jamais dessiné, et un seul dessin commence par le bon son.
+- **Les mots qui riment** : 18 rimes. Un seul dessin rime avec le modèle, et les deux leurres ne riment pas entre eux. En ceinture rouge, l'intrus est cherché parmi deux dessins qui riment.
+- **Reforme le mot** : tous les mots de deux syllabes ou plus, avec des leurres de même longueur (ou de la longueur la plus proche).
+- **Le train des animaux** : il ne transporte plus que des animaux (18).
+- **Lettre manquante** : 19 mots au lieu de 8.
+- Des tests vérifient l'absence d'ambiguïté (une seule bonne réponse, trois choix distincts).

@@ -1,11 +1,11 @@
 import { useEtape, dureeEtapes } from "../ui/correction";
-import { contenuObjet, type ObjetDeBase } from "../ui/objets-svg";
+import { contenuObjet, type ObjetDeBase, type ObjetDessin } from "../ui/objets-svg";
+import { INFOS, NomObjet, nomObjet, nbSyllabes, TOUS_LES_OBJETS } from "../ui/noms-objets";
 import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
-const Objet = ({ id, taille = 48 }: { id: ObjetDeBase; taille?: number }) => (
+const Objet = ({ id, taille = 48 }: { id: ObjetDessin; taille?: number }) => (
   <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(id) }} />
 );
-const NOM: Record<ObjetDeBase, string> = { pomme: "la pomme", ballon: "le ballon", poisson: "le poisson", etoile: "l'étoile", fraise: "la fraise", carotte: "la carotte", coccinelle: "la coccinelle", papillon: "le papillon", champignon: "le champignon", nounours: "le nounours" };
 
 /* ---------- Somme de fruits (GS, nombres) ---------- */
 
@@ -140,23 +140,35 @@ export const COMPTINE_DU_RENARD: JeuChoixDef<null, number> = {
 /* ---------- Les mots qui riment (GS, sons et lettres) ---------- */
 // « Touche le dessin qui rime avec mouton » : trois dessins, un seul qui rime.
 
-const RIMES: Array<{ modele: string; avec: ObjetDeBase[] }> = [
-  { modele: "mouton", avec: ["ballon", "poisson", "champignon", "papillon"] },
-  { modele: "camion", avec: ["ballon", "poisson", "champignon", "papillon"] },
-  { modele: "botte", avec: ["carotte"] },
-  { modele: "échelle", avec: ["coccinelle"] },
-  { modele: "ours", avec: ["nounours"] },
-  { modele: "homme", avec: ["pomme"] },
-  { modele: "chaise", avec: ["fraise"] },
-  { modele: "voile", avec: ["etoile"] },
+// Un mot modèle par rime ; il n'est jamais dessiné. Les dessins qui riment avec lui
+// sont pris dans INFOS (même son de fin), les autres servent de leurres.
+const RIMES: Array<{ modele: string; rime: string }> = [
+  { modele: "camion", rime: "on" },
+  { modele: "gâteau", rime: "o" },
+  { modele: "radis", rime: "i" },
+  { modele: "chocolat", rime: "a" },
+  { modele: "sapin", rime: "in" },
+  { modele: "bébé", rime: "é" },
+  { modele: "statue", rime: "u" },
+  { modele: "botte", rime: "ot" },
+  { modele: "échelle", rime: "èl" },
+  { modele: "ours", rime: "ours" },
+  { modele: "homme", rime: "om" },
+  { modele: "chaise", rime: "èz" },
+  { modele: "voile", rime: "oil" },
+  { modele: "patate", rime: "at" },
+  { modele: "armoire", rime: "oir" },
+  { modele: "biche", rime: "ich" },
+  { modele: "ville", rime: "il" },
+  { modele: "confiture", rime: "ur" },
 ];
-const TOUS: ObjetDeBase[] = ["pomme", "ballon", "poisson", "etoile", "fraise", "carotte", "coccinelle", "papillon", "champignon", "nounours"];
+const avecRime = (rime: string) => TOUS_LES_OBJETS.filter((o) => INFOS[o].rime === rime);
 export const phraseRime = (m: string) => `Touche le dessin qui rime avec ${m}.`;
 export const CORRECTION_INTRUS = "Presque ! Celui-ci ne rime pas.";
 export const phraseIntrus = (m: string) => `Touche le dessin qui ne rime pas avec ${m}.`;
-const correctionRime = (o: ObjetDeBase, m: string) => `Presque ! ${NOM[o][0].toUpperCase()}${NOM[o].slice(1)} rime avec ${m}.`;
+const correctionRime = (o: ObjetDessin, m: string) => `Presque ! ${NomObjet(o)} rime avec ${m}.`;
 
-export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, ObjetDeBase> = {
+export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, ObjetDessin> = {
   id: "mots-qui-riment",
   ecoute: true,
   titre: "Les mots qui riment",
@@ -164,53 +176,51 @@ export const MOTS_QUI_RIMENT: JeuChoixDef<{ modele: string; intrus?: boolean }, 
     Array.from({ length: n }, () => {
       // Ceinture rouge : deux dessins riment, il faut trouver celui qui ne rime pas.
       if (couleur === "rouge") {
-        const r = RIMES[Math.floor(rand() * 2)]; // mouton ou camion : 4 dessins en « on »
-        const deux = melanger(r.avec, rand).slice(0, 2);
-        const intrus = melanger(TOUS.filter((o) => !r.avec.includes(o)), rand)[0];
+        const riches = RIMES.filter((x) => avecRime(x.rime).length >= 2);
+        const r = riches[Math.floor(rand() * riches.length)];
+        const deux = melanger(avecRime(r.rime), rand).slice(0, 2);
+        const intrus = melanger(TOUS_LES_OBJETS.filter((o) => INFOS[o].rime !== r.rime), rand)[0];
         return { phrase: phraseIntrus(r.modele), reponse: intrus, choix: melanger([intrus, ...deux], rand), donnees: { modele: r.modele, intrus: true } };
       }
       const r = RIMES[Math.floor(rand() * RIMES.length)];
-      const reponse = r.avec[Math.floor(rand() * r.avec.length)];
-      const autres = melanger(TOUS.filter((o) => !r.avec.includes(o)), rand).slice(0, 2);
+      const avec = avecRime(r.rime);
+      const reponse = avec[Math.floor(rand() * avec.length)];
+      // Leurres : deux dessins qui ne riment ni avec le modèle ni entre eux.
+      const autres = melanger(TOUS_LES_OBJETS.filter((o) => INFOS[o].rime !== r.rime), rand).filter((o, k, t) => t.findIndex((x) => INFOS[x].rime === INFOS[o].rime) === k).slice(0, 2);
       return { phrase: phraseRime(r.modele), reponse, choix: melanger([reponse, ...autres], rand), donnees: { modele: r.modele } };
     }),
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
   rendreChoix: (x) => <Objet id={x} taille={72} />,
-  libelle: (x) => NOM[x],
+  libelle: (x) => nomObjet(x),
   correction: (q) => (q.donnees.intrus ? CORRECTION_INTRUS : correctionRime(q.reponse, q.donnees.modele)),
-  phrases: () => [...RIMES.flatMap((r) => [phraseRime(r.modele), ...r.avec.map((o) => correctionRime(o, r.modele))]), ...RIMES.slice(0, 2).map((r) => phraseIntrus(r.modele)), CORRECTION_INTRUS],
+  phrases: () => [...RIMES.flatMap((r) => [phraseRime(r.modele), ...avecRime(r.rime).map((o) => correctionRime(o, r.modele))]), ...RIMES.filter((r) => avecRime(r.rime).length >= 2).map((r) => phraseIntrus(r.modele)), CORRECTION_INTRUS],
 };
 
 /* ---------- Reforme le mot (GS, sons et lettres) ---------- */
 // Le renard dit un mot syllabe par syllabe ; l'enfant touche le dessin.
 
-const SYLLABES: Record<ObjetDeBase, string[]> = {
-  pomme: ["po", "mme"], ballon: ["ba", "llon"], poisson: ["poi", "sson"], etoile: ["é", "toile"], fraise: ["frai", "se"],
-  carotte: ["ca", "ro", "tte"], coccinelle: ["co", "cci", "ne", "lle"], papillon: ["pa", "pi", "llon"], champignon: ["cham", "pi", "gnon"], nounours: ["nou", "nours"],
-};
-/** Écrit pour être dit : des points de suspension marquent les pauses entre syllabes. */
-const DITES: Record<ObjetDeBase, string> = {
-  pomme: "po… me", ballon: "ba… lon", poisson: "poi… son", etoile: "é… toile", fraise: "frè… ze", carotte: "ka… ro… te", coccinelle: "ko… ksi… nè… le", papillon: "pa… pi… yon", champignon: "chan… pi… gnon", nounours: "nou… nourse",
-};
-export const phraseReforme = (o: ObjetDeBase) => `Écoute bien : ${DITES[o]}. Quel mot as-tu entendu ?`;
+/** Les mots qu'on peut dire en morceaux : ceux de deux syllabes ou plus. */
+const A_REFORMER: ObjetDessin[] = TOUS_LES_OBJETS.filter((o) => INFOS[o].dites);
+export const phraseReforme = (o: ObjetDessin) => `Écoute bien : ${INFOS[o].dites}. Quel mot as-tu entendu ?`;
 
-export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDeBase> = {
+export const REFORME_LE_MOT: JeuChoixDef<null, ObjetDessin> = {
   id: "reforme-le-mot",
   ecoute: true,
   titre: "Reforme le mot",
   generer: (_classe, _couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
-      const reponse = TOUS[Math.floor(rand() * TOUS.length)];
-      // Leurres : des mots qui ont le même nombre de syllabes, si possible.
-      const memes = TOUS.filter((o) => o !== reponse && SYLLABES[o].length === SYLLABES[reponse].length);
-      const autres = melanger([...melanger(memes, rand), ...melanger(TOUS.filter((o) => o !== reponse && !memes.includes(o)), rand)], rand).slice(0, 2);
+      const reponse = A_REFORMER[Math.floor(rand() * A_REFORMER.length)];
+      // Leurres : des mots qui ont le même nombre de syllabes, sinon le nombre le plus proche
+      // (coccinelle est seule à en avoir quatre).
+      const ecart = (o: ObjetDessin) => Math.abs(nbSyllabes(o) - nbSyllabes(reponse));
+      const autres = melanger(A_REFORMER.filter((o) => o !== reponse), rand).sort((x, y) => ecart(x) - ecart(y)).slice(0, 2);
       return { phrase: phraseReforme(reponse), affiche: "Écoute le renard et touche le mot qu'il dit en morceaux.", reponse, choix: melanger([reponse, ...autres], rand), donnees: null };
     }),
   dessin: () => <div class="consigne-seule" aria-hidden="true" />,
   rendreChoix: (x) => <Objet id={x} taille={72} />,
-  libelle: (x) => NOM[x],
-  correction: (q) => `Presque ! C'était ${NOM[q.reponse]}.`,
-  phrases: () => TOUS.flatMap((o) => [phraseReforme(o), `Presque ! C'était ${NOM[o]}.`]),
+  libelle: (x) => nomObjet(x),
+  correction: (q) => `Presque ! C'était ${nomObjet(q.reponse)}.`,
+  phrases: () => A_REFORMER.flatMap((o) => [phraseReforme(o), `Presque ! C'était ${nomObjet(o)}.`]),
 };
 
 /* ---------- Accorde ! (CP, écriture) ---------- */
