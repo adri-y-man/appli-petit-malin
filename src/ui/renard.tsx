@@ -331,6 +331,14 @@ export function Renard({
   if (!pied) {
     return (
       <svg viewBox="0 0 100 100" width={taille} height={taille} aria-hidden="true" class={classe} overflow="visible">
+        {/* En petit, le judoka se reconnaît à son col de kimono et à sa ceinture. */}
+        {modele === "judoka" && (
+          <g>
+            <path d="M18 100c2-9 14-15 32-15s30 6 32 15z" fill={KIMONO} {...trait} />
+            <path d="M40 85l10 13 10-13" fill="none" {...trait} />
+            <rect x="26" y="95" width="48" height="7" rx="2.5" fill={COULEUR_HEX[ceinture ?? ctx.ceinture]} {...trait} />
+          </g>
+        )}
         {tete}
       </svg>
     );

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "voix": "vite-node scripts/generer-voix.ts"
+    "voix": "vite-node scripts/generer-voix.ts",
+    "voix:manquantes": "vite-node scripts/voix-manquantes.ts"
   },
   "dependencies": {
     "@fontsource/andika": "^5.3.1",

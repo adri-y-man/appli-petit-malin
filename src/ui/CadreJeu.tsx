@@ -42,7 +42,7 @@ export function Progression({ total, i, resultats, seuil, neutre, children }: { 
   const bonnes = resultats.filter(Boolean).length;
   return (
     <div class={`carte progres-jeu ${seuil !== undefined || children ? "avec-objectif" : ""}`}>
-      <span class="points" role="img" aria-label={`Question ${Math.min(i + 1, total)} sur ${total}`}>
+      <span class={`points ${seuil !== undefined ? "masques" : ""}`} role="img" aria-label={`Question ${Math.min(i + 1, total)} sur ${total}`}>
         {Array.from({ length: total }, (_, k) => {
           const r = resultats[k];
           const etat = k < resultats.length ? (neutre ? "fait" : r ? "fait juste" : "fait rate") : k === i ? "courant" : "";

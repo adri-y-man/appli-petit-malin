@@ -295,6 +295,16 @@ export function App() {
   );
 }
 
+/** Ce que le parent peut faire, domaine par domaine : l'objectif de la prochaine ceinture. */
+function conseilDomaine(prog: ProgrammeClasse, etat: EtatProgression, domaineId: string): string {
+  const prochaine = prochaineCeinture(prog, etat, domaineId);
+  if (!prochaine) return "Toutes les ceintures sont gagnées : il peut s'entraîner pour garder le niveau.";
+  if (epreuvePrete(etat, domaineId, jourLocal(new Date()))) return `Prêt pour l'épreuve de la ceinture ${prochaine.couleur}.`;
+  const t = prochaine.objectifs[0]?.texte;
+  // Minuscule sur la première lettre seulement (« P2 », « CP » restent intacts).
+  return `À travailler : ${t ? t[0].toLowerCase() + t.slice(1) : "la prochaine ceinture"}.`;
+}
+
 /* ---------- résultat d'une partie ---------- */
 
 function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { r: Resultat; domaine: string; prenom: string; cycle: 1 | 2 | 3; onContinuer: () => void; onArmoire: () => void }) {
@@ -377,7 +387,7 @@ function NouveauProfil({ premier, prenomsPris = [], onValider, onAnnuler }: { pr
   return (
     <main class="ecran" data-cycle="2">
       <div class="bienvenue">
-        <Renard taille={120} />
+        <Renard taille={120} cycle={cycleDe(classe)} />
         <h1>{premier ? "Bienvenue !" : "Un nouvel enfant"}</h1>
         <p class="doux">{premier ? "Créons le profil de votre enfant. Il reste sur cet appareil : pas de compte, pas d'e-mail." : "Ajoutez un profil pour un autre enfant."}</p>
         <form
@@ -397,8 +407,9 @@ function NouveauProfil({ premier, prenomsPris = [], onValider, onAnnuler }: { pr
           <span class="etiquette">Sa classe</span>
           <div class="choix-classes" role="group" aria-label="Classe">
             {CLASSES.map((c) => (
-              <button type="button" key={c} class="puce" aria-pressed={c === classe} onClick={() => setClasse(c)}>
+              <button type="button" key={c} class={`puce ${programmeDe(c) ? "" : "bientot"}`} aria-pressed={c === classe} onClick={() => setClasse(c)}>
                 {c}
+                {!programmeDe(c) && <small>bientôt</small>}
               </button>
             ))}
           </div>
@@ -561,43 +572,46 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
           </button>
         )}
       </section>
-      <section class="carte">
-        <div class="titre-section">
-          <h2>Mes ceintures</h2>
-          <button class="bouton-armoire-accueil" onClick={onArmoire}>
-            <CeinturePliee couleur={meilleure} largeur={34} />
-            Mon armoire
-          </button>
-        </div>
-        <ul class="ceintures">
-          {prog.domaines.map((d) => {
-            const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";
-            const prochaine = prochaineCeinture(prog, etat, d.id);
-            const pct = avancement(etat, d.id, jour);
-            const pretIci = !!prochaine && epreuvePrete(etat, d.id, jour);
-            const demain = etat.domaines[d.id]?.epreuveRateeLe === jour;
-            return (
-              <li key={d.id} style={varsDomaine(d.id)}>
-                <Ceinture couleur={actuelle} />
-                <div class="ceinture-texte">
-                  <span class="ceinture-nom">
-                    {d.nom}
-                    {pretIci && <span class="etat-ceinture pret">Prêt !</span>}
-                    {demain && <span class="etat-ceinture demain">Demain</span>}
-                  </span>
-                  <div class="barre-ligne">
-                    <div class="barre" role="progressbar" aria-valuenow={prochaine ? pct : 100} aria-valuemin={0} aria-valuemax={100}>
-                      <i style={{ width: `${prochaine ? pct : 100}%` }} />
+      {/* Avant le test de départ, des barres vides et des ceintures blanches n'apprennent rien à l'enfant. */}
+      {!proposeTest && (
+        <section class="carte">
+          <div class="titre-section">
+            <h2>Mes ceintures</h2>
+            <button class="bouton-armoire-accueil" onClick={onArmoire}>
+              <CeinturePliee couleur={meilleure} largeur={34} />
+              Mon armoire
+            </button>
+          </div>
+          <ul class="ceintures">
+            {prog.domaines.map((d) => {
+              const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";
+              const prochaine = prochaineCeinture(prog, etat, d.id);
+              const pct = avancement(etat, d.id, jour);
+              const pretIci = !!prochaine && epreuvePrete(etat, d.id, jour);
+              const demain = etat.domaines[d.id]?.epreuveRateeLe === jour;
+              return (
+                <li key={d.id} style={varsDomaine(d.id)}>
+                  <Ceinture couleur={actuelle} />
+                  <div class="ceinture-texte">
+                    <span class="ceinture-nom">
+                      {d.nom}
+                      {pretIci && <span class="etat-ceinture pret">Prêt !</span>}
+                      {demain && <span class="etat-ceinture demain">Demain</span>}
+                    </span>
+                    <div class="barre-ligne">
+                      <div class="barre" role="progressbar" aria-valuenow={prochaine ? pct : 100} aria-valuemin={0} aria-valuemax={100}>
+                        <i style={{ width: `${prochaine ? pct : 100}%` }} />
+                      </div>
+                      {prochaine && <Ceinture couleur={prochaine.couleur} largeur={36} estompee={pct < 100} />}
                     </div>
-                    {prochaine && <Ceinture couleur={prochaine.couleur} largeur={36} estompee={pct < 100} />}
+                    <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
                   </div>
-                  <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -822,7 +836,10 @@ function EspaceParent({
                       return (
                         <li key={d.id}>
                           <Ceinture couleur={etat.domaines[d.id]?.couleur ?? "blanche"} largeur={36} />
-                          <span>{d.nom}</span>
+                          <span class="rythme-nom">
+                            {d.nom}
+                            <small class="conseil">{conseilDomaine(prog, etat, d.id)}</small>
+                          </span>
                           {etat.domaines[d.id]?.estime ? (
                             <span class="pilule neutre">pas encore mesuré</span>
                           ) : (
@@ -850,7 +867,9 @@ function EspaceParent({
                   {prog.domaines
                     .filter((d) => !etat.domaines[d.id]?.estime)
                     .map((d) => (
-                      <CourbeAnnee key={d.id} domaine={etat.domaines[d.id]} nom={d.nom} jour={jourLocal(new Date())} />
+                      <div key={d.id} style={varsDomaine(d.id)}>
+                        <CourbeAnnee domaine={etat.domaines[d.id]} nom={d.nom} jour={jourLocal(new Date())} />
+                      </div>
                     ))}
                 </div>
                 <p class="doux petit">En pointillés, le chemin attendu : une ceinture par période. En trait plein, les ceintures {de(profil.prenom)}.</p>

@@ -383,3 +383,15 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - **Après un échec** : les jeux du domaine raté passent en tête du chemin du jour, et le message dit « Entraîne-toi encore un peu : tu pourras réessayer demain. »
 - **Mes ceintures** : la prochaine ceinture passe à 36 px, à demi grisée au lieu d'être presque transparente.
 - **Changement de classe** : bouton rouge, et le message dit clairement que les ceintures seront effacées.
+
+## Revue UX/UI, fin de la troisième passe (11 décembre 2026)
+
+- Le pull de « Mes premières lectures » est redessiné : manches longues, poignets, col et bas côtelés, motif tricoté. On ne le confond plus avec un tee-shirt.
+- Espace parents : une phrase de conseil par domaine (« À travailler : … » ou « Prêt pour l'épreuve »), et des courbes aux couleurs des domaines.
+- En épreuve, un seul compteur : les étoiles.
+- En petit, le judoka a un col de kimono et sa ceinture.
+- Création de profil : le renard change avec la classe choisie, et les classes pas encore disponibles sont marquées « bientôt ».
+- « Mes ceintures » est masqué tant que le test de départ n'est pas fait.
+- Vignette dédiée pour « Trouve l'intrus ». Sur tablette en paysage, grille de 3 tuiles. Les plus petits textes passent à 12,5 px.
+- Rat et souris, mule et lama ne sont jamais proposés ensemble comme réponses (`sansSosies`).
+- Voix : `npm run voix:manquantes` écrit `docs/voix-a-generer.md`, la liste de ce qu'il reste à générer pour la session voix.

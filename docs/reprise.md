@@ -32,9 +32,12 @@ Page de passation pour une nouvelle session (mise à jour le 10 décembre 2026).
 - La clé est dans la variable d'environnement `GOOGLE_TTS_API_KEY` (lue par
   `scripts/generer-voix.ts`). Le site `texttospeech.googleapis.com` est autorisé
   dans l'environnement « Décharge Mentale (&vous) ».
-- Prochaine étape : générer quelques phrases avec plusieurs voix françaises pour
-  que le propriétaire choisisse à l'oreille, puis `npm run voix` (environ 930
-  phrases ; fichiers dans `public/voix/`, liste dans `public/voix/manifest.json`).
+- Voix retenue : Chirp 3 HD « Leda ». Fichiers dans `public/voix/`, liste dans
+  `public/voix/manifest.json`.
+- **Ce qu'il reste à générer est écrit dans [voix-a-generer.md](voix-a-generer.md)**,
+  mis à jour par `npm run voix:manquantes` à chaque commit qui change des phrases.
+  La session voix lance `npm run voix` (il ne génère que les phrases manquantes),
+  puis `npm run voix:manquantes` : la liste doit être vide.
 
 ## Suite proposée
 

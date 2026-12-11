@@ -1,5 +1,6 @@
 import type { VarianteCalcul } from "./calcul-flash";
-import type { JeuChoixDef } from "./types";
+import { sansSosies, type JeuChoixDef } from "./types";
+import { choixSansSosies } from "../ui/noms-objets";
 import { MAISONS_DU_NOMBRE } from "./maisons-du-nombre";
 import { COMPTE_LES_OBJETS } from "./compte-les-objets";
 import { JEU_DES_SYLLABES, LECTURE_FLASH } from "./jeux-lecture";
@@ -27,7 +28,7 @@ export const MOTEURS: Record<string, Moteur> = {
   "maisons-du-nombre": { type: "choix", def: MAISONS_DU_NOMBRE },
   "compte-les-objets": { type: "choix", def: COMPTE_LES_OBJETS },
   "jeu-des-syllabes": { type: "choix", def: JEU_DES_SYLLABES },
-  "premieres-lectures": { type: "choix", def: PREMIERES_LECTURES },
+  "premieres-lectures": { type: "choix", def: sansSosies(PREMIERES_LECTURES, choixSansSosies) },
   "lecture-flash": { type: "choix", def: LECTURE_FLASH },
   "dizaines-et-unites": { type: "choix", def: DIZAINES_ET_UNITES },
   "quelle-forme": { type: "choix", def: QUELLE_FORME },
@@ -40,7 +41,7 @@ export const MOTEURS: Record<string, Moteur> = {
   "collier-de-perles": { type: "choix", def: COLLIER_DE_PERLES },
   "complete-la-suite": { type: "choix", def: COMPLETE_LA_SUITE },
   "lettres-jumelles": { type: "choix", def: LETTRES_JUMELLES },
-  "son-cache": { type: "choix", def: SON_CACHE },
+  "son-cache": { type: "choix", def: sansSosies(SON_CACHE, choixSansSosies) },
   "grand-long-lourd": { type: "choix", def: GRAND_LONG_LOURD },
   "lettre-manquante": { type: "choix", def: LETTRE_MANQUANTE },
   "dictee-du-renard": { type: "choix", def: DICTEE_DU_RENARD },
@@ -49,7 +50,7 @@ export const MOTEURS: Record<string, Moteur> = {
   conjugue: { type: "choix", def: CONJUGUE },
   "lis-et-comprends": { type: "choix", def: LIS_ET_COMPRENDS },
   "quelle-heure": { type: "choix", def: QUELLE_HEURE },
-  "train-des-animaux": { type: "choix", def: TRAIN_DES_ANIMAUX },
+  "train-des-animaux": { type: "choix", def: sansSosies(TRAIN_DES_ANIMAUX, choixSansSosies) },
   "sous-le-chapeau": { type: "choix", def: SOUS_LE_CHAPEAU },
   "partage-du-gouter": { type: "choix", def: PARTAGE_DU_GOUTER },
   "trouve-l-intrus": { type: "choix", def: TROUVE_L_INTRUS },
@@ -63,8 +64,8 @@ export const MOTEURS: Record<string, Moteur> = {
   "somme-de-fruits": { type: "choix", def: SOMME_DE_FRUITS },
   "jeu-de-l-oie": { type: "choix", def: JEU_DE_L_OIE },
   "comptine-du-renard": { type: "choix", def: COMPTINE_DU_RENARD },
-  "mots-qui-riment": { type: "choix", def: MOTS_QUI_RIMENT },
-  "reforme-le-mot": { type: "choix", def: REFORME_LE_MOT },
+  "mots-qui-riment": { type: "choix", def: sansSosies(MOTS_QUI_RIMENT, choixSansSosies) },
+  "reforme-le-mot": { type: "choix", def: sansSosies(REFORME_LE_MOT, choixSansSosies) },
   accorde: { type: "choix", def: ACCORDE },
   "operations-posees": { type: "choix", def: OPERATIONS_POSEES },
   "histoires-du-renard": { type: "choix", def: HISTOIRES_DU_RENARD },

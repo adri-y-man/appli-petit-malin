@@ -34,6 +34,14 @@ const PICTOS: Record<string, JSX.Element> = {
       <rect x="32" y="24" width="8" height="8" rx="2" fill="#f6c343" {...t} />
     </g>
   ),
+  intrus: (
+    <g>
+      <circle cx="12" cy="14" r="7" fill="#4a8be8" {...t} />
+      <circle cx="34" cy="14" r="7" fill="#4a8be8" {...t} />
+      <circle cx="12" cy="34" r="7" fill="#4a8be8" {...t} />
+      <path d="M34 26 L42 41 H26 Z" fill="#e0453a" {...t} />
+    </g>
+  ),
   formes: (
     <g>
       <rect x="4" y="24" width="18" height="18" rx="2" fill="#4a8be8" {...t} />
@@ -210,7 +218,7 @@ const VIGNETTES: Record<string, Def> = {
   "train-des-animaux": { picto: "train" },
   "sous-le-chapeau": { picto: "chapeau" },
   "partage-du-gouter": { picto: "assiettes" },
-  "trouve-l-intrus": { picto: "formes" },
+  "trouve-l-intrus": { picto: "intrus" },
   "majuscule-minuscule": { texte: "Aa" },
   "trouve-le-bon-son": { texte: "on" },
   "dictee-de-nombres": { texte: "47" },

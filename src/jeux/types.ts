@@ -75,3 +75,18 @@ export function troisChoix(reponse: number, min: number, max: number, rand: Rand
   }
   return melanger([reponse, ...autres], rand);
 }
+
+/**
+ * Le même jeu, sans jamais proposer ensemble deux réponses qui se ressemblent
+ * (voir choixSansSosies) : les questions concernées sont tirées à nouveau.
+ */
+export function sansSosies<D, R extends Reponse>(def: JeuChoixDef<D, R>, ok: (choix: R[]) => boolean): JeuChoixDef<D, R> {
+  return {
+    ...def,
+    generer: (classe, couleur, n, rand) => {
+      const res: QuestionChoix<D, R>[] = [];
+      for (let essai = 0; res.length < n && essai < 20; essai++) res.push(...def.generer(classe, couleur, n, rand).filter((q) => ok(q.choix)));
+      return res.slice(0, n);
+    },
+  };
+}

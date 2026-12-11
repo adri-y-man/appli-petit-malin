@@ -45,3 +45,15 @@ describe("jeux de sons et de mots, élargis à tous les dessins", () => {
     }
   });
 });
+
+import { MOTEURS } from "./registre";
+import { choixSansSosies } from "../ui/noms-objets";
+describe("dessins qui se ressemblent", () => {
+  it("rat et souris, mule et lama ne sont jamais proposés ensemble", () => {
+    for (const id of ["son-cache", "train-des-animaux", "mots-qui-riment", "reforme-le-mot", "premieres-lectures"]) {
+      const m = MOTEURS[id];
+      if (m.type !== "choix") throw new Error(id);
+      for (const couleur of ["jaune", "rouge"] as const) for (const q of m.def.generer(id === "premieres-lectures" ? "CP" : "GS", couleur, 300, graine(17))) expect(choixSansSosies(q.choix)).toBe(true);
+    }
+  });
+});

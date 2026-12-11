@@ -93,3 +93,11 @@ export const nomObjet = (o: ObjetDessin) => INFOS[o].nom;
 export const NomObjet = (o: ObjetDessin) => INFOS[o].nom[0].toUpperCase() + INFOS[o].nom.slice(1);
 /** Le nombre de syllabes orales (1 quand le mot n'est pas découpé). */
 export const nbSyllabes = (o: ObjetDessin) => (INFOS[o].dites ? INFOS[o].dites!.split("…").length : 1);
+
+/** Des dessins qu'un enfant peut confondre en petit : jamais proposés ensemble comme réponses. */
+const SOSIES: Array<[ObjetDessin, ObjetDessin]> = [
+  ["rat", "souris"],
+  ["mule", "lama"],
+];
+export const sontSosies = (a: unknown, b: unknown) => SOSIES.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+export const choixSansSosies = (choix: unknown[]) => choix.every((a, i) => choix.every((b, j) => i === j || !sontSosies(a, b)));
