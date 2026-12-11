@@ -1,3 +1,4 @@
+import { Fragment } from "preact";
 import { useEtape, dureeEtapes } from "../ui/correction";
 import { contenuObjet, type ObjetDeBase, type ObjetDessin } from "../ui/objets-svg";
 import { INFOS, NomObjet, nomObjet, nbSyllabes, TOUS_LES_OBJETS } from "../ui/noms-objets";
@@ -296,20 +297,30 @@ export function soustractionColonnes(a: number, b: number): number {
 }
 
 /**
- * CE1 : additions à trois chiffres (verte), soustractions à deux chiffres (bleue),
- * puis à trois chiffres (noire et rouge). Avec ou sans retenue.
+ * CE1 (programme) : l'addition posée dès le début de l'année, de deux ou trois
+ * nombres (245 + 437 ; 76 + 7 + 568) ; la soustraction posée au plus tard en
+ * période 3 (ceinture verte), d'abord à deux chiffres, puis à trois.
  */
-function poseeCE1(couleur: string, rand: Rand): { a: number; b: number; op: "+" | "−"; reponse: number; pieges: number[] } {
+function poseeCE1(couleur: string, rand: Rand): { a: number; b: number; c?: number; op: "+" | "−"; reponse: number; pieges: number[] } {
   const retenue = rand() < 0.65;
-  if (couleur === "jaune" || couleur === "orange" || couleur === "verte") {
+  const soustraction = couleur === "verte" ? rand() < 0.7 : couleur === "jaune" || couleur === "orange" ? false : rand() < 0.6;
+  if (!soustraction) {
+    // Trois nombres à partir de la ceinture orange, une fois sur trois.
+    if (couleur !== "jaune" && rand() < 0.35) {
+      const a = entre(rand, 21, 99),
+        b = entre(rand, 2, 9),
+        c = entre(rand, 105, 999 - a - b);
+      const t = a + b + c;
+      return { a, b, c, op: "+", reponse: t, pieges: [t - 10, t + 10, a + c] };
+    }
     let a: number, b: number;
     do {
       a = entre(rand, 105, 789);
-      b = entre(rand, 12, Math.min(199, 999 - a));
+      b = entre(rand, 12, Math.min(299, 999 - a));
     } while ((a % 10) + (b % 10) >= 10 !== retenue);
     return { a, b, op: "+", reponse: a + b, pieges: [retenue ? a + b - 10 : a + b + 10, a + b + 100, a + b + 1] };
   }
-  const trois = couleur !== "bleue";
+  const trois = couleur !== "verte";
   let a: number, b: number;
   do {
     a = trois ? entre(rand, 210, 999) : entre(rand, 31, 99);
@@ -318,14 +329,14 @@ function poseeCE1(couleur: string, rand: Rand): { a: number; b: number; op: "+" 
   return { a, b, op: "−", reponse: a - b, pieges: [soustractionColonnes(a, b), a - b + 10, a - b - 10] };
 }
 
-export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number; op?: "+" | "−" }, number> = {
+export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number; c?: number; op?: "+" | "−" }, number> = {
   id: "operations-posees",
   titre: "Les opérations posées",
   generer: (classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
       if (classe === "CE1") {
-        const { a, b, op, reponse, pieges } = poseeCE1(couleur, rand);
-        return { phrase: op === "+" ? PHRASE_POSEE : PHRASE_POSEE_MOINS, reponse, choix: troisChoix(reponse, 0, 999, rand, pieges.filter((x) => x !== reponse && x >= 0 && x <= 999)), donnees: { a, b, op } };
+        const { a, b, c, op, reponse, pieges } = poseeCE1(couleur, rand);
+        return { phrase: op === "+" ? PHRASE_POSEE : PHRASE_POSEE_MOINS, reponse, choix: troisChoix(reponse, 0, 999, rand, pieges.filter((x) => x !== reponse && x >= 0 && x <= 999)), donnees: { a, b, c, op } };
       }
       const retenue = couleur !== "verte" && rand() < 0.6;
       let a: number, b: number;
@@ -337,23 +348,24 @@ export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number; op?: "+" | "
       // Piège : oublier la retenue (10 de moins).
       return { phrase: PHRASE_POSEE, reponse, choix: troisChoix(reponse, 0, 100, rand, [retenue ? reponse - 10 : reponse + 10, reponse + 1].filter((x) => x <= 100)), donnees: { a, b } };
     }),
-  dessin: (q) => <Posee a={q.donnees.a} b={q.donnees.b} op={q.donnees.op ?? "+"} />,
+  dessin: (q) => <Posee nombres={[q.donnees.a, q.donnees.b, ...(q.donnees.c !== undefined ? [q.donnees.c] : [])]} op={q.donnees.op ?? "+"} />,
   phrases: () => [PHRASE_POSEE, PHRASE_POSEE_MOINS],
 };
 
 /** Une opération posée en colonnes, chiffres alignés à droite. */
-function Posee({ a, b, op }: { a: number; b: number; op: "+" | "−" }) {
-  const n = Math.max(String(a).length, String(b).length, String(op === "+" ? a + b : a - b).length);
+function Posee({ nombres, op }: { nombres: number[]; op: "+" | "−" }) {
+  const resultat = op === "+" ? nombres.reduce((s, x) => s + x, 0) : nombres[0] - nombres[1];
+  const n = Math.max(...nombres.map((x) => String(x).length), String(resultat).length);
   const chiffres = (x: number) => String(x).padStart(n, " ").split("");
   return (
-    <div class="posee" style={{ gridTemplateColumns: `repeat(${n + 1}, 48px)` }} aria-label={`${a} ${op === "+" ? "plus" : "moins"} ${b}`}>
-      <span />
-      {chiffres(a).map((c, i) => (
-        <span key={`a${i}`}>{c.trim()}</span>
-      ))}
-      <span>{op}</span>
-      {chiffres(b).map((c, i) => (
-        <span key={`b${i}`}>{c.trim()}</span>
+    <div class={`posee ${nombres.length > 2 ? "trois" : ""}`} style={{ gridTemplateColumns: `repeat(${n + 1}, 48px)` }} aria-label={nombres.join(op === "+" ? " plus " : " moins ")}>
+      {nombres.map((x, k) => (
+        <Fragment key={k}>
+          <span>{k === nombres.length - 1 ? op : ""}</span>
+          {chiffres(x).map((c, i) => (
+            <span key={i}>{c.trim()}</span>
+          ))}
+        </Fragment>
       ))}
       <span class="barre-posee" style={{ gridColumn: `1 / ${n + 2}` }} />
       <span />

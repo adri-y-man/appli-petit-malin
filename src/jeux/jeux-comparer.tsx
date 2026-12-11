@@ -14,8 +14,8 @@ export function plafondCrocodile(couleur: string): number {
 }
 
 export const CORRECTION_CROCODILE_CE1 = "Presque ! Compare les centaines, puis les dizaines, puis les unités.";
-/** CE1 : jusqu'à 100 en début d'année, 500 en période 2, puis 1 000. */
-export const plafondCrocodileCE1 = (couleur: string) => (couleur === "jaune" ? 100 : couleur === "orange" ? 500 : 999);
+/** CE1 : les centaines dès la période 1, jusqu'à 1 000 au plus tard en période 2 (programme). */
+export const plafondCrocodileCE1 = (couleur: string) => (couleur === "jaune" ? 500 : 999);
 
 /** Deux nombres à trois chiffres qui se ressemblent : mêmes chiffres dans un autre ordre, même centaine, très proches. */
 function pairesCE1(couleur: string, rand: Rand): [number, number] {
@@ -34,7 +34,7 @@ export const CROCODILE: JeuChoixDef<{ a: number; b: number; ce1?: boolean }, Sig
   id: "crocodile",
   titre: "Le crocodile",
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
-    if (classe === "CE1" && couleur !== "jaune") {
+    if (classe === "CE1") {
       const res: QuestionChoix<{ a: number; b: number; ce1?: boolean }, Signe>[] = [];
       while (res.length < n) {
         const [a, b] = pairesCE1(couleur, rand);
@@ -43,7 +43,7 @@ export const CROCODILE: JeuChoixDef<{ a: number; b: number; ce1?: boolean }, Sig
       }
       return res;
     }
-    const max = classe === "CE1" ? 100 : plafondCrocodile(couleur);
+    const max = plafondCrocodile(couleur);
     const res: QuestionChoix<{ a: number; b: number }, Signe>[] = [];
     while (res.length < n) {
       const a = entre(rand, 10, max);

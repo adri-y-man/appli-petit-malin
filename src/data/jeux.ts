@@ -73,6 +73,7 @@ const liste: JeuDef[] = [
   { id: "detective-de-la-phrase", nom: "Le détective de la phrase", disponible: true },
   { id: "le-bon-petit-mot", nom: "Le bon petit mot", disponible: true },
   { id: "les-verbes-du-renard", nom: "Les verbes du renard", disponible: true },
+  { id: "le-type-de-phrase", nom: "Le type de phrase", disponible: true },
   { id: "centaines-dizaines-unites", nom: "Centaines, dizaines, unités", disponible: true },
   { id: "tables-du-renard", nom: "Les tables du renard", disponible: true },
   { id: "fractions-en-parts", nom: "Les fractions en parts", disponible: true },

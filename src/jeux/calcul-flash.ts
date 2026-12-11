@@ -142,17 +142,87 @@ export const PROCEDURES: Record<string, Procedure> = {
   },
 
   /* ----- CE1 ----- */
-  "table-2": { nom: "Table de 2", generer: (r) => table(r, 2, "table-2") },
-  "table-5": { nom: "Table de 5", generer: (r) => table(r, 5, "table-5") },
-  "table-10": { nom: "Table de 10", generer: (r) => table(r, 10, "table-10") },
-  "table-3": { nom: "Table de 3", generer: (r) => table(r, 3, "table-3") },
-  "table-4": { nom: "Table de 4", generer: (r) => table(r, 4, "table-4") },
+  ...Object.fromEntries([2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => [`table-${t}`, { nom: `Table de ${t}`, generer: (r: Rand) => table(r, t, `table-${t}`) }])),
   "tables-a-trou": {
-    nom: "Tables de 2 à 5 dans les deux sens",
+    // Programme : « 4 × … = 12 ; 5 × 3 = … ; 10 = 2 × … », A et B entre 0 et 10.
+    nom: "Les tables de multiplication dans les deux sens",
     generer: (r) => {
-      const t = entre(r, 2, 5);
+      const t = entre(r, 2, 10);
       const n = entre(r, 1, 10);
-      return r() < 0.5 ? q(`${t} × ? = ${t * n}`, n, "tables-a-trou") : q(`? × ${t} = ${t * n}`, n, "tables-a-trou");
+      const k = r();
+      if (k < 0.4) return q(`${t} × ? = ${t * n}`, n, "tables-a-trou");
+      if (k < 0.7) return q(`${t * n} = ${t} × ?`, n, "tables-a-trou");
+      return q(`${t} × ${n} = ?`, t * n, "tables-a-trou");
+    },
+  },
+  "doubles-ce1": {
+    // Les listes du programme de CE1.
+    nom: "Doubles et moitiés à connaitre",
+    generer: (r) => {
+      if (r() < 0.5) {
+        const n = [...Array.from({ length: 15 }, (_, k) => k + 1), 20, 25, 30, 35, 40, 45, 50, 100, 150, 200, 250, 300, 500][entre(r, 0, 27)];
+        return q(`Le double de ${n} = ?`, 2 * n, "doubles-ce1");
+      }
+      const n = [...Array.from({ length: 15 }, (_, k) => 2 * (k + 1)), 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 1000][entre(r, 0, 27)];
+      return q(`La moitié de ${n} = ?`, n / 2, "doubles-ce1");
+    },
+  },
+  "fois-25": {
+    nom: "Les multiples de 25 (25, 50, 75, 100)",
+    generer: (r) => {
+      const n = entre(r, 1, 4);
+      return r() < 0.5 ? q(`${n} × 25 = ?`, n * 25, "fois-25") : q(`${n * 25} = ${n} × ?`, 25, "fois-25");
+    },
+  },
+  "plus-9-19-29": {
+    nom: "Ajouter 9, 19 ou 29, soustraire 9",
+    generer: (r) => {
+      if (r() < 0.3) {
+        const n = entre(r, 12, 990);
+        return q(`${n} − 9 = ?`, n - 9, "plus-9-19-29");
+      }
+      const k = [9, 19, 29][entre(r, 0, 2)];
+      const n = entre(r, 12, 970);
+      return q(`${n} + ${k} = ?`, n + k, "plus-9-19-29");
+    },
+  },
+  "moins-petit": {
+    // 523 − 7 : passer par la dizaine inférieure.
+    nom: "Soustraire un petit nombre en passant la dizaine",
+    generer: (r) => {
+      const n = entre(r, 2, 99) * 10 + entre(r, 1, 7);
+      const k = entre(r, (n % 10) + 1, 8);
+      return q(`${n} − ${k} = ?`, n - k, "moins-petit");
+    },
+  },
+  "dizaines-3-chiffres": {
+    // 234 + 60 ; 541 − 20 ; 746 + 80 (avec retenue).
+    nom: "Ajouter ou soustraire des dizaines",
+    generer: (r) => {
+      const d = entre(r, 1, 9) * 10;
+      if (r() < 0.55) {
+        const n = entre(r, 101, 999 - d);
+        return q(`${n} + ${d} = ?`, n + d, "dizaines-3-chiffres");
+      }
+      const n = entre(r, 100 + d, 999);
+      return q(`${n} − ${d} = ?`, n - d, "dizaines-3-chiffres");
+    },
+  },
+  "moitie-pair": {
+    // Moitié de 470 : 400 + 70, donc 200 + 35.
+    nom: "La moitié d'un nombre pair",
+    generer: (r) => {
+      const n = 2 * entre(r, 11, 499);
+      return q(`La moitié de ${n} = ?`, n / 2, "moitie-pair");
+    },
+  },
+  "produit-11-19": {
+    // 13 × 7 = 10 × 7 + 3 × 7.
+    nom: "Multiplier un nombre de 11 à 19",
+    generer: (r) => {
+      const a = entre(r, 11, 19);
+      const b = entre(r, 2, 9);
+      return r() < 0.5 ? q(`${a} × ${b} = ?`, a * b, "produit-11-19") : q(`${b} × ${a} = ?`, a * b, "produit-11-19");
     },
   },
   "plus-moins-9-11": {
@@ -236,17 +306,20 @@ export const PROCEDURES_PAR_CEINTURE: Record<Exclude<Couleur, "blanche">, string
 };
 
 /**
- * CE1 : on reprend le CP en début d'année, puis les tables dans l'ordre 2-5-10,
- * puis 3-4 (voir docs/decisions.md), les calculs à deux chiffres et les centaines.
+ * CE1 (BO n°41 du 31 octobre 2024) : les procédures du CP sont reprises toute
+ * l'année ; les tables de multiplication s'étalent sur l'année (2-5-10, 3-4,
+ * 6-7, 8-9) ; les procédures du programme (ajouter 9, 19, 29 ; 523 − 7 ;
+ * moitié de 470 ; 13 × 7 ; × 10) ; tous les nombres restent sous 1 000.
  */
 export const PROCEDURES_CE1: Record<Exclude<Couleur, "blanche">, string[]> = {
-  jaune: ["tables-addition", "egalites-a-trou", "complement-dizaine", "dizaines", "passer-dizaine"],
-  orange: ["table-2", "table-5", "table-10", "doubles-50", "complement-100"],
-  verte: ["plus-moins-9-11", "somme-2-chiffres", "complement-100-ce1", "table-2", "table-5"],
-  bleue: ["table-3", "table-4", "fois-10", "difference-2-chiffres"],
-  noire: ["table-2", "table-3", "table-4", "table-5", "table-10", "somme-2-chiffres", "difference-2-chiffres", "complement-100-ce1", "plus-moins-9-11", "fois-10"],
-  // Au-delà : les centaines, les tables dans les deux sens, les doubles jusqu'à 1 000.
-  rouge: ["centaines", "tables-a-trou", "doubles-centaines", "difference-2-chiffres"],
+  jaune: ["tables-addition", "egalites-a-trou", "complement-dizaine", "passer-dizaine", "doubles-moities", "dizaines-3-chiffres"],
+  orange: ["table-2", "table-5", "table-10", "doubles-ce1", "plus-9-19-29"],
+  verte: ["table-3", "table-4", "moins-petit", "dizaines-3-chiffres", "centaines", "fois-25"],
+  bleue: ["table-6", "table-7", "fois-10", "moitie-pair", "doubles-ce1"],
+  // Fin d'année : 12 résultats en 3 minutes, toutes procédures confondues.
+  noire: ["table-8", "table-9", "produit-11-19", "plus-9-19-29", "moins-petit", "dizaines-3-chiffres", "centaines", "moitie-pair", "doubles-ce1", "fois-10", "tables-a-trou"],
+  // Au-delà : toutes les tables dans les deux sens, et des calculs plus longs.
+  rouge: ["tables-a-trou", "produit-11-19", "moitie-pair", "somme-2-chiffres", "difference-2-chiffres", "complement-100-ce1"],
 };
 
 export function proceduresDe(classe: Classe | undefined, couleur: Exclude<Couleur, "blanche">): string[] {

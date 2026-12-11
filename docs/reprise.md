@@ -51,8 +51,7 @@ Page de passation pour une nouvelle session (mise à jour le 10 décembre 2026).
 
 - Mode Petits (PS, MS), passage à l'année suivante, compte parent (fusion et
   synchronisation prêtes, serveur reporté) : voir `decisions.md`.
-- CE1 : programme et jeux (voir `decisions.md`). Repères officiels à vérifier
-  dès que le site du BO est accessible (`questions-ouvertes.md`).
+- CE1 : programme et jeux, relus avec le texte officiel du BO (voir `decisions.md`).
 - Formule Famille : écran d'abonnement, verrous et boutique de démonstration.
   Il reste à brancher StoreKit et Play Billing dans l'enveloppe native
   (`src/boutique/boutique.ts`).

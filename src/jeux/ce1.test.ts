@@ -3,12 +3,14 @@ import { PROGRAMME_CE1 } from "../data/programme-ce1";
 import { ceinturesDe } from "../domain/types";
 import { MOTEURS, estJouable } from "./registre";
 import { jeuDeTest } from "../ui/TestDepart";
-import { CENTAINES_DIZAINES_UNITES, FRACTIONS_EN_PARTS, SYMETRIE, TABLES_DU_RENARD, leurresCentaines, plafondCentaines, tablesDe } from "./jeux-ce1-nombres";
-import { DETECTIVE_DE_LA_PHRASE, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LES_VERBES_DU_RENARD, MOTS_PAR_NATURE, ORDRE_ALPHABETIQUE, TRI_DES_MOTS, communAlpha, type Nature } from "./jeux-ce1-langue";
+import { CENTAINES_DIZAINES_UNITES, FRACTIONS_EN_PARTS, SYMETRIE, TABLES_DU_RENARD, avecPlusDeNeuf, leurresCentaines, plafondCentaines, tablesDe } from "./jeux-ce1-nombres";
+import { DETECTIVE_DE_LA_PHRASE, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LE_TYPE_DE_PHRASE, LES_VERBES_DU_RENARD, conjuguer, MOTS_PAR_NATURE, ORDRE_ALPHABETIQUE, TRI_DES_MOTS, communAlpha, type Nature } from "./jeux-ce1-langue";
 import { CROCODILE } from "./jeux-comparer";
 import { QUELLE_HEURE } from "./jeux-cp";
 import { DROITE_GRADUEE } from "./jeux-cp2";
 import { OPERATIONS_POSEES, soustractionColonnes } from "./jeux-serie4";
+import { BOUTIQUE_DU_RENARD, ecrirePrix } from "./jeux-cp2";
+import { PROCEDURES_CE1, serie } from "./calcul-flash";
 import { PROBLEMES_DU_RENARD } from "./jeux-logique";
 import { LECTURE_FLASH } from "./jeux-lecture";
 
@@ -25,10 +27,16 @@ describe("programme du CE1", () => {
         expect(jeuDeTest(c), `${d.id} ${c.couleur}`).toBeDefined();
       }
   });
-  it("les épreuves de calcul sont chronométrées et de plus en plus exigeantes", () => {
+  it("les épreuves de calcul sont chronométrées ; la noire suit le programme (12 résultats en 3 minutes)", () => {
     const calcul = PROGRAMME_CE1.domaines.find((d) => d.id === "calcul")!;
-    const seuils = ceinturesDe(calcul).map((c) => (c.epreuve.type === "chrono" ? c.epreuve.seuil : -1));
-    expect(seuils.every((s, i) => s > 0 && (i === 0 || s >= seuils[i - 1]))).toBe(true);
+    expect(ceinturesDe(calcul).every((c) => c.epreuve.type === "chrono")).toBe(true);
+    expect(calcul.ceintures[4].epreuve).toEqual({ type: "chrono", secondes: 180, seuil: 12 });
+  });
+  it("les repères officiels du BO sont marqués", () => {
+    const officiels = PROGRAMME_CE1.domaines.flatMap((d) => ceinturesDe(d)).flatMap((c) => c.objectifs.filter((o) => o.officiel).map((o) => o.texte));
+    expect(officiels).toContain("Lire 70 mots par minute (fin d'année)");
+    expect(officiels).toContain("Nombres jusqu'à 1 000 (au plus tard en période 2)");
+    expect(officiels).toContain("Soustraction posée (au plus tard en période 3)");
   });
 });
 
@@ -54,14 +62,24 @@ describe("nombres du CE1", () => {
         expect(t.includes(q.donnees.rangees) || t.includes(q.donnees.parRangee)).toBe(true);
       }
   });
-  it("fractions : la réponse décrit la figure, et les leurres sont de vraies fractions", () => {
+  it("fractions (programme) : dénominateurs 2 à 10, unitaires en période 2, comparaisons ensuite", () => {
+    const DEN = [2, 3, 4, 5, 6, 8, 10];
     for (const c of COULEURS)
-      for (const q of FRACTIONS_EN_PARTS.generer("CE1", c, 60, graine(6))) {
-        expect(q.reponse).toBe(`${q.donnees.k}/${q.donnees.n}`);
+      for (const q of FRACTIONS_EN_PARTS.generer("CE1", c, 80, graine(6))) {
         for (const x of q.choix) {
           const [a, b] = x.split("/").map(Number);
           expect(a > 0 && a < b, x).toBe(true);
         }
+        if (q.donnees.sorte === "lire") {
+          expect(q.reponse).toBe(`${q.donnees.k}/${q.donnees.n}`);
+          expect(DEN).toContain(q.donnees.n);
+        }
+        if (q.donnees.sorte === "reste") expect(q.reponse).toBe(`${q.donnees.n - q.donnees.k}/${q.donnees.n}`);
+        if (q.donnees.sorte === "comparer") {
+          const v = (f: string) => Number(f.split("/")[0]) / Number(f.split("/")[1]);
+          expect(Math.max(...q.choix.map(v))).toBe(v(q.reponse));
+        }
+        if (c === "orange") expect(q.reponse.startsWith("1/")).toBe(true);
       }
   });
   it("symétrie : la bonne moitié est le reflet de la gauche, et la copie non retournée est proposée", () => {
@@ -99,14 +117,38 @@ describe("nombres du CE1", () => {
     for (const q of noires) expect(q.reponse).toBe(q.donnees.minutes ? `${q.donnees.heure} h ${q.donnees.minutes}` : `${q.donnees.heure} h`);
     expect(QUELLE_HEURE.generer("CP", "noire", 50, graine(10)).every((q) => !q.donnees.minutes)).toBe(true);
   });
-  it("opérations posées au CE1 : additions puis soustractions justes, avec le piège des colonnes", () => {
+  it("opérations posées au CE1 : additions dès le début, soustraction à partir de la période 3", () => {
     expect(soustractionColonnes(72, 35)).toBe(43);
-    for (const c of COULEURS)
-      for (const q of OPERATIONS_POSEES.generer("CE1", c, 40, graine(11))) {
-        const { a, b, op } = q.donnees;
-        expect(q.reponse).toBe(op === "−" ? a - b : a + b);
+    for (const couleur of COULEURS)
+      for (const q of OPERATIONS_POSEES.generer("CE1", couleur, 40, graine(11))) {
+        const { a, b, c, op } = q.donnees;
+        expect(q.reponse).toBe(op === "−" ? a - b : a + b + (c ?? 0));
         expect(q.reponse).toBeLessThanOrEqual(999);
+        if (couleur === "jaune" || couleur === "orange") expect(op).toBe("+");
       }
+    expect(OPERATIONS_POSEES.generer("CE1", "verte", 40, graine(11)).some((q) => q.donnees.op === "−")).toBe(true);
+  });
+  it("boutique au CE1 : centimes en période 2, virgule ensuite (2,05 € et 2,50 €)", () => {
+    expect(ecrirePrix(205, true)).toBe("2,05\u00a0€");
+    expect(ecrirePrix(250, true)).toBe("2,50\u00a0€");
+    for (const q of BOUTIQUE_DU_RENARD.generer("CE1", "orange", 40, graine(20))) {
+      const total = q.donnees.argent.reduce((x, y) => x + y, 0);
+      expect(q.reponse).toBe(`${total}\u00a0c`);
+      expect(total).toBeLessThan(100);
+    }
+    for (const q of BOUTIQUE_DU_RENARD.generer("CE1", "noire", 40, graine(20))) expect(q.reponse).toBe(ecrirePrix(q.donnees.argent.reduce((x, y) => x + y, 0), true));
+  });
+  it("centaines : la collection défaite (17 unités, 8 dizaines…) garde la même valeur", () => {
+    for (let s = 1; s < 50; s++) {
+      const d = avecPlusDeNeuf(347, graine(s));
+      if (d) expect(d.centaines * 100 + d.dizaines * 10 + d.unites).toBe(347);
+    }
+    const qs = CENTAINES_DIZAINES_UNITES.generer("CE1", "noire", 80, graine(21));
+    expect(qs.some((q) => q.donnees.dizaines > 9 || q.donnees.unites > 9)).toBe(true);
+  });
+  it("calcul mental du CE1 : jamais au-delà de 1 000", () => {
+    for (const c of COULEURS) for (const q of serie(c, 80, graine(22), undefined, "CE1")) expect(q.reponse).toBeLessThanOrEqual(1000);
+    expect(PROCEDURES_CE1.noire).toContain("produit-11-19");
   });
   it("problèmes au CE1 : partages exacts, deux étapes, nombres jusqu'à 1 000", () => {
     for (const c of COULEURS)
@@ -114,6 +156,10 @@ describe("nombres du CE1", () => {
         const n = (q.phrase.match(/\d+/g) ?? []).map(Number);
         if (q.donnees.sorte === "partage") expect(n[0]).toBe(n[1] * q.reponse);
         if (q.donnees.sorte === "etapes") expect(q.reponse).toBe(n[0] + n[1] - n[2]);
+        if (q.donnees.sorte === "partie") expect(q.reponse).toBe(n[0] - n[1]);
+        if (q.donnees.sorte === "initial") expect(q.reponse).toBe(n[0] + n[1]);
+        if (q.donnees.sorte === "ecart") expect(q.reponse).toBe(n[1] - n[0]);
+        if (q.donnees.sorte === "parts") expect(q.reponse * n[1]).toBe(n[0]);
         expect(q.reponse).toBeGreaterThanOrEqual(0);
         expect(q.reponse).toBeLessThanOrEqual(999);
       }
@@ -151,13 +197,29 @@ describe("langue du CE1", () => {
       expect(q.choix).toContain(q.reponse);
     }
   });
-  it("les verbes du renard : la bonne forme est unique parmi les choix, et j' devant une voyelle", () => {
+  it("les verbes du renard : être, avoir et -er aux quatre temps du programme", () => {
+    expect(conjuguer("chanter", "imparfait")[5]).toBe("chantaient");
+    expect(conjuguer("jouer", "futur")[3]).toBe("jouerons");
+    expect(conjuguer("aimer", "passe")[0]).toBe("ai aimé");
+    expect(conjuguer("etre", "passe")[2]).toBe("a été");
     for (const c of COULEURS)
       for (const q of LES_VERBES_DU_RENARD.generer("CE1", c, 60, graine(17))) {
         expect(new Set(q.choix).size).toBe(3);
         if (q.donnees.elision) expect(q.reponse).toMatch(/^[aeiouyéèêh]/);
-        if (c === "rouge") expect(q.donnees.avant.startsWith("Demain, ")).toBe(true);
+        // Jamais l'imparfait et le passé composé ensemble : les deux pourraient convenir.
+        if (c === "rouge") {
+          const tous = (t: "imparfait" | "passe") => new Set(["etre", "avoir", "chanter", "jouer", "danser", "regarder", "aimer", "parler", "dessiner"].flatMap((v) => conjuguer(v, t)));
+          const imparfaits = tous("imparfait"),
+            passes = tous("passe");
+          expect(q.choix.some((x) => imparfaits.has(x)) && q.choix.some((x) => passes.has(x))).toBe(false);
+        }
       }
+  });
+  it("le type de phrase : la ponctuation va avec le type", () => {
+    for (const q of LE_TYPE_DE_PHRASE.generer("CE1", "verte", 40, graine(23))) {
+      if (q.donnees.texte.endsWith("?")) expect(q.reponse).toBe("interrogative");
+      if (q.reponse === "déclarative") expect(q.donnees.texte.endsWith(".")).toBe(true);
+    }
   });
   it("le mot juste : contraires d'abord, synonymes en ceinture bleue", () => {
     expect(LE_MOT_JUSTE.generer("CE1", "orange", 30, graine(18)).every((q) => q.donnees.sorte === "contraire")).toBe(true);

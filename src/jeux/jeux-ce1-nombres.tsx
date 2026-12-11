@@ -11,10 +11,28 @@ const CHIFFRES = { fontFamily: "Grandstander, sans-serif", fontWeight: 900 } as 
 // Des plaques de cent, des barres de dix et des cubes : quel nombre ? Pièges :
 // oublier le zéro (305 lu 35), inverser les chiffres, une centaine d'écart.
 
+/** Programme : les centaines dès la période 1, les nombres jusqu'à 1 000 au plus tard en période 2. */
 export function plafondCentaines(couleur: CouleurVisee): number {
-  if (couleur === "jaune") return 99;
-  if (couleur === "orange") return 500;
-  return 999;
+  return couleur === "jaune" ? 500 : 999;
+}
+
+/**
+ * Programme : « Les collections à dénombrer contiennent régulièrement des nombres
+ * supérieurs à dix pour l'une des unités de numération » (17 unités, 8 dizaines
+ * et 2 centaines). On défait une centaine en dix dizaines, ou une dizaine en dix unités.
+ */
+export function avecPlusDeNeuf(v: number, rand: Rand): { centaines: number; dizaines: number; unites: number } | null {
+  let c = Math.floor(v / 100),
+    d = Math.floor(v / 10) % 10,
+    u = v % 10;
+  if (rand() < 0.5 && c >= 2) {
+    c -= 1;
+    d += 10;
+  } else if (d >= 1) {
+    d -= 1;
+    u += 10;
+  } else return null;
+  return { centaines: c, dizaines: d, unites: u };
 }
 
 /** Leurres typiques d'un nombre à trois chiffres. */
@@ -47,9 +65,16 @@ export const CENTAINES_DIZAINES_UNITES: JeuChoixDef<{ centaines: number; dizaine
       // À partir de la verte, un nombre sur trois a un zéro (305, 470) : c'est là que l'on se trompe.
       if (max === 999 && rand() < 0.35) v = rand() < 0.5 ? v - (Math.floor(v / 10) % 10) * 10 : v - (v % 10);
       if (v < 21 || (res.length && res[res.length - 1].reponse === v)) continue;
-      const l = v < 100 ? leurresDizaines(v, 99, rand) : leurresCentaines(v, rand);
+      // Ceintures noire et rouge : une fois sur deux, plus de 9 dizaines ou plus de 9 unités.
+      const casse = couleur === "noire" || couleur === "rouge" ? (rand() < 0.5 ? avecPlusDeNeuf(v, rand) : null) : null;
+      const donnees = casse ?? { centaines: Math.floor(v / 100), dizaines: Math.floor(v / 10) % 10, unites: v % 10 };
+      // Piège de la collection défaite : lire seulement le dernier chiffre de chaque paquet (2 c, 14 d, 7 u lu 247).
+      const lecturePressee = casse ? casse.centaines * 100 + (casse.dizaines % 10) * 10 + (casse.unites % 10) : -1;
+      const l = [...(casse && lecturePressee !== v ? [lecturePressee] : []), ...(v < 100 ? leurresDizaines(v, 99, rand) : leurresCentaines(v, rand))]
+        .filter((x, i, a) => x !== v && x > 0 && a.indexOf(x) === i)
+        .slice(0, 2);
       if (l.length < 2) continue;
-      res.push({ phrase: PHRASE_DIZAINES, reponse: v, choix: melanger([v, ...l], rand), donnees: { centaines: Math.floor(v / 100), dizaines: Math.floor(v / 10) % 10, unites: v % 10 } });
+      res.push({ phrase: PHRASE_DIZAINES, reponse: v, choix: melanger([v, ...l], rand), donnees });
     }
     return res;
   },
@@ -133,10 +158,13 @@ function Base10({ centaines, dizaines, unites, corrige = false }: { centaines: n
 
 export const PHRASE_TABLES = "Combien de jetons en tout ?";
 
+/** Les tables s'étalent sur toute l'année (programme) : 2-5-10, puis 3-4, 6-7, 8-9. */
 export function tablesDe(couleur: CouleurVisee): number[] {
-  if (couleur === "jaune" || couleur === "orange" || couleur === "verte") return [2, 5, 10];
-  if (couleur === "bleue") return [3, 4];
-  return [2, 3, 4, 5, 10];
+  if (couleur === "jaune" || couleur === "orange") return [2, 5, 10];
+  if (couleur === "verte") return [3, 4];
+  if (couleur === "bleue") return [6, 7];
+  if (couleur === "noire") return [8, 9, 6, 7];
+  return [2, 3, 4, 5, 6, 7, 8, 9, 10];
 }
 
 export const TABLES_DU_RENARD: JeuChoixDef<{ rangees: number; parRangee: number }, number> = {
@@ -147,7 +175,7 @@ export const TABLES_DU_RENARD: JeuChoixDef<{ rangees: number; parRangee: number 
     const res: QuestionChoix<{ rangees: number; parRangee: number }, number>[] = [];
     while (res.length < n) {
       const t = tables[Math.floor(rand() * tables.length)];
-      const k = entre(rand, 2, t === 10 ? 6 : 9);
+      const k = entre(rand, 2, t === 10 ? 6 : t >= 8 ? 8 : 9);
       // La table de t : k rangées de t jetons (ou t rangées de k, pour voir les deux sens).
       const [rangees, parRangee] = t === 10 || rand() < 0.6 ? [k, t] : [t, k];
       const v = rangees * parRangee;
@@ -198,22 +226,57 @@ function Jetons({ rangees, parRangee, corrige = false }: { rangees: number; parR
 type FormeFraction = "disque" | "rectangle" | "bande";
 export const PHRASE_FRACTION = "Quelle fraction de la figure est coloriée ?";
 export const CORRECTION_FRACTION = "Presque ! Compte toutes les parts égales, puis les parts coloriées.";
-const NOMS_FRACTIONS: Record<string, string> = { "1/2": "un demi", "1/3": "un tiers", "1/4": "un quart", "1/5": "un cinquième", "1/6": "un sixième", "1/8": "un huitième", "2/3": "deux tiers", "3/4": "trois quarts", "2/4": "deux quarts", "2/5": "deux cinquièmes", "3/5": "trois cinquièmes", "5/6": "cinq sixièmes", "3/8": "trois huitièmes" };
+const NOMS_FRACTIONS: Record<string, string> = { "1/2": "un demi", "1/3": "un tiers", "1/4": "un quart", "1/5": "un cinquième", "1/6": "un sixième", "1/8": "un huitième", "2/3": "deux tiers", "3/4": "trois quarts", "2/4": "deux quarts", "2/5": "deux cinquièmes", "3/5": "trois cinquièmes", "5/6": "cinq sixièmes", "3/8": "trois huitièmes", "1/10": "un dixième", "4/5": "quatre cinquièmes", "5/8": "cinq huitièmes", "3/10": "trois dixièmes", "7/10": "sept dixièmes" };
 
+/** Programme : dénominateurs 2, 3, 4, 5, 6, 8 ou 10 ; fractions unitaires dès la période 2, puis non unitaires. */
+const DENOMINATEURS = [2, 3, 4, 5, 6, 8, 10];
 export function fractionsDe(couleur: CouleurVisee): Array<[number, number]> {
-  if (couleur === "rouge") return [[2, 3], [3, 4], [2, 4], [2, 5], [3, 5], [5, 6], [3, 8]];
-  if (couleur === "noire") return [[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 8], [2, 3], [3, 4]];
-  return [[1, 2], [1, 3], [1, 4]];
+  const unitaires = DENOMINATEURS.map((d) => [1, d] as [number, number]);
+  const autres: Array<[number, number]> = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [3, 10], [7, 10]];
+  if (couleur === "jaune" || couleur === "orange") return unitaires;
+  return [...unitaires.slice(0, 3), ...autres];
 }
 
-export const FRACTIONS_EN_PARTS: JeuChoixDef<{ k: number; n: number; forme: FormeFraction }, string> = {
+/** Ceintures bleue et noire : comparer (même numérateur 1, ou même dénominateur). Rouge : ce qui reste du tout. */
+type SorteFraction = "lire" | "comparer" | "reste";
+const sortesFraction = (c: CouleurVisee): SorteFraction[] => (c === "bleue" ? ["lire", "comparer", "comparer"] : c === "noire" ? ["lire", "comparer"] : c === "rouge" ? ["lire", "reste", "comparer"] : ["lire"]);
+export const PHRASE_FRACTION_PLUS_GRANDE = "Quelle est la plus grande fraction ?";
+export const PHRASE_FRACTION_RESTE = "Quelle fraction de la figure n'est pas coloriée ?";
+export const CORRECTION_FRACTION_UNITE = "Presque ! Plus on partage le tout en parts nombreuses, plus chaque part est petite.";
+export const CORRECTION_FRACTION_MEME = "Presque ! Les parts ont la même taille : celle qui en a le plus est la plus grande.";
+
+type DonneesFraction = { k: number; n: number; forme: FormeFraction; sorte: SorteFraction; correction: string };
+
+/** « Quelle est la plus grande fraction ? » : 1/3, 1/5, 1/8 (même numérateur) ou 2/5, 4/5, 1/5 (même dénominateur). */
+function comparaison(rand: Rand): QuestionChoix<DonneesFraction, string> {
+  if (rand() < 0.5) {
+    const ds = melanger(DENOMINATEURS, rand).slice(0, 3);
+    const min = Math.min(...ds);
+    return { phrase: PHRASE_FRACTION_PLUS_GRANDE, reponse: `1/${min}`, choix: melanger(ds.map((d) => `1/${d}`), rand), donnees: { k: 1, n: min, forme: "bande", sorte: "comparer", correction: CORRECTION_FRACTION_UNITE } };
+  }
+  const d = [5, 6, 8, 10][entre(rand, 0, 3)];
+  const ks = melanger(Array.from({ length: d - 1 }, (_, i) => i + 1), rand).slice(0, 3);
+  const max = Math.max(...ks);
+  return { phrase: PHRASE_FRACTION_PLUS_GRANDE, reponse: `${max}/${d}`, choix: melanger(ks.map((k) => `${k}/${d}`), rand), donnees: { k: max, n: d, forme: "bande", sorte: "comparer", correction: CORRECTION_FRACTION_MEME } };
+}
+
+export const FRACTIONS_EN_PARTS: JeuChoixDef<DonneesFraction, string> = {
   id: "fractions-en-parts",
   titre: "Les fractions en parts",
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
     const liste = fractionsDe(couleur);
-    const res: QuestionChoix<{ k: number; n: number; forme: FormeFraction }, string>[] = [];
+    const sortes = sortesFraction(couleur);
+    const res: QuestionChoix<DonneesFraction, string>[] = [];
     while (res.length < n) {
-      const [k, d] = liste[Math.floor(rand() * liste.length)];
+      const sorte = sortes[Math.floor(rand() * sortes.length)];
+      if (sorte === "comparer") {
+        res.push(comparaison(rand));
+        continue;
+      }
+      const [k0, d] = liste[Math.floor(rand() * liste.length)];
+      // « Ce qui reste » : la réponse est la partie blanche, le piège est la partie coloriée.
+      const reste = sorte === "reste";
+      const k = reste ? d - k0 : k0;
       const reponse = `${k}/${d}`;
       // Pièges : parts coloriées sur parts blanches, parts blanches, une part de plus ou de moins.
       const pieges = [`${k}/${d - k}`, `${d - k}/${d}`, `${k}/${d + 1}`, `1/${d === 2 ? 3 : d - 1}`, `${k}/${d + 2}`].filter((x, i, a) => {
@@ -223,15 +286,31 @@ export const FRACTIONS_EN_PARTS: JeuChoixDef<{ k: number; n: number; forme: Form
       const choix = [reponse, ...pieges.slice(0, 2)];
       if (choix.length < 3 || (res.length && res[res.length - 1].reponse === reponse)) continue;
       const forme: FormeFraction = (["disque", "rectangle", "bande"] as const)[entre(rand, 0, 2)];
-      res.push({ phrase: PHRASE_FRACTION, reponse, choix: melanger(choix, rand), donnees: { k, n: d, forme } });
+      if (reste && !choix.includes(`${k0}/${d}`)) choix[2] = `${k0}/${d}`;
+      res.push({ phrase: reste ? PHRASE_FRACTION_RESTE : PHRASE_FRACTION, reponse, choix: melanger(choix, rand), donnees: { k: k0, n: d, forme, sorte, correction: CORRECTION_FRACTION } });
     }
     return res;
   },
-  dessin: (q) => <Figure {...q.donnees} />,
+  dessin: (q, _cache, apres) =>
+    q.donnees.sorte === "comparer" ? (
+      // Après une erreur, les fractions proposées apparaissent sur des bandes de même longueur.
+      apres === "faux" ? (
+        <div class="bandes-fractions">
+          {q.choix.map((f) => {
+            const [a, b] = f.split("/").map(Number);
+            return <Figure key={f} k={a} n={b} forme="bande" />;
+          })}
+        </div>
+      ) : (
+        <p class="aide-fractions">Les trois fractions parlent du même tout.</p>
+      )
+    ) : (
+      <Figure k={q.donnees.k} n={q.donnees.n} forme={q.donnees.forme} />
+    ),
   rendreChoix: (x) => <Fraction f={x} />,
   libelle: (x) => NOMS_FRACTIONS[x] ?? x.replace("/", " sur "),
-  correction: () => CORRECTION_FRACTION,
-  phrases: () => [PHRASE_FRACTION, CORRECTION_FRACTION],
+  correction: (q) => q.donnees.correction,
+  phrases: () => [PHRASE_FRACTION, PHRASE_FRACTION_PLUS_GRANDE, PHRASE_FRACTION_RESTE, CORRECTION_FRACTION, CORRECTION_FRACTION_UNITE, CORRECTION_FRACTION_MEME],
 };
 
 function Fraction({ f }: { f: string }) {

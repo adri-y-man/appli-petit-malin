@@ -1,11 +1,11 @@
 import type { ProgrammeClasse } from "../domain/types";
 import { ceintureRouge, ceintures, chrono } from "./construire";
 
-// CE1 : programme du cycle 2. Les objectifs marqués « ! » sont datés ou chiffrés
-// par le programme lui-même ; le reste du découpage est une proposition.
-// À vérifier ligne à ligne avec le texte du BO (voir docs/questions-ouvertes.md) :
-// seuls les repères dont nous sommes sûrs sont marqués officiels pour l'instant.
-// Tables de multiplication : 2, 5 et 10, puis 3 et 4 (docs/decisions.md).
+// CE1 : programmes de français et de mathématiques du cycle 2 (annexes 3 et 4 du
+// BO n°41 du 31 octobre 2024), relus le 11 décembre 2026.
+// Les objectifs marqués « ! » sont datés ou chiffrés par le programme lui-même
+// (« dès la période 2 », « en fin d'année », « 12 résultats en 3 minutes ») ;
+// le reste du découpage en ceintures est une proposition.
 
 export const PROGRAMME_CE1: ProgrammeClasse = {
   classe: "CE1",
@@ -15,11 +15,11 @@ export const PROGRAMME_CE1: ProgrammeClasse = {
       id: "lecture",
       nom: "Lecture",
       ceintures: ceintures([
-        { objectifs: ["Lire tous les sons sans hésiter", "Comprendre un texte court lu seul"], jeux: ["lecture-flash", "lis-et-comprends"] },
-        { objectifs: ["Lire des mots longs d'un coup d'œil", "Les contraires"], jeux: ["lecture-flash", "le-mot-juste"] },
-        { objectifs: ["L'ordre alphabétique", "Retrouver une information dans un texte"], jeux: ["ordre-alphabetique", "lis-et-comprends"] },
-        { objectifs: ["Lire des groupes de mots d'un coup d'œil", "Les familles de mots", "Les synonymes"], jeux: ["lecture-flash", "familles-de-mots", "le-mot-juste"] },
-        { objectifs: ["Lire une phrase d'un coup d'œil", "Comprendre ce qui n'est pas écrit", "Comprendre un texte d'une page"], jeux: ["lis-et-comprends", "lecture-flash"] },
+        { objectifs: ["Décoder toutes les correspondances, même complexes", "Comprendre un texte court lu seul"], jeux: ["lecture-flash", "lis-et-comprends"] },
+        { objectifs: ["Lire des mots longs d'un coup d'œil", "Les contraires, aussi avec in- et dé- (visible, invisible)"], jeux: ["lecture-flash", "le-mot-juste"] },
+        { objectifs: ["Consulter un dictionnaire : l'ordre alphabétique", "Retrouver une information dans un texte"], jeux: ["ordre-alphabetique", "lis-et-comprends"] },
+        { objectifs: ["Lire des groupes de mots ensemble", "Les familles de mots et les synonymes", "Savoir qui est « il » ou « elle » dans un texte"], jeux: ["lecture-flash", "familles-de-mots", "le-mot-juste", "lis-et-comprends"] },
+        { objectifs: ["!Lire 70 mots par minute (fin d'année)", "!Comprendre seul un texte d'une quinzaine de lignes (fin d'année)", "Comprendre ce qui n'est pas écrit, dans des cas simples"], jeux: ["lis-et-comprends", "lecture-flash"] },
       ]),
       rouge: ceintureRouge({ objectifs: ["Chercher dans le dictionnaire (deuxième et troisième lettres)", "Comprendre un texte documentaire"], jeux: ["ordre-alphabetique", "lis-et-comprends"] }),
     },
@@ -27,37 +27,37 @@ export const PROGRAMME_CE1: ProgrammeClasse = {
       id: "langue",
       nom: "Langue",
       ceintures: ceintures([
-        { objectifs: ["Être et avoir au présent", "Mots invariables (toujours, beaucoup…)", "La phrase : majuscule et point"], jeux: ["les-verbes-du-renard", "dictee-du-renard", "remets-la-phrase"] },
+        { objectifs: ["Être et avoir au présent", "Mots invariables (toujours, beaucoup, ici…)", "La phrase : majuscule et point"], jeux: ["les-verbes-du-renard", "dictee-du-renard", "remets-la-phrase"] },
         { objectifs: ["Le nom, le verbe, le déterminant, l'adjectif", "Présent des verbes en -er"], jeux: ["tri-des-mots", "les-verbes-du-renard"] },
-        { objectifs: ["Trouver le verbe d'une phrase", "a ou à, et ou est", "Le pluriel des noms"], jeux: ["detective-de-la-phrase", "le-bon-petit-mot", "accorde"] },
-        { objectifs: ["Trouver le sujet du verbe", "Présent de aller, faire, dire, venir"], jeux: ["detective-de-la-phrase", "les-verbes-du-renard"] },
-        { objectifs: ["son ou sont, on ou ont", "Accorder le verbe avec son sujet", "Écrire les mots invariables"], jeux: ["le-bon-petit-mot", "les-verbes-du-renard", "dictee-du-renard"] },
+        { objectifs: ["Trouver le verbe et son sujet", "L'imparfait", "Phrase déclarative, interrogative, impérative"], jeux: ["detective-de-la-phrase", "les-verbes-du-renard", "le-type-de-phrase"] },
+        { objectifs: ["Le futur", "Les accords dans le groupe du nom", "a ou à, et ou est"], jeux: ["les-verbes-du-renard", "accorde", "le-bon-petit-mot"] },
+        { objectifs: ["Le passé composé", "Le nom propre et le pronom", "Le pluriel des verbes : ils chantent"], jeux: ["les-verbes-du-renard", "tri-des-mots", "dictee-du-renard"] },
       ]),
-      rouge: ceintureRouge({ objectifs: ["Le futur des verbes en -er, d'être et d'avoir", "Toutes les sortes de mots, sans se tromper"], jeux: ["les-verbes-du-renard", "tri-des-mots"] }),
+      rouge: ceintureRouge({ objectifs: ["Tous les temps de l'année, sans se tromper", "son ou sont, on ou ont"], jeux: ["les-verbes-du-renard", "le-bon-petit-mot"] }),
     },
     {
       id: "calcul",
       nom: "Calcul mental",
       ceintures: ceintures([
-        { objectifs: ["Tables d'addition dans les deux sens", "Ajouter ou retrancher des dizaines", "Passer la dizaine (47 + 8)"], jeux: ["calcul-flash", "calculs-2-termes"], epreuve: chrono(60, 6) },
-        { objectifs: ["Tables de multiplication de 2, de 5 et de 10", "Doubles et moitiés jusqu'à 100"], jeux: ["tables-du-renard", "calcul-flash"], epreuve: chrono(60, 6) },
-        { objectifs: ["Ajouter ou retrancher 9, 11, 19, 21", "Additionner deux nombres à deux chiffres", "Compléments à 100"], jeux: ["calcul-flash", "premieres-equations", "operations-posees"], epreuve: chrono(90, 7) },
-        { objectifs: ["Tables de multiplication de 3 et de 4", "Multiplier par 10", "Soustraire deux nombres à deux chiffres"], jeux: ["tables-du-renard", "calcul-flash", "operations-posees"], epreuve: chrono(90, 7) },
-        { objectifs: ["Toutes les tables de l'année, sans hésiter", "Calculer vite : 10 résultats en 3 minutes"], jeux: ["defi-chrono", "tables-du-renard"], epreuve: chrono(180, 10) },
+        { objectifs: ["Tables d'addition dans les deux sens", "Les procédures du CP", "Ajouter ou retirer des dizaines (234 + 60)"], jeux: ["calcul-flash", "calculs-2-termes", "operations-posees"], epreuve: chrono(60, 8) },
+        { objectifs: ["Tables de multiplication de 2, de 5 et de 10", "Doubles et moitiés à connaitre", "Ajouter 9, 19 ou 29"], jeux: ["tables-du-renard", "calcul-flash"], epreuve: chrono(60, 6) },
+        { objectifs: ["Tables de 3 et de 4", "523 − 7 : passer par la dizaine", "Ajouter ou retirer des centaines"], jeux: ["tables-du-renard", "calcul-flash", "premieres-equations"], epreuve: chrono(90, 7) },
+        { objectifs: ["Tables de 6 et de 7", "Multiplier par 10", "La moitié d'un nombre pair (470)"], jeux: ["tables-du-renard", "calcul-flash", "operations-posees"], epreuve: chrono(120, 9) },
+        { objectifs: ["!12 résultats en 3 minutes (fin d'année)", "!Tables d'addition : 12 égalités en 1 minute (fin d'année)", "!Tables de multiplication, doubles et moitiés : 8 égalités en 1 minute (fin d'année)", "Tables de 8 et de 9, 13 × 7"], jeux: ["defi-chrono", "tables-du-renard"], epreuve: chrono(180, 12) },
       ]),
-      rouge: ceintureRouge({ objectifs: ["Ajouter ou retrancher des centaines", "Les tables dans les deux sens (? × 4 = 28)", "Doubles et moitiés jusqu'à 1 000"], jeux: ["calcul-flash", "premieres-equations"], epreuve: chrono(180, 11) }),
+      rouge: ceintureRouge({ objectifs: ["Toutes les tables dans les deux sens (? × 7 = 56)", "Calculs à deux chiffres plus longs"], jeux: ["calcul-flash", "premieres-equations"], epreuve: chrono(180, 13) }),
     },
     {
       id: "nombres-problemes",
       nom: "Nombres et problèmes",
       ceintures: ceintures([
-        { objectifs: ["Les nombres jusqu'à 100", "Problèmes : ajouter, retirer, comparer"], jeux: ["centaines-dizaines-unites", "problemes-du-renard"] },
-        { objectifs: ["Les centaines : nombres jusqu'à 500", "Comparer et ranger les nombres"], jeux: ["centaines-dizaines-unites", "crocodile"] },
-        { objectifs: ["Problèmes de groupes égaux et de partage", "Lire l'heure : heures et demi-heures"], jeux: ["problemes-du-renard", "quelle-heure"] },
-        { objectifs: ["Les fractions : un demi, un tiers, un quart", "Problèmes en deux étapes"], jeux: ["fractions-en-parts", "problemes-du-renard"] },
-        { objectifs: ["!Nombres jusqu'à 1 000 (fin de CE1)", "Se repérer sur une droite graduée", "La symétrie", "Lire l'heure : les quarts d'heure"], jeux: ["droite-graduee", "symetrie", "centaines-dizaines-unites", "quelle-heure"] },
+        { objectifs: ["!Les centaines, dès la période 1", "Problèmes : parties d'un tout, ajouter, retirer"], jeux: ["centaines-dizaines-unites", "problemes-du-renard"] },
+        { objectifs: ["!Nombres jusqu'à 1 000 (au plus tard en période 2)", "!Fractions d'un tout : un demi, un tiers, un quart… (dès la période 2)", "!Les centimes d'euro (au plus tard en période 2)"], jeux: ["centaines-dizaines-unites", "fractions-en-parts", "boutique-du-renard", "crocodile"] },
+        { objectifs: ["!Soustraction posée (au plus tard en période 3)", "!Écrire les prix avec une virgule (dès la période 3)", "Problèmes de groupes égaux et de partage"], jeux: ["operations-posees", "boutique-du-renard", "problemes-du-renard"] },
+        { objectifs: ["!Comparer des fractions (dès la période 4)", "Fractions comme deux tiers, trois huitièmes", "Lire l'heure : heures et demi-heures", "Problèmes en deux étapes"], jeux: ["fractions-en-parts", "quelle-heure", "problemes-du-renard"] },
+        { objectifs: ["Se repérer sur une demi-droite graduée", "Compléter une figure par symétrie", "Lire l'heure : les quarts d'heure", "Collections avec plus de 9 unités, dizaines ou centaines"], jeux: ["droite-graduee", "symetrie", "quelle-heure", "centaines-dizaines-unites"] },
       ]),
-      rouge: ceintureRouge({ objectifs: ["Comparer des nombres très proches jusqu'à 1 000", "Problèmes avec une donnée inutile", "Les fractions plus grandes : deux tiers, trois quarts"], jeux: ["crocodile", "problemes-du-renard", "fractions-en-parts"] }),
+      rouge: ceintureRouge({ objectifs: ["Comparer des nombres très proches jusqu'à 1 000", "Problèmes avec une donnée inutile", "Ce qui reste d'un tout (3/10 en bleu, le reste en rouge)"], jeux: ["crocodile", "problemes-du-renard", "fractions-en-parts"] }),
     },
   ],
 };

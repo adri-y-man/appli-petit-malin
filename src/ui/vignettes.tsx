@@ -268,6 +268,7 @@ const VIGNETTES: Record<string, Def> = {
   "detective-de-la-phrase": { texte: "Qui ?" },
   "le-bon-petit-mot": { texte: "a à" },
   "les-verbes-du-renard": { texte: "-ent" },
+  "le-type-de-phrase": { texte: ". ? !" },
   "centaines-dizaines-unites": { texte: "347" },
   "tables-du-renard": { picto: "jetons" },
   "fractions-en-parts": { picto: "fraction" },

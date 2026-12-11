@@ -7,445 +7,387 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 2390
-- **Phrases sans fichier audio : 430**
-- Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
+- Phrases que l'appli peut dire : 2427
+- **Phrases sans fichier audio : 205**
+- Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 168
 
 ## Phrases sans fichier audio
 
-- `2d399576` Presque ! Regarde bien la bonne réponse.
-- `6f864f03` Presque ! C'était anniversaire.
-- `d70b2b2c` Presque ! C'était bibliothèque.
-- `1051d53a` Presque ! C'était crocodile.
-- `ae0a5644` Presque ! C'était dinosaure.
-- `828607df` Presque ! C'était hélicoptère.
-- `9d6c209b` Presque ! C'était ordinateur.
-- `7c3bf8c2` Presque ! C'était pyjama.
-- `3cec022a` Presque ! C'était récréation.
-- `b4b0ab02` Presque ! C'était sauterelle.
-- `4ac57daf` Presque ! C'était trampoline.
-- `d4fbd076` Presque ! C'était escargot.
-- `57afccb0` Presque ! C'était marionnette.
-- `f3c4c6af` Presque ! C'était chocolat.
-- `4ed91d7b` Presque ! C'était kangourou.
-- `e17eb938` Presque ! C'était coquillage.
-- `6546ff62` Presque ! C'était citrouille.
-- `b6fc4506` Presque ! C'était bicyclette.
-- `ee3cf2a0` Presque ! C'était maîtresse.
-- `367f23a3` Presque ! C'était toboggan.
-- `564f4d02` Presque ! C'était hippopotame.
-- `41edbc1f` Presque ! C'était perroquet.
-- `68a9d658` Presque ! C'était femme.
-- `bdd90504` Presque ! C'était monsieur.
-- `b599770a` Presque ! C'était oignon.
-- `62dcb88a` Presque ! C'était sept.
-- `af69d03f` Presque ! C'était doigt.
-- `35daa55e` Presque ! C'était second.
-- `2ed2985b` Presque ! C'était automne.
-- `d6c59536` Presque ! C'était œil.
-- `f481e1f1` Presque ! C'était écho.
-- `a65e8518` Presque ! C'était chorale.
-- `9ef0d467` Presque ! C'était août.
-- `30f2a094` Presque ! C'était pied.
-- `10b4aa4b` Presque ! C'était temps.
-- `5d7aefc1` Presque ! C'était longtemps.
-- `623f892e` Presque ! C'était beaucoup.
-- `e31f6f89` Presque ! C'était toujours.
-- `c7c6422b` Presque ! C'était aujourd'hui.
-- `f59f53b1` Presque ! C'était maintenant.
-- `ac4a2516` Presque ! C'était pourquoi.
-- `fcb129e9` Presque ! C'était comment.
-- `5bd1bee3` Presque ! C'était un gros chien.
-- `f7ca781c` Presque ! C'était la petite fille.
-- `e65bf7a9` Presque ! C'était mon grand frère.
-- `ef069a0d` Presque ! C'était sous la table.
-- `73c0b6ed` Presque ! C'était dans le jardin.
-- `2cfd35d5` Presque ! C'était au bord de la mer.
-- `a95241c3` Presque ! C'était une tarte aux pommes.
-- `0d155e65` Presque ! C'était le chat noir.
-- `54c6de3f` Presque ! C'était sur le toit.
-- `f20414a0` Presque ! C'était à la piscine.
-- `c78519fe` Presque ! C'était les belles fleurs.
-- `6164edf7` Presque ! C'était un ballon rouge.
-- `4ae9e0ce` Presque ! Regarde bien chaque mot.
-- `1666ecb9` Presque ! Compare les centaines, puis les dizaines, puis les unités.
-- `f08d7fb3` Lou a 56 fraises. On lui en donne 7. Combien de fraises a-t-elle maintenant ?
-- `c58a8cb5` Léo a 100 pommes. Il en donne 43. Combien de pommes lui reste-t-il ?
-- `5713e604` Dans un panier, il y a 21 carottes. Dans l'autre, il y en a 18. Combien de carottes en tout ?
-- `d7cb2773` Noé a 52 pommes. Léo en a 7 de plus. Combien de pommes a Léo ?
-- `058ab708` Léo a 11 pommes. On lui en donne 22. Combien de pommes a-t-il maintenant ?
-- `2feba98f` Léo a 33 fraises. Il en donne 28. Combien de fraises lui reste-t-il ?
-- `ff6f41dd` Dans un panier, il y a 15 carottes. Dans l'autre, il y en a 12. Combien de carottes en tout ?
-- `3d26663c` Noé a 44 pommes. Léo en a 12 de plus. Combien de pommes a Léo ?
-- `0618b36d` Sam a 46 carottes. On lui en donne 8. Combien de carottes a-t-il maintenant ?
-- `08bf4c18` Jade a 57 étoiles. Elle en donne 53. Combien d'étoiles lui reste-t-il ?
-- `d78e72be` Dans un panier, il y a 21 pommes. Dans l'autre, il y en a 5. Combien de pommes en tout ?
-- `75da973c` Léo a 62 étoiles. Inès en a 27 de plus. Combien d'étoiles a Inès ?
-- `99f6763d` Sam a 13 ballons. On lui en donne 48. Combien de ballons a-t-il maintenant ?
-- `87844450` Lou a 68 étoiles. Elle en donne 42. Combien d'étoiles lui reste-t-il ?
-- `589d3707` Dans un panier, il y a 25 champignons. Dans l'autre, il y en a 15. Combien de champignons en tout ?
-- `62956fe9` Inès a 44 ballons. Léo en a 4 de plus. Combien de ballons a Léo ?
-- `9045a52e` Jade a 5 fraises. On lui en donne 71. Combien de fraises a-t-elle maintenant ?
-- `53c05799` Sam a 39 carottes. Il en donne 16. Combien de carottes lui reste-t-il ?
-- `51b60ddc` Dans un panier, il y a 15 pommes. Dans l'autre, il y en a 22. Combien de pommes en tout ?
-- `a0fa9357` Inès a 55 fraises. Léo en a 11 de plus. Combien de fraises a Léo ?
-- `6bba39e8` Léo a 34 fraises. On lui en donne 49. Combien de fraises a-t-il maintenant ?
-- `aa6356d0` Sam a 72 carottes. Il en donne 32. Combien de carottes lui reste-t-il ?
-- `35234743` Dans un panier, il y a 77 champignons. Dans l'autre, il y en a 9. Combien de champignons en tout ?
-- `bd67c72b` Léo a 37 ballons. Inès en a 22 de plus. Combien de ballons a Inès ?
-- `f36c2df1` Noé a 15 carottes. On lui en donne 76. Combien de carottes a-t-il maintenant ?
-- `00ccb499` Jade a 57 carottes. Elle en donne 16. Combien de carottes lui reste-t-il ?
-- `2670af5b` Dans un panier, il y a 4 carottes. Dans l'autre, il y en a 70. Combien de carottes en tout ?
-- `25646c72` Sam a 53 carottes. Léo en a 11 de plus. Combien de carottes a Léo ?
-- `edabee05` Jade a 23 fraises. On lui en donne 38. Combien de fraises a-t-elle maintenant ?
-- `e625a19f` Jade a 30 pommes. Elle en donne 17. Combien de pommes lui reste-t-il ?
-- `7198c005` Sam a 14 fraises. On lui en donne 36. Combien de fraises a-t-il maintenant ?
-- `7e3f012f` Lou a 28 fraises. Elle en donne 14. Combien de fraises lui reste-t-il ?
-- `a4e6688d` Lou a 11 étoiles. Léo en a 15 de plus. Combien d'étoiles a Léo ?
-- `2e7aac5e` Jade a 6 planches de 10 étoiles. Combien d'étoiles en tout ?
-- `bef36caf` Léo a 29 champignons. On lui en donne 33. Combien de champignons a-t-il maintenant ?
-- `fa24d16f` Inès a 48 champignons. Elle en donne 5. Combien de champignons lui reste-t-il ?
-- `1183c3d0` Inès a 50 champignons. Léo en a 22 de plus. Combien de champignons a Léo ?
-- `f6492e9c` Inès a 2 planches de 3 étoiles. Combien d'étoiles en tout ?
-- `3d9bc937` Inès a 19 carottes. On lui en donne 11. Combien de carottes a-t-elle maintenant ?
-- `f8913882` Noé a 91 champignons. Il en donne 23. Combien de champignons lui reste-t-il ?
-- `4708cacc` Jade a 37 carottes. Léo en a 27 de plus. Combien de carottes a Léo ?
-- `7ec5bcba` Lou a 2 sacs de 10 pommes. Combien de pommes en tout ?
-- `23558361` Lou a 34 champignons. On lui en donne 12. Combien de champignons a-t-elle maintenant ?
-- `5232474c` Lou a 72 pommes. Elle en donne 25. Combien de pommes lui reste-t-il ?
-- `0345d569` Inès a 5 fraises. Léo en a 16 de plus. Combien de fraises a Léo ?
-- `7178c2de` Léo a 3 paniers de 4 champignons. Combien de champignons en tout ?
-- `c2b9a404` Noé a 12 ballons. On lui en donne 32. Combien de ballons a-t-il maintenant ?
-- `ded33cd9` Noé a 36 fraises. Il en donne 7. Combien de fraises lui reste-t-il ?
-- `19715c9d` Noé a 46 carottes. Léo en a 4 de plus. Combien de carottes a Léo ?
-- `31960124` Lou a 7 barquettes de 4 fraises. Combien de fraises en tout ?
-- `dd723e1d` Jade a 22 carottes. On lui en donne 77. Combien de carottes a-t-elle maintenant ?
-- `fa397bd5` Lou a 58 pommes. Elle en donne 22. Combien de pommes lui reste-t-il ?
-- `a627428b` Inès a 40 étoiles. Léo en a 28 de plus. Combien d'étoiles a Léo ?
-- `adf0fe0e` Inès a 9 sacs de 2 pommes. Combien de pommes en tout ?
-- `1d513337` Noé a 6 carottes. On lui en donne 49. Combien de carottes a-t-il maintenant ?
-- `242996d7` Noé a 23 champignons. Il en donne 10. Combien de champignons lui reste-t-il ?
-- `dd2124df` Léo a 79 fraises. Inès en a 8 de plus. Combien de fraises a Inès ?
-- `5bedc94b` Lou a 3 barquettes de 5 fraises. Combien de fraises en tout ?
-- `15f5e97d` Jade a 42 pommes. On lui en donne 22. Combien de pommes a-t-elle maintenant ?
-- `3479e5af` Léo a 39 carottes. Il en donne 19. Combien de carottes lui reste-t-il ?
-- `12d107d5` Léo a 2 filets de 3 ballons. Combien de ballons en tout ?
-- `a7c7f207` Noé partage 10 pommes entre 2 amis. Chacun en reçoit autant. Combien de pommes chaque ami reçoit-il ?
-- `4059ae34` Sam a 57 fraises. On lui en donne 32. Combien de fraises a-t-il maintenant ?
-- `423c8fcc` Sam a 88 fraises. Il en donne 31. Combien de fraises lui reste-t-il ?
-- `9772e21b` Jade a 2 barquettes de 4 fraises. Combien de fraises en tout ?
-- `425aef9e` Noé partage 12 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `cb4075d8` Léo a 44 carottes. On lui en donne 20. Combien de carottes a-t-il maintenant ?
-- `a2e733bd` Sam a 78 champignons. Il en donne 44. Combien de champignons lui reste-t-il ?
-- `46166ec9` Lou a 4 filets de 5 ballons. Combien de ballons en tout ?
-- `d613a6d3` Léo partage 35 carottes entre 5 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `e019445a` Jade a 25 champignons. On lui en donne 19. Combien de champignons a-t-elle maintenant ?
-- `e9b2709e` Inès a 20 étoiles. Elle en donne 8. Combien d'étoiles lui reste-t-il ?
-- `a123ecad` Sam a 4 paniers de 3 champignons. Combien de champignons en tout ?
-- `84902362` Léo a 23 fraises. On lui en donne 29. Combien de fraises a-t-il maintenant ?
-- `3aafcc44` Inès a 93 pommes. Elle en donne 28. Combien de pommes lui reste-t-il ?
-- `f82c3625` Inès a 9 paniers de 3 champignons. Combien de champignons en tout ?
-- `4bd5e53b` Lou partage 10 ballons entre 2 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
-- `4cff31b8` Jade a 8 carottes. On lui en donne 18. Combien de carottes a-t-elle maintenant ?
-- `299ce407` Sam a 100 champignons. Il en donne 57. Combien de champignons lui reste-t-il ?
-- `5892b83d` Noé a 2 filets de 5 ballons. Combien de ballons en tout ?
-- `681e9b94` Lou partage 50 carottes entre 5 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `a7ddaf1e` Jade a 39 champignons. On lui en donne 45. Combien de champignons a-t-elle maintenant ?
-- `ac792e34` Lou a 42 champignons. Elle en donne 13. Combien de champignons lui reste-t-il ?
-- `74b3d50e` Léo a 6 filets de 2 ballons. Combien de ballons en tout ?
-- `8d8ec6db` Jade partage 40 fraises entre 5 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
-- `4f808338` Lou a 36 étoiles. On lui en donne 46. Combien d'étoiles a-t-elle maintenant ?
-- `eb4a1061` Jade a 40 pommes. Elle en donne 12. Combien de pommes lui reste-t-il ?
-- `60dcd8f9` Jade a 3 barquettes de 10 fraises. Combien de fraises en tout ?
-- `c6d9f2e2` Inès partage 21 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `8360a515` Léo a 4 champignons. On lui en donne 21. Combien de champignons a-t-il maintenant ?
-- `5c362d33` Léo a 89 points. Il en gagne 21, puis en donne 41. Combien de points a-t-il maintenant ?
-- `716f7c21` Lou a 4 planches de 4 étoiles. Combien d'étoiles en tout ?
-- `89e6e480` Léo partage 28 fraises entre 4 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
-- `dcc01bfc` Inès a 112 points. Léo en a 10 de plus. Combien de points a Léo ?
-- `3fe40fd8` Léo a 66 points. Il en gagne 27, puis en donne 3. Combien de points a-t-il maintenant ?
-- `3b16e602` Jade a 2 sacs de 5 pommes. Combien de pommes en tout ?
-- `0cce8c16` Sam partage 15 carottes entre 5 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `43db71fd` Léo a 47 points. Inès en a 23 de plus. Combien de points a Inès ?
-- `35a4ea7a` Noé a 34 points. Il en gagne 51, puis en donne 43. Combien de points a-t-il maintenant ?
-- `287e4113` Lou a 8 bottes de 5 carottes. Combien de carottes en tout ?
-- `dad76551` Sam partage 8 étoiles entre 4 amis. Chacun en reçoit autant. Combien d'étoiles chaque ami reçoit-il ?
-- `3379239a` Inès a 51 autocollants. Léo en a 25 de plus. Combien d'autocollants a Léo ?
-- `2b9474dc` Jade a 69 points. Elle en gagne 38, puis en donne 64. Combien de points a-t-elle maintenant ?
-- `1627d8a0` Léo a 2 sacs de 3 pommes. Combien de pommes en tout ?
-- `76886196` Jade partage 50 étoiles entre 5 amis. Chacun en reçoit autant. Combien d'étoiles chaque ami reçoit-il ?
-- `020d5ff5` Inès a 173 autocollants. Léo en a 18 de plus. Combien d'autocollants a Léo ?
-- `6d37ea58` Noé a 34 autocollants. Il en gagne 22, puis en donne 14. Combien d'autocollants a-t-il maintenant ?
-- `273f850b` Sam a 5 barquettes de 2 fraises. Combien de fraises en tout ?
-- `381b279d` Inès partage 16 fraises entre 2 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
-- `f21efb80` Noé a 25 images. Léo en a 13 de plus. Combien d'images a Léo ?
-- `527dc4ac` Noé a 76 autocollants. Il en gagne 54, puis en donne 37. Combien d'autocollants a-t-il maintenant ?
-- `e2666a3c` Jade a 7 sacs de 2 pommes. Combien de pommes en tout ?
-- `3a4f9848` Inès partage 28 fraises entre 4 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
-- `72a0969f` Jade a 149 points. Léo en a 22 de plus. Combien de points a Léo ?
-- `27c8fa09` Noé a 74 autocollants. Il en gagne 24, puis en donne 11. Combien d'autocollants a-t-il maintenant ?
-- `2eddf77b` Inès a 7 paniers de 3 champignons. Combien de champignons en tout ?
-- `5bb7811c` Noé partage 45 ballons entre 5 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
-- `d6b40da0` Jade a 46 images. Léo en a 25 de plus. Combien d'images a Léo ?
-- `9cbae88d` Inès a 75 images. Elle en gagne 29, puis en donne 31. Combien d'images a-t-elle maintenant ?
-- `8ea2f00e` Lou a 6 bottes de 4 carottes. Combien de carottes en tout ?
-- `bd439269` Lou a 118 images. Elle en gagne 158, puis en donne 133. Combien d'images a-t-elle maintenant ?
-- `b925bcf4` Lou a 7 filets de 5 ballons. Combien de ballons en tout ?
-- `7b8a6972` Sam partage 36 ballons entre 4 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
-- `a0ea8355` Inès a 214 images. Elle en donne 169. Combien d'images lui reste-t-il ?
-- `a2a2efe3` Noé a 241 autocollants. On lui en donne 228. Combien d'autocollants a-t-il maintenant ?
-- `b23ccbc6` Noé a 163 autocollants. Il en gagne 19, puis en donne 118. Combien d'autocollants a-t-il maintenant ?
-- `f3514b4b` Sam a 3 bottes de 3 carottes. Combien de carottes en tout ?
-- `e4270e62` Inès partage 9 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `e6f3dec1` Léo a 333 points. Il en donne 322. Combien de points lui reste-t-il ?
-- `860e9356` Noé a 180 points. On lui en donne 5. Combien de points a-t-il maintenant ?
-- `b4370e6b` Noé a 134 points. Il en gagne 19, puis en donne 63. Combien de points a-t-il maintenant ?
-- `1a14d166` Léo a 4 barquettes de 10 fraises. Combien de fraises en tout ?
-- `b4002fee` Jade partage 18 carottes entre 3 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `5073419b` Noé a 430 images. Il en donne 328. Combien d'images lui reste-t-il ?
-- `3c223822` Sam a 138 autocollants. On lui en donne 119. Combien d'autocollants a-t-il maintenant ?
-- `67eb6e7a` Inès a 110 images. Elle en gagne 130, puis en donne 116. Combien d'images a-t-elle maintenant ?
-- `20df6bac` Léo a 3 bottes de 3 carottes. Combien de carottes en tout ?
-- `914c80be` Sam partage 14 carottes entre 2 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
-- `7dc0b00d` Jade a 64 autocollants. Elle en donne 61. Combien d'autocollants lui reste-t-il ?
-- `db8faf64` Jade a 60 autocollants. On lui en donne 9. Combien d'autocollants a-t-elle maintenant ?
-- `920cc335` Lou a 79 points. Elle en gagne 137, puis en donne 40. Combien de points a-t-elle maintenant ?
-- `d78a0172` Jade a 8 bottes de 2 carottes. Combien de carottes en tout ?
-- `d8928c84` Inès partage 28 champignons entre 4 amis. Chacun en reçoit autant. Combien de champignons chaque ami reçoit-il ?
-- `6e84b182` Inès a 410 images. Elle en donne 155. Combien d'images lui reste-t-il ?
-- `eea18f30` Noé a 27 autocollants. On lui en donne 234. Combien d'autocollants a-t-il maintenant ?
-- `08b4f8e8` Léo a 56 autocollants. Il en gagne 105, puis en donne 113. Combien d'autocollants a-t-il maintenant ?
-- `31d60dc5` Sam a 7 planches de 2 étoiles. Combien d'étoiles en tout ?
-- `b0ae1627` Lou partage 18 champignons entre 2 amis. Chacun en reçoit autant. Combien de champignons chaque ami reçoit-il ?
-- `ef3cdc54` Noé a 328 images. Il en donne 208. Combien d'images lui reste-t-il ?
-- `c7145662` Noé a 102 images. On lui en donne 373. Combien d'images a-t-il maintenant ?
-- `30255bc2` Lou a 481 points. Elle en gagne 272, puis en donne 307. Lou a aussi 3 billes. Combien de points a-t-elle maintenant ?
-- `d4faabf7` Inès a 4 bottes de 10 carottes. Inès a aussi 3 billes. Combien de carottes en tout ?
-- `89a8dbb8` Noé partage 10 étoiles entre 2 amis. Chacun en reçoit autant. Noé a aussi 4 billes. Combien d'étoiles chaque ami reçoit-il ?
-- `01a3e38d` Inès a 672 autocollants. Elle en donne 7. Inès a aussi 4 billes. Combien d'autocollants lui reste-t-il ?
-- `96114724` Inès a 292 points. Elle en gagne 297, puis en donne 283. Inès a aussi 5 billes. Combien de points a-t-elle maintenant ?
-- `4caaf314` Lou a 5 paniers de 4 champignons. Lou a aussi 3 billes. Combien de champignons en tout ?
-- `7acea08f` Lou partage 35 champignons entre 5 amis. Chacun en reçoit autant. Lou a aussi 7 billes. Combien de champignons chaque ami reçoit-il ?
-- `dd38bcdd` Sam a 584 images. Il en donne 492. Sam a aussi 9 billes. Combien d'images lui reste-t-il ?
-- `954e198b` Inès a 291 autocollants. Elle en gagne 232, puis en donne 274. Inès a aussi 6 billes. Combien d'autocollants a-t-elle maintenant ?
-- `81bef816` Noé a 2 bottes de 10 carottes. Noé a aussi 8 billes. Combien de carottes en tout ?
-- `64a38ea6` Jade partage 12 étoiles entre 2 amis. Chacun en reçoit autant. Jade a aussi 4 billes. Combien d'étoiles chaque ami reçoit-il ?
-- `0cb4c85b` Inès a 811 points. Elle en donne 381. Inès a aussi 4 billes. Combien de points lui reste-t-il ?
-- `da24f17d` Sam a 148 autocollants. Il en gagne 262, puis en donne 322. Sam a aussi 2 billes. Combien d'autocollants a-t-il maintenant ?
-- `6fcfe6a6` Inès a 5 bottes de 4 carottes. Inès a aussi 6 billes. Combien de carottes en tout ?
-- `b3ee3624` Jade partage 8 carottes entre 4 amis. Chacun en reçoit autant. Jade a aussi 7 billes. Combien de carottes chaque ami reçoit-il ?
-- `01d406d6` Noé a 900 points. Il en donne 358. Noé a aussi 9 billes. Combien de points lui reste-t-il ?
-- `23e15a58` Sam a 448 points. Il en gagne 288, puis en donne 216. Sam a aussi 2 billes. Combien de points a-t-il maintenant ?
-- `0b329247` Léo a 8 paniers de 10 champignons. Léo a aussi 6 billes. Combien de champignons en tout ?
-- `4658e2f3` Noé partage 6 ballons entre 3 amis. Chacun en reçoit autant. Noé a aussi 9 billes. Combien de ballons chaque ami reçoit-il ?
-- `7598d8c9` Jade a 445 points. Elle en donne 110. Jade a aussi 5 billes. Combien de points lui reste-t-il ?
-- `0562efed` Sam a 229 points. Il en gagne 298, puis en donne 12. Sam a aussi 5 billes. Combien de points a-t-il maintenant ?
-- `c8dc9171` Inès a 7 bottes de 5 carottes. Inès a aussi 2 billes. Combien de carottes en tout ?
-- `55c1e963` Jade partage 32 ballons entre 4 amis. Chacun en reçoit autant. Jade a aussi 5 billes. Combien de ballons chaque ami reçoit-il ?
-- `5eefca47` Lou a 615 points. Elle en donne 269. Lou a aussi 5 billes. Combien de points lui reste-t-il ?
-- `6306f2bb` Inès a 300 images. Elle en gagne 52, puis en donne 306. Inès a aussi 3 billes. Combien d'images a-t-elle maintenant ?
-- `a127c6b6` Inès a 2 filets de 2 ballons. Inès a aussi 7 billes. Combien de ballons en tout ?
-- `f9c53ca9` Sam partage 24 pommes entre 3 amis. Chacun en reçoit autant. Sam a aussi 3 billes. Combien de pommes chaque ami reçoit-il ?
-- `9001df99` Léo a 477 points. Il en donne 338. Léo a aussi 5 billes. Combien de points lui reste-t-il ?
-- `796d1641` Léo a 138 images. Il en gagne 91, puis en donne 74. Léo a aussi 9 billes. Combien d'images a-t-il maintenant ?
-- `7272368f` Jade a 2 sacs de 4 pommes. Jade a aussi 3 billes. Combien de pommes en tout ?
-- `58251b69` Écoute : toujours. Touche le mot bien écrit.
-- `23f360c0` Presque ! toujours s'écrit comme ça.
-- `5ea1de7a` Écoute : beaucoup. Touche le mot bien écrit.
-- `4719543d` Presque ! beaucoup s'écrit comme ça.
-- `3f8bf5b1` Écoute : maintenant. Touche le mot bien écrit.
-- `1e756468` Presque ! maintenant s'écrit comme ça.
-- `3665fa3b` Écoute : aujourd'hui. Touche le mot bien écrit.
-- `43ddbea4` Presque ! aujourd'hui s'écrit comme ça.
-- `8ad79370` Écoute : demain. Touche le mot bien écrit.
-- `278991d7` Presque ! demain s'écrit comme ça.
-- `87489506` Écoute : hier. Touche le mot bien écrit.
-- `929851b9` Presque ! hier s'écrit comme ça.
-- `24579aec` Écoute : souvent. Touche le mot bien écrit.
-- `77587d61` Presque ! souvent s'écrit comme ça.
-- `56e0e6f3` Écoute : jamais. Touche le mot bien écrit.
-- `385e46c2` Presque ! jamais s'écrit comme ça.
-- `0272f295` Écoute : dehors. Touche le mot bien écrit.
-- `8fe5e9c8` Presque ! dehors s'écrit comme ça.
-- `6b8fa8c9` Écoute : ensuite. Touche le mot bien écrit.
-- `8693df1e` Presque ! ensuite s'écrit comme ça.
-- `ff0d5b34` Écoute : pendant. Touche le mot bien écrit.
-- `5759f6a1` Presque ! pendant s'écrit comme ça.
-- `615e4fe3` Écoute : avec. Touche le mot bien écrit.
-- `46433c5e` Presque ! avec s'écrit comme ça.
-- `0acbec68` Écoute : sous. Touche le mot bien écrit.
-- `db4f1efb` Presque ! sous s'écrit comme ça.
-- `bca70d7b` Écoute : très. Touche le mot bien écrit.
-- `6fb3f2f6` Presque ! très s'écrit comme ça.
-- `26a6b738` Écoute : loin. Touche le mot bien écrit.
-- `9d8b1437` Presque ! loin s'écrit comme ça.
-- `f98100ce` Écoute : encore. Touche le mot bien écrit.
-- `ddb7b681` Presque ! encore s'écrit comme ça.
-- `5adb3d01` Écoute : déjà. Touche le mot bien écrit.
-- `4e0b4b4c` Presque ! déjà s'écrit comme ça.
-- `37a8677c` Presque ! Il est 1 heure et quart.
-- `b93f5fc5` Presque ! Il est 1 heure et demie.
-- `cc7a861b` Presque ! Il est 1 heure 45.
-- `65ffeac6` Presque ! Il est 2 heures et quart.
-- `063f1d3b` Presque ! Il est 2 heures et demie.
-- `3b118a21` Presque ! Il est 2 heures 45.
-- `aa0fb967` Presque ! Il est 3 heures et quart.
-- `f45515aa` Presque ! Il est 3 heures et demie.
-- `ba32dbbc` Presque ! Il est 3 heures 45.
-- `5d785fe8` Presque ! Il est 4 heures et quart.
-- `2fa71d01` Presque ! Il est 4 heures et demie.
-- `ffe3e1a7` Presque ! Il est 4 heures 45.
-- `e19c7159` Presque ! Il est 5 heures et quart.
-- `a3f03c78` Presque ! Il est 5 heures et demie.
-- `5ad92f62` Presque ! Il est 5 heures 45.
-- `f75ab962` Presque ! Il est 6 heures et quart.
-- `065d5ed7` Presque ! Il est 6 heures et demie.
-- `552d7dcd` Presque ! Il est 6 heures 45.
-- `88b4f803` Presque ! Il est 7 heures et quart.
-- `367363e6` Presque ! Il est 7 heures et demie.
-- `94583058` Presque ! Il est 7 heures 45.
-- `67dffd64` Presque ! Il est 8 heures et quart.
-- `cb8f2ccd` Presque ! Il est 8 heures et demie.
-- `a30f5783` Presque ! Il est 8 heures 45.
-- `18769025` Presque ! Il est 9 heures et quart.
-- `8daea304` Presque ! Il est 9 heures et demie.
-- `6512228e` Presque ! Il est 9 heures 45.
-- `83059d8f` Presque ! Il est 10 heures et quart.
-- `ee5a9352` Presque ! Il est 10 heures et demie.
-- `1cc842c4` Presque ! Il est 10 heures 45.
-- `af83538e` Presque ! Il est 11 heures et quart.
-- `12ac8a63` Presque ! Il est 11 heures et demie.
-- `b8939889` Presque ! Il est 11 heures 45.
-- `17ce6a05` Presque ! Il est 12 heures et quart.
-- `45004de4` Presque ! Il est 12 heures et demie.
-- `2d23eeee` Presque ! Il est 12 heures 45.
-- `debf9037` Calcule la soustraction posée.
-- `33ceb36e` Quel mot veut dire le contraire de grand ?
-- `e2e88518` Presque ! Le contraire de grand, c'est petit.
-- `4f041aef` Quel mot veut dire le contraire de chaud ?
-- `3515ba4d` Presque ! Le contraire de chaud, c'est froid.
-- `2d309b2f` Quel mot veut dire le contraire de lent ?
-- `1a7c41ba` Presque ! Le contraire de lent, c'est rapide.
-- `381cba31` Quel mot veut dire le contraire de le jour ?
-- `55cb544c` Presque ! Le contraire de le jour, c'est la nuit.
-- `07c65bf1` Quel mot veut dire le contraire d'ouvrir ?
-- `4a8f9af8` Presque ! Le contraire d'ouvrir, c'est fermer.
-- `326acad3` Quel mot veut dire le contraire de monter ?
-- `2fc998ca` Presque ! Le contraire de monter, c'est descendre.
-- `b57dfb8d` Quel mot veut dire le contraire de gentil ?
-- `40aaf91b` Presque ! Le contraire de gentil, c'est méchant.
-- `0a8d6bb8` Quel mot veut dire le contraire de plein ?
-- `9915f6d4` Presque ! Le contraire de plein, c'est vide.
-- `45f242c2` Quel mot veut dire le contraire de lourd ?
-- `18325b7d` Presque ! Le contraire de lourd, c'est léger.
-- `68cdec86` Quel mot veut dire le contraire de propre ?
-- `5c357393` Presque ! Le contraire de propre, c'est sale.
-- `af1807d7` Quel mot veut dire le contraire de triste ?
-- `e12fda49` Presque ! Le contraire de triste, c'est joyeux.
-- `ea4be258` Quel mot veut dire le contraire d'entrer ?
-- `c728cae3` Presque ! Le contraire d'entrer, c'est sortir.
-- `a0df5f1f` Quel mot veut dire le contraire de toujours ?
-- `84b5d7dc` Presque ! Le contraire de toujours, c'est jamais.
-- `9a59108c` Quel mot veut dire le contraire de gagner ?
-- `45db1f44` Presque ! Le contraire de gagner, c'est perdre.
-- `2b150b60` Quel mot veut dire le contraire d'avant ?
-- `e87f3804` Presque ! Le contraire d'avant, c'est après.
-- `0112930c` Quel mot veut dire le contraire de long ?
-- `e9cb06d9` Presque ! Le contraire de long, c'est court.
-- `1f2bcac5` Quel mot veut dire le contraire de jeune ?
-- `7e79f058` Presque ! Le contraire de jeune, c'est vieux.
-- `dbaa6e8e` Quel mot veut dire le contraire d'allumer ?
-- `cf7a4dd6` Presque ! Le contraire d'allumer, c'est éteindre.
-- `8a2eec27` Quel mot veut dire presque la même chose que joli ?
-- `075c6245` Presque ! Joli et beau veulent dire presque la même chose.
-- `00a7a4da` Quel mot veut dire presque la même chose que content ?
-- `59d161a1` Presque ! Content et heureux veulent dire presque la même chose.
-- `86afcd84` Quel mot veut dire presque la même chose que commencer ?
-- `45e546ac` Presque ! Commencer et débuter veulent dire presque la même chose.
-- `8adb8058` Quel mot veut dire presque la même chose qu'un vélo ?
-- `494259f7` Presque ! Un vélo et une bicyclette veulent dire presque la même chose.
-- `2d702b2c` Quel mot veut dire presque la même chose que crier ?
-- `a6afea15` Presque ! Crier et hurler veulent dire presque la même chose.
-- `253c0b64` Quel mot veut dire presque la même chose qu'un enfant ?
-- `87d02582` Presque ! Un enfant et un gamin veulent dire presque la même chose.
-- `87227bef` Quel mot veut dire presque la même chose que regarder ?
-- `181d009c` Presque ! Regarder et observer veulent dire presque la même chose.
-- `9f246d04` Quel mot veut dire presque la même chose que gros ?
-- `97cc4c61` Presque ! Gros et énorme veulent dire presque la même chose.
-- `5acc202e` Quel mot veut dire presque la même chose que malin ?
-- `d0661c04` Presque ! Malin et rusé veulent dire presque la même chose.
-- `874301c9` Quel mot veut dire presque la même chose que finir ?
-- `599ce608` Presque ! Finir et terminer veulent dire presque la même chose.
-- `e6cd26b9` Quel mot veut dire presque la même chose que facile ?
-- `924ec53a` Presque ! Facile et simple veulent dire presque la même chose.
-- `2389892a` Quel mot veut dire presque la même chose que se dépêcher ?
-- `db1f4d05` Presque ! Se dépêcher et se presser veulent dire presque la même chose.
-- `ccdcdbcf` Quel mot veut dire presque la même chose que le visage ?
-- `5c46c821` Presque ! Le visage et la figure veulent dire presque la même chose.
-- `b6e2c63d` Quel mot veut dire presque la même chose que fâché ?
-- `a56bb340` Presque ! Fâché et en colère veulent dire presque la même chose.
-- `b1399545` Quel mot veut dire presque la même chose que parler ?
-- `9ef6e63b` Presque ! Parler et discuter veulent dire presque la même chose.
-- `f52f053e` Quel mot vient en premier dans l'ordre alphabétique ?
-- `8a643cf9` Presque ! Compare les mots lettre par lettre, depuis le début.
-- `3d30de07` Quel mot est de la même famille que jardin ?
-- `11e97b24` Presque ! Jardinier est de la famille de jardin.
-- `e9461926` Quel mot est de la même famille que dent ?
-- `a2916347` Presque ! Dentiste est de la famille de dent.
-- `8393e799` Quel mot est de la même famille que lait ?
-- `23179958` Presque ! Laitier est de la famille de lait.
-- `22c70649` Quel mot est de la même famille que fleur ?
-- `ba9e864b` Presque ! Fleuriste est de la famille de fleur.
-- `3fd12863` Quel mot est de la même famille que chant ?
-- `9daf1a22` Presque ! Chanteur est de la famille de chant.
-- `8888994d` Quel mot est de la même famille que dessin ?
-- `b79ddca3` Presque ! Dessiner est de la famille de dessin.
-- `7a1f852d` Quel mot est de la même famille que terre ?
-- `e6723fcb` Presque ! Terrain est de la famille de terre.
-- `7c3f7ab8` Quel mot est de la même famille que poisson ?
-- `3ad44b58` Presque ! Poissonnier est de la famille de poisson.
-- `8ba43361` Quel mot est de la même famille que glace ?
-- `635db4d3` Presque ! Glacier est de la famille de glace.
-- `57ff6b33` Quel mot est de la même famille que neige ?
-- `9288ebcc` Presque ! Neiger est de la famille de neige.
-- `cce809a1` Quel mot est de la même famille que long ?
-- `40d5f295` Presque ! Longueur est de la famille de long.
-- `371a9dfb` Quel mot est de la même famille que froid ?
-- `7e7db1e0` Presque ! Refroidir est de la famille de froid.
-- `aea37b8f` Quel mot est de la même famille que mer ?
-- `b5e28e17` Presque ! Marin est de la famille de mer.
-- `8e618027` Quel mot est de la même famille que jour ?
-- `377590dc` Presque ! Journée est de la famille de jour.
-- `7ccd6a75` Quel mot est de la même famille que porte ?
-- `2500a149` Presque ! Portail est de la famille de porte.
-- `6e9c3be4` Quel mot est de la même famille que sale ?
-- `35f1951c` Presque ! Salir est de la famille de sale.
-- `11907046` Quel mot est un nom ?
-- `0cc69de2` Presque ! Le nom désigne une personne, un animal ou une chose.
-- `0b52b440` Quel mot est un verbe ?
-- `395923d6` Presque ! Le verbe dit ce que l'on fait.
-- `7d657eaa` Quel mot est un adjectif ?
-- `f32770e5` Presque ! L'adjectif dit comment est le nom.
-- `21f51f53` Quel mot est un déterminant ?
-- `ee8bc1c9` Presque ! Le déterminant se place devant le nom.
-- `d839d181` Quel est le verbe de cette phrase ?
-- `92e0f440` Quel est le sujet du verbe ?
-- `d721781f` Presque ! Le verbe change quand on dit hier ou demain.
-- `301d017b` Presque ! Le sujet, c'est qui fait l'action.
-- `fa11e116` Choisis le petit mot qui va dans la phrase.
-- `74fc3c07` Presque ! On écrit a quand on peut dire avait.
-- `eac0e4b6` Presque ! On écrit est quand on peut dire était.
-- `9c688e9f` Presque ! On écrit sont quand on peut dire étaient.
-- `6f9b39cc` Presque ! On écrit ont quand on peut dire avaient.
-- `d56f41a2` Choisis le verbe au futur.
-- `560c2ece` Combien de jetons en tout ?
-- `350ade92` Quelle fraction de la figure est coloriée ?
-- `985bdd98` Presque ! Compte toutes les parts égales, puis les parts coloriées.
-- `8695526d` Quelle moitié complète la figure par symétrie ?
-- `f2ea6fbb` Presque ! Chaque case a sa jumelle de l'autre côté de l'axe, à la même distance.
+- `b9479c48` Dans un panier, il y a 155 images. Dans l'autre, il y en a 14. Combien d'images en tout ?
+- `d8d415dc` Léo a 300 billes en tout, dans deux boîtes. Il y en a 126 dans la boîte verte. Combien de billes y a-t-il dans la boîte rouge ?
+- `4bc10152` Noé a 48 autocollants. On lui en donne 37. Combien d'autocollants a-t-il maintenant ?
+- `0e7cc7ee` Noé a 155 billes. Il en donne 24. Combien de billes lui reste-t-il ?
+- `540af5f8` Dans un panier, il y a 21 billes. Dans l'autre, il y en a 43. Combien de billes en tout ?
+- `0fcff850` Léo a 82 images en tout, dans deux boîtes. Il y en a 62 dans la boîte verte. Combien d'images y a-t-il dans la boîte rouge ?
+- `31d363ac` Léo a 25 autocollants. On lui en donne 18. Combien d'autocollants a-t-il maintenant ?
+- `fdd836b6` Noé a 145 billes. Il en donne 47. Combien de billes lui reste-t-il ?
+- `c64157b9` Dans un panier, il y a 120 autocollants. Dans l'autre, il y en a 17. Combien d'autocollants en tout ?
+- `3416298a` Jade a 161 photos en tout, dans deux boîtes. Il y en a 143 dans la boîte verte. Combien de photos y a-t-il dans la boîte rouge ?
+- `49c973fd` Léo a 32 billes. On lui en donne 6. Combien de billes a-t-il maintenant ?
+- `d8b87dd6` Léo a 261 photos. Il en donne 231. Combien de photos lui reste-t-il ?
+- `0c83d265` Dans un panier, il y a 34 billes. Dans l'autre, il y en a 127. Combien de billes en tout ?
+- `a04a5419` Lou a 196 photos en tout, dans deux boîtes. Il y en a 117 dans la boîte verte. Combien de photos y a-t-il dans la boîte rouge ?
+- `15deac49` Lou a 58 photos. On lui en donne 32. Combien de photos a-t-elle maintenant ?
+- `2b5061f5` Inès a 117 images. Elle en donne 6. Combien d'images lui reste-t-il ?
+- `bbcc76ab` Dans un panier, il y a 13 images. Dans l'autre, il y en a 201. Combien d'images en tout ?
+- `b81fbb4b` Sam a 103 autocollants en tout, dans deux boîtes. Il y en a 40 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `48500cd3` Inès a 33 billes. On lui en donne 46. Combien de billes a-t-elle maintenant ?
+- `d7572750` Inès a 179 images. Elle en donne 54. Combien d'images lui reste-t-il ?
+- `5d8b02cc` Dans un panier, il y a 99 images. Dans l'autre, il y en a 141. Combien d'images en tout ?
+- `ac7f9e60` Sam a 209 autocollants en tout, dans deux boîtes. Il y en a 88 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `c4f87d7b` Sam a 230 photos. On lui en donne 21. Combien de photos a-t-il maintenant ?
+- `dfc9a57c` Léo a 154 billes. Il en donne 106. Combien de billes lui reste-t-il ?
+- `2de7a5ee` Dans un panier, il y a 42 autocollants. Dans l'autre, il y en a 224. Combien d'autocollants en tout ?
+- `aa33ac21` Jade a 160 autocollants en tout, dans deux boîtes. Il y en a 42 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `26230563` Léo a 10 autocollants. On lui en donne 198. Combien d'autocollants a-t-il maintenant ?
+- `a9c8c281` Sam a 172 autocollants. Il en donne 52. Combien d'autocollants lui reste-t-il ?
+- `dc5b3956` Dans un panier, il y a 63 images. Dans l'autre, il y en a 100. Combien d'images en tout ?
+- `7acdc8fd` Jade a 72 billes en tout, dans deux boîtes. Il y en a 37 dans la boîte verte. Combien de billes y a-t-il dans la boîte rouge ?
+- `852bf926` Sam a 393 images en tout, dans deux boîtes. Il y en a 279 dans la boîte verte. Combien d'images y a-t-il dans la boîte rouge ?
+- `f1d2249e` Sam a 430 billes. Léo en a 27 de plus. Combien de billes a Léo ?
+- `b7201fb8` Léo a 8 bottes de 4 carottes. Combien de carottes en tout ?
+- `72809648` Lou a 228 images. Elle en donne 150. Combien d'images lui reste-t-il ?
+- `496d58b7` Lou a 74 billes en tout, dans deux boîtes. Il y en a 46 dans la boîte verte. Combien de billes y a-t-il dans la boîte rouge ?
+- `67408329` Léo a 584 billes. Inès en a 7 de plus. Combien de billes a Inès ?
+- `2373dac1` Lou a 9 sacs de 10 pommes. Combien de pommes en tout ?
+- `78b731f2` Jade a 492 billes. Elle en donne 416. Combien de billes lui reste-t-il ?
+- `4f71036b` Sam a 302 photos en tout, dans deux boîtes. Il y en a 186 dans la boîte verte. Combien de photos y a-t-il dans la boîte rouge ?
+- `79a9b398` Sam a 69 images. Léo en a 12 de plus. Combien d'images a Léo ?
+- `b2ab615f` Lou a 5 filets de 2 ballons. Combien de ballons en tout ?
+- `f2aec6cc` Sam a 549 autocollants. Il en donne 154. Combien d'autocollants lui reste-t-il ?
+- `133ea97c` Noé a 733 images en tout, dans deux boîtes. Il y en a 614 dans la boîte verte. Combien d'images y a-t-il dans la boîte rouge ?
+- `120fa4e7` Léo a 641 photos. Inès en a 29 de plus. Combien de photos a Inès ?
+- `a0189d3f` Léo a 3 sacs de 3 pommes. Combien de pommes en tout ?
+- `120972ce` Jade a 287 photos. Elle en donne 225. Combien de photos lui reste-t-il ?
+- `b4b84cc9` Lou a 765 photos en tout, dans deux boîtes. Il y en a 337 dans la boîte verte. Combien de photos y a-t-il dans la boîte rouge ?
+- `d85022ab` Léo a 693 images. Inès en a 19 de plus. Combien d'images a Inès ?
+- `8cce45ba` Jade a 5 filets de 5 ballons. Combien de ballons en tout ?
+- `e1039506` Noé a 922 images. Il en donne 527. Combien d'images lui reste-t-il ?
+- `90b5976c` Sam a 170 autocollants en tout, dans deux boîtes. Il y en a 81 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `8be7a828` Lou a 757 images. Léo en a 20 de plus. Combien d'images a Léo ?
+- `0678a691` Sam a 2 filets de 2 ballons. Combien de ballons en tout ?
+- `be116c95` Inès a 746 billes. Elle en donne 444. Combien de billes lui reste-t-il ?
+- `9b284d3b` Jade a 957 photos en tout, dans deux boîtes. Il y en a 51 dans la boîte verte. Combien de photos y a-t-il dans la boîte rouge ?
+- `e988e9c5` Sam a 384 billes. Léo en a 26 de plus. Combien de billes a Léo ?
+- `be678540` Inès a 7 bottes de 3 carottes. Combien de carottes en tout ?
+- `d526ebe0` Inès a 143 photos. Elle en donne 80. Combien de photos lui reste-t-il ?
+- `d7f4d08d` Noé a 672 billes en tout, dans deux boîtes. Il y en a 169 dans la boîte verte. Combien de billes y a-t-il dans la boîte rouge ?
+- `97f4b7f5` Sam a 206 autocollants. Léo en a 27 de plus. Combien d'autocollants a Léo ?
+- `3a66247e` Sam a donné 141 images. Il lui en reste 600. Combien d'images avait-il au début ?
+- `dacde29b` Sam a 832 images. Léo en a 890. Combien d'images Léo a-t-il de plus que Sam ?
+- `613e74ff` Léo a donné 179 autocollants. Il lui en reste 388. Combien d'autocollants avait-il au début ?
+- `cbb800aa` Sam a 716 photos. Léo en a 874. Combien de photos Léo a-t-il de plus que Sam ?
+- `e5eb5173` Jade a donné 324 photos. Il lui en reste 220. Combien de photos avait-elle au début ?
+- `f33cc393` Noé a 709 billes. Léo en a 714. Combien de billes Léo a-t-il de plus que Noé ?
+- `9f4325ae` Inès a 4 barquettes de 10 fraises. Combien de fraises en tout ?
+- `8c49dc00` Noé partage 20 étoiles entre 4 amis. Chacun en reçoit autant. Combien d'étoiles chaque ami reçoit-il ?
+- `226d205a` Léo a donné 301 billes. Il lui en reste 256. Combien de billes avait-il au début ?
+- `988d47e4` Léo a 162 images. Inès en a 924. Combien d'images Inès a-t-elle de plus que Léo ?
+- `1b1b55d0` Jade a 3 filets de 10 ballons. Combien de ballons en tout ?
+- `5eb8d65e` Inès partage 6 carottes entre 2 amis. Chacun en reçoit autant. Combien de carottes chaque ami reçoit-il ?
+- `0eba36cd` Jade a donné 49 photos. Il lui en reste 406. Combien de photos avait-elle au début ?
+- `3dbe29c3` Sam a 970 photos. Léo en a 989. Combien de photos Léo a-t-il de plus que Sam ?
+- `ce4cd3bf` Jade a donné 232 photos. Il lui en reste 563. Combien de photos avait-elle au début ?
+- `5a4c3ecc` Jade a 248 images. Léo en a 498. Combien d'images Léo a-t-il de plus que Jade ?
+- `76e0b118` Inès a 9 sacs de 4 pommes. Combien de pommes en tout ?
+- `e6194470` Sam partage 32 étoiles entre 4 amis. Chacun en reçoit autant. Combien d'étoiles chaque ami reçoit-il ?
+- `290bd74d` Noé a donné 578 photos. Il lui en reste 394. Combien de photos avait-il au début ?
+- `e861f2c9` Léo a 256 billes. Inès en a 363. Combien de billes Inès a-t-elle de plus que Léo ?
+- `53e03fe9` Sam a 7 paniers de 2 champignons. Combien de champignons en tout ?
+- `2e50383b` Lou partage 12 ballons entre 4 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
+- `b28b05b8` Léo a 435 images. Il en gagne 93, puis en donne 200. Combien d'images a-t-il maintenant ?
+- `0317a39e` Lou range 20 étoiles par paquets de 5. Combien de paquets fait-elle ?
+- `0e99ba36` Inès a donné 150 billes. Il lui en reste 402. Combien de billes avait-elle au début ?
+- `75f9dfa8` Léo a 311 billes. Il en gagne 123, puis en donne 5. Combien de billes a-t-il maintenant ?
+- `8deabc43` Jade range 14 pommes par paquets de 7. Combien de paquets fait-elle ?
+- `9fff776b` Léo a donné 576 billes. Il lui en reste 208. Combien de billes avait-il au début ?
+- `564e4c8e` Léo a 168 photos. Il en gagne 93, puis en donne 197. Combien de photos a-t-il maintenant ?
+- `38200cc7` Sam range 49 carottes par paquets de 7. Combien de paquets fait-il ?
+- `461d1007` Inès partage 24 ballons entre 3 amis. Chacun en reçoit autant. Combien de ballons chaque ami reçoit-il ?
+- `e4685a66` Sam a donné 596 photos. Il lui en reste 215. Combien de photos avait-il au début ?
+- `9fb834b7` Sam a 331 photos. Il en gagne 314, puis en donne 102. Combien de photos a-t-il maintenant ?
+- `844c3fd2` Léo range 24 étoiles par paquets de 8. Combien de paquets fait-il ?
+- `f085971d` Lou a donné 226 photos. Il lui en reste 324. Combien de photos avait-elle au début ?
+- `91889542` Inès a 477 images. Elle en gagne 257, puis en donne 240. Combien d'images a-t-elle maintenant ?
+- `a996ebe0` Lou range 15 pommes par paquets de 3. Combien de paquets fait-elle ?
+- `149ac719` Léo partage 16 pommes entre 4 amis. Chacun en reçoit autant. Combien de pommes chaque ami reçoit-il ?
+- `33d4f3a3` Sam a donné 179 photos. Il lui en reste 303. Combien de photos avait-il au début ?
+- `0aac1197` Inès a 428 billes. Elle en gagne 266, puis en donne 261. Combien de billes a-t-elle maintenant ?
+- `0698bc75` Jade range 72 carottes par paquets de 9. Combien de paquets fait-elle ?
+- `f9d0927c` Inès partage 50 pommes entre 5 amis. Chacun en reçoit autant. Combien de pommes chaque ami reçoit-il ?
+- `cdca5d88` Léo a donné 292 photos. Il lui en reste 589. Combien de photos avait-il au début ?
+- `3a0fcbc4` Inès a 94 photos. Elle en gagne 259, puis en donne 238. Combien de photos a-t-elle maintenant ?
+- `dfa2a76d` Léo range 35 pommes par paquets de 7. Combien de paquets fait-il ?
+- `6bb62d2a` Lou partage 4 fraises entre 2 amis. Chacun en reçoit autant. Combien de fraises chaque ami reçoit-il ?
+- `e2b403ad` Noé a donné 133 photos. Il lui en reste 245. Combien de photos avait-il au début ?
+- `2af03f08` Lou a 392 images. Elle en gagne 67, puis en donne 234. Combien d'images a-t-elle maintenant ?
+- `5da37cba` Noé range 24 fraises par paquets de 6. Combien de paquets fait-il ?
+- `60b74ae9` Lou a 231 images. Elle en gagne 315, puis en donne 266. Combien d'images a-t-elle maintenant ?
+- `20949c78` Sam range 54 ballons par paquets de 6. Combien de paquets fait-il ?
+- `748c6046` Sam a 542 images. Léo en a 730. Combien d'images Léo a-t-il de plus que Sam ?
+- `9f799be6` Noé a 866 autocollants en tout, dans deux boîtes. Il y en a 800 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `b495ea19` Léo a donné 274 autocollants. Il lui en reste 573. Combien d'autocollants avait-il au début ?
+- `717f637c` Inès a 180 autocollants. Elle en gagne 197, puis en donne 71. Combien d'autocollants a-t-elle maintenant ?
+- `3f20febc` Noé a 5 filets de 5 ballons. Combien de ballons en tout ?
+- `2f32941d` Inès range 28 pommes par paquets de 4. Combien de paquets fait-elle ?
+- `15657e13` Lou a 89 photos. Léo en a 405. Combien de photos Léo a-t-il de plus que Lou ?
+- `eb29c8c5` Noé a 145 autocollants en tout, dans deux boîtes. Il y en a 74 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `052df214` Noé a donné 345 autocollants. Il lui en reste 43. Combien d'autocollants avait-il au début ?
+- `5f59e315` Sam a 145 autocollants. Il en gagne 303, puis en donne 204. Combien d'autocollants a-t-il maintenant ?
+- `4ffb8c6d` Léo a 3 barquettes de 3 fraises. Combien de fraises en tout ?
+- `498aaae5` Sam range 63 ballons par paquets de 7. Combien de paquets fait-il ?
+- `c0c393a3` Jade a 964 photos. Léo en a 975. Combien de photos Léo a-t-il de plus que Jade ?
+- `1122c3fc` Noé a 699 autocollants en tout, dans deux boîtes. Il y en a 608 dans la boîte verte. Combien d'autocollants y a-t-il dans la boîte rouge ?
+- `5d26d79d` Lou a donné 96 billes. Il lui en reste 411. Combien de billes avait-elle au début ?
+- `4635514b` Lou a 205 photos. Elle en gagne 220, puis en donne 138. Combien de photos a-t-elle maintenant ?
+- `aab4db9c` Inès a 4 filets de 2 ballons. Combien de ballons en tout ?
+- `dcd4a7a6` Inès range 14 étoiles par paquets de 2. Combien de paquets fait-elle ?
+- `592183fc` Inès a 295 billes. Léo en a 836. Combien de billes Léo a-t-il de plus que Inès ?
+- `878abd46` Noé a 198 billes en tout, dans deux boîtes. Il y en a 152 dans la boîte verte. Combien de billes y a-t-il dans la boîte rouge ?
+- `d581c971` Lou a donné 59 images. Il lui en reste 191. Combien d'images avait-elle au début ?
+- `7df5cb5c` Noé a 193 images. Il en gagne 60, puis en donne 182. Combien d'images a-t-il maintenant ?
+- `c8d93f55` Jade a 2 sacs de 4 pommes. Combien de pommes en tout ?
+- `7f32873e` Noé range 54 champignons par paquets de 9. Combien de paquets fait-il ?
+- `7a8ac8f6` Léo a 675 autocollants. Inès en a 978. Combien d'autocollants Inès a-t-elle de plus que Léo ?
+- `535d8459` Sam a 478 images en tout, dans deux boîtes. Il y en a 137 dans la boîte verte. Combien d'images y a-t-il dans la boîte rouge ?
+- `55e37241` Lou a donné 351 autocollants. Il lui en reste 558. Combien d'autocollants avait-elle au début ?
+- `dfbaf952` Lou a 481 billes. Elle en gagne 272, puis en donne 307. Lou a aussi 3 crayons. Combien de billes a-t-elle maintenant ?
+- `bccabad8` Inès a donné 96 autocollants. Il lui en reste 663. Inès a aussi 3 billes. Combien d'autocollants avait-elle au début ?
+- `9efac755` Noé a 62 photos. Léo en a 458. Noé a aussi 4 billes. Combien de photos Léo a-t-il de plus que Noé ?
+- `98897103` Sam range 63 ballons par paquets de 9. Sam a aussi 2 billes. Combien de paquets fait-il ?
+- `ad6dae74` Noé a 209 images en tout, dans deux boîtes. Il y en a 119 dans la boîte verte. Noé a aussi 9 billes. Combien d'images y a-t-il dans la boîte rouge ?
+- `52785693` Léo a 297 photos. Il en gagne 299, puis en donne 179. Léo a aussi 5 billes. Combien de photos a-t-il maintenant ?
+- `7e8ebf68` Noé a donné 296 autocollants. Il lui en reste 628. Noé a aussi 7 billes. Combien d'autocollants avait-il au début ?
+- `da23d6ca` Inès a 585 images. Léo en a 826. Inès a aussi 8 billes. Combien d'images Léo a-t-il de plus que Inès ?
+- `3f0bb426` Jade range 60 ballons par paquets de 10. Jade a aussi 7 billes. Combien de paquets fait-elle ?
+- `3f459960` Sam a 693 billes en tout, dans deux boîtes. Il y en a 453 dans la boîte verte. Sam a aussi 9 crayons. Combien de billes y a-t-il dans la boîte rouge ?
+- `a983e4ba` Sam a 433 photos. Il en gagne 234, puis en donne 58. Sam a aussi 5 billes. Combien de photos a-t-il maintenant ?
+- `61dd2600` Lou a donné 66 billes. Il lui en reste 227. Lou a aussi 8 crayons. Combien de billes avait-elle au début ?
+- `e59b602f` Noé a 419 billes. Léo en a 904. Noé a aussi 4 crayons. Combien de billes Léo a-t-il de plus que Noé ?
+- `8f00e167` Lou range 18 champignons par paquets de 3. Lou a aussi 5 billes. Combien de paquets fait-elle ?
+- `f6cbf8e2` Jade a 964 images en tout, dans deux boîtes. Il y en a 626 dans la boîte verte. Jade a aussi 6 billes. Combien d'images y a-t-il dans la boîte rouge ?
+- `3cef4d66` Lou a 214 billes. Elle en gagne 226, puis en donne 27. Lou a aussi 9 crayons. Combien de billes a-t-elle maintenant ?
+- `95afe26d` Lou a donné 200 photos. Il lui en reste 281. Lou a aussi 9 billes. Combien de photos avait-elle au début ?
+- `c349293b` Jade a 175 billes. Léo en a 292. Jade a aussi 9 crayons. Combien de billes Léo a-t-il de plus que Jade ?
+- `39309e7a` Lou range 16 pommes par paquets de 2. Lou a aussi 3 billes. Combien de paquets fait-elle ?
+- `01e57ca0` Lou a 229 billes en tout, dans deux boîtes. Il y en a 136 dans la boîte verte. Lou a aussi 8 crayons. Combien de billes y a-t-il dans la boîte rouge ?
+- `4ac3d0d1` Noé a 112 billes. Il en gagne 286, puis en donne 116. Noé a aussi 2 crayons. Combien de billes a-t-il maintenant ?
+- `f8ee0b9f` Lou a donné 827 images. Il lui en reste 145. Lou a aussi 5 billes. Combien d'images avait-elle au début ?
+- `28637fcc` Léo a 671 photos. Inès en a 974. Léo a aussi 9 billes. Combien de photos Inès a-t-elle de plus que Léo ?
+- `687f1ceb` Sam range 16 étoiles par paquets de 8. Sam a aussi 3 billes. Combien de paquets fait-il ?
+- `6c30ac93` Sam a 263 images en tout, dans deux boîtes. Il y en a 221 dans la boîte verte. Sam a aussi 4 billes. Combien d'images y a-t-il dans la boîte rouge ?
+- `4e470db0` Léo a 92 photos. Il en gagne 72, puis en donne 40. Léo a aussi 9 billes. Combien de photos a-t-il maintenant ?
+- `a2819764` Noé a donné 577 images. Il lui en reste 337. Noé a aussi 2 billes. Combien d'images avait-il au début ?
+- `1fdce733` Inès a 499 images. Léo en a 578. Inès a aussi 7 billes. Combien d'images Léo a-t-il de plus que Inès ?
+- `2debe86f` Noé range 24 fraises par paquets de 3. Noé a aussi 3 billes. Combien de paquets fait-il ?
+- `07d20ae3` Inès a 941 images en tout, dans deux boîtes. Il y en a 120 dans la boîte verte. Inès a aussi 7 billes. Combien d'images y a-t-il dans la boîte rouge ?
+- `6bcae357` Écoute : ici. Touche le mot bien écrit.
+- `97dbfe3c` Presque ! ici s'écrit comme ça.
+- `dbc7afef` Écoute : près. Touche le mot bien écrit.
+- `3c7ea892` Presque ! près s'écrit comme ça.
+- `e3d43df8` Écoute : bientôt. Touche le mot bien écrit.
+- `cc190cdd` Presque ! bientôt s'écrit comme ça.
+- `f0834c79` Écoute : plutôt. Touche le mot bien écrit.
+- `9d1bdec0` Presque ! plutôt s'écrit comme ça.
+- `0710aea4` Combien d'argent y a-t-il ?
+- `4858b297` Presque ! Compte d'abord les euros, puis les centimes.
+- `2f876e62` Quel mot veut dire le contraire de visible ?
+- `3df1ab95` Presque ! Le contraire de visible, c'est invisible.
+- `5b4253db` Quel mot veut dire le contraire de ranger ?
+- `195d5a43` Presque ! Le contraire de ranger, c'est déranger.
+- `9c09b269` Quel mot veut dire le contraire de possible ?
+- `cf66faac` Presque ! Le contraire de possible, c'est impossible.
+- `ce99b213` Quel mot veut dire le contraire de coller ?
+- `bb81785b` Presque ! Le contraire de coller, c'est décoller.
+- `516b8b8d` Quel mot veut dire le contraire de faire ?
+- `7ea85c53` Presque ! Le contraire de faire, c'est défaire.
+- `55641335` Quel mot veut dire le contraire de content ?
+- `91a47ae6` Presque ! Le contraire de content, c'est mécontent.
+- `7413c23c` Quel mot est un nom propre ?
+- `392856ba` Presque ! Le nom propre commence par une majuscule : c'est le nom d'une personne ou d'un lieu.
+- `69a6edc1` Quel mot est un pronom ?
+- `62b55d3d` Presque ! Le pronom remplace un nom : il, elle, nous…
+- `d360751a` Choisis le verbe à l'imparfait.
+- `98dd6d0a` Choisis le verbe au passé composé.
+- `9ea33bdf` Presque ! Regarde le petit mot du début : il dit le temps.
+- `3bdcb87f` Quel est le type de cette phrase ?
+- `c8e9fb31` Presque ! La phrase déclarative raconte ou donne une information.
+- `4a38a88d` Presque ! La phrase interrogative pose une question.
+- `33580ca4` Presque ! La phrase impérative donne un ordre ou un conseil.
+- `ec1f9cd4` Quelle est la plus grande fraction ?
+- `aa805969` Quelle fraction de la figure n'est pas coloriée ?
+- `5a306532` Presque ! Plus on partage le tout en parts nombreuses, plus chaque part est petite.
+- `0f74fbac` Presque ! Les parts ont la même taille : celle qui en a le plus est la plus grande.
 
 ## Fichiers qui ne servent plus
 
 Ils peuvent être supprimés de `public/voix/` (puis relancer `npm run voix` pour refaire le manifeste).
 
-Aucun.
+- 00ccb499.mp3
+- 01a3e38d.mp3
+- 01d406d6.mp3
+- 020d5ff5.mp3
+- 0345d569.mp3
+- 0562efed.mp3
+- 058ab708.mp3
+- 0618b36d.mp3
+- 08b4f8e8.mp3
+- 08bf4c18.mp3
+- 0b329247.mp3
+- 0cb4c85b.mp3
+- 1183c3d0.mp3
+- 15f5e97d.mp3
+- 1627d8a0.mp3
+- 19715c9d.mp3
+- 1a14d166.mp3
+- 1d513337.mp3
+- 20df6bac.mp3
+- 23558361.mp3
+- 23e15a58.mp3
+- 242996d7.mp3
+- 25646c72.mp3
+- 2670af5b.mp3
+- 273f850b.mp3
+- 27c8fa09.mp3
+- 287e4113.mp3
+- 299ce407.mp3
+- 2b9474dc.mp3
+- 2e7aac5e.mp3
+- 2eddf77b.mp3
+- 2feba98f.mp3
+- 30255bc2.mp3
+- 31960124.mp3
+- 31d60dc5.mp3
+- 3379239a.mp3
+- 3479e5af.mp3
+- 35234743.mp3
+- 35a4ea7a.mp3
+- 381b279d.mp3
+- 3a4f9848.mp3
+- 3aafcc44.mp3
+- 3b16e602.mp3
+- 3c223822.mp3
+- 3d26663c.mp3
+- 3d9bc937.mp3
+- 3fe40fd8.mp3
+- 4059ae34.mp3
+- 423c8fcc.mp3
+- 43db71fd.mp3
+- 4658e2f3.mp3
+- 4708cacc.mp3
+- 4bd5e53b.mp3
+- 4caaf314.mp3
+- 4cff31b8.mp3
+- 4f808338.mp3
+- 5073419b.mp3
+- 51b60ddc.mp3
+- 5232474c.mp3
+- 527dc4ac.mp3
+- 53c05799.mp3
+- 55c1e963.mp3
+- 5713e604.mp3
+- 589d3707.mp3
+- 5bedc94b.mp3
+- 5c362d33.mp3
+- 5eefca47.mp3
+- 60dcd8f9.mp3
+- 62956fe9.mp3
+- 6306f2bb.mp3
+- 64a38ea6.mp3
+- 67eb6e7a.mp3
+- 6bba39e8.mp3
+- 6d37ea58.mp3
+- 6e84b182.mp3
+- 6fcfe6a6.mp3
+- 716f7c21.mp3
+- 7178c2de.mp3
+- 7198c005.mp3
+- 7272368f.mp3
+- 72a0969f.mp3
+- 74b3d50e.mp3
+- 7598d8c9.mp3
+- 75da973c.mp3
+- 76886196.mp3
+- 796d1641.mp3
+- 7acea08f.mp3
+- 7b8a6972.mp3
+- 7dc0b00d.mp3
+- 7e3f012f.mp3
+- 7ec5bcba.mp3
+- 81bef816.mp3
+- 8360a515.mp3
+- 84902362.mp3
+- 860e9356.mp3
+- 87844450.mp3
+- 89a8dbb8.mp3
+- 8d8ec6db.mp3
+- 8ea2f00e.mp3
+- 9001df99.mp3
+- 9045a52e.mp3
+- 914c80be.mp3
+- 920cc335.mp3
+- 954e198b.mp3
+- 96114724.mp3
+- 99f6763d.mp3
+- 9cbae88d.mp3
+- a0ea8355.mp3
+- a0fa9357.mp3
+- a123ecad.mp3
+- a127c6b6.mp3
+- a2a2efe3.mp3
+- a2e733bd.mp3
+- a4e6688d.mp3
+- a627428b.mp3
+- a7ddaf1e.mp3
+- aa6356d0.mp3
+- ac792e34.mp3
+- adf0fe0e.mp3
+- b0ae1627.mp3
+- b23ccbc6.mp3
+- b3ee3624.mp3
+- b4002fee.mp3
+- b4370e6b.mp3
+- bd439269.mp3
+- bd67c72b.mp3
+- bef36caf.mp3
+- c2b9a404.mp3
+- c58a8cb5.mp3
+- c6d9f2e2.mp3
+- c7145662.mp3
+- c8dc9171.mp3
+- cb4075d8.mp3
+- d4faabf7.mp3
+- d6b40da0.mp3
+- d78a0172.mp3
+- d78e72be.mp3
+- d7cb2773.mp3
+- d8928c84.mp3
+- da24f17d.mp3
+- dad76551.mp3
+- db8faf64.mp3
+- dcc01bfc.mp3
+- dd2124df.mp3
+- dd38bcdd.mp3
+- dd723e1d.mp3
+- ded33cd9.mp3
+- e019445a.mp3
+- e2666a3c.mp3
+- e4270e62.mp3
+- e625a19f.mp3
+- e6f3dec1.mp3
+- e9b2709e.mp3
+- eb4a1061.mp3
+- edabee05.mp3
+- eea18f30.mp3
+- ef3cdc54.mp3
+- f08d7fb3.mp3
+- f21efb80.mp3
+- f3514b4b.mp3
+- f36c2df1.mp3
+- f6492e9c.mp3
+- f82c3625.mp3
+- f8913882.mp3
+- f9c53ca9.mp3
+- fa24d16f.mp3
+- fa397bd5.mp3
+- ff6f41dd.mp3

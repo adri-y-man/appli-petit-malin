@@ -1,7 +1,7 @@
 import { useEtape, dureeEtapes } from "../ui/correction";
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { phraseCompte } from "./compte-les-objets";
-import { entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+import { correctionDefaut, entre, melanger, troisChoix, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 /* ---------- Trouve le bon son (CP, lecture) ---------- */
 // « Dans quel mot entends-tu on, comme dans bonbon ? » : trois mots écrits,
@@ -132,23 +132,74 @@ function Droite({ valeur, max = 100, corrige = false }: { valeur: number; max?: 
 export const PHRASE_BOUTIQUE = "Combien d'euros y a-t-il ?";
 const VALEURS = [1, 2, 5, 10, 20];
 
-export const BOUTIQUE_DU_RENARD: JeuChoixDef<{ argent: number[] }, number> = {
+/* CE1 (programme) : les centimes au plus tard en période 2, l'écriture à virgule
+   à partir de la période 3, avec une attention particulière à 2,05 € / 2,50 €. */
+export const PHRASE_BOUTIQUE_CE1 = "Combien d'argent y a-t-il ?";
+export const CORRECTION_BOUTIQUE_CE1 = "Presque ! Compte d'abord les euros, puis les centimes.";
+/** Montant écrit : « 85 c » (ceinture orange, comme sur les pièces) ou « 2,05 € ». */
+export const ecrirePrix = (centimes: number, virgule: boolean) => (virgule ? `${Math.floor(centimes / 100)},${String(centimes % 100).padStart(2, "0")}\u00a0€` : `${centimes}\u00a0c`);
+
+function boutiqueCE1(couleur: string, rand: Rand): QuestionChoix<{ argent: number[]; centimes?: boolean }, number | string> {
+  // Valeurs en centimes : pièces de 5, 10, 20, 50 c, de 1 et 2 €, billets de 5 et 10 €.
+  const virgule = couleur !== "jaune" && couleur !== "orange";
+  for (;;) {
+    const sous = [5, 10, 20, 50];
+    const nbCentimes = entre(rand, 2, 4);
+    const argent = Array.from({ length: nbCentimes }, () => sous[Math.floor(rand() * sous.length)]);
+    if (virgule) argent.push(...Array.from({ length: entre(rand, 1, 3) }, () => [100, 200, 500, 1000][Math.floor(rand() * (couleur === "verte" ? 2 : 4))]));
+    const total = argent.reduce((x, y) => x + y, 0);
+    if (!virgule && total >= 100) continue;
+    argent.sort((a, b) => b - a);
+    const euros = Math.floor(total / 100),
+      c = total % 100;
+    // Pièges : compter les pièces, confondre 2,05 € et 2,50 €, oublier une pièce de 10 c.
+    const pieges = virgule
+      ? [c % 10 === 0 && c < 100 ? euros * 100 + c / 10 : euros * 100 + (c % 10) * 10 + Math.floor(c / 10), total + 10, total - 10, total + 100].filter((x) => x !== total && x > 0)
+      : [total + 10, total - 10, total + 5, argent.length].filter((x) => x !== total && x > 0);
+    const choix = [total, ...[...new Set(pieges)].slice(0, 2)];
+    if (choix.length < 3) continue;
+    const ecrire = (x: number) => ecrirePrix(x, virgule);
+    return { phrase: PHRASE_BOUTIQUE_CE1, reponse: ecrire(total), choix: melanger(choix.map(ecrire), rand), donnees: { argent, centimes: true } };
+  }
+}
+
+export const BOUTIQUE_DU_RENARD: JeuChoixDef<{ argent: number[]; centimes?: boolean }, number | string> = {
   id: "boutique-du-renard",
   titre: "La boutique du renard",
-  generer: (_classe, couleur, n, rand: Rand = Math.random) =>
+  generer: (classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
+      if (classe === "CE1") return boutiqueCE1(couleur, rand);
       const nb = couleur === "rouge" ? entre(rand, 5, 7) : entre(rand, 3, 5);
       const argent = Array.from({ length: nb }, () => VALEURS[Math.floor(rand() * (couleur === "verte" ? 4 : 5))]).sort((a, b) => b - a);
       const reponse = argent.reduce((s, x) => s + x, 0);
       // Piège : compter les pièces au lieu de leur valeur.
       return { phrase: PHRASE_BOUTIQUE, reponse, choix: troisChoix(reponse, 1, 100, rand, [nb, reponse + 1, reponse - 1]), donnees: { argent } };
     }),
-  dessin: (q) => (
-    <div class="porte-monnaie" aria-label={`Pièces et billets : ${q.donnees.argent.join(", ")} euros`}>
-      {q.donnees.argent.map((v, i) => (v >= 5 ? <Billet key={i} v={v} /> : <Piece key={i} v={v} />))}
-    </div>
-  ),
-  phrases: () => [PHRASE_BOUTIQUE],
+  dessin: (q) =>
+    q.donnees.centimes ? (
+      <div class="porte-monnaie" aria-label="Des pièces et des billets">
+        {q.donnees.argent.map((v, i) => (v >= 500 ? <Billet key={i} v={v / 100} /> : v >= 100 ? <Piece key={i} v={v / 100} /> : <Centimes key={i} v={v} />))}
+      </div>
+    ) : (
+      <div class="porte-monnaie" aria-label={`Pièces et billets : ${q.donnees.argent.join(", ")} euros`}>
+        {q.donnees.argent.map((v, i) => (v >= 5 ? <Billet key={i} v={v} /> : <Piece key={i} v={v} />))}
+      </div>
+    ),
+  correction: (q) => (q.donnees.centimes ? CORRECTION_BOUTIQUE_CE1 : correctionDefaut(q.reponse)),
+  phrases: () => [PHRASE_BOUTIQUE, PHRASE_BOUTIQUE_CE1, CORRECTION_BOUTIQUE_CE1],
+};
+
+/** Pièces de centimes : cuivre pour 5 c, or nordique pour 10, 20 et 50 c. */
+const Centimes = ({ v }: { v: number }) => {
+  const r = v === 5 ? 15 : v === 10 ? 16 : v === 20 ? 18 : 19;
+  return (
+    <svg viewBox="0 0 44 44" width={r * 2.9} height={r * 2.9} aria-hidden="true">
+      <circle cx="22" cy="22" r={r} fill={v === 5 ? "#d9895a" : "#e8c35a"} stroke="#1f2a3c" stroke-width="1.6" />
+      <text x="22" y="27" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size={v === 5 ? 12 : 13} fill="#1f2a3c">
+        {v}c
+      </text>
+    </svg>
+  );
 };
 
 const Piece = ({ v }: { v: number }) => (

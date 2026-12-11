@@ -41,6 +41,13 @@ const CONTRAIRES: Paire[] = [
   { mot: "long", reponse: "court", leurres: ["grand", "large"] },
   { mot: "jeune", reponse: "vieux", leurres: ["petit", "nouveau"] },
   { mot: "allumer", reponse: "éteindre", leurres: ["briller", "chauffer"] },
+  // Contraires construits avec in-, im-, dé-, mé- (exemples du programme).
+  { mot: "visible", reponse: "invisible", leurres: ["visiteur", "clair"] },
+  { mot: "ranger", reponse: "déranger", leurres: ["arranger", "nettoyer"] },
+  { mot: "possible", reponse: "impossible", leurres: ["facile", "peut-être"] },
+  { mot: "coller", reponse: "décoller", leurres: ["recoller", "attacher"] },
+  { mot: "faire", reponse: "défaire", leurres: ["refaire", "fabriquer"] },
+  { mot: "content", reponse: "mécontent", leurres: ["heureux", "comptant"] },
 ];
 
 const SYNONYMES: Paire[] = [
@@ -213,20 +220,24 @@ export const FAMILLES_DE_MOTS: JeuChoixDef<{ mot: string }, string> = {
 // Nom, verbe, adjectif, déterminant : quel mot est un… ? Les verbes sont à
 // l'infinitif, les mots choisis n'ont qu'une nature courante.
 
-export type Nature = "nom" | "verbe" | "adjectif" | "determinant";
+export type Nature = "nom" | "verbe" | "adjectif" | "determinant" | "nomPropre" | "pronom";
 export const MOTS_PAR_NATURE: Record<Nature, string[]> = {
   nom: ["maison", "chien", "cartable", "forêt", "soleil", "fourchette", "montagne", "crayon", "piscine", "oiseau", "gâteau", "voiture"],
   verbe: ["manger", "courir", "dormir", "chanter", "sauter", "écrire", "lire", "nager", "jouer", "partir", "grandir", "construire"],
   adjectif: ["joli", "gentil", "rapide", "heureux", "lourd", "mignon", "timide", "énorme", "doux", "propre", "fragile", "courageux"],
   determinant: ["le", "la", "les", "un", "une", "des", "mon", "ma", "ton", "ses", "ce", "cette"],
+  nomPropre: ["Paris", "Léo", "Marseille", "Inès", "Afrique", "Loire", "Lyon", "Noé"],
+  pronom: ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"],
 };
-const NOM_NATURE: Record<Nature, string> = { nom: "un nom", verbe: "un verbe", adjectif: "un adjectif", determinant: "un déterminant" };
+const NOM_NATURE: Record<Nature, string> = { nom: "un nom", verbe: "un verbe", adjectif: "un adjectif", determinant: "un déterminant", nomPropre: "un nom propre", pronom: "un pronom" };
 export const phraseNature = (n: Nature) => `Quel mot est ${NOM_NATURE[n]} ?`;
 export const CORRECTION_NATURE: Record<Nature, string> = {
   nom: "Presque ! Le nom désigne une personne, un animal ou une chose.",
   verbe: "Presque ! Le verbe dit ce que l'on fait.",
   adjectif: "Presque ! L'adjectif dit comment est le nom.",
   determinant: "Presque ! Le déterminant se place devant le nom.",
+  nomPropre: "Presque ! Le nom propre commence par une majuscule : c'est le nom d'une personne ou d'un lieu.",
+  pronom: "Presque ! Le pronom remplace un nom : il, elle, nous…",
 };
 
 export const TRI_DES_MOTS: JeuChoixDef<{ nature: Nature }, string> = {
@@ -234,12 +245,15 @@ export const TRI_DES_MOTS: JeuChoixDef<{ nature: Nature }, string> = {
   titre: "Le tri des mots",
   texte: true,
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
-    // Ceinture jaune : seulement le nom et le verbe ; ensuite, les quatre.
-    const natures: Nature[] = couleur === "jaune" ? ["nom", "verbe"] : ["nom", "verbe", "adjectif", "determinant"];
+    // Ceinture jaune : le nom et le verbe ; ensuite, les quatre ; en noire et rouge, le nom propre et le pronom.
+    const natures: Nature[] = couleur === "jaune" ? ["nom", "verbe"] : fort(couleur) ? ["nom", "verbe", "adjectif", "determinant", "nomPropre", "pronom"] : ["nom", "verbe", "adjectif", "determinant"];
     const res: QuestionChoix<{ nature: Nature }, string>[] = [];
     while (res.length < n) {
       const nature = tirer(natures, rand);
-      const autres = melanger((Object.keys(MOTS_PAR_NATURE) as Nature[]).filter((x) => x !== nature && (couleur !== "jaune" || x !== "determinant")), rand).slice(0, 2);
+      // Le nom propre se cherche à côté d'un nom commun ; le pronom à côté d'un déterminant (il / le).
+      const voisine: Partial<Record<Nature, Nature>> = { nomPropre: "nom", pronom: "determinant" };
+      const reste = melanger(natures.filter((x) => x !== nature && x !== voisine[nature] && !(nature === "nom" && x === "nomPropre")), rand);
+      const autres = (voisine[nature] ? [voisine[nature]!, ...reste] : reste).slice(0, 2);
       const reponse = tirer(MOTS_PAR_NATURE[nature], rand);
       res.push({ phrase: phraseNature(nature), reponse, choix: melanger([reponse, ...autres.map((a) => tirer(MOTS_PAR_NATURE[a], rand))], rand), donnees: { nature } });
     }
@@ -383,93 +397,174 @@ export const LE_BON_PETIT_MOT: JeuChoixDef<{ avant: string; apres: string; paire
 };
 
 /* ---------- Les verbes du renard (CE1, langue : conjugaison) ---------- */
-// Présent d'être, d'avoir, des verbes en -er, d'aller, faire, dire, venir ;
-// futur en ceinture rouge. Les leurres sont d'autres formes du même verbe,
-// souvent celles qui se prononcent pareil (chante, chantes, chantent).
+// Programme : « conjuguer au présent, à l'imparfait, au futur puis au passé
+// composé de l'indicatif être et avoir et les verbes du premier groupe ».
+// Les leurres sont d'autres formes du même verbe, souvent celles qui se
+// prononcent pareil (chante, chantes, chantent) ; en ceinture rouge, la même
+// personne à un autre temps (chantait, chantera, a chanté).
 
 type Personne = 0 | 1 | 2 | 3 | 4 | 5;
+export type Temps = "present" | "imparfait" | "futur" | "passe";
 const PRONOMS: Array<[string, Personne]> = [["je", 0], ["tu", 1], ["il", 2], ["elle", 2], ["nous", 3], ["vous", 4], ["ils", 5], ["elles", 5]];
-/** Ceinture noire : des sujets qui ne sont pas des pronoms. */
+/** Des sujets qui ne sont pas des pronoms : il faut trouver la personne (accord sujet-verbe). */
 const SUJETS_NOMS: Array<[string, Personne]> = [["Léo", 2], ["Ma sœur", 2], ["Inès et Sam", 5], ["Les oiseaux", 5], ["Le renard", 2], ["Mes parents", 5]];
 
-const er = (radical: string, nous = "ons"): string[] => [`${radical}e`, `${radical}es`, `${radical}e`, `${radical}${nous}`, `${radical}ez`, `${radical}ent`];
-const futurEr = (inf: string): string[] => ["ai", "as", "a", "ons", "ez", "ont"].map((t) => inf + t);
+const TERMINAISONS: Record<Exclude<Temps, "passe">, string[]> = {
+  present: ["e", "es", "e", "ons", "ez", "ent"],
+  imparfait: ["ais", "ais", "ait", "ions", "iez", "aient"],
+  futur: ["erai", "eras", "era", "erons", "erez", "eront"],
+};
+const AVOIR_PRESENT = ["ai", "as", "a", "avons", "avez", "ont"];
 
 interface Verbe {
-  formes: string[];
+  /** Radical d'un verbe en -er (« chant »), ou formes écrites à la main pour être et avoir. */
+  radical?: string;
+  formes?: Record<Temps, string[]>;
   suites: string[];
 }
-const PRESENT: Record<string, Verbe> = {
-  etre: { formes: ["suis", "es", "est", "sommes", "êtes", "sont"], suites: ["au jardin", "à l'école", "en vacances"] },
-  avoir: { formes: ["ai", "as", "a", "avons", "avez", "ont"], suites: ["un chat", "faim", "un vélo"] },
-  aller: { formes: ["vais", "vas", "va", "allons", "allez", "vont"], suites: ["à la piscine", "au marché", "à l'école"] },
-  faire: { formes: ["fais", "fais", "fait", "faisons", "faites", "font"], suites: ["un gâteau", "du vélo", "un dessin"] },
-  dire: { formes: ["dis", "dis", "dit", "disons", "dites", "disent"], suites: ["bonjour", "merci", "la vérité"] },
-  venir: { formes: ["viens", "viens", "vient", "venons", "venez", "viennent"], suites: ["à la fête", "demain matin"] },
-  chanter: { formes: er("chant"), suites: ["une chanson", "très fort"] },
-  jouer: { formes: er("jou"), suites: ["au ballon", "dehors"] },
-  danser: { formes: er("dans"), suites: ["sur la musique", "avec Papi"] },
-  regarder: { formes: er("regard"), suites: ["les étoiles", "un dessin animé"] },
-  aimer: { formes: er("aim"), suites: ["les fraises", "le chocolat"] },
-  manger: { formes: er("mang", "eons"), suites: ["une pomme", "à la cantine"] },
-  parler: { formes: er("parl"), suites: ["à voix basse", "avec Mamie"] },
-};
-const FUTUR: Record<string, Verbe> = {
-  etre: { formes: ["serai", "seras", "sera", "serons", "serez", "seront"], suites: ["au jardin", "en vacances"] },
-  avoir: { formes: ["aurai", "auras", "aura", "aurons", "aurez", "auront"], suites: ["un chat", "un vélo"] },
-  chanter: { formes: futurEr("chanter"), suites: ["une chanson"] },
-  jouer: { formes: futurEr("jouer"), suites: ["au ballon"] },
-  danser: { formes: futurEr("danser"), suites: ["sur la musique"] },
-  regarder: { formes: futurEr("regarder"), suites: ["les étoiles"] },
-};
-
-const VERBES_PAR_CEINTURE: Record<CouleurVisee, string[]> = {
-  jaune: ["etre", "avoir", "aller"],
-  orange: ["chanter", "jouer", "danser", "regarder", "aimer", "manger", "parler"],
-  verte: ["etre", "avoir", "chanter", "jouer", "danser", "regarder", "aimer", "manger", "parler"],
-  bleue: ["aller", "faire", "dire", "venir"],
-  noire: Object.keys(PRESENT),
-  rouge: Object.keys(FUTUR),
+const VERBES: Record<string, Verbe> = {
+  etre: {
+    formes: {
+      present: ["suis", "es", "est", "sommes", "êtes", "sont"],
+      imparfait: ["étais", "étais", "était", "étions", "étiez", "étaient"],
+      futur: ["serai", "seras", "sera", "serons", "serez", "seront"],
+      passe: AVOIR_PRESENT.map((a) => `${a} été`),
+    },
+    suites: ["en vacances", "en retard", "à l'heure"],
+  },
+  avoir: {
+    formes: {
+      present: AVOIR_PRESENT,
+      imparfait: ["avais", "avais", "avait", "avions", "aviez", "avaient"],
+      futur: ["aurai", "auras", "aura", "aurons", "aurez", "auront"],
+      passe: AVOIR_PRESENT.map((a) => `${a} eu`),
+    },
+    suites: ["un chat", "faim", "un vélo"],
+  },
+  chanter: { radical: "chant", suites: ["une chanson", "très fort"] },
+  jouer: { radical: "jou", suites: ["au ballon", "dehors"] },
+  danser: { radical: "dans", suites: ["sur la musique", "avec Papi"] },
+  regarder: { radical: "regard", suites: ["les étoiles", "un dessin animé"] },
+  aimer: { radical: "aim", suites: ["les fraises", "le chocolat"] },
+  parler: { radical: "parl", suites: ["à voix basse", "avec Mamie"] },
+  dessiner: { radical: "dessin", suites: ["un bateau", "une maison"] },
 };
 
-export const PHRASE_VERBE_PRESENT = "Choisis le bon verbe.";
-export const PHRASE_VERBE_FUTUR = "Choisis le verbe au futur.";
+export function conjuguer(verbe: string, temps: Temps): string[] {
+  const v = VERBES[verbe];
+  if (v.formes) return v.formes[temps];
+  if (temps === "passe") return AVOIR_PRESENT.map((a) => `${a} ${v.radical}é`);
+  return TERMINAISONS[temps].map((t) => v.radical + t);
+}
+
+const ER = ["chanter", "jouer", "danser", "regarder", "aimer", "parler", "dessiner"];
+/** Le temps et les verbes de chaque ceinture, dans l'ordre du programme. */
+const PLAN: Record<CouleurVisee, { temps: Temps[]; verbes: string[]; noms: boolean }> = {
+  jaune: { temps: ["present"], verbes: ["etre", "avoir"], noms: false },
+  orange: { temps: ["present"], verbes: [...ER, "etre", "avoir"], noms: true },
+  verte: { temps: ["imparfait"], verbes: [...ER, "etre", "avoir"], noms: true },
+  bleue: { temps: ["futur"], verbes: [...ER, "etre", "avoir"], noms: true },
+  noire: { temps: ["passe"], verbes: [...ER, "etre", "avoir"], noms: true },
+  rouge: { temps: ["present", "imparfait", "futur", "passe"], verbes: [...ER, "etre", "avoir"], noms: true },
+};
+/** Un petit mot au début de la phrase dit le temps : aujourd'hui, autrefois, demain, hier. */
+const REPERE: Record<Temps, string> = { present: "En ce moment", imparfait: "Autrefois", futur: "Demain", passe: "Hier" };
+/** Ceinture rouge : les temps proposés à côté de la bonne réponse. Jamais l'imparfait avec le passé composé
+ *  (« Hier, je chantais » serait juste aussi). */
+const AUTRES_TEMPS: Record<Temps, Temps[]> = { present: ["imparfait", "futur"], imparfait: ["present", "futur"], futur: ["present", "imparfait"], passe: ["present", "futur"] };
+export const PHRASE_TEMPS: Record<Temps, string> = {
+  present: "Choisis le bon verbe.",
+  imparfait: "Choisis le verbe à l'imparfait.",
+  futur: "Choisis le verbe au futur.",
+  passe: "Choisis le verbe au passé composé.",
+};
+export const PHRASE_VERBE_PRESENT = PHRASE_TEMPS.present;
 export const CORRECTION_VERBE_SUJET = "Presque ! Regarde bien le sujet du verbe.";
+export const CORRECTION_VERBE_TEMPS = "Presque ! Regarde le petit mot du début : il dit le temps.";
 
-type DonneesVerbe = { avant: string; elision: boolean; suite: string };
+type DonneesVerbe = { avant: string; elision: boolean; suite: string; temps: Temps; rouge: boolean };
 
 export const LES_VERBES_DU_RENARD: JeuChoixDef<DonneesVerbe, string> = {
   id: "les-verbes-du-renard",
   titre: "Les verbes du renard",
   texte: true,
   generer: (_classe, couleur, n, rand: Rand = Math.random) => {
-    const futur = couleur === "rouge";
-    const table = futur ? FUTUR : PRESENT;
-    const sujets = couleur === "noire" ? [...PRONOMS, ...SUJETS_NOMS, ...SUJETS_NOMS] : PRONOMS;
+    const plan = PLAN[couleur];
+    const rouge = couleur === "rouge";
+    const sujets = plan.noms ? [...PRONOMS, ...SUJETS_NOMS] : PRONOMS;
     const res: QuestionChoix<DonneesVerbe, string>[] = [];
     while (res.length < n) {
-      const v = table[tirer(VERBES_PAR_CEINTURE[couleur], rand)];
+      const verbe = tirer(plan.verbes, rand);
+      const temps = tirer(plan.temps, rand);
       const [sujet, p] = tirer(sujets, rand);
-      const reponse = v.formes[p];
-      const autres = melanger([...new Set(v.formes)].filter((f) => f !== reponse), rand).slice(0, 2);
+      const formes = conjuguer(verbe, temps);
+      const reponse = formes[p];
+      // Ceinture rouge : la même personne à d'autres temps ; sinon, d'autres personnes au même temps.
+      const autres = rouge
+        ? AUTRES_TEMPS[temps].map((t) => conjuguer(verbe, t)[p])
+        : [...new Set(formes)].filter((f) => f !== reponse);
+      const leurres = melanger([...new Set(autres)].filter((f) => f !== reponse), rand).slice(0, 2);
       const elision = sujet === "je" && /^[aeiouyéèêh]/.test(reponse);
-      const s = elision ? "J'" : majuscule(sujet);
-      // Au futur, « Demain, » situe l'action (les sujets sont alors des pronoms).
-      const avant = futur ? `Demain, ${elision ? "j'" : sujet}` : s;
-      res.push({ phrase: futur ? PHRASE_VERBE_FUTUR : PHRASE_VERBE_PRESENT, reponse, choix: melanger([reponse, ...autres], rand), donnees: { avant, elision, suite: tirer(v.suites, rand) } });
+      // Après « Hier, », un nom commun perd sa majuscule (« Hier, ma sœur »), pas un prénom.
+      const s = elision ? "j'" : /^(Ma|Mes|Le|Les) /.test(sujet) ? sujet[0].toLowerCase() + sujet.slice(1) : sujet;
+      // Le repère de temps n'est écrit qu'au passé, au futur et en ceinture rouge (au présent, il est inutile).
+      const repere = rouge || temps !== "present";
+      const avant = repere ? `${REPERE[temps]}, ${s}` : elision ? "J'" : majuscule(sujet);
+      if (res.length && res[res.length - 1].reponse === reponse && res[res.length - 1].donnees.avant === avant) continue;
+      res.push({ phrase: PHRASE_TEMPS[rouge ? "present" : temps], reponse, choix: melanger([reponse, ...leurres], rand), donnees: { avant, elision, suite: tirer(VERBES[verbe].suites, rand), temps, rouge } });
     }
     return res;
   },
   dessin: (q) => (
     <div class="mot-flash phrase">
-      <span>{q.donnees.avant.replace(/ (\S+)$/, " $1")}</span>
+      <span>{q.donnees.avant.replace(/ (\S+)$/, "\u00a0$1")}</span>
       {!q.donnees.elision && <span>&nbsp;</span>}
       <span class="trou-mot" />
       <span>&nbsp;{q.donnees.suite}.</span>
     </div>
   ),
-  correction: () => CORRECTION_VERBE_SUJET,
-  phrases: () => [PHRASE_VERBE_PRESENT, PHRASE_VERBE_FUTUR, CORRECTION_VERBE_SUJET],
+  correction: (q) => (q.donnees.rouge ? CORRECTION_VERBE_TEMPS : CORRECTION_VERBE_SUJET),
+  phrases: () => [...Object.values(PHRASE_TEMPS), CORRECTION_VERBE_SUJET, CORRECTION_VERBE_TEMPS],
+};
+
+/* ---------- Le type de phrase (CE1, langue) ---------- */
+// Programme : « reconnaitre et utiliser les trois types de phrases, en lien avec
+// la ponctuation : déclarative, interrogative et impérative ».
+
+export type TypePhrase = "déclarative" | "interrogative" | "impérative";
+const PHRASES_TYPES: Array<[string, TypePhrase]> = [
+  ["Le chat dort sur le canapé.", "déclarative"], ["Il pleut depuis ce matin.", "déclarative"], ["Mon frère joue au football.", "déclarative"],
+  ["La maîtresse lit une histoire.", "déclarative"], ["Nous partons en vacances demain.", "déclarative"], ["Le renard a faim.", "déclarative"],
+  ["Où as-tu rangé tes chaussures ?", "interrogative"], ["Est-ce que tu viens jouer ?", "interrogative"], ["Qui a mangé la tarte ?", "interrogative"],
+  ["Pourquoi le ciel est-il bleu ?", "interrogative"], ["Tu as faim ?", "interrogative"], ["Combien de billes as-tu ?", "interrogative"],
+  ["Range ta chambre.", "impérative"], ["Ferme la porte, s'il te plaît.", "impérative"], ["Lave-toi les mains avant de manger.", "impérative"],
+  ["Viens vite !", "impérative"], ["Écoute bien la consigne.", "impérative"], ["Prenez vos cahiers.", "impérative"],
+];
+export const PHRASE_TYPE = "Quel est le type de cette phrase ?";
+export const CORRECTION_TYPE: Record<TypePhrase, string> = {
+  déclarative: "Presque ! La phrase déclarative raconte ou donne une information.",
+  interrogative: "Presque ! La phrase interrogative pose une question.",
+  impérative: "Presque ! La phrase impérative donne un ordre ou un conseil.",
+};
+
+export const LE_TYPE_DE_PHRASE: JeuChoixDef<{ texte: string }, TypePhrase> = {
+  id: "le-type-de-phrase",
+  titre: "Le type de phrase",
+  texte: true,
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
+    const b = melanger(PHRASES_TYPES, rand);
+    return Array.from({ length: n }, (_, k) => {
+      const [texte, reponse] = b[k % b.length];
+      return { phrase: PHRASE_TYPE, reponse, choix: ["déclarative", "interrogative", "impérative"], donnees: { texte } };
+    });
+  },
+  dessin: (q) => (
+    <div class="lecture">
+      <p class="phrase-enquete">{q.donnees.texte}</p>
+    </div>
+  ),
+  correction: (q) => CORRECTION_TYPE[q.reponse],
+  phrases: () => [PHRASE_TYPE, ...Object.values(CORRECTION_TYPE)],
 };
 
 /* ---------- Matériel pour les jeux du CP repris au CE1 ---------- */
@@ -481,6 +576,7 @@ export const INVARIABLES: Array<[string, string[]]> = [
   ["souvent", ["souvant", "souven"]], ["jamais", ["jamai", "jamès"]], ["dehors", ["déhors", "dehor"]], ["ensuite", ["ensuitte", "ansuite"]],
   ["pendant", ["pandant", "pendan"]], ["avec", ["avek", "avèque"]], ["sous", ["soux", "sout"]], ["très", ["trè", "tré"]],
   ["loin", ["loint", "louin"]], ["encore", ["ancore", "encorre"]], ["déjà", ["déja", "dèjà"]],
+  ["ici", ["issi", "icci"]], ["près", ["prè", "praie"]], ["bientôt", ["bientot", "biantôt"]], ["plutôt", ["plutot", "pluto"]],
 ];
 
 /** Lecture flash au CE1 : mots longs, mots irréguliers, groupes de mots, puis phrases. */
@@ -587,7 +683,20 @@ export const TEXTES_CE1_DOCUMENTAIRES: TexteLu[] = [
   },
 ];
 
+/**
+ * Programme : « se repérer dans la chaine anaphorique (qui relie un nom à sa ou ses
+ * reprises pronominales) ». Qui est « il », « elle », « la » dans le texte ?
+ */
+export const ANAPHORES: TexteLu[] = [
+  { texte: TEXTES_CE1_LONGS[4].texte, question: "Dans « Il s'approche sans bruit », qui est « il » ?", reponse: "le renard", leurres: ["le chien", "le poulet"] },
+  { texte: TEXTES_CE1_LONGS[1].texte, question: "Dans « Son papa la prend en photo », qui est « la » ?", reponse: "Jade", leurres: ["la photo", "l'eau"] },
+  { texte: TEXTES_CE1[6].texte, question: "Dans « il la cache sous son oreiller », qu'est-ce que « la » ?", reponse: "la dent", leurres: ["la pièce", "la lampe"] },
+  { texte: TEXTES_CE1[0].texte, question: "Dans « Elles nagent pendant une heure », qui sont « elles » ?", reponse: "Inès et Zoé", leurres: ["les filles de l'école", "Inès et sa maman"] },
+  { texte: TEXTES_CE1[9].texte, question: "Dans « Il miaule », qui est « il » ?", reponse: "le chat", leurres: ["le pompier", "l'arbre"] },
+];
+
 export function textesCE1(couleur: CouleurVisee): TexteLu[] {
+  if (couleur === "bleue") return [...TEXTES_CE1, ...ANAPHORES, ...ANAPHORES];
   if (couleur === "noire") return TEXTES_CE1_LONGS;
   if (couleur === "rouge") return [...TEXTES_CE1_DOCUMENTAIRES, ...TEXTES_CE1_LONGS.slice(0, 2)];
   return TEXTES_CE1;

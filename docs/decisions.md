@@ -469,16 +469,28 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - L'abonnement est **propre à l'appareil** : il n'est pas synchronisé, et le store fait foi (« Restaurer » sur le deuxième téléphone).
 - **Tests de bout en bout** : abonnés d'office. `window.__TEST_SANS_ABONNEMENT__ = true` les remet dans l'état gratuit.
 
-## CE1 (11 décembre 2026)
+## CE1 (11 décembre 2026, relu avec le texte officiel)
 
-- **4 domaines**, comme prévu : Lecture, Langue, Calcul mental, Nombres et problèmes (`src/data/programme-ce1.ts`). 5 ceintures et la rouge dans chacun ; chaque ceinture a au moins un jeu jouable et un jeu pour le test de départ.
-- **Repères officiels** : un seul est marqué pour l'instant (nombres jusqu'à 1 000 en fin de CE1). Le reste est une proposition, à vérifier avec le texte du BO (voir `questions-ouvertes.md`).
-- **Calcul mental** : on reprend le CP en période 1, puis les tables de 2, 5 et 10 (période 2), les calculs à deux chiffres et les compléments à 100 (période 3), les tables de 3 et 4 (période 4) ; ceinture noire : 10 résultats en 3 minutes. Épreuves chronométrées, seuils croissants.
-- **Nouveaux jeux** :
-  - lecture : Le mot juste (contraires, synonymes), L'ordre alphabétique (deuxième lettre en bleue, troisième en rouge), Les familles de mots ;
-  - langue : Le tri des mots (nom, verbe, adjectif, déterminant), Le détective de la phrase (verbe, puis sujet), Le bon petit mot (a/à, et/est, son/sont, on/ont, avec le truc « avait, était… »), Les verbes du renard (présent, futur en rouge) ;
-  - nombres : Centaines, dizaines, unités (plaques de cent), Les tables du renard (jetons en rangées), Les fractions en parts, La symétrie (quadrillage).
-- **Jeux du CP adaptés au CE1** : Lecture flash (mots longs, mots irréguliers, groupes de mots, phrases), Lis et comprends (textes plus longs, implicite, documentaires), La dictée du renard (mots invariables), le Crocodile (jusqu'à 1 000), La droite graduée (0 à 1 000), Quelle heure est-il ? (demi-heures, puis quarts d'heure), Les opérations posées (trois chiffres, soustraction), Les problèmes du renard (groupes égaux, partage, deux étapes).
-- **Pièges choisis** : le zéro oublié (305 lu 35), la soustraction colonne par colonne à l'envers (72 − 35 → 43), la petite aiguille qui a avancé (3 h 30 lu 4 h 30), les parts coloriées comptées contre les parts blanches (1/3 lu 1/2), la moitié recopiée sans être retournée (symétrie).
-- **Voix** : au-delà de 100, le renard ne lit pas la réponse (« Presque ! Regarde bien la bonne réponse. »), elle s'affiche. Cela évite près de 900 phrases à enregistrer.
-- **Réglage parent de la soustraction posée** (« en cassant une dizaine » ou « avec les retenues ») : pas encore nécessaire, les opérations posées se jouent en choisissant le résultat. Il viendra avec une saisie chiffre par chiffre.
+- **Source** : annexes 3 (français) et 4 (mathématiques) du BO n°41 du 31 octobre 2024, lues le 11 décembre 2026 (PDF fournis par l'utilisateur). Les objectifs marqués officiels reprennent les repères que le texte date ou chiffre.
+- **4 domaines** : Lecture, Langue, Calcul mental, Nombres et problèmes (`src/data/programme-ce1.ts`). 5 ceintures et la rouge ; chaque ceinture a un jeu jouable et un jeu pour le test de départ.
+- **Repères officiels retenus** :
+  - lecture : 70 mots par minute et un texte d'une quinzaine de lignes compris seul (fin d'année) ;
+  - nombres : les centaines dès la période 1, jusqu'à 1 000 au plus tard en période 2 ;
+  - fractions d'un tout (dénominateurs 2, 3, 4, 5, 6, 8, 10) : unitaires dès la période 2, puis non unitaires, comparaison dès la période 4 ;
+  - soustraction posée au plus tard en période 3 (l'addition posée dès le début de l'année, de deux ou trois nombres) ;
+  - monnaie : centimes au plus tard en période 2, écriture à virgule dès la période 3 ;
+  - calcul mental (fin d'année) : 12 résultats en 3 minutes ; tables d'addition 12 égalités en 1 minute ; tables de multiplication, doubles et moitiés 8 égalités en 1 minute.
+- **Ce qui a changé après la relecture** :
+  - les tables de multiplication vont jusqu'à 9 dès le CE1 (2-5-10, 3-4, 6-7, 8-9), le programme les étalant sur toute l'année ;
+  - procédures de calcul du programme : ajouter 9, 19, 29 ; 523 − 7 ; moitié de 470 ; 13 × 7 ; × 10 ; les listes officielles de doubles et de moitiés ; les multiples de 25 ;
+  - conjugaison : présent, imparfait, futur, puis passé composé, d'être, d'avoir et des verbes en -er (aller, faire, dire et venir ne sont pas au programme du CE1) ;
+  - nouveau jeu « Le type de phrase » (déclarative, interrogative, impérative) ; le nom propre et le pronom dans « Le tri des mots » ;
+  - contraires avec in-, im-, dé-, mé- (visible, invisible) ; mots invariables du programme (ici, près, bientôt, plutôt) ;
+  - questions de reprise dans les textes (« qui est il ? ») ;
+  - problèmes : parties d'un tout, état de départ inconnu, écart, nombre de parts, en plus des transformations, groupes égaux, partages et deux étapes ;
+  - collections avec plus de 9 unités, dizaines ou centaines (2 centaines, 27 dizaines, 14 unités) ;
+  - la boutique compte en centimes puis en euros avec virgule, avec le piège 2,05 € / 2,50 €.
+- **Pièges choisis** : le zéro oublié (305 lu 35), la soustraction colonne par colonne à l'envers (72 − 35 → 43), la petite aiguille qui a avancé (3 h 30 lu 4 h 30), les parts coloriées comptées contre les parts blanches, 1/8 jugé plus grand que 1/3, la moitié recopiée sans être retournée.
+- **Voix** : au-delà de 100, le renard ne lit pas la réponse (« Presque ! Regarde bien la bonne réponse. »), elle s'affiche.
+- **Pas encore couvert** (à venir) : les heures de l'après-midi (14 h 15), les longueurs et les masses, les solides, les ordinaux jusqu'à 100, le tracé des majuscules cursives (période 2), la soustraction posée chiffre par chiffre avec la méthode de l'école (réglage parent).
+- **CP vérifié** avec le même texte : les repères marqués officiels sont exacts, rien à changer.
