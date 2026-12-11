@@ -47,6 +47,11 @@ export const PREMIERS_MOTS: MotIllustre[] = [
   { mot: "marmite", syllabes: ["mar", "mi", "te"], objet: "marmite" },
   { mot: "épi", syllabes: ["é", "pi"], objet: "epi" },
   { mot: "râpe", syllabes: ["râ", "pe"], objet: "rape" },
+  { mot: "tutu", syllabes: ["tu", "tu"], objet: "tutu" },
+  { mot: "lasso", syllabes: ["las", "so"], objet: "lasso" },
+  { mot: "tapis", syllabes: ["ta", "pis"], objet: "tapis" },
+  { mot: "rat", syllabes: ["rat"], objet: "rat" },
+  { mot: "mule", syllabes: ["mu", "le"], objet: "mule" },
 ];
 
 export const PHRASE_LIS = "Lis le mot, puis touche le bon dessin.";
