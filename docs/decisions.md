@@ -454,7 +454,8 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 
 ## Formule Famille : écran d'abonnement et accès (11 décembre 2026)
 
-- **Ce qui reste gratuit** : le test de départ, la ceinture jaune de chaque domaine (jeux et épreuve) et, en petite et moyenne section, **3 séances découverte** (choix proposé, à valider). Tout le reste s'ouvre avec la formule (`src/domain/abonnement.ts`).
+- **Ce qui reste gratuit** : le test de départ, la ceinture jaune de chaque domaine (jeux et épreuve) et, en petite et moyenne section, **3 séances découverte** (validé). Tout le reste s'ouvre avec la formule (`src/domain/abonnement.ts`).
+- **Après la ceinture jaune, rien de gratuit à rejouer** (validé) : on garde le côté incitatif de la formule.
 - **Côté enfant**, les parties fermées restent visibles, grisées, avec un cadenas, pour que l'enfant voie ce qui l'attend. Quand tout est fermé, une carte « La suite du chemin t'attend : demande à un grand ». Un appui ouvre le verrou parental, puis l'écran de la formule : l'enfant n'arrive jamais seul devant un prix.
 - **Écran de la formule** (`src/ui/Abonnement.tsx`), réservé au parent :
   - les avantages ;
