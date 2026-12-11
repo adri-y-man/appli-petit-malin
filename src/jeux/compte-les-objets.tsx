@@ -43,6 +43,7 @@ const OBJETS: Array<{ id: ObjetDessin; pluriel: string }> = [
   { id: "livre", pluriel: "livres" },
   { id: "crayon", pluriel: "crayons" },
   { id: "chapeau", pluriel: "chapeaux" },
+  { id: "sac", pluriel: "sacs" },
   { id: "cle", pluriel: "clés" },
   { id: "cadeau", pluriel: "cadeaux" },
   { id: "fleur", pluriel: "fleurs" },
