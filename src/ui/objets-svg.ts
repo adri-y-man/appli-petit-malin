@@ -3,6 +3,7 @@
 // couleurs de l'appli. Généré depuis la planche de comparaison ; chaque dessin
 // tient dans un carré 64 × 64.
 
+import { OBJETS_LECTURE } from "./objets-lecture";
 import { OBJETS_NOUVEAUX } from "./objets-nouveaux";
 
 const E = "#1f2a3c";
@@ -33,8 +34,8 @@ const faire = () => {
 };
 };
 
-/** Les 10 premiers objets, plus les 28 choisis sur la planche des nouveaux dessins. */
-export const OBJETS_SVG = { ...faire(), ...OBJETS_NOUVEAUX };
+/** Les 10 premiers objets, les 33 de la planche des nouveaux dessins et les 20 de « Dessins pour lire ». */
+export const OBJETS_SVG = { ...faire(), ...OBJETS_NOUVEAUX, ...OBJETS_LECTURE };
 export type ObjetDessin = keyof typeof OBJETS_SVG;
 /** Les 10 premiers objets (des jeux ont un mot ou une syllabe pour chacun). */
 export type ObjetDeBase = keyof ReturnType<typeof faire>;

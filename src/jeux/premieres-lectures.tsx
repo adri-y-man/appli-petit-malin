@@ -26,6 +26,27 @@ export const PREMIERS_MOTS: MotIllustre[] = [
   { mot: "lune", syllabes: ["lu", "ne"], objet: "lune" },
   { mot: "pomme", syllabes: ["pom", "me"], objet: "pomme" },
   { mot: "tomate", syllabes: ["to", "ma", "te"], objet: "tomate" },
+  // Dessinés pour ce jeu (planche « Dessins pour lire », 11 décembre 2026).
+  { mot: "tortue", syllabes: ["tor", "tue"], objet: "tortue" },
+  { mot: "ruche", syllabes: ["ru", "che"], objet: "ruche" },
+  { mot: "tulipe", syllabes: ["tu", "li", "pe"], objet: "tulipe" },
+  { mot: "ananas", syllabes: ["a", "na", "nas"], objet: "ananas" },
+  { mot: "piano", syllabes: ["pia", "no"], objet: "piano" },
+  { mot: "lama", syllabes: ["la", "ma"], objet: "lama" },
+  { mot: "niche", syllabes: ["ni", "che"], objet: "niche" },
+  { mot: "pirate", syllabes: ["pi", "ra", "te"], objet: "pirate" },
+  { mot: "mur", syllabes: ["mur"], objet: "mur" },
+  { mot: "tipi", syllabes: ["ti", "pi"], objet: "tipi" },
+  { mot: "fée", syllabes: ["fée"], objet: "fee" },
+  { mot: "tasse", syllabes: ["tas", "se"], objet: "tasse" },
+  { mot: "pile", syllabes: ["pi", "le"], objet: "pile" },
+  { mot: "pull", syllabes: ["pull"], objet: "pull" },
+  { mot: "momie", syllabes: ["mo", "mie"], objet: "momie" },
+  { mot: "mamie", syllabes: ["ma", "mie"], objet: "mamie" },
+  { mot: "papi", syllabes: ["pa", "pi"], objet: "papi" },
+  { mot: "marmite", syllabes: ["mar", "mi", "te"], objet: "marmite" },
+  { mot: "épi", syllabes: ["é", "pi"], objet: "epi" },
+  { mot: "râpe", syllabes: ["râ", "pe"], objet: "rape" },
 ];
 
 export const PHRASE_LIS = "Lis le mot, puis touche le bon dessin.";

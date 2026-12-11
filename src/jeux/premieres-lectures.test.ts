@@ -6,8 +6,8 @@ describe("Mes premières lectures", () => {
   it("n'utilise que des mots déchiffrables avec les sons de la période 1, découpés en syllabes", () => {
     for (const m of PREMIERS_MOTS) {
       expect(m.syllabes.join("")).toBe(m.mot);
-      // l r m s f ch n p t, a i o u é, et le e muet final.
-      expect(m.mot).toMatch(/^(ch|[lrmsfnptaiouée])+$/);
+      // l r m s f ch n p t, a i o u é (â et û se lisent comme a et u), et le e muet final.
+      expect(m.mot).toMatch(/^(ch|[lrmsfnptaiouéâûe])+$/);
       expect(OBJETS_SVG[m.objet]).toBeTruthy();
     }
   });
