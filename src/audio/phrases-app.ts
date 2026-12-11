@@ -15,6 +15,12 @@ export const PHRASES_APP = {
   toutGagne: "Tu as toutes les ceintures ! Tu peux continuer à t'entraîner.",
   armoire: "Voici ton armoire à ceintures !",
   armoireNouvelle: "Ta nouvelle ceinture est rangée dans ton armoire !",
+  // Mode Petits (PS, MS)
+  petitsAccueil: "Coucou ! Tu viens jouer avec moi ? Demande à un grand de rester à côté de toi.",
+  petitsDort: "Chut… le renard dort. On rejouera demain !",
+  petitsAutocollant: "Bravo ! Voici un autocollant pour ton album.",
+  petitsFin: "Bravo ! Le renard est fatigué, il va dormir. À demain !",
+  petitsAlbum: "Voici ton album d'autocollants.",
 };
 
 export function phrasesApp(): string[] {

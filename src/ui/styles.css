@@ -700,3 +700,40 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 @media (min-width: 1000px) and (orientation: landscape) { .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .puce.bientot { display: inline-grid; justify-items: center; line-height: 1.1; }
 .puce.bientot small { font-size: 11.5px; font-weight: 700; opacity: 0.75; }
+
+/* ----- Mode Petits (PS, MS) : très grandes cibles, peu de texte, tout passe par la voix ----- */
+.petits .grand-jouer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; border: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 16px; background: linear-gradient(160deg, #fff6ec, #fff); }
+.petits .grand-jouer.dort { grid-template-columns: auto 1fr; background: #eef3fa; cursor: default; }
+.petits .grand-jouer-texte { display: grid; gap: 4px; }
+.petits .grand-jouer-texte strong { font: 900 clamp(26px, 8vw, 36px)/1.05 var(--titre, Grandstander), sans-serif; }
+.petits .grand-jouer-texte span { color: var(--doux); font-weight: 700; }
+.petits .grand-jouer .defi-go { width: 72px; height: 72px; }
+.petits .grand-jouer:active { transform: scale(0.98); }
+.petits .grand-jouer:focus-visible, .petits .bouton-album:focus-visible { outline: 4px solid var(--orange-fonce, #c4561f); outline-offset: 3px; }
+@media (max-width: 420px) { .petits .grand-jouer { grid-template-columns: 1fr auto; } .petits .grand-jouer > .renard { grid-column: 1 / -1; justify-self: center; } }
+.bouton-album { display: flex; align-items: center; gap: 14px; width: 100%; border: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 14px 16px; min-height: 88px; }
+.bouton-album strong { display: block; font: 900 22px var(--titre, Grandstander), sans-serif; }
+.album-apercu { display: flex; gap: 2px; }
+.album-apercu .autocollant { filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 0 1px #c9d6e2); }
+.autocollant { display: block; }
+.autocollant.manquant { filter: grayscale(1) brightness(1.7); opacity: 0.35; }
+.ecran-autocollant .autocollant-gagne { animation: autocollant-arrive 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; background: #fff; border-radius: 32px; padding: 18px; box-shadow: 0 0 0 6px #fff, 0 12px 26px #1f2a3c33; transform: rotate(-4deg); }
+@keyframes autocollant-arrive { 0% { transform: scale(0.2) rotate(-30deg); opacity: 0; } 100% { transform: rotate(-4deg); opacity: 1; } }
+.fin-seance .idee-sans-ecran { text-align: left; background: #f4f8ee; border: 2px dashed #a5c98a; }
+.fin-seance .idee-sans-ecran .etiquette { font-weight: 800; color: #3a7a2a; }
+.fin-seance .idee-sans-ecran p { margin: 6px 0 0; font-size: 18px; }
+.entete-album { background: #9b6fe0; }
+.album-pages { gap: 14px; }
+.page-album { background: #fffdf8; }
+.page-album h2 { display: flex; justify-content: space-between; align-items: baseline; }
+.page-album ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.page-album li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; border: 2px dashed #dfe6ef; }
+.page-album li.colle { border: none; background: #fff; box-shadow: 0 2px 8px #1f2a3c1a; transform: rotate(var(--r, -2deg)); }
+.page-album li.colle:nth-child(3n) { --r: 2.5deg; }
+.page-album li.colle:nth-child(3n + 1) { --r: -1deg; }
+.seances { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.seances li { display: flex; justify-content: space-between; font-weight: 700; text-transform: capitalize; }
+.seances li .doux { text-transform: none; }
+.idees { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.grand-apercu { flex-wrap: wrap; gap: 6px; }
+.ecran-autocollant .autocollant-gagne { margin-bottom: 22px; }

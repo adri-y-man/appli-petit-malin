@@ -414,3 +414,14 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **Connexion des parents** : par e-mail sans mot de passe (lien magique) ou avec Apple. Le second parent rejoint le foyer avec un code d'invitation à 6 chiffres, valable 24 h, créé par le premier.
 - **Données envoyées** : prénom, classe et avatar des enfants, et leurs chemins. Pas de nom de famille ni de date de naissance. L'adresse e-mail est celle des parents seulement. Serveur en Europe. Suppression du compte et du foyer depuis l'appli.
 - **À choisir** : l'hébergeur (voir questions-ouvertes.md).
+
+## Mode Petits : première version (11 décembre 2026)
+
+- **Accueil** : un grand bouton « On joue ? », avec un grand à côté, et « Mon album ». Après la séance du jour, le renard dort : « On rejoue demain ! ».
+- **Séance** : 5 jeux de 3 à 5 questions, 10 minutes au plus. L'arrêt se fait à la fin du jeu en cours une fois les 10 minutes passées. Chaque séance reprend la liste des jeux là où la précédente s'est arrêtée.
+  - **PS** : les couleurs (nouveau jeu), compte les objets (jusqu'à 4), quelle forme, qui en a le plus, grand long lourd, collier de perles (motif AB).
+  - **MS** : compte les objets (jusqu'à 6), maisons du nombre (3 à 6), formes tournées, comparaisons plus fines, collier (AB, AAB), longueurs, rimes, toutes les couleurs.
+- **Autocollants** : un à chaque jeu terminé, quel que soit le score. L'album compte 6 pages (animaux, fruits et légumes, maison, promenade, ciel, amis du renard), soit les 68 dessins de l'appli. Les places vides montrent le dessin en grisé.
+- **Fin de séance** : le renard va dormir, et l'adulte reçoit une idée sans écran liée au dernier jeu (13 idées).
+- **Espace parents** : séances et minutes de la semaine, repère de la commission sur les écrans, bouton « Autoriser une autre séance aujourd'hui », aperçu de l'album, dernières idées sans écran, et ce que travaille l'enfant (repères simplifiés du cycle 1, sans niveau à atteindre).
+- Données : `petits` par profil (autocollants, séances), réparées au chargement et fusionnées entre appareils.

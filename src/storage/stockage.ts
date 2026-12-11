@@ -1,5 +1,6 @@
 import { CLASSES, COULEURS, ROUGE, type Classe } from "../domain/types";
 import type { EtatProgression } from "../domain/progression";
+import type { EtatPetits } from "../domain/petits";
 
 // Tout reste sur l'appareil (accès ouvert, sans compte). Les données ne
 // contiennent que le prénom, la classe et l'avatar : ni nom ni date de naissance.
@@ -20,6 +21,8 @@ export interface Donnees {
   profilActif?: string;
   /** Profils supprimés (id → moment, ms), pour que la suppression se propage aux autres appareils. */
   supprimes?: Record<string, number>;
+  /** Mode Petits (PS, MS) : album et séances, par profil. */
+  petits?: Record<string, EtatPetits>;
 }
 
 export const CLE = "nouvelle-appli:v1";
@@ -69,7 +72,25 @@ export function reparer(d: unknown): Donnees {
   }
   const profilActif = typeof d.profilActif === "string" && profils.some((p) => p.id === d.profilActif) ? d.profilActif : profils[0]?.id;
   const supprimes = estObjet(d.supprimes) ? Object.fromEntries(Object.entries(d.supprimes).filter(([, t]) => typeof t === "number")) : undefined;
-  return { version: 1, profils: profils.map((p) => ({ ...p, avatar: typeof p.avatar === "string" ? p.avatar : "renard" })), progression, profilActif, ...(supprimes ? { supprimes: supprimes as Record<string, number> } : {}) };
+  const petits: Record<string, EtatPetits> = {};
+  const brutsPetits = estObjet(d.petits) ? d.petits : {};
+  for (const p of profils) {
+    const e = brutsPetits[p.id];
+    if (!estObjet(e)) continue;
+    petits[p.id] = {
+      autocollants: Array.isArray(e.autocollants) ? e.autocollants.filter((x): x is string => typeof x === "string") : [],
+      seances: Array.isArray(e.seances) ? (e.seances.filter((s) => estObjet(s) && typeof s.id === "string" && typeof s.jour === "string") as unknown as EtatPetits["seances"]) : [],
+      ...(typeof e.seanceEnPlusLe === "string" ? { seanceEnPlusLe: e.seanceEnPlusLe } : {}),
+    };
+  }
+  return {
+    version: 1,
+    profils: profils.map((p) => ({ ...p, avatar: typeof p.avatar === "string" ? p.avatar : "renard" })),
+    progression,
+    profilActif,
+    ...(supprimes ? { supprimes: supprimes as Record<string, number> } : {}),
+    ...(Object.keys(petits).length ? { petits } : {}),
+  };
 }
 
 export function sauver(d: Donnees, stockage?: Pick<Storage, "setItem">): boolean {

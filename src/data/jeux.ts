@@ -24,6 +24,7 @@ const liste: JeuDef[] = [
   { id: "reforme-le-mot", nom: "Reforme le mot", disponible: true },
   { id: "lettre-manquante", nom: "La lettre manquante", disponible: true },
   { id: "premieres-lectures", nom: "Mes premières lectures", disponible: true },
+  { id: "les-couleurs", nom: "Les couleurs", disponible: true },
   { id: "jeu-des-syllabes", nom: "Le jeu des syllabes", disponible: true },
   { id: "trouve-le-bon-son", nom: "Trouve le bon son", disponible: true },
   { id: "compose-le-mot", nom: "Compose le mot", disponible: true },

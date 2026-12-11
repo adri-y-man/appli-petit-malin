@@ -1,6 +1,7 @@
 import { rangCouleur, type Couleur } from "../domain/types";
 import { FENETRE, type EtatDomaine, type EtatProgression, type Essai } from "../domain/progression";
 import type { Donnees, Profil } from "../storage/stockage";
+import type { EtatPetits } from "../domain/petits";
 
 // Fusion des données de deux appareils de la même famille (synchronisation).
 // Principe : rien de ce que l'enfant a gagné ne se perd, et deux fusions dans
@@ -74,6 +75,18 @@ export function fusionProgression(a: EtatProgression | undefined, b: EtatProgres
   return res;
 }
 
+/** Mode Petits : les autocollants et les séances des deux appareils sont réunis. */
+export function fusionPetits(a: EtatPetits | undefined, b: EtatPetits | undefined): EtatPetits | undefined {
+  if (!a) return b;
+  if (!b) return a;
+  const autocollants = [...a.autocollants, ...b.autocollants.filter((x) => !a.autocollants.includes(x))];
+  const seances = new Map([...a.seances, ...b.seances].map((s) => [s.id, s]));
+  const res: EtatPetits = { autocollants: [...new Set(autocollants)].sort(), seances: [...seances.values()].sort((x, y) => (x.id < y.id ? -1 : 1)).slice(-60) };
+  const enPlus = plusTard(a.seanceEnPlusLe, b.seanceEnPlusLe);
+  if (enPlus) res.seanceEnPlusLe = enPlus;
+  return res;
+}
+
 function fusionProfil(a: Profil, b: Profil): Profil {
   return (a.modifieLe ?? 0) >= (b.modifieLe ?? 0) ? a : b;
 }
@@ -97,6 +110,12 @@ export function fusionner(local: Donnees, distant: Donnees): Donnees {
   }
   const profilActif = liste.some((p) => p.id === local.profilActif) ? local.profilActif : liste[0]?.id;
   const res: Donnees = { version: 1, profils: liste, progression, profilActif };
+  const petits: Record<string, EtatPetits> = {};
+  for (const p of liste) {
+    const e = fusionPetits(local.petits?.[p.id], distant.petits?.[p.id]);
+    if (e) petits[p.id] = e;
+  }
+  if (Object.keys(petits).length) res.petits = petits;
   if (Object.keys(supprimes).length) res.supprimes = supprimes;
   return res;
 }

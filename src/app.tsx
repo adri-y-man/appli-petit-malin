@@ -11,6 +11,9 @@ import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/
 import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee } from "./ui/dessins";
 import { FournisseurRenard, Renard } from "./ui/renard";
 import { Armoire } from "./ui/Armoire";
+import { Confettis } from "./ui/Confettis";
+import { AccueilPetits, AlbumPetits, ParentPetits, SeancePetits } from "./ui/Petits";
+import { estPetit, etatPetitsVide, type EtatPetits } from "./domain/petits";
 import { varsDomaine } from "./ui/domaines";
 import { FlecheRetour } from "./ui/CadreJeu";
 import { Vignette } from "./ui/vignettes";
@@ -21,7 +24,7 @@ import { TestDepart, testPossible } from "./ui/TestDepart";
 import { ActiviteSemaine, CourbeAnnee } from "./ui/Courbes";
 import { MOTEURS, estJouable } from "./jeux/registre";
 
-type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test" | "armoire";
+type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test" | "armoire" | "seance" | "album";
 
 /** Une partie en cours : entraînement dans un jeu, ou épreuve de ceinture. */
 interface Partie {
@@ -141,6 +144,7 @@ export function App() {
           setEcran("enfant");
         }}
         onFermer={() => setEcran("enfant")}
+        onSeanceEnPlus={(id) => setDonnees((d) => ({ ...d, petits: { ...d.petits, [id]: { ...(d.petits?.[id] ?? etatPetitsVide()), seanceEnPlusLe: jourLocal(new Date()) } } }))}
       />
     );
   }
@@ -154,6 +158,15 @@ export function App() {
       {contenu}
     </FournisseurRenard>
   );
+
+  // Mode Petits (PS, MS) : pas de ceintures, une séance courte et un album d'autocollants.
+  if (estPetit(profil.classe)) {
+    const ep = donnees.petits?.[profil.id] ?? etatPetitsVide();
+    const majPetits = (e: EtatPetits) => setDonnees((d) => ({ ...d, petits: { ...d.petits, [profil.id]: e } }));
+    if (ecran === "seance") return envelopper(<SeancePetits key={profil.id} profil={profil} etat={ep} onEnregistrer={majPetits} onTerminee={() => setEcran("enfant")} />);
+    if (ecran === "album") return envelopper(<AlbumPetits profil={profil} etat={ep} onRetour={() => setEcran("enfant")} />);
+    return envelopper(<AccueilPetits key={profil.id} profil={profil} etat={ep} onSeance={() => setEcran("seance")} onAlbum={() => setEcran("album")} onParents={() => setEcran("verrou")} />);
+  }
 
   if (ecran === "test" && prog && etat) {
     return envelopper(
@@ -366,17 +379,6 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { 
   );
 }
 
-/** Des confettis de la couleur de la ceinture (et quelques touches de couleur en plus). */
-function Confettis({ couleur }: { couleur: string }) {
-  const teintes = [couleur, couleur, "#e8743b", "#4a8be8", "#f6c343", "#2f9e6e"];
-  return (
-    <div class="confettis" aria-hidden="true">
-      {Array.from({ length: 36 }, (_, k) => (
-        <i key={k} style={{ left: `${(k * 37) % 100}%`, background: teintes[k % teintes.length], animationDelay: `${(k % 9) * 0.12}s`, animationDuration: `${2.2 + (k % 5) * 0.35}s`, transform: `rotate(${k * 29}deg)` }} />
-      ))}
-    </div>
-  );
-}
 
 /* ---------- création d'un profil ---------- */
 
@@ -780,7 +782,9 @@ function EspaceParent({
   onChangerClasse,
   onSupprimer,
   onFermer,
+  onSeanceEnPlus,
 }: {
+  onSeanceEnPlus: (id: string) => void;
   donnees: Donnees;
   profil: Profil;
   onChoisir: (id: string) => void;
@@ -912,6 +916,8 @@ function EspaceParent({
               <p class="doux petit">{prog.source}</p>
             </section>
           </>
+        ) : estPetit(profil.classe) ? (
+          <ParentPetits profil={profil} etat={donnees.petits?.[profil.id] ?? etatPetitsVide()} onSeanceEnPlus={() => onSeanceEnPlus(profil.id)} />
         ) : (
           <section class="carte">
             <p class="doux">Le chemin de l'année sera disponible pour la classe de {profil.classe} dans une prochaine version.</p>
