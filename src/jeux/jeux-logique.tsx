@@ -217,7 +217,7 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
     }
     return res;
   },
-  dessin: (q) => <Collier perles={q.donnees.perles.slice(-8)} />,
+  dessin: (q) => <Collier perles={q.donnees.perles.slice(-7)} />,
   rendreChoix: (x) => (
     <svg viewBox="0 0 34 34">
       <DessinPerle perle={x} />
@@ -232,7 +232,7 @@ export const COLLIER_DE_PERLES: JeuChoixDef<{ perles: Perle[] }, Perle> = {
   phrases: () => [PHRASE_COLLIER, CORRECTION_COLLIER],
 };
 
-/** Les 8 dernières perles suffisent à voir le motif, et restent assez grosses. */
+/** Les 7 dernières perles suffisent à voir le motif, et restent assez grosses. */
 function Collier({ perles }: { perles: Perle[] }) {
   const W = perles.length * 38 + 56;
   return (

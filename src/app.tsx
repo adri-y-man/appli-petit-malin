@@ -10,6 +10,7 @@ import { dire } from "./audio/voix";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
 import { COULEUR_HEX, Cadenas, Ceinture, Renard } from "./ui/dessins";
 import { varsDomaine } from "./ui/domaines";
+import { FlecheRetour } from "./ui/CadreJeu";
 import { Vignette } from "./ui/vignettes";
 import { JeuCalcul } from "./ui/JeuCalcul";
 import { JeuChoix } from "./ui/JeuChoix";
@@ -179,6 +180,7 @@ export function App() {
       return (
         <JeuCalcul
           key={`${partie.jeuId}-${partie.epreuve}`}
+          cycle={cycleDe(profil.classe)}
           titre={JEUX[partie.jeuId]?.nom ?? ""}
           couleur={cible.couleur}
           mode={partie.epreuve ? { type: "epreuve", def: cible.epreuve } : { type: "entrainement", questions: 10, secondes: chronoEntrainement }}
@@ -229,7 +231,7 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat
           ) : (
             <Renard taille={120} humeur={r.epreuve ? "dort" : r.bonnes >= r.total * 0.8 ? "content" : "encourage"} coach={cycle === 3} />
           )}
-          <h1>{titre}</h1>
+          <h1>{insecable(titre)}</h1>
           {r.resultats && r.resultats.length <= 12 && (
             <span class="points grands" role="img" aria-label={bonnes}>
               {r.resultats.map((ok, k) => (
@@ -241,7 +243,7 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer }: { r: Resultat
             {victoire
               ? `Bravo ${prenom}, tu as gagné la ceinture ${r.couleur} en ${domaine.toLowerCase()} avec ${bonnes}.`
               : r.epreuve
-                ? `${bonnes}. Le renard te prépare un entraînement, et tu pourras réessayer demain.`
+                ? `${r.bonnes > 0 && !loin ? `${bonnes}. ` : ""}Le renard te prépare un entraînement, et tu pourras réessayer demain.`
                 : `${bonnes} sur ${r.total}.`}
           </p>
           <button class="bouton principal fonce large" onClick={onContinuer}>
@@ -384,7 +386,9 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
     <div class="contenu">
       {toutGagne && (
         <div class="carte defi defi-ligne">
-          <Ceinture couleur="rouge" largeur={56} />
+          <span class="ceinture-pastille grande">
+            <Ceinture couleur="rouge" largeur={52} />
+          </span>
           <span class="defi-texte">
             <strong>Toutes les ceintures !</strong>
             <span>Tu peux continuer à t'entraîner pour rester un champion.</span>
@@ -398,18 +402,20 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
             <strong>Le test de départ</strong>
             <span>Montre au renard ce que tu sais déjà faire</span>
           </span>
-          <span class="defi-go">Go</span>
+          <span class="defi-go" aria-hidden="true"><Jouer /></span>
         </button>
       ) : pret && pret.c && (
         <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuJouable(pret.c!.jeux)!)}>
-          <Ceinture couleur={pret.c.couleur} largeur={56} />
+          <span class="ceinture-pastille grande">
+            <Ceinture couleur={pret.c.couleur} largeur={52} />
+          </span>
           <span class="defi-texte">
             <strong>{pret.c.couleur === "rouge" ? "Défi de champion !" : "Tu es prêt !"}</strong>
             <span>
               {pret.c.couleur === "rouge" ? "La ceinture rouge, au-delà de la noire" : `Passe l'épreuve de la ceinture ${pret.c.couleur}`} : {pret.d.nom.toLowerCase()}
             </span>
           </span>
-          <span class="defi-go">Go</span>
+          <span class="defi-go" aria-hidden="true"><Jouer /></span>
         </button>
       )}
       <section class="carte">
@@ -443,13 +449,22 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest }: { prog: Pro
             const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";
             const prochaine = prochaineCeinture(prog, etat, d.id);
             const pct = avancement(etat, d.id, jour);
+            const pretIci = !!prochaine && epreuvePrete(etat, d.id, jour);
+            const demain = etat.domaines[d.id]?.epreuveRateeLe === jour;
             return (
-              <li key={d.id} style={{ ...varsDomaine(d.id), "--prochaine": prochaine ? COULEUR_HEX[prochaine.couleur] : COULEUR_HEX[actuelle] }}>
+              <li key={d.id} style={varsDomaine(d.id)}>
                 <Ceinture couleur={actuelle} />
                 <div class="ceinture-texte">
-                  <span class="ceinture-nom">{d.nom}</span>
-                  <div class="barre" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                    <i style={{ width: `${pct}%` }} />
+                  <span class="ceinture-nom">
+                    {d.nom}
+                    {pretIci && <span class="etat-ceinture pret">Prêt !</span>}
+                    {demain && <span class="etat-ceinture demain">Demain</span>}
+                  </span>
+                  <div class="barre-ligne">
+                    <div class="barre" role="progressbar" aria-valuenow={prochaine ? pct : 100} aria-valuemin={0} aria-valuemax={100}>
+                      <i style={{ width: `${prochaine ? pct : 100}%` }} />
+                    </div>
+                    {prochaine && <Ceinture couleur={prochaine.couleur} largeur={26} estompee={pct < 100} />}
                   </div>
                   <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
                 </div>
@@ -485,6 +500,14 @@ function BientotDisponible({ classe }: { classe: Classe }) {
 /** Espace insécable avant « ? », « ! », « : » (typographie française). */
 function insecable(t: string): string {
   return t.replace(/ ([?!:;])/g, "\u00a0$1");
+}
+
+function Jouer() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    </svg>
+  );
 }
 
 /* ---------- renommer ou supprimer un profil ---------- */
@@ -548,6 +571,9 @@ function Verrou({ onOuvert, onAnnuler }: { onOuvert: () => void; onAnnuler: () =
           }
         }}
       >
+        <span class="verrou-icone" aria-hidden="true">
+          <Cadenas />
+        </span>
         <h1>Espace parents</h1>
         <label for="verrou">{q.texte}</label>
         <input id="verrou" inputMode="numeric" value={saisie} autoComplete="off" onInput={(e) => setSaisie((e.target as HTMLInputElement).value)} />
@@ -565,7 +591,7 @@ function Verrou({ onOuvert, onAnnuler }: { onOuvert: () => void; onAnnuler: () =
 
 /* ---------- espace parent ---------- */
 
-const CLASSE_RYTHME: Record<Rythme, string> = { "en avance": "ok", "dans le rythme": "ok", "à renforcer": "attention" };
+const CLASSE_RYTHME: Record<Rythme, string> = { "en avance": "avance", "dans le rythme": "ok", "à renforcer": "attention" };
 
 function EspaceParent({
   donnees,
@@ -591,7 +617,7 @@ function EspaceParent({
     <main class="ecran parent">
       <header class="entete-parent">
         <button class="retour" onClick={onFermer} aria-label="Retour à l'accueil de l'enfant">
-          ‹
+          <FlecheRetour />
         </button>
         <div>
           <h1>Le chemin {de(profil.prenom)}</h1>
@@ -674,16 +700,25 @@ function EspaceParent({
                       {p === pos.periode && <span class="pilule">en cours</span>}
                     </div>
                     {p === pos.periode && (
-                      <ul class="objectifs">
-                        {prog.domaines.flatMap((d) =>
-                          d.ceintures[p - 1].objectifs.map((o) => (
-                            <li key={d.id + o.texte}>
-                              {o.texte}
-                              {o.officiel && <span class="officiel">repère officiel</span>}
-                            </li>
-                          )),
-                        )}
-                      </ul>
+                      <div class="objectifs-domaines">
+                        {prog.domaines.map((d) => (
+                          <div key={d.id} class="objectifs-domaine" style={varsDomaine(d.id)}>
+                            <h3>{d.nom}</h3>
+                            <ul class="objectifs">
+                              {d.ceintures[p - 1].objectifs.map((o) => (
+                                <li key={o.texte}>
+                                  <span>{o.texte}</span>
+                                  {o.officiel && (
+                                    <span class="officiel" title="Repère officiel du programme">
+                                      ★ officiel
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
                     )}
                   </li>
                 ))}

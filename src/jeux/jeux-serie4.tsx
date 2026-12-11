@@ -223,7 +223,7 @@ export const ACCORDE: JeuChoixDef<{ avant: string; apres: string }, string> = {
   },
   dessin: (q) => (
     <div class="mot-flash phrase">
-      <span>{q.donnees.avant}&nbsp;</span>
+      <span>{q.donnees.avant.replace(/ (\S+)$/, "\u00a0$1")}&nbsp;</span>
       <span class="trou-mot" />
       <span>{q.donnees.apres.startsWith(".") ? "" : " "}{q.donnees.apres}</span>
     </div>

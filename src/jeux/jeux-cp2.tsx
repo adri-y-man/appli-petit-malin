@@ -208,17 +208,18 @@ export const DIAGRAMME_DU_RENARD: JeuChoixDef<{ barres: Array<[ObjetDessin, numb
 };
 
 /** Chaque barre a la couleur de son objet : l'enfant associe la couleur à la chose. */
-const COULEUR_OBJET: Partial<Record<ObjetDessin, string>> = { pomme: "#e0453a", fraise: "#e5383b", carotte: "#f29a3a", champignon: "#bf342b", ballon: "#4a8be8" };
+const COULEUR_OBJET: Partial<Record<ObjetDessin, string>> = { pomme: "#e0453a", fraise: "#f2a6c8", carotte: "#f29a3a", champignon: "#b5794a", ballon: "#4a8be8" };
 
 function Diagramme({ barres }: { barres: Array<[ObjetDessin, number]> }) {
   const H = 150,
     y = (v: number) => 10 + (10 - v) * 13;
   return (
-    <svg viewBox={`0 0 300 ${H + 40}`} width="100%" style={{ maxWidth: "340px" }} role="img" aria-label="Un diagramme en barres">
+    <svg viewBox={`0 0 300 ${H + 40}`} width="100%" style={{ maxWidth: "440px" }} role="img" aria-label="Un diagramme en barres">
       {Array.from({ length: 11 }, (_, v) => (
         <g key={v}>
-          <line x1="30" x2="296" y1={y(v)} y2={y(v)} stroke="#d5e4ef" stroke-width={v % 5 ? 1 : 1.6} />
+          <line x1="30" x2="296" y1={y(v)} y2={y(v)} stroke={v % 5 ? "#dfe8f0" : "#b9c6d4"} stroke-width={v % 5 ? 1 : 1.8} />
           {v % 2 === 0 && (
+
             <text x="24" y={y(v) + 5} text-anchor="end" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#3d4b60">
               {v}
             </text>

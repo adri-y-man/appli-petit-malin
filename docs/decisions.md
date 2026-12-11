@@ -246,3 +246,29 @@ Suite à la revue de design (points 1 et 2) :
   resserré, modèle en cursive dans la consigne.
 - Divers : flèche de retour dessinée, bouton parents réduit au cadenas, titres
   sans coupure, « a‑t‑il » insécable, verrou avec marges, police parent.
+
+## Deuxième passe UX/UI (11 décembre 2026)
+
+Suite à une revue plus exigeante (notes de 4,5 à 6,5 / 10 selon les axes) :
+- Gabarit de jeu unique : consigne en haut, dessin qui remplit la carte,
+  réponses toujours en bas. Le renard est dans chaque carte et réagit
+  (réfléchit, content, encourage) ; sans dessin, il est au centre, en grand.
+- Accueil GS : plus de tuiles rondes qui se chevauchent ; la vignette dans un
+  rond, le nom et « Jouer » dessous.
+- Épreuve : des étoiles à remplir (« 5 / 7 ») au lieu d'un repère sur une pastille.
+- Chrono : une barre de temps qui se vide, orange dans les 10 dernières secondes.
+- Calcul : touches en relief comme les autres jeux, correction « 3 + 7 = 10 »
+  avec le nombre attendu en vert et la saisie de l'enfant barrée ; style de
+  l'âge de l'enfant.
+- Mes ceintures : barre de la couleur du domaine, prochaine ceinture au bout,
+  états « Prêt ! » et « Demain ».
+- Carte défi : ceinture sur pastille blanche, flèche ▶ au lieu de « Go ».
+- Titres d'en-tête sur deux lignes au besoin (plus de troncature), titres
+  équilibrés, « ! » jamais seul sur sa ligne.
+- Contrastes : pastilles et choix éteints plus marqués, orange plus foncé.
+- Lecture flash : dos de carte au renard quand le mot est caché.
+- Diagramme : couleurs bien distinctes, une ligne par unité.
+- Espace parent : objectifs groupés par domaine, « ★ officiel » en fin de
+  ligne, « en avance » en bleu, flèche de retour dessinée, en-têtes alignés.
+- Verrou : plus de débordement, cadenas en tête.
+- Paysage : accueil en deux colonnes.

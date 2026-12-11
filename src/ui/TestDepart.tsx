@@ -123,8 +123,8 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
   };
   const cle = `${palier.domaineId}-${palier.couleur}`;
   return moteur.type === "choix" ? (
-    <JeuChoix key={cle} def={moteur.def} classe={prog.classe} couleur={palier.couleur} questions={QUESTIONS_PAR_PALIER} neutre entete={entete} onFin={onFin} onQuitter={() => setEtape("pause")} />
+    <JeuChoix key={cle} def={moteur.def} classe={prog.classe} couleur={palier.couleur} questions={QUESTIONS_PAR_PALIER} neutre entete={entete} domaineId={palier.domaineId} onFin={onFin} onQuitter={() => setEtape("pause")} />
   ) : (
-    <JeuCalcul key={cle} titre="" couleur={palier.couleur} mode={{ type: "entrainement", questions: QUESTIONS_PAR_PALIER }} neutre entete={entete} onFin={onFin} onQuitter={() => setEtape("pause")} />
+    <JeuCalcul key={cle} cycle={cycle} titre="" couleur={palier.couleur} mode={{ type: "entrainement", questions: QUESTIONS_PAR_PALIER }} neutre entete={entete} domaineId={palier.domaineId} onFin={onFin} onQuitter={() => setEtape("pause")} />
   );
 }

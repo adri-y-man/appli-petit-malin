@@ -1,3 +1,4 @@
+import { Renard } from "../ui/dessins";
 import { dire } from "../audio/voix";
 import { banquePour, DUREE_FLASH, leurres, leurresSyllabe, MOTS, GROUPES, SYLLABES_P1 } from "./lecture";
 import { melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
@@ -53,8 +54,14 @@ export const LECTURE_FLASH: JeuChoixDef<{ mot: string }, string> = {
     return res;
   },
   dessin: (q, cache) => (
-    <div class={`mot-flash ${cache ? "cache" : ""}`} aria-live="polite">
-      {cache ? "?" : q.donnees.mot}
+    <div class={`mot-flash carte-flash ${cache ? "cache" : ""}`} aria-live="polite">
+      {cache ? (
+        <span class="dos-carte" aria-label="Le mot est caché">
+          <Renard taille={56} humeur="reflechit" />
+        </span>
+      ) : (
+        q.donnees.mot
+      )}
     </div>
   ),
   phrases: () => [PHRASE_FLASH],

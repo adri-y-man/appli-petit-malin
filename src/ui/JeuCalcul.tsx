@@ -21,9 +21,11 @@ interface Props {
   onQuitter: (repondues: number) => void;
   /** Domaine du jeu : donne sa couleur à l'écran. */
   domaineId?: string;
+  /** Âge visuel de l'enfant (1 maternelle, 2 CP-CE, 3 CM). */
+  cycle?: 1 | 2 | 3;
 }
 
-export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter, domaineId }: Props) {
+export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter, domaineId, cycle = 2 }: Props) {
   const chrono = mode.type === "epreuve" ? (mode.def.type === "chrono" ? mode.def.secondes : 0) : (mode.secondes ?? 0);
   const nbQuestions = chrono ? 200 : mode.type === "entrainement" ? mode.questions : mode.def.type === "questions" ? mode.def.questions : 200;
   const [questions] = useState<QuestionCalcul[]>(() => serie(couleur, nbQuestions));
@@ -31,7 +33,7 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
   const [saisie, setSaisie] = useState("");
   const [bonnes, setBonnes] = useState(0);
   const resultats = useRef<boolean[]>([]);
-  const [retour, setRetour] = useState<null | { ok: boolean; correction: string }>(null);
+  const [retour, setRetour] = useState<null | { ok: boolean; correction: string; tape?: string }>(null);
   const [reste, setReste] = useState(chrono);
   const fini = useRef(false);
   const bonnesRef = useRef(0);
@@ -89,14 +91,14 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
       setRetour({ ok: true, correction: "" });
       return void setTimeout(suivant, 400);
     }
-    setRetour({ ok, correction: q.enonce.replace("?", String(q.reponse)) });
+    setRetour({ ok, correction: q.enonce, tape: saisie });
     setTimeout(suivant, ok ? 700 : 1600);
   }
 
   const epreuve = mode.type === "epreuve";
   const seuil = epreuve ? mode.def.seuil : 0;
   return (
-    <main class="ecran jeu" data-cycle="2" style={varsDomaine(domaineId)}>
+    <main class="ecran jeu" data-cycle={cycle} style={varsDomaine(domaineId)}>
       <EnteteJeu
         titre={entete?.titre ?? (epreuve ? "Épreuve" : titre)}
         sousTitre={entete?.sousTitre ?? (epreuve ? `Ceinture ${couleur}` : `Vers la ceinture ${couleur}`)}
@@ -105,7 +107,10 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
       />
       <div class="contenu contenu-jeu">
         {chrono ? (
-          <div class="carte progres-jeu">
+          <div class="carte progres-jeu avec-objectif">
+            <span class="barre-temps" aria-hidden="true">
+              <i class={reste <= 10 ? "fin" : ""} style={{ width: `${(reste / chrono) * 100}%` }} />
+            </span>
             <span class="chrono" aria-live="off">
               {Math.floor(reste / 60)}:{String(reste % 60).padStart(2, "0")}
             </span>
@@ -123,7 +128,19 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
           ) : retour ? (
             <>
               <span class="retour-texte">{retour.ok ? "Bravo !" : "Presque…"}</span>
-              {!retour.ok && <span class="correction">{retour.correction}</span>}
+              {!retour.ok && (
+                <>
+                  <span class="correction">
+                    {retour.correction.split("?").map((morceau, k, arr) => (
+                      <span key={k}>
+                        {morceau}
+                        {k < arr.length - 1 && <strong class="attendu">{q?.reponse}</strong>}
+                      </span>
+                    ))}
+                  </span>
+                  {retour.tape && <span class="tape">Tu as écrit <s>{retour.tape}</s></span>}
+                </>
+              )}
             </>
           ) : (
             <span class="enonce">

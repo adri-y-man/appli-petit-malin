@@ -306,8 +306,6 @@ svg.trace { width: 100%; max-width: 340px; aspect-ratio: 1; touch-action: none; 
 .point.fait.juste { background: var(--juste); }
 .point.fait.rate { background: #f2c6a8; box-shadow: inset 0 0 0 2px var(--faux); }
 .point.courant { background: var(--domaine, var(--accent)); outline: 3px solid var(--encre); outline-offset: 1px; }
-.point.seuil { box-shadow: 0 0 0 3px #f6c343; }
-.point.fait.rate.seuil { box-shadow: inset 0 0 0 2px var(--faux), 0 0 0 3px #f6c343; }
 .progres-jeu .objectif { font-size: 14px; color: var(--doux); }
 .points.grands { justify-content: center; }
 .points.grands .point { width: 20px; height: 20px; }
@@ -401,6 +399,110 @@ svg.trace { max-width: 380px; }
 .trace .complement { fill: none; stroke: #c9d6e2; stroke-width: 7; stroke-linecap: round; }
 .trace .fleche { fill: #2f9e6e; }
 svg.lettre-modele { vertical-align: middle; }
-/* Sans dessin, la carte de la question reste compacte. */
-.contenu-jeu .question-choix:has(.consigne-seule) { flex: none; }
-.contenu-jeu .question-choix:has(.consigne-seule) + .choix { margin-top: 18px; }
+
+/* =====================================================================
+   Deuxième passe UX/UI (11 décembre 2026)
+   ===================================================================== */
+:root { --orange-fonce: #bf521c; --orange-trait: #c4561f; }
+
+/* ----- gabarit des jeux : consigne en haut, dessin qui remplit, réponses en bas ----- */
+.contenu-jeu .question-choix, .contenu-jeu .zone-trace { position: relative; justify-content: flex-start; min-height: 0; }
+.contenu-jeu .question-choix .dessin { flex: 1; min-height: 0; display: grid; place-items: center; }
+.contenu-jeu .question-choix .dessin > svg { width: 100%; height: auto; max-height: min(46vh, 420px); }
+.contenu-jeu .choix { margin-top: auto; }
+.consigne { align-self: stretch; }
+.consigne svg { color: var(--orange-trait); }
+/* Le renard accompagne chaque question, et réagit à la réponse. */
+.renard-jeu { position: absolute; right: 8px; bottom: 6px; pointer-events: none; }
+.renard-jeu svg { display: block; transition: transform 0.2s; }
+.reponse-juste .renard-jeu svg { animation: saut 0.45s ease-out; }
+@keyframes saut { 40% { transform: translateY(-10px); } }
+/* Sans dessin : le renard au centre, en grand, à l'écoute. */
+.question-choix:has(.consigne-seule) .renard-jeu { position: static; align-self: center; margin: auto 0; }
+.question-choix:has(.consigne-seule) .renard-jeu svg { width: 120px; height: 120px; }
+.question-choix:has(.grande-ecoute) .renard-jeu { display: none; }
+.question-choix:has(.consigne-seule) .dessin { display: none; }
+.zone-trace svg.trace { max-width: min(100%, 520px); width: 100%; }
+
+/* ----- en-tête : titre sur deux lignes au besoin, jamais tronqué ----- */
+.entete-jeu strong { white-space: normal; overflow: visible; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-wrap: balance; line-height: 1.1; }
+h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: balance; }
+.mot-flash.phrase { display: block; text-align: center; }
+
+/* ----- épreuve : étoiles à remplir ----- */
+.etoiles { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.etoiles svg path { fill: #fff; stroke: #b98a12; stroke-width: 1.6; }
+.etoiles svg.pleine path { fill: #f6c343; }
+.etoiles svg.pleine { animation: pop 0.3s ease-out; }
+.etoiles-texte { font-weight: 900; font-size: 14px; color: var(--doux); margin-left: 4px; }
+
+/* ----- chrono : une barre de temps qui se vide ----- */
+.barre-temps { display: block; width: 100%; height: 12px; border-radius: 99px; background: #dfe8f0; overflow: hidden; }
+.barre-temps i { display: block; height: 100%; background: var(--domaine, var(--vert)); border-radius: 99px; transition: width 1s linear; }
+.barre-temps i.fin { background: var(--orange-trait); }
+
+/* ----- calcul : mêmes touches en relief, correction lisible ----- */
+.touche { border: 3px solid var(--encre); box-shadow: 0 4px 0 var(--encre); }
+.touche:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--encre); }
+.touche.ok { background: var(--vert-fonce); border-color: var(--encre); }
+.correction { font-family: var(--titre); font-size: clamp(30px, 9vw, 44px); color: var(--encre); }
+.correction .attendu { color: var(--vert-fonce); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.tape { font-size: 15px; color: var(--doux); font-weight: 700; }
+
+/* ----- contrastes ----- */
+.point { background: #b9c6d4; }
+.point.fait.rate { background: var(--orange-trait); box-shadow: none; }
+.choix-bouton.eteint { opacity: 0.5; }
+.carte-flash.cache .dos-carte { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 20px; background: repeating-linear-gradient(45deg, #fdf0e6 0 10px, #fbe3cf 10px 20px); border: 3px solid var(--orange-trait); }
+
+/* ----- accueil GS : la vignette dans un rond, le nom et « Jouer » dessous ----- */
+[data-cycle="1"] .tuiles { row-gap: 14px; }
+[data-cycle="1"] .tuile { border-radius: 24px; aspect-ratio: auto; padding: 10px 6px 12px; }
+[data-cycle="1"] .tuile .vignette { width: 62px; height: 62px; padding: 7px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--domaine, var(--trait)); box-sizing: border-box; }
+.ceinture-pastille.grande { padding: 6px 8px; border-radius: 14px; }
+.defi-go { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; }
+
+/* ----- Mes ceintures : couleur du domaine, prochaine ceinture au bout ----- */
+.barre-ligne { display: flex; align-items: center; gap: 8px; }
+.barre-ligne .barre { flex: 1; }
+.barre { height: 10px; background: #c9d6e2; box-shadow: inset 0 0 0 1px #b9c6d4; }
+.barre i { background: var(--domaine, var(--orange)); }
+.ceinture-nom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.etat-ceinture { font-size: 12px; font-weight: 900; border-radius: 99px; padding: 1px 9px; }
+.etat-ceinture.pret { background: var(--vert-fonce); color: #fff; }
+.etat-ceinture.demain { background: #e6effa; color: #2c62bd; }
+
+/* ----- verrou ----- */
+.verrou { width: auto; box-sizing: border-box; }
+.verrou-icone { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #eef2f7; color: #1f2a3c; }
+.verrou-icone svg { width: 24px; height: 24px; }
+
+/* ----- espace parent ----- */
+.pilule.avance { background: #e3eefc; color: #1f4f99; }
+.objectifs-domaines { display: grid; gap: 10px; margin-top: 8px; }
+.objectifs-domaine h3 { margin: 0 0 4px; font: 900 14px Nunito, sans-serif; color: var(--domaine-fonce); display: flex; align-items: center; gap: 6px; }
+.objectifs-domaine h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--domaine); }
+.objectifs li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: nowrap; }
+.objectifs .officiel { order: 0; flex: none; }
+.gerer-profil summary::before { content: ""; width: 8px; height: 8px; margin-right: 10px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.2s; }
+.gerer-profil[open] summary::before { transform: rotate(45deg); }
+.entete-parent { padding-inline: max(18px, calc((100% - 900px) / 2 + 18px)); }
+.entete-jeu { padding-inline: max(18px, calc((100% - 900px) / 2 + 18px)); }
+
+/* ----- résultats ----- */
+.victoire { background: linear-gradient(180deg, color-mix(in srgb, var(--ceinture, #f6c343) 35%, #fff) 0%, var(--fond) 70%); }
+.carte-resultat .principal { background: var(--orange-fonce); }
+
+/* ----- tablette ----- */
+@media (min-width: 768px) {
+  .texte-lu { font-size: clamp(22px, 3.2vw, 32px); }
+  .renard-jeu svg { width: 72px; height: 72px; }
+  [data-cycle="1"] .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-cycle="1"] .tuile .vignette { width: 104px; height: 104px; }
+  .tuile .vignette { width: 80px; height: 80px; }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  .ecran:not(.jeu):not(.parent):not(.resultat) > .contenu { max-width: 1100px; display: grid; grid-template-columns: 1.5fr 1fr; align-items: start; }
+  .ecran:not(.jeu):not(.parent):not(.resultat) > .contenu > .defi { grid-column: 1 / -1; }
+}
+.touche.ok:disabled { background: #e1e7ef; border-color: #c9d6e2; color: #6f7d92; box-shadow: none; }
