@@ -22,9 +22,9 @@ export interface ServeurFoyer {
   ecrire(foyerId: string, donnees: Donnees, versionLue: number): Promise<{ ok: true; version: number } | { ok: false }>;
 }
 
-/** Ce qui ne se partage pas entre appareils : le profil choisi sur ce téléphone. */
+/** Ce qui ne se partage pas entre appareils : le profil choisi sur ce téléphone, et l'abonnement (le store fait foi). */
 const sansLocal = (d: Donnees): Donnees => {
-  const { profilActif: _local, ...reste } = d;
+  const { profilActif: _local, abonnement: _store, ...reste } = d;
   return reste as Donnees;
 };
 

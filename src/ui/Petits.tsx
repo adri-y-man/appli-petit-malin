@@ -29,11 +29,29 @@ const Autocollant = ({ id, taille = 72, colle = true }: { id: string; taille?: n
 
 /* ---------- Accueil ---------- */
 
-export function AccueilPetits({ profil, etat, onSeance, onAlbum, onParents }: { profil: Profil; etat: EtatPetits; onSeance: () => void; onAlbum: () => void; onParents: () => void }) {
+export function AccueilPetits({
+  profil,
+  etat,
+  ferme = false,
+  onSeance,
+  onAlbum,
+  onParents,
+  onDebloquer,
+}: {
+  profil: Profil;
+  etat: EtatPetits;
+  /** Les séances découverte sont faites et il n'y a pas d'abonnement. */
+  ferme?: boolean;
+  onSeance: () => void;
+  onAlbum: () => void;
+  onParents: () => void;
+  onDebloquer?: () => void;
+}) {
   const jour = jourLocal(new Date());
   const possible = seancePossible(etat, jour);
   useEffect(() => {
-    dire(possible ? PHRASES_APP.petitsAccueil : PHRASES_APP.petitsDort);
+    if (!possible) dire(PHRASES_APP.petitsDort);
+    else if (!ferme) dire(PHRASES_APP.petitsAccueil);
   }, []);
   const derniers = etat.autocollants.slice(-4);
   return (
@@ -52,7 +70,18 @@ export function AccueilPetits({ profil, etat, onSeance, onAlbum, onParents }: { 
       </header>
       {nouvelleAnnee(profil.annee) && <CarteRentree onParents={onParents} />}
       <div class="contenu">
-        {possible ? (
+        {possible && ferme ? (
+          <button class="carte grand-jouer ferme" onClick={onDebloquer}>
+            <Renard taille={150} humeur="content" />
+            <span class="grand-jouer-texte">
+              <strong>D'autres jeux t'attendent</strong>
+              <span>Demande à un grand d'ouvrir la suite</span>
+            </span>
+            <span class="defi-go" aria-hidden="true">
+              <Cadenas />
+            </span>
+          </button>
+        ) : possible ? (
           <button class="carte grand-jouer" onClick={onSeance}>
             <Renard taille={150} humeur="content" />
             <span class="grand-jouer-texte">

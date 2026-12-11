@@ -451,3 +451,19 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
   - côté parent : un bandeau avec le bilan de l'année et deux boutons, « Passer en … » (la classe suivante) et « Rester en … ».
 - **Bilan** : il est gardé avant chaque changement de classe, à la rentrée ou à la main. On y trouve les ceintures par domaine (ou, chez les petits, les autocollants et les séances) et le nombre de jours de jeu. Il est consultable dans « Les années précédentes », réparé au chargement et fusionné entre appareils (le plus complet est gardé).
 - Le nouveau chemin commence par un test de départ, comme à la création d'un profil.
+
+## Formule Famille : écran d'abonnement et accès (11 décembre 2026)
+
+- **Ce qui reste gratuit** : le test de départ, la ceinture jaune de chaque domaine (jeux et épreuve) et, en petite et moyenne section, **3 séances découverte** (choix proposé, à valider). Tout le reste s'ouvre avec la formule (`src/domain/abonnement.ts`).
+- **Côté enfant**, les parties fermées restent visibles, grisées, avec un cadenas, pour que l'enfant voie ce qui l'attend. Quand tout est fermé, une carte « La suite du chemin t'attend : demande à un grand ». Un appui ouvre le verrou parental, puis l'écran de la formule : l'enfant n'arrive jamais seul devant un prix.
+- **Écran de la formule** (`src/ui/Abonnement.tsx`), réservé au parent :
+  - les avantages ;
+  - le choix entre l'abonnement annuel (mis en avant, −37 %) et le mensuel ;
+  - le bouton « Essayer gratuitement 7 jours » ;
+  - les mentions exigées par les stores sous le bouton (prix après l'essai, sans engagement, annulation au plus tard 24 heures avant la fin) ;
+  - « Restaurer mes achats ».
+  Un bandeau signale la version de démonstration.
+- **Espace parents** : une section « Formule Famille » donne l'état (essai jusqu'au…, active jusqu'au…) et mène à l'écran.
+- **Boutique** (`src/boutique/boutique.ts`) : l'appli publiée passera par StoreKit et Play Billing, via l'enveloppe native (`__BOUTIQUE_NATIVE__`). En attendant, la boutique de démonstration démarre l'essai sans paiement.
+- L'abonnement est **propre à l'appareil** : il n'est pas synchronisé, et le store fait foi (« Restaurer » sur le deuxième téléphone).
+- **Tests de bout en bout** : abonnés d'office. `window.__TEST_SANS_ABONNEMENT__ = true` les remet dans l'état gratuit.

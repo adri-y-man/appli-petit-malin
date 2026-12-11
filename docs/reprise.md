@@ -47,6 +47,14 @@ Page de passation pour une nouvelle session (mise à jour le 10 décembre 2026).
 3. Les autres classes (PS, MS, CE1… CM2) : programmes et jeux.
 4. Site de test en ligne : décision reportée (voir `questions-ouvertes.md`).
 
+## Ajouts du 11 décembre 2026
+
+- Mode Petits (PS, MS), passage à l'année suivante, compte parent (fusion et
+  synchronisation prêtes, serveur reporté) : voir `decisions.md`.
+- Formule Famille : écran d'abonnement, verrous et boutique de démonstration.
+  Il reste à brancher StoreKit et Play Billing dans l'enveloppe native
+  (`src/boutique/boutique.ts`).
+
 ## Habitudes de travail
 
 - Échanges en français ; commits en français.

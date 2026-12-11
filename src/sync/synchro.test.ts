@@ -17,6 +17,13 @@ describe("fusion des données de deux appareils", () => {
     expect(f.obtenues).toEqual([{ couleur: "jaune", jour: "2026-10-01" }, { couleur: "orange", jour: "2026-11-02" }]);
   });
 
+  it("garde l'abonnement de cet appareil, sans prendre celui de l'autre", () => {
+    const abo = { formule: "annuel" as const, depuis: 1, expire: 2 };
+    const avec = { ...foyer(), abonnement: abo };
+    expect(fusionner(avec, foyer()).abonnement).toEqual(abo);
+    expect(fusionner(foyer(), avec).abonnement).toBeUndefined();
+  });
+
   it("réunit les essais des deux téléphones sans doublon", () => {
     const base = foyer();
     let a = copie(base);

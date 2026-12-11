@@ -110,6 +110,7 @@ export function fusionner(local: Donnees, distant: Donnees): Donnees {
   }
   const profilActif = liste.some((p) => p.id === local.profilActif) ? local.profilActif : liste[0]?.id;
   const res: Donnees = { version: 1, profils: liste, progression, profilActif };
+  if (local.abonnement) res.abonnement = local.abonnement; // propre à cet appareil
   const petits: Record<string, EtatPetits> = {};
   for (const p of liste) {
     const e = fusionPetits(local.petits?.[p.id], distant.petits?.[p.id]);

@@ -2,6 +2,7 @@ import { CLASSES, COULEURS, ROUGE, type Classe } from "../domain/types";
 import type { EtatProgression } from "../domain/progression";
 import type { EtatPetits } from "../domain/petits";
 import type { Bilan } from "../domain/annee";
+import type { Abonnement } from "../domain/abonnement";
 
 // Tout reste sur l'appareil (accès ouvert, sans compte). Les données ne
 // contiennent que le prénom, la classe et l'avatar : ni nom ni date de naissance.
@@ -28,6 +29,8 @@ export interface Donnees {
   petits?: Record<string, EtatPetits>;
   /** Bilans des années passées, par profil. */
   bilans?: Record<string, Bilan[]>;
+  /** Formule Famille de cet appareil (le store fait foi ; jamais synchronisée entre appareils). */
+  abonnement?: Abonnement;
 }
 
 export const CLE = "nouvelle-appli:v1";
@@ -95,6 +98,9 @@ export function reparer(d: unknown): Donnees {
     profilActif,
     ...(supprimes ? { supprimes: supprimes as Record<string, number> } : {}),
     ...(Object.keys(petits).length ? { petits } : {}),
+    ...(estObjet(d.abonnement) && (d.abonnement.formule === "mensuel" || d.abonnement.formule === "annuel") && typeof d.abonnement.depuis === "number" && typeof d.abonnement.expire === "number"
+      ? { abonnement: { formule: d.abonnement.formule, depuis: d.abonnement.depuis, expire: d.abonnement.expire, ...(d.abonnement.annule === true ? { annule: true } : {}) } }
+      : {}),
     ...(estObjet(d.bilans) ? { bilans: Object.fromEntries(Object.entries(d.bilans).filter(([id, l]) => profils.some((p) => p.id === id) && Array.isArray(l)).map(([id, l]) => [id, (l as unknown[]).filter((b) => estObjet(b) && typeof b.annee === "string" && (CLASSES as readonly string[]).includes(b.classe as string)) as unknown as Bilan[]])) } : {}),
   };
 }

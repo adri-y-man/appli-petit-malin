@@ -25,8 +25,11 @@ import { JeuTrace } from "./ui/JeuTrace";
 import { TestDepart, testPossible } from "./ui/TestDepart";
 import { ActiviteSemaine, CourbeAnnee } from "./ui/Courbes";
 import { MOTEURS, estJouable } from "./jeux/registre";
+import { abonnementDeTest, ceintureAccessible, seanceAccessible, type Abonnement } from "./domain/abonnement";
+import { boutiqueParDefaut } from "./boutique/boutique";
+import { CarteVerrouillee, EcranAbonnement, SectionAbonnement } from "./ui/Abonnement";
 
-type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test" | "armoire" | "seance" | "album";
+type Ecran = "enfant" | "verrou" | "parent" | "nouveau-profil" | "test" | "armoire" | "seance" | "album" | "abonnement";
 
 /** Une partie en cours : entraînement dans un jeu, ou épreuve de ceinture. */
 interface Partie {
@@ -64,6 +67,19 @@ export function App() {
   const [donnees, setDonnees] = useState<Donnees>(() => charger());
   const [ecran, setEcran] = useState<Ecran>("enfant");
   useEffect(() => void sauver(donnees), [donnees]);
+  /** Où aller une fois le verrou parental ouvert (l'espace parents, ou directement la formule). */
+  const [apresVerrou, setApresVerrou] = useState<Ecran>("parent");
+  const [boutique] = useState(boutiqueParDefaut);
+  const abonnement: Abonnement | undefined = donnees.abonnement ?? abonnementDeTest();
+  const versParents = () => {
+    setApresVerrou("parent");
+    setEcran("verrou");
+  };
+  /** L'enfant touche une partie fermée : un grand ouvre le verrou, puis voit la formule. */
+  const versAbonnement = () => {
+    setApresVerrou("abonnement");
+    setEcran("verrou");
+  };
 
   const [partie, setPartie] = useState<Partie | null>(null);
   const [resultat, setResultat] = useState<Resultat | null>(null);
@@ -126,12 +142,24 @@ export function App() {
   if (!profil || ecran === "nouveau-profil") {
     return <NouveauProfil premier={!profil} prenomsPris={donnees.profils.map((p) => p.prenom)} onValider={ajouterProfil} onAnnuler={profil ? () => setEcran("parent") : undefined} />;
   }
-  if (ecran === "verrou") return <Verrou onOuvert={() => setEcran("parent")} onAnnuler={() => setEcran("enfant")} />;
+  if (ecran === "verrou") return <Verrou onOuvert={() => setEcran(apresVerrou)} onAnnuler={() => setEcran("enfant")} />;
+  if (ecran === "abonnement") {
+    return (
+      <EcranAbonnement
+        abonnement={abonnement}
+        boutique={boutique}
+        onAbonne={(a) => setDonnees((d) => ({ ...d, abonnement: a }))}
+        onFermer={() => setEcran(apresVerrou === "abonnement" ? "enfant" : "parent")}
+      />
+    );
+  }
   if (ecran === "parent") {
     return (
       <EspaceParent
         donnees={donnees}
         profil={profil}
+        abonnement={abonnement}
+        onAbonnement={() => setEcran("abonnement")}
         onChoisir={(id) => setDonnees((d) => ({ ...d, profilActif: id }))}
         onAjouter={() => setEcran("nouveau-profil")}
         onRenommer={(id, prenom) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, prenom, modifieLe: Date.now() } : p)) }))}
@@ -182,7 +210,18 @@ export function App() {
     const majPetits = (e: EtatPetits) => setDonnees((d) => ({ ...d, petits: { ...d.petits, [profil.id]: e } }));
     if (ecran === "seance") return envelopper(<SeancePetits key={profil.id} profil={profil} etat={ep} onEnregistrer={majPetits} onTerminee={() => setEcran("enfant")} />);
     if (ecran === "album") return envelopper(<AlbumPetits profil={profil} etat={ep} onRetour={() => setEcran("enfant")} />);
-    return envelopper(<AccueilPetits key={profil.id} profil={profil} etat={ep} onSeance={() => setEcran("seance")} onAlbum={() => setEcran("album")} onParents={() => setEcran("verrou")} />);
+    return envelopper(
+      <AccueilPetits
+        key={profil.id}
+        profil={profil}
+        etat={ep}
+        ferme={!seanceAccessible(ep.seances.length, abonnement)}
+        onSeance={() => setEcran("seance")}
+        onAlbum={() => setEcran("album")}
+        onParents={versParents}
+        onDebloquer={versAbonnement}
+      />,
+    );
   }
 
   if (ecran === "test" && prog && etat) {
@@ -318,7 +357,9 @@ export function App() {
     <AccueilEnfant
       profil={profil}
       etat={etat}
-      onParents={() => setEcran("verrou")}
+      onParents={versParents}
+      accessible={(c) => ceintureAccessible(c, abonnement)}
+      onDebloquer={versAbonnement}
       onJouer={(jeuId, domaineId) => setPartie({ jeuId, domaineId, epreuve: false })}
       onEpreuve={(domaineId, jeuId) => setPartie({ jeuId, domaineId, epreuve: true })}
       onTest={() => setEcran("test")}
@@ -531,9 +572,12 @@ interface ActionsJeu {
   onEpreuve: (domaineId: string, jeuId: string) => void;
   onTest: () => void;
   onArmoire: () => void;
+  /** La ceinture est-elle ouverte (la jaune toujours, les autres avec la formule Famille) ? */
+  accessible: (c?: Couleur) => boolean;
+  onDebloquer: () => void;
 }
 
-function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest, onArmoire }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
+function AccueilEnfant({ profil, etat, onParents, ...actions }: { profil: Profil; etat?: EtatProgression; onParents: () => void } & ActionsJeu) {
   const cycle = cycleDe(profil.classe);
   const prog = programmeDe(profil.classe);
   const pos = positionScolaire(new Date());
@@ -555,7 +599,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest, on
         </button>
       </header>
       {nouvelleAnnee(profil.annee) && <CarteRentree onParents={onParents} />}
-      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} onJouer={onJouer} onEpreuve={onEpreuve} onTest={onTest} onArmoire={onArmoire} /> : <BientotDisponible classe={profil.classe} />}
+      {prog && etat ? <Ceintures prog={prog} etat={etat} jour={jour} {...actions} /> : <BientotDisponible classe={profil.classe} />}
     </main>
   );
 }
@@ -573,12 +617,16 @@ function jeuJouable(jeux: string[]): string | undefined {
   return jeux.find((j) => estJouable(j));
 }
 
-function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
+function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire, accessible, onDebloquer }: { prog: ProgrammeClasse; etat: EtatProgression; jour: string } & ActionsJeu) {
   const [tous, setTous] = useState(false);
   // Une épreuve n'est proposée que si un jeu de la ceinture est jouable.
   const pret = prog.domaines
     .map((d) => ({ d, c: prochaineCeinture(prog, etat, d.id) }))
     .find(({ d, c }) => c && jeuJouable(c.jeux) && epreuvePrete(etat, d.id, jour));
+  // Sans la formule Famille, seule la ceinture jaune s'ouvre : les domaines plus avancés sont fermés.
+  const ferme = (domaineId: string) => !accessible(ceintureDeTravail(prog, etat, domaineId)?.couleur);
+  const epreuveFermee = !!pret?.c && !accessible(pret.c.couleur);
+  const domainesFermes = prog.domaines.filter((d) => ferme(d.id));
   const jeuxDuJour = useMemo(() => {
     // Tous les jeux jouables des ceintures en cours, un domaine après l'autre
     // (premier jeu de chaque domaine, puis le deuxième…) ; un jeu « bientôt »
@@ -599,6 +647,8 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
     const rate = (id: string) => (etat.domaines[id]?.epreuveRateeLe === jour ? 1 : 0);
     return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId)) || rate(b.domaineId) - rate(a.domaineId));
   }, [prog, etat]);
+  // Les jeux ouverts d'abord, les jeux fermés ensuite (on les montre : l'enfant voit ce qui l'attend).
+  const jeuxTries = useMemo(() => [...jeuxDuJour].sort((a, b) => Number(ferme(a.domaineId)) - Number(ferme(b.domaineId))), [jeuxDuJour, accessible]);
   const proposeTest = !etat.place && testPossible(prog);
   const toutGagne = prog.domaines.every((d) => !prochaineCeinture(prog, etat, d.id));
   // La plus belle ceinture de l'enfant, pour le bouton de l'armoire.
@@ -630,7 +680,9 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
           </span>
           <span class="defi-go" aria-hidden="true"><Jouer /></span>
         </button>
-      ) : pret && pret.c && (
+      ) : pret && pret.c && epreuveFermee ? (
+        <CarteVerrouillee titre={`L'épreuve de la ceinture ${pret.c.couleur} t'attend`} texte="Demande à un grand de l'ouvrir pour toi" onDemander={onDebloquer} />
+      ) : pret && pret.c ? (
         <button class="carte defi" onClick={() => onEpreuve(pret.d.id, jeuPourEpreuve(pret.c!.jeux)!)}>
           <span class="ceinture-pastille grande">
             <Ceinture couleur={pret.c.couleur} largeur={52} />
@@ -643,12 +695,26 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
           </span>
           <span class="defi-go" aria-hidden="true"><Jouer /></span>
         </button>
+      ) : (
+        !proposeTest &&
+        domainesFermes.length > 0 &&
+        domainesFermes.length === prog.domaines.length && (
+          <CarteVerrouillee titre="La suite du chemin t'attend" texte="Tu as gagné ta ceinture jaune ! Demande à un grand d'ouvrir la suite" onDemander={onDebloquer} />
+        )
       )}
       <section class="carte">
         <h2>Le chemin du jour</h2>
         <div class="tuiles">
-          {(tous ? jeuxDuJour : jeuxDuJour.slice(0, 6)).map(({ jeuId, domaineId }) =>
-            estJouable(jeuId) ? (
+          {(tous ? jeuxTries : jeuxTries.slice(0, 6)).map(({ jeuId, domaineId }) =>
+            estJouable(jeuId) && ferme(domaineId) ? (
+              <button class="tuile jouable fermee" key={jeuId} onClick={onDebloquer} style={varsDomaine(domaineId)} aria-label={`${JEUX[jeuId]?.nom ?? jeuId}, fermé : demande à un grand`}>
+                <Vignette jeuId={jeuId} />
+                <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
+                <span class="badge ferme">
+                  <Cadenas />
+                </span>
+              </button>
+            ) : estJouable(jeuId) ? (
               <button class="tuile jouable" key={jeuId} onClick={() => onJouer(jeuId, domaineId)} style={varsDomaine(domaineId)}>
                 <Vignette jeuId={jeuId} />
                 <span class="tuile-nom">{insecable(JEUX[jeuId]?.nom ?? jeuId)}</span>
@@ -877,7 +943,11 @@ function EspaceParent({
   onFermer,
   onSeanceEnPlus,
   onRester,
+  abonnement,
+  onAbonnement,
 }: {
+  abonnement?: Abonnement;
+  onAbonnement: () => void;
   onSeanceEnPlus: (id: string) => void;
   onRester: (id: string) => void;
   donnees: Donnees;
@@ -1020,6 +1090,7 @@ function EspaceParent({
           </section>
         )}
         <BilansPasses bilans={donnees.bilans?.[profil.id] ?? []} prenom={profil.prenom} />
+        <SectionAbonnement abonnement={abonnement} onVoir={onAbonnement} />
         {prog && <p class="doux petit centre">Ceintures de l'année : {COULEURS.join(", ")}. Et la rouge, en bonus, pour aller plus loin.</p>}
       </div>
     </main>
