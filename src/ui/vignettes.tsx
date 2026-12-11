@@ -193,6 +193,7 @@ const VIGNETTES: Record<string, Def> = {
   "collier-de-perles": { picto: "perles" },
   "tape-les-syllabes": { picto: "ecoute" },
   "jeu-des-syllabes": { texte: "ma" },
+  "premieres-lectures": { objet: "lune" },
   "lecture-flash": { texte: "lit" },
   "compose-le-mot": { texte: "_le" },
   "complete-la-suite": { texte: "1 2 _" },

@@ -331,3 +331,12 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - Les jeux qui ont un mot ou une syllabe pour chaque objet gardent les 10 objets de départ (`ObjetDeBase`).
 - 3e version choisie pour le chien, le lapin et la vache, 2e pour le mouton : 32 nouveaux dessins en tout ; « Compte les objets » passe à 40 objets.
 - Le lit est retiré, à la demande de l'utilisateur. Il est remplacé par le sac (mot court et régulier, s-a-c, utile pour les premières lectures), proposé en 3 versions ; l'utilisateur a choisi la 1re (sac à dos rouge). 33 nouveaux dessins en tout ; « Compte les objets » propose 41 objets.
+
+## Mes premières lectures (11 décembre 2026)
+
+- Ceinture jaune de lecture au CP (période 1). L'enfant lit seul : le renard ne prononce jamais le mot avant la réponse.
+- Seulement des mots entièrement déchiffrables avec les sons de la période 1 (l r m s f ch n p t, a i o u é, e muet final) et qui ont un dessin validé : chat, moto, lune, pomme, tomate. Un test vérifie cette règle.
+- Deux sortes de questions, en alternance : « Lis le mot, puis touche le bon dessin » et « Regarde le dessin, puis touche le bon mot ». Dans le second cas, les leurres sont des mots presque identiques (une lettre qui se confond, ou deux lettres inversées), pour obliger à regarder chaque lettre.
+- Les syllabes sont écrites en bleu et rouge, comme dans les manuels de CP. Après une erreur, le renard relit le mot en détachant les syllabes (« pom… me… pomme ! ») pendant que chacune s'allume à son tour.
+- Comme c'est le premier jeu de la ceinture, c'est aussi lui qui sert à l'épreuve de la ceinture jaune de lecture.
+- À enrichir : avec 5 mots, le jeu tourne vite en boucle. D'autres dessins de mots de la période 1 sont à proposer.

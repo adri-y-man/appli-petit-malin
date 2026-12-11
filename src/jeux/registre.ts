@@ -11,6 +11,7 @@ import { COMPLETE_LA_SUITE, GRAND_LONG_LOURD, LETTRE_MANQUANTE, LETTRES_JUMELLES
 import { MAJUSCULE_MINUSCULE, PARTAGE_DU_GOUTER, SOUS_LE_CHAPEAU, TRAIN_DES_ANIMAUX, TROUVE_L_INTRUS } from "./jeux-gs2";
 import { BOUTIQUE_DU_RENARD, DIAGRAMME_DU_RENARD, DICTEE_DE_NOMBRES, DROITE_GRADUEE, REGLE_DU_RENARD, TROUVE_LE_BON_SON } from "./jeux-cp2";
 import { ACCORDE, COMPTINE_DU_RENARD, JEU_DE_L_OIE, MOTS_QUI_RIMENT, OPERATIONS_POSEES, REFORME_LE_MOT, SOMME_DE_FRUITS } from "./jeux-serie4";
+import { PREMIERES_LECTURES } from "./premieres-lectures";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { CONJUGUE, DICTEE_DU_RENARD, LIS_ET_COMPRENDS, QUELLE_HEURE, REMETS_LA_PHRASE, TROUVE_LE_BON_ARTICLE } from "./jeux-cp";
 
@@ -26,6 +27,7 @@ export const MOTEURS: Record<string, Moteur> = {
   "maisons-du-nombre": { type: "choix", def: MAISONS_DU_NOMBRE },
   "compte-les-objets": { type: "choix", def: COMPTE_LES_OBJETS },
   "jeu-des-syllabes": { type: "choix", def: JEU_DES_SYLLABES },
+  "premieres-lectures": { type: "choix", def: PREMIERES_LECTURES },
   "lecture-flash": { type: "choix", def: LECTURE_FLASH },
   "dizaines-et-unites": { type: "choix", def: DIZAINES_ET_UNITES },
   "quelle-forme": { type: "choix", def: QUELLE_FORME },

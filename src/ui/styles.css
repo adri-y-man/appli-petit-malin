@@ -619,3 +619,17 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 @keyframes etape-pop { from { transform: scale(0.2); opacity: 0; } }
 @keyframes perle-tombe { from { transform: translateY(-30px) scale(1.3); opacity: 0; } }
 @keyframes bond-trace { from { opacity: 0; } }
+
+/* Mes premières lectures : le mot en syllabes de deux couleurs, comme dans les manuels de CP. */
+.mot-a-lire { margin: 0; font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: clamp(56px, 16vw, 88px); line-height: 1.1; letter-spacing: 0.02em; display: flex; justify-content: center; padding: 18px 8px; }
+.mot-a-lire .syllabe { padding: 0 2px; border-radius: 12px; transition: background-color 0.2s, transform 0.2s; }
+.mot-a-lire .s0 { color: #2f5fb8; }
+.mot-a-lire .s1 { color: #d63a2f; }
+.mot-a-lire .allumee { background: #fff2c2; transform: translateY(-4px); }
+.mot-choix { font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: clamp(26px, 7.5vw, 40px); color: var(--encre); letter-spacing: 0.02em; }
+.jeu-premieres-lectures.choix .choix-bouton { min-height: 96px; }
+.objet-a-lire { width: clamp(120px, 28vh, 230px); }
+.objet-a-lire svg { width: 100%; height: auto; display: block; }
+/* Des mots à choisir : l'un sous l'autre, en grand, sur tous les écrans. */
+.choix:has(.mot-choix), .contenu-jeu .choix:has(.mot-choix) { grid-template-columns: 1fr !important; }
+.choix-bouton:has(.mot-choix) { min-height: 64px; aspect-ratio: auto; border-radius: 20px; }

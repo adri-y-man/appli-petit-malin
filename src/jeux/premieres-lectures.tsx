@@ -1,0 +1,85 @@
+import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
+import { useEtape } from "../ui/correction";
+import { leurres } from "./lecture";
+import { melanger, type Apres, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
+
+// Mes premières lectures (CP, ceinture jaune de lecture, période 1).
+// L'enfant lit SEUL un mot entièrement déchiffrable avec les sons de la période 1
+// (l r m s f ch n p t, a i o u é) : le renard ne le lit jamais avant la réponse.
+// Deux sortes de questions, en alternance :
+// - « lis et montre » : le mot est écrit, l'enfant touche le bon dessin ;
+// - « regarde et lis » : le dessin est montré, l'enfant touche le bon mot parmi
+//   des mots qui se ressemblent (une lettre changée ou deux lettres inversées).
+// Les syllabes sont écrites en deux couleurs, comme dans les manuels de CP.
+// Après une erreur, le renard relit le mot syllabe par syllabe.
+
+export interface MotIllustre {
+  mot: string;
+  syllabes: string[];
+  objet: ObjetDessin;
+}
+
+/** Mots de la période 1 qui ont un dessin validé. */
+export const PREMIERS_MOTS: MotIllustre[] = [
+  { mot: "chat", syllabes: ["chat"], objet: "chat" },
+  { mot: "moto", syllabes: ["mo", "to"], objet: "moto" },
+  { mot: "lune", syllabes: ["lu", "ne"], objet: "lune" },
+  { mot: "pomme", syllabes: ["pom", "me"], objet: "pomme" },
+  { mot: "tomate", syllabes: ["to", "ma", "te"], objet: "tomate" },
+];
+
+export const PHRASE_LIS = "Lis le mot, puis touche le bon dessin.";
+export const PHRASE_REGARDE = "Regarde le dessin, puis touche le bon mot.";
+/** Après une erreur : le renard relit le mot en détachant les syllabes. */
+export const correctionLecture = (m: MotIllustre) => (m.syllabes.length > 1 ? `On lit : ${m.syllabes.join("… ")}… ${m.mot} !` : `On lit : ${m.mot} !`);
+
+type Sens = "lis" | "regarde";
+interface Donnees {
+  sens: Sens;
+  mot: MotIllustre;
+}
+
+const parMot = (mot: string) => PREMIERS_MOTS.find((m) => m.mot === mot);
+
+export const PREMIERES_LECTURES: JeuChoixDef<Donnees, string> = {
+  id: "premieres-lectures",
+  titre: "Mes premières lectures",
+  generer: (_classe, _couleur, n, rand: Rand = Math.random) => {
+    const res: QuestionChoix<Donnees, string>[] = [];
+    let tirage: MotIllustre[] = [];
+    for (let k = 0; res.length < n; k++) {
+      if (!tirage.length) tirage = melanger(PREMIERS_MOTS, rand);
+      const m = tirage.pop()!;
+      if (res.length && res[res.length - 1].reponse === m.mot) continue;
+      const sens: Sens = k % 2 ? "regarde" : "lis";
+      const autres = sens === "lis" ? melanger(PREMIERS_MOTS.filter((x) => x !== m), rand).slice(0, 2).map((x) => x.mot) : leurres(m.mot, rand);
+      if (autres.length < 2) continue;
+      res.push({ phrase: sens === "lis" ? PHRASE_LIS : PHRASE_REGARDE, reponse: m.mot, choix: melanger([m.mot, ...autres], rand), donnees: { sens, mot: m } });
+    }
+    return res;
+  },
+  dessin: (q, _cache, apres) => (q.donnees.sens === "lis" ? <MotAlire m={q.donnees.mot} apres={apres ?? null} /> : <div class="objet-a-lire"><Dessin objet={q.donnees.mot.objet} /></div>),
+  rendreChoix: (x, q) => (q.donnees.sens === "lis" ? <Dessin objet={parMot(x)!.objet} /> : <span class="mot-choix">{x}</span>),
+  libelle: (x) => x,
+  correction: (q) => correctionLecture(q.donnees.mot),
+  dureeCorrection: (q) => 350 + q.donnees.mot.syllabes.length * 650,
+  phrases: () => [PHRASE_LIS, PHRASE_REGARDE, ...PREMIERS_MOTS.map(correctionLecture)],
+};
+
+function Dessin({ objet, taille }: { objet: ObjetDessin; taille?: number }) {
+  return <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(objet) }} />;
+}
+
+/** Le mot, en syllabes de deux couleurs. Après une erreur, chaque syllabe s'allume à son tour. */
+function MotAlire({ m, apres }: { m: MotIllustre; apres: Apres }) {
+  const etape = useEtape(apres === "faux", m.syllabes.length, 650);
+  return (
+    <p class={`mot-a-lire ${apres === "faux" ? "relu" : ""}`} aria-label={m.mot}>
+      {m.syllabes.map((s, k) => (
+        <span key={k} class={`syllabe s${k % 2} ${apres === "faux" && k < etape ? "allumee" : ""}`}>
+          {s}
+        </span>
+      ))}
+    </p>
+  );
+}
