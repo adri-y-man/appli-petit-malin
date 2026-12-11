@@ -14,6 +14,7 @@ import { BOUTIQUE_DU_RENARD, DIAGRAMME_DU_RENARD, DICTEE_DE_NOMBRES, DROITE_GRAD
 import { ACCORDE, COMPTINE_DU_RENARD, JEU_DE_L_OIE, MOTS_QUI_RIMENT, OPERATIONS_POSEES, REFORME_LE_MOT, SOMME_DE_FRUITS } from "./jeux-serie4";
 import { PREMIERES_LECTURES } from "./premieres-lectures";
 import { LES_COULEURS } from "./les-couleurs";
+import { MON_PRENOM } from "./mon-prenom";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { CONJUGUE, DICTEE_DU_RENARD, LIS_ET_COMPRENDS, QUELLE_HEURE, REMETS_LA_PHRASE, TROUVE_LE_BON_ARTICLE } from "./jeux-cp";
 
@@ -29,6 +30,7 @@ export const MOTEURS: Record<string, Moteur> = {
   "maisons-du-nombre": { type: "choix", def: MAISONS_DU_NOMBRE },
   "compte-les-objets": { type: "choix", def: COMPTE_LES_OBJETS },
   "les-couleurs": { type: "choix", def: LES_COULEURS },
+  "mon-prenom": { type: "choix", def: MON_PRENOM },
   "jeu-des-syllabes": { type: "choix", def: JEU_DES_SYLLABES },
   "premieres-lectures": { type: "choix", def: sansSosies(PREMIERES_LECTURES, choixSansSosies) },
   "lecture-flash": { type: "choix", def: LECTURE_FLASH },

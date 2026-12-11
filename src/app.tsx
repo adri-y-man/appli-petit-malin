@@ -253,6 +253,7 @@ export function App() {
             def={moteur.def}
             titre={JEUX[partie.jeuId]?.nom}
             classe={profil.classe}
+            prenom={profil.prenom}
             couleur={cible.couleur}
             questions={ep ? ep.questions : 10}
             seuil={ep?.seuil}

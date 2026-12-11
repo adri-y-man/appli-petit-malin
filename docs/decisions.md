@@ -427,3 +427,11 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - Données : `petits` par profil (autocollants, séances), réparées au chargement et fusionnées entre appareils.
 
 - Ajustements de l'utilisateur : la momie est retirée de l'album (elle pourrait faire peur). La séance dure 10 minutes et 5 jeux au plus en MS, et 6 minutes et 3 jeux en PS.
+
+## Mon prénom (11 décembre 2026)
+
+- Reconnaître son prénom écrit, en capitales d'imprimerie comme à l'école maternelle. La voix ne dit jamais le prénom, puisque les phrases sont enregistrées à l'avance.
+- **PS** : trouver son prénom parmi trois prénoms qui commencent par d'autres lettres.
+- **MS** : trouver son prénom parmi des prénoms qui commencent par la même lettre, ou toucher sa première lettre.
+- **GS** (ceinture prévue au programme) : quelle lettre manque dans son prénom ? Elle se révèle après une erreur.
+- Les générateurs reçoivent un contexte (`{ prenom }`) transmis par JeuChoix.

@@ -27,6 +27,8 @@ interface Props {
   titre?: string;
   /** Domaine du jeu : donne sa couleur à l'écran. */
   domaineId?: string;
+  /** Prénom de l'enfant (pour « Mon prénom »). */
+  prenom?: string;
 }
 
 /**
@@ -59,9 +61,9 @@ export function eviterRepetitions<T extends QuestionChoix>(qs: T[]): T[] {
 const MODE_TEST = (globalThis as { __TEST_BOUT_EN_BOUT__?: boolean }).__TEST_BOUT_EN_BOUT__ === true;
 
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
-export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre, domaineId }: Props) {
+export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre, domaineId, prenom }: Props) {
   const plusTard = useMinuteurs();
-  const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n)));
+  const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n, undefined, { prenom })));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
   const [touche, setTouche] = useState<Reponse | null>(null);

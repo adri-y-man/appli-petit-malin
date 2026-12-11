@@ -53,7 +53,7 @@ const liste: JeuDef[] = [
   { id: "comptine-du-renard", nom: "La comptine du renard", disponible: true },
   { id: "sous-le-chapeau", nom: "Sous le chapeau", disponible: true },
   { id: "partage-du-gouter", nom: "Le partage du goûter", disponible: true },
-  { id: "mon-prenom", nom: "Mon prénom", disponible: false },
+  { id: "mon-prenom", nom: "Mon prénom", disponible: true },
   { id: "lettres-jumelles", nom: "Les lettres jumelles", disponible: true },
   { id: "collier-de-perles", nom: "Le collier de perles", disponible: true },
   { id: "grand-long-lourd", nom: "Grand, long, lourd", disponible: true },

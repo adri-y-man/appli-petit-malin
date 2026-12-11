@@ -7,8 +7,8 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 1806
-- **Phrases sans fichier audio : 19**
+- Phrases que l'appli peut dire : 1812
+- **Phrases sans fichier audio : 25**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
@@ -32,6 +32,12 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 - `83036a2f` Presque ! Voici le ballon violet.
 - `f2bf5835` Touche le ballon rose.
 - `93579243` Presque ! Voici le ballon rose.
+- `44383827` Où est écrit ton prénom ? Touche-le.
+- `8206e497` Touche la première lettre de ton prénom.
+- `2adc35e1` Quelle lettre manque dans ton prénom ?
+- `00947529` Presque ! Voici ton prénom.
+- `2ab9a8c6` Presque ! Ton prénom commence par cette lettre.
+- `43a509d2` Presque ! Voici la lettre qui manque.
 
 ## Fichiers qui ne servent plus
 

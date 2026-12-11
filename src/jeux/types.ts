@@ -20,6 +20,11 @@ export interface QuestionChoix<D = unknown, R extends Reponse = Reponse> {
   donnees: D;
 }
 
+/** Ce que le jeu sait de l'enfant (pour « Mon prénom »). */
+export interface ContexteJeu {
+  prenom?: string;
+}
+
 /** Juste après la réponse de l'enfant (null tant qu'il n'a pas répondu). */
 export type Apres = "juste" | "faux" | null;
 
@@ -28,7 +33,7 @@ export interface JeuChoixDef<D = unknown, R extends Reponse = Reponse> {
   id: string;
   titre: string;
   /** Génère n questions adaptées à la classe et à la ceinture visée. */
-  generer: (classe: Classe, couleur: CouleurVisee, n: number, rand?: Rand) => QuestionChoix<D, R>[];
+  generer: (classe: Classe, couleur: CouleurVisee, n: number, rand?: Rand, contexte?: ContexteJeu) => QuestionChoix<D, R>[];
   /**
    * Dessine la question ; « cache » est vrai une fois le temps de flash écoulé.
    * « apres » vaut « faux » juste après une erreur : le dessin peut alors montrer
@@ -83,9 +88,9 @@ export function troisChoix(reponse: number, min: number, max: number, rand: Rand
 export function sansSosies<D, R extends Reponse>(def: JeuChoixDef<D, R>, ok: (choix: R[]) => boolean): JeuChoixDef<D, R> {
   return {
     ...def,
-    generer: (classe, couleur, n, rand) => {
+    generer: (classe, couleur, n, rand, contexte) => {
       const res: QuestionChoix<D, R>[] = [];
-      for (let essai = 0; res.length < n && essai < 20; essai++) res.push(...def.generer(classe, couleur, n, rand).filter((q) => ok(q.choix)));
+      for (let essai = 0; res.length < n && essai < 20; essai++) res.push(...def.generer(classe, couleur, n, rand, contexte).filter((q) => ok(q.choix)));
       return res.slice(0, n);
     },
   };

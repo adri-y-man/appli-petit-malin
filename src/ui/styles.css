@@ -737,3 +737,9 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .idees { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .grand-apercu { flex-wrap: wrap; gap: 6px; }
 .ecran-autocollant .autocollant-gagne { margin-bottom: 22px; }
+
+/* Mon prénom : capitales d'imprimerie, une case pour la lettre cachée. */
+.jeu-mon-prenom.choix .choix-bouton { font-family: "Nunito", sans-serif; font-weight: 900; letter-spacing: 0.08em; }
+.prenom-a-trou { font-family: "Nunito", sans-serif; font-weight: 900; letter-spacing: 0.08em; gap: 4px; flex-wrap: wrap; }
+.trou-lettre { display: inline-grid; place-items: center; min-width: 0.9em; height: 1.1em; border: 3px dashed #e8743b; border-radius: 10px; background: #fdf0e6; }
+.trou-lettre.revele { border-style: solid; color: #1d7350; animation: etape-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1); }

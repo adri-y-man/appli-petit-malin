@@ -27,6 +27,7 @@ export function activitesPetits(classe: Classe): ActivitePetits[] {
     return [
       { jeuId: "les-couleurs", couleur: "jaune", questions: 4 },
       { jeuId: "compte-les-objets", couleur: "jaune", questions: 4 },
+      { jeuId: "mon-prenom", couleur: "jaune", questions: 3 },
       { jeuId: "quelle-forme", couleur: "jaune", questions: 4 },
       { jeuId: "qui-en-a-le-plus", couleur: "jaune", questions: 4 },
       { jeuId: "grand-long-lourd", couleur: "jaune", questions: 4 },
@@ -35,6 +36,7 @@ export function activitesPetits(classe: Classe): ActivitePetits[] {
   return [
     { jeuId: "compte-les-objets", couleur: "jaune", questions: 5 },
     { jeuId: "maisons-du-nombre", couleur: "jaune", questions: 4 },
+    { jeuId: "mon-prenom", couleur: "orange", questions: 4 },
     { jeuId: "quelle-forme", couleur: "orange", questions: 5 },
     { jeuId: "qui-en-a-le-plus", couleur: "orange", questions: 5 },
     { jeuId: "collier-de-perles", couleur: "orange", questions: 4 },

@@ -167,6 +167,7 @@ export function SeancePetits({ profil, etat, onEnregistrer, onTerminee }: { prof
       key={`${a.jeuId}-${phase.k}`}
       def={moteur.def}
       classe={profil.classe}
+      prenom={profil.prenom}
       couleur={a.couleur}
       questions={a.questions}
       entete={{ titre: JEUX[a.jeuId]?.nom ?? moteur.def.titre, sousTitre: `Jeu ${phase.k + 1} sur ${activites.length}` }}

@@ -203,6 +203,7 @@ const VIGNETTES: Record<string, Def> = {
   "jeu-des-syllabes": { texte: "ma" },
   "premieres-lectures": { objet: "lune" },
   "les-couleurs": { objet: "ballon" },
+  "mon-prenom": { texte: "LÉA" },
   "lecture-flash": { texte: "lit" },
   "compose-le-mot": { texte: "_le" },
   "complete-la-suite": { texte: "1 2 _" },
