@@ -15,7 +15,12 @@ export const FENETRE = 20;
 export interface Essai {
   jour: string; // AAAA-MM-JJ
   reussi: boolean;
+  /** Identifiant unique (ordre chronologique) : la synchronisation fusionne les essais de deux appareils sans doublon. */
+  id?: string;
 }
+
+/** Un identifiant qui se trie dans l'ordre du temps, unique d'un appareil à l'autre. */
+export const idHorodate = (t = Date.now()) => t.toString(36).padStart(9, "0") + Math.random().toString(36).slice(2, 7);
 
 export interface EtatDomaine {
   couleur: Couleur;
@@ -42,6 +47,11 @@ export interface EtatProgression {
   place: boolean;
   /** Nombre de réponses d'entraînement par jour (les 60 derniers jours joués). */
   activite?: Record<string, number>;
+  /**
+   * Moment (ms) où ce chemin a commencé : il change quand le parent change la classe.
+   * Entre deux appareils, le chemin le plus récent l'emporte en entier.
+   */
+  depuis?: number;
 }
 
 export function etatInitial(programme: ProgrammeClasse): EtatProgression {
@@ -49,6 +59,7 @@ export function etatInitial(programme: ProgrammeClasse): EtatProgression {
     classe: programme.classe,
     domaines: Object.fromEntries(programme.domaines.map((d) => [d.id, { couleur: "blanche", essais: [] }])),
     place: false,
+    depuis: Date.now(),
   };
 }
 
@@ -78,7 +89,7 @@ export function ceintureDeTravail(programme: ProgrammeClasse, etat: EtatProgress
 
 export function enregistrerEssai(etat: EtatProgression, domaineId: string, reussi: boolean, jour: string): EtatProgression {
   const d = domaine(etat, domaineId);
-  const essais = [...d.essais, { jour, reussi }].slice(-FENETRE);
+  const essais = [...d.essais, { jour, reussi, id: idHorodate() }].slice(-FENETRE);
   const activite = { ...etat.activite, [jour]: (etat.activite?.[jour] ?? 0) + 1 };
   const jours = Object.keys(activite).sort();
   for (const j of jours.slice(0, Math.max(0, jours.length - 60))) delete activite[j];

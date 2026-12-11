@@ -51,7 +51,8 @@ function etatComplet(e: EtatProgression | undefined, prog: ProgrammeClasse | und
   if (!prog) return e;
   const neuf = etatInitial(prog);
   if (!e) return neuf;
-  return { ...neuf, ...e, domaines: { ...neuf.domaines, ...e.domaines } };
+  // « depuis » reste celui des données (absent pour les anciennes) : un chemin complété n'est pas un nouveau chemin.
+  return { ...neuf, ...e, depuis: e.depuis, domaines: { ...neuf.domaines, ...e.domaines } };
 }
 
 export function App() {
@@ -123,19 +124,19 @@ export function App() {
         profil={profil}
         onChoisir={(id) => setDonnees((d) => ({ ...d, profilActif: id }))}
         onAjouter={() => setEcran("nouveau-profil")}
-        onRenommer={(id, prenom) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, prenom } : p)) }))}
+        onRenommer={(id, prenom) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, prenom, modifieLe: Date.now() } : p)) }))}
         onChangerClasse={(id, classe) =>
           setDonnees((d) => {
             const prog = programmeDe(classe);
             const { [id]: _ancien, ...progression } = d.progression;
-            return { ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, classe } : p)), progression: prog ? { ...progression, [id]: etatInitial(prog) } : progression };
+            return { ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, classe, modifieLe: Date.now() } : p)), progression: prog ? { ...progression, [id]: etatInitial(prog) } : progression };
           })
         }
         onSupprimer={(id) => {
           setDonnees((d) => {
             const profils = d.profils.filter((p) => p.id !== id);
             const { [id]: _supprime, ...progression } = d.progression;
-            return { ...d, profils, progression, profilActif: profils[0]?.id };
+            return { ...d, profils, progression, profilActif: profils[0]?.id, supprimes: { ...d.supprimes, [id]: Date.now() } };
           });
           setEcran("enfant");
         }}

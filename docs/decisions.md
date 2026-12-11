@@ -395,3 +395,22 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - Vignette dédiée pour « Trouve l'intrus ». Sur tablette en paysage, grille de 3 tuiles. Les plus petits textes passent à 12,5 px.
 - Rat et souris, mule et lama ne sont jamais proposés ensemble comme réponses (`sansSosies`).
 - Voix : `npm run voix:manquantes` écrit `docs/voix-a-generer.md`, la liste de ce qu'il reste à générer pour la session voix.
+
+## Compte parent et synchronisation : architecture (11 décembre 2026)
+
+Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son téléphone (promesse de la formule Famille).
+
+- **Local d'abord.** L'appli marche entièrement sans réseau, comme aujourd'hui. Le compte reste facultatif. La synchronisation réunit, de temps en temps, les données de l'appareil avec celles du **foyer**.
+- **Le foyer** : un document par famille sur le serveur (profils, chemins des enfants), avec un numéro de version. Écriture « si la version n'a pas bougé » : sinon on relit, on refusionne et on recommence (`src/sync/synchro.ts`).
+- **La fusion ne perd rien** (`src/sync/fusion.ts`). Elle donne le même résultat dans les deux sens, et deux fois de suite ne change rien :
+  - ceintures : la plus haute gagne, et les ceintures obtenues sont réunies ;
+  - essais : ceux des deux appareils sont réunis sans doublon, grâce à un identifiant horodaté ;
+  - dernière épreuve ratée : la plus récente des deux ;
+  - activité : par jour, le plus grand des deux nombres ;
+  - profils : la modification la plus récente gagne ;
+  - suppressions : elles se propagent (pierres tombales) ;
+  - changement de classe : le chemin le plus récent gagne en entier (date `depuis`).
+- **Ce qui ne se partage pas** : le profil choisi sur chaque téléphone.
+- **Connexion des parents** : par e-mail sans mot de passe (lien magique) ou avec Apple. Le second parent rejoint le foyer avec un code d'invitation à 6 chiffres, valable 24 h, créé par le premier.
+- **Données envoyées** : prénom, classe et avatar des enfants, et leurs chemins. Pas de nom de famille ni de date de naissance. L'adresse e-mail est celle des parents seulement. Serveur en Europe. Suppression du compte et du foyer depuis l'appli.
+- **À choisir** : l'hébergeur (voir questions-ouvertes.md).

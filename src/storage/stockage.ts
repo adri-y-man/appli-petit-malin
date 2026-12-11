@@ -9,6 +9,8 @@ export interface Profil {
   prenom: string;
   classe: Classe;
   avatar: string;
+  /** Dernière modification (ms) du prénom, de la classe ou de l'avatar : la plus récente gagne. */
+  modifieLe?: number;
 }
 
 export interface Donnees {
@@ -16,6 +18,8 @@ export interface Donnees {
   profils: Profil[];
   progression: Record<string, EtatProgression>;
   profilActif?: string;
+  /** Profils supprimés (id → moment, ms), pour que la suppression se propage aux autres appareils. */
+  supprimes?: Record<string, number>;
 }
 
 export const CLE = "nouvelle-appli:v1";
@@ -64,7 +68,8 @@ export function reparer(d: unknown): Donnees {
     progression[p.id] = { ...(e as object), classe: p.classe, domaines, place: e.place === true, activite: estObjet(e.activite) ? (e.activite as Record<string, number>) : {} } as unknown as EtatProgression;
   }
   const profilActif = typeof d.profilActif === "string" && profils.some((p) => p.id === d.profilActif) ? d.profilActif : profils[0]?.id;
-  return { version: 1, profils: profils.map((p) => ({ ...p, avatar: typeof p.avatar === "string" ? p.avatar : "renard" })), progression, profilActif };
+  const supprimes = estObjet(d.supprimes) ? Object.fromEntries(Object.entries(d.supprimes).filter(([, t]) => typeof t === "number")) : undefined;
+  return { version: 1, profils: profils.map((p) => ({ ...p, avatar: typeof p.avatar === "string" ? p.avatar : "renard" })), progression, profilActif, ...(supprimes ? { supprimes: supprimes as Record<string, number> } : {}) };
 }
 
 export function sauver(d: Donnees, stockage?: Pick<Storage, "setItem">): boolean {
@@ -77,5 +82,6 @@ export function sauver(d: Donnees, stockage?: Pick<Storage, "setItem">): boolean
 }
 
 export function nouvelId(): string {
-  return Math.random().toString(36).slice(2, 10);
+  // Unique d'un appareil à l'autre : la synchronisation réunit les profils de toute la famille.
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
