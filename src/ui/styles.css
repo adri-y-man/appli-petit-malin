@@ -598,3 +598,14 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
   .entete { padding-inline: max(18px, calc((100% - 1100px) / 2 + 18px)); }
   .entete-jeu { padding-inline: max(18px, calc((100% - 1180px) / 2 + 18px)); }
 }
+
+/* Le renard en pied : tout le corps saute de joie, la queue remue. */
+.renard .r-pied, .renard .r-queue { transform-box: view-box; }
+.renard .r-pied { transform-origin: 60px 136px; }
+.renard .r-queue { animation: renard-queue 3.2s ease-in-out infinite; }
+.renard.en-pied.humeur-content .r-pied { animation: renard-joie 0.7s cubic-bezier(.3,1.6,.5,1); }
+.renard.en-pied.humeur-content .r-corps { animation: renard-respire 3.6s ease-in-out infinite; }
+.renard.en-pied.humeur-content .r-queue { animation: renard-queue 0.5s ease-in-out 3, renard-queue 3.2s ease-in-out 1.5s infinite; }
+.renard.humeur-dort .r-queue { animation: none; }
+@keyframes renard-queue { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+.remise:has(.en-pied) .ceinture-qui-tombe:has(.ceinture-portee) { margin-top: 6px; }

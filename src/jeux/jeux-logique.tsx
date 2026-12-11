@@ -1,6 +1,6 @@
 import type { Classe } from "../domain/types";
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
-import { Renard } from "../ui/dessins";
+import { Renard } from "../ui/renard";
 import { entre, melanger, troisChoix, type CouleurVisee, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 /** « de pommes », « d'étoiles ». */

@@ -5,7 +5,7 @@ import { dire, taire } from "../audio/voix";
 import type { CouleurVisee, JeuChoixDef, QuestionChoix, Reponse } from "../jeux/types";
 import { EnteteJeu, GrandeEcoute, HautParleur, Progression, sansCoupure } from "./CadreJeu";
 import { varsDomaine } from "./domaines";
-import { Renard } from "./dessins";
+import { Renard } from "./renard";
 
 interface Props {
   def: JeuChoixDef<any, any>;
@@ -130,7 +130,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
             <div class="dessin">{def.dessin(q, cache)}</div>
             {!neutre && (
               <span class="renard-jeu" aria-hidden="true">
-                <Renard taille={52} humeur={touche === null ? "reflechit" : touche === q.reponse ? "content" : "encourage"} coach={cycleDe(classe) === 3} />
+                <Renard taille={52} humeur={touche === null ? "reflechit" : touche === q.reponse ? "content" : "encourage"} />
               </span>
             )}
           </div>

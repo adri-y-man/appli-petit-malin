@@ -8,7 +8,8 @@ import { JEUX } from "./data/jeux";
 import { PHRASES_APP, de } from "./audio/phrases-app";
 import { dire } from "./audio/voix";
 import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
-import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee, CeinturePortee, Renard } from "./ui/dessins";
+import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee, CeinturePortee } from "./ui/dessins";
+import { FournisseurRenard, Renard } from "./ui/renard";
 import { Armoire } from "./ui/Armoire";
 import { varsDomaine } from "./ui/domaines";
 import { FlecheRetour } from "./ui/CadreJeu";
@@ -134,9 +135,16 @@ export function App() {
   const prog = programmeDe(profil.classe);
   // Un profil dont l'état manque (données réparées) repart d'un état neuf.
   const etat = donnees.progression[profil.id] ?? (prog ? etatInitial(prog) : undefined);
+  // Le renard grandit avec l'enfant, et le judoka porte sa plus belle ceinture.
+  const ceintureRenard = etat ? Object.values(etat.domaines).reduce<Couleur>((a, d) => (rangCouleur(d.couleur) > rangCouleur(a) ? d.couleur : a), "blanche") : "blanche";
+  const envelopper = (contenu: preact.JSX.Element) => (
+    <FournisseurRenard cycle={cycleDe(profil.classe)} ceinture={ceintureRenard}>
+      {contenu}
+    </FournisseurRenard>
+  );
 
   if (ecran === "test" && prog && etat) {
-    return (
+    return envelopper(
       <TestDepart
         prenom={profil.prenom}
         prog={prog}
@@ -153,7 +161,7 @@ export function App() {
 
   if (resultat && prog) {
     const dom = prog.domaines.find((d) => d.id === resultat.domaineId);
-    return (
+    return envelopper(
       <EcranResultat r={resultat} domaine={dom?.nom ?? ""} prenom={profil.prenom} cycle={cycleDe(profil.classe)} onContinuer={() => setResultat(null)}
         onArmoire={() => {
           setNouvelle(resultat.couleur ? { domaineId: resultat.domaineId, couleur: resultat.couleur } : undefined);
@@ -196,7 +204,7 @@ export function App() {
       const moteur = MOTEURS[partie.jeuId];
       if (moteur?.type === "trace" && !(partie.epreuve && cible.epreuve.type === "chrono")) {
         const ep = partie.epreuve && cible.epreuve.type === "questions" ? cible.epreuve : null;
-        return (
+        return envelopper(
           <JeuTrace
             key={`${partie.jeuId}-${partie.epreuve}`}
             classe={profil.classe}
@@ -214,7 +222,7 @@ export function App() {
       // Une épreuve chronométrée se passe toujours en calcul ; sinon, dans le jeu choisi.
       if (moteur?.type === "choix" && !(partie.epreuve && cible.epreuve.type === "chrono")) {
         const ep = partie.epreuve && cible.epreuve.type === "questions" ? cible.epreuve : null;
-        return (
+        return envelopper(
           <JeuChoix
             key={`${partie.jeuId}-${partie.epreuve}`}
             def={moteur.def}
@@ -231,7 +239,7 @@ export function App() {
         );
       }
       const chronoEntrainement = !partie.epreuve && partie.jeuId === "defi-chrono" && cible.epreuve.type === "chrono" ? cible.epreuve.secondes : undefined;
-      return (
+      return envelopper(
         <JeuCalcul
           key={`${partie.jeuId}-${partie.epreuve}`}
           cycle={cycleDe(profil.classe)}
@@ -249,7 +257,7 @@ export function App() {
   }
 
   if (ecran === "armoire" && prog && etat) {
-    return (
+    return envelopper(
       <Armoire
         prog={prog}
         etat={etat}
@@ -263,7 +271,7 @@ export function App() {
     );
   }
 
-  return (
+  return envelopper(
     <AccueilEnfant
       profil={profil}
       etat={etat}
@@ -294,13 +302,13 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { 
         <div class="carte carte-resultat">
           {victoire ? (
             <div class="remise">
-              <Renard taille={110} humeur="content" coach={cycle === 3} />
+              <Renard taille={150} humeur="content" ceinture={r.couleur} />
               <span class="ceinture-qui-tombe">
                 <CeinturePortee couleur={r.couleur!} largeur={180} />
               </span>
             </div>
           ) : (
-            <Renard taille={120} humeur={r.epreuve ? "dort" : r.bonnes >= r.total * 0.8 ? "content" : "encourage"} coach={cycle === 3} />
+            <Renard taille={120} humeur={r.epreuve ? "dort" : r.bonnes >= r.total * 0.8 ? "content" : "encourage"} />
           )}
           <h1>{insecable(titre)}</h1>
           {r.resultats && r.resultats.length <= 12 && (
@@ -419,7 +427,7 @@ function AccueilEnfant({ profil, etat, onParents, onJouer, onEpreuve, onTest, on
     <main class="ecran" data-cycle={cycle}>
       <header class="entete">
         <div class="pastille">
-          <Renard taille={cycle === 1 ? 52 : 40} coach={cycle === 3} />
+          <Renard taille={cycle === 1 ? 52 : 40} />
         </div>
         <div class="entete-texte">
           <h1>{MOTS_CYCLE[cycle] ? insecable(`${MOTS_CYCLE[cycle]} ${profil.prenom} !`) : profil.prenom}</h1>

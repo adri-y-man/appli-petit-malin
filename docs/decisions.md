@@ -302,3 +302,12 @@ Choix de l'utilisateur sur la planche des cinq ceintures :
 - Les dessins des jeux, bridés à la largeur d'un téléphone, grandissent sur tablette (jusqu'à 640 px de large, 52 % de la hauteur en portrait, 62 % en paysage).
 - Paysage : dessin à gauche (60 %), réponses centrées verticalement à droite (elles étaient collées en bas) ; en-têtes alignés sur le contenu.
 - Portrait maternelle : les pastilles rondes ne dépassent plus 600 px de large à elles trois ; le renard des questions sans dessin passe à 180 px.
+
+## Le renard grandit avec l'enfant (11 décembre 2026)
+
+Choix de l'utilisateur sur la planche des cinq renards :
+- **Maternelle** : le renardeau (grosse tête, grands yeux, oreilles rondes).
+- **CP, CE1, CE2** : le judoka, en kimono, avec la plus belle ceinture de l'enfant ; à l'écran de victoire, il porte la ceinture qu'on vient de gagner.
+- **CM1, CM2** : le grand frère (plus élancé, yeux en amande, tenue de sport) ; il remplace l'ancien renard « coach » géométrique.
+- En dessous de 100 px on ne montre que la tête ; au-dessus, le renard est en pied. Le cycle et la ceinture passent par un contexte (`FournisseurRenard`) : plus besoin de les transmettre à chaque appel.
+- Animations : celles de la tête (respiration, oreilles, clignement, réactions) plus, en pied, la queue qui remue et un saut de tout le corps quand il est content.

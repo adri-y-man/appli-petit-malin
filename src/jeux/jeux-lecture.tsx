@@ -1,4 +1,4 @@
-import { Renard } from "../ui/dessins";
+import { Renard } from "../ui/renard";
 import { dire } from "../audio/voix";
 import { banquePour, DUREE_FLASH, leurres, leurresSyllabe, MOTS, GROUPES, SYLLABES_P1 } from "./lecture";
 import { melanger, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";

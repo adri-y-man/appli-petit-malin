@@ -8,7 +8,8 @@ import { dire } from "../audio/voix";
 import { PHRASES_APP } from "../audio/phrases-app";
 import { JeuCalcul } from "./JeuCalcul";
 import { JeuChoix } from "./JeuChoix";
-import { Ceinture, Renard } from "./dessins";
+import { Ceinture } from "./dessins";
+import { Renard } from "./renard";
 
 interface Props {
   prenom: string;
@@ -60,7 +61,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
     return (
       <main class="ecran" data-cycle={cycle}>
         <div class="bienvenue">
-          <Renard taille={140} coach={cycle === 3} />
+          <Renard taille={140} />
           <h1>Le test de départ</h1>
           <p class="doux">Montre au renard ce que tu sais déjà faire. Réponds comme tu peux : ce n'est pas grave si tu ne sais pas.</p>
           <button class="bouton principal large" onClick={() => setEtape("jeu")}>
@@ -79,7 +80,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
     return (
       <main class="ecran resultat" data-cycle={cycle}>
         <div class="bienvenue">
-          <Renard taille={120} coach={cycle === 3} />
+          <Renard taille={120} />
           <h1>Merci {prenom} !</h1>
           <p class="doux">Le renard sait maintenant par où commencer.</p>
           <ul class="carte ceintures bilan">
@@ -124,7 +125,7 @@ export function TestDepart({ prenom, prog, etat, periode, onTermine, onQuitter }
       {etape === "pause" && (
         <div class="voile-pause" role="dialog" aria-modal="true" aria-labelledby="titre-pause">
           <div class="carte bienvenue" data-cycle={cycle}>
-            <Renard taille={110} humeur="dort" coach={cycle === 3} />
+            <Renard taille={110} humeur="dort" />
             <h1 id="titre-pause">On fait une pause ?</h1>
             <p class="doux">Si tu arrêtes maintenant, le test recommencera au début la prochaine fois.</p>
             <button class="bouton principal large" onClick={() => setEtape("jeu")}>
