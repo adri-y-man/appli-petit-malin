@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { useMinuteurs } from "./minuteurs";
 import type { Classe } from "../domain/types";
 import { cycleDe } from "../domain/types";
 import { dire, taire } from "../audio/voix";
@@ -59,6 +60,7 @@ const MODE_TEST = (globalThis as { __TEST_BOUT_EN_BOUT__?: boolean }).__TEST_BOU
 
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
 export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre, domaineId }: Props) {
+  const plusTard = useMinuteurs();
   const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n)));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
@@ -95,7 +97,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
     setTouche(x);
     onReponse?.(ok);
     if (!neutre) dire(ok ? "Bravo !" : def.correction ? def.correction(q) : `Presque ! C'était ${q.reponse}.`);
-    setTimeout(
+    plusTard(
       () => {
         setTouche(null);
         verrou.current = false;
@@ -130,7 +132,7 @@ export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, en
             <div class="dessin">{def.dessin(q, cache, touche === null || neutre ? null : touche === q.reponse ? "juste" : "faux")}</div>
             {!neutre && (
               <span class="renard-jeu" aria-hidden="true">
-                <Renard taille={52} humeur={touche === null ? "reflechit" : touche === q.reponse ? "content" : "encourage"} />
+                <Renard taille={52} humeur={touche === null ? "neutre" : touche === q.reponse ? "content" : "encourage"} />
               </span>
             )}
           </div>

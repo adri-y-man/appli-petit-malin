@@ -34,7 +34,9 @@ function niveau(classe: Classe, couleur: CouleurVisee): { sortes: Sorte[]; max: 
     if (couleur === "rouge") return { sortes: ["ajout", "retrait", "comparer"], max: 10, inutile: true };
     return { sortes: ["ajout", "retrait", "reunir"], max: couleur === "noire" ? 10 : 6, inutile: false };
   }
-  if (couleur === "jaune" || couleur === "orange") return { sortes: ["ajout", "reunir"], max: 30, inutile: false };
+  // CP, période 1 : nombres jusqu'à 10 (le calcul mental s'arrête à 5 + 5) ; période 2 : jusqu'à 20.
+  if (couleur === "jaune") return { sortes: ["ajout", "reunir"], max: 10, inutile: false };
+  if (couleur === "orange") return { sortes: ["ajout", "reunir"], max: 20, inutile: false };
   if (couleur === "verte" || couleur === "bleue") return { sortes: ["ajout", "retrait", "reunir", "comparer"], max: 59, inutile: false };
   if (couleur === "noire") return { sortes: ["ajout", "retrait", "comparer", "fois"], max: 100, inutile: false };
   return { sortes: ["retrait", "comparer", "fois"], max: 100, inutile: true };
@@ -54,8 +56,16 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
     pieges = [n + k, n * k + k, n * k - k];
     groupes = Array(n).fill(k);
   } else {
-    const a = entre(r, 2, max - 1);
-    const b = sorte === "retrait" ? entre(r, 1, a - 1) : entre(r, 1, Math.min(max - a, sorte === "comparer" ? 9 : max));
+    // Le résultat est tiré uniformément : avant, les sommes se tassaient près du maximum.
+    let a: number, b: number;
+    if (sorte === "retrait") {
+      a = entre(r, 2, max);
+      b = entre(r, 1, a - 1);
+    } else {
+      const total = entre(r, 3, max);
+      b = entre(r, 1, Math.min(total - 2, sorte === "comparer" ? 9 : max));
+      a = total - b;
+    }
     if (sorte === "ajout") {
       texte = `${nom} a ${a} ${choses}. On ${lui} en donne ${b}. Combien ${de(choses)} a-t-${il} maintenant ?`;
       reponse = a + b;
@@ -82,11 +92,12 @@ function ecrire(sorte: Sorte, max: number, inutile: boolean, r: Rand): QuestionC
   }
   if (inutile) {
     const n = entre(r, 2, 9);
-    texte = texte.replace(/\. ([^.]*\?)$/, `. ${nom === "Léo" || nom === "Sam" || nom === "Noé" ? "Il" : "Elle"} a aussi ${n} billes. $1`);
+    // L'information inutile nomme l'enfant : « Elle » serait ambigu quand deux enfants sont cités.
+    texte = texte.replace(/\. ([^.]*\?)$/, `. ${nom} a aussi ${n} billes. $1`);
     pieges = [n, ...pieges];
   }
   const ok = pieges.filter((x) => x >= 0 && x !== reponse);
-  return { phrase: texte, reponse, choix: troisChoix(reponse, 0, Math.min(100, Math.max(reponse + 3, max)), r, ok), donnees: { sorte, objet, groupes } };
+  return { phrase: texte, reponse, choix: troisChoix(reponse, 0, max <= 10 ? 10 : Math.min(100, Math.max(reponse + 3, max)), r, ok), donnees: { sorte, objet, groupes } };
 }
 
 const banques = new Map<string, QuestionChoix<Probleme, number>[]>();
@@ -167,7 +178,7 @@ export const ENIGMES_DU_RENARD: JeuChoixDef<null, number> = {
     const b = melanger(enigmes(), rand);
     return Array.from({ length: n }, (_, k) => {
       const { texte, reponse } = b[k % b.length];
-      return { phrase: texte, reponse, choix: troisChoix(reponse, 0, 12, rand), donnees: null };
+      return { phrase: texte, reponse, choix: troisChoix(reponse, 0, Math.max(10, reponse), rand), donnees: null };
     });
   },
   dessin: () => (

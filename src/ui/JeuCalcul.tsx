@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { useMinuteurs } from "./minuteurs";
 import type { Couleur, EpreuveDef } from "../domain/types";
 import { serie, type QuestionCalcul, type VarianteCalcul } from "../jeux/calcul-flash";
 import { Clavier } from "./Clavier";
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onFin, onQuitter, domaineId, cycle = 2, variante }: Props) {
+  const plusTard = useMinuteurs();
   const chrono = mode.type === "epreuve" ? (mode.def.type === "chrono" ? mode.def.secondes : 0) : (mode.secondes ?? 0);
   const nbQuestions = chrono ? 200 : mode.type === "entrainement" ? mode.questions : mode.def.type === "questions" ? mode.def.questions : 200;
   const [questions] = useState<QuestionCalcul[]>(() => serie(couleur, nbQuestions, Math.random, mode.type === "entrainement" ? variante : undefined));
@@ -92,11 +94,11 @@ export function JeuCalcul({ titre, couleur, mode, neutre, entete, onReponse, onF
     if (chrono) return suivant();
     if (neutre) {
       setRetour({ ok: true, correction: "" });
-      return void setTimeout(suivant, 400);
+      return void plusTard(suivant, 400);
     }
     setRetour({ ok, correction: q.enonce, tape: saisie });
     dire(ok ? "Bravo !" : `Presque ! C'était ${q.reponse}.`);
-    setTimeout(suivant, ok ? 700 : 1600);
+    plusTard(suivant, ok ? 700 : 1600);
   }
 
   const epreuve = mode.type === "epreuve";

@@ -29,8 +29,12 @@ function genererUne(classe: Classe, couleur: CouleurVisee, rand: Rand): Question
   const total = ts[Math.floor(rand() * ts.length)];
   const bas = entre(rand, 1, total - 1);
   const reponse = total - bas;
-  // Pièges typiques : répondre le nombre du bas, ou le total.
-  return { phrase: phraseMaison(total, bas), reponse, choix: troisChoix(reponse, 0, total, rand, [bas, total]), donnees: { total, bas } };
+  // Un seul piège typique (répondre le nombre du bas, ou le total), plus un voisin de
+  // la bonne réponse : avec les deux pièges ensemble, on trouvait la réponse sans calculer
+  // en éliminant les deux nombres entendus.
+  const piege = rand() < 0.5 ? bas : total;
+  const voisin = reponse + (rand() < 0.5 ? 1 : -1);
+  return { phrase: phraseMaison(total, bas), reponse, choix: troisChoix(reponse, 0, total, rand, [piege, voisin]), donnees: { total, bas } };
 }
 
 export const MAISONS_DU_NOMBRE: JeuChoixDef<Maison, number> = {
@@ -86,7 +90,7 @@ function DessinMaison({ total, bas, corrige = false }: { total: number; bas: num
       </text>
       <rect x="36" y="86" width="248" height="76" fill="#fff8ee" stroke="#1f2a3c" stroke-width="4" />
       {etape === 0 ? (
-        <text x="160" y="140" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="44" fill="#c9d6e2">
+        <text x="160" y="140" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="44" fill="#c4561f">
           ?
         </text>
       ) : (

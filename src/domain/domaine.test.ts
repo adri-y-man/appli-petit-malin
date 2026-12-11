@@ -24,7 +24,7 @@ import {
   type EtatProgression,
 } from "./progression";
 import { questionVerrou, verifierVerrou } from "./verrou";
-import { charger, CLE, donneesVides, sauver } from "../storage/stockage";
+import { charger, CLE, donneesVides, reparer, sauver } from "../storage/stockage";
 
 describe("programmes", () => {
   it("chaque domaine a 5 ceintures, de la jaune à la noire, une par période", () => {
@@ -318,5 +318,23 @@ describe("campagne de test fonctionnel du 11 décembre", () => {
     expect(d.progression.a.domaines.nombres.essais).toEqual([]);
     expect(reparer({ version: 1, profils: [p], progression: { a: { place: true } } }).progression.a).toBeUndefined();
     expect(reparer("n'importe quoi").profils).toEqual([]);
+  });
+});
+
+describe("robustesse du stockage (test fonctionnel du 11 décembre)", () => {
+  it("un stockage qui refuse l'accès donne des données vides, pas une erreur", () => {
+    const hostile = { getItem: () => { throw new Error("SecurityError"); } };
+    expect(charger(hostile).profils).toEqual([]);
+  });
+  it("une couleur inconnue ou des ceintures obtenues abîmées sont écartées", () => {
+    const d = reparer({
+      version: 1,
+      profils: [{ id: "a", prenom: "Léo", classe: "CP" }],
+      progression: { a: { domaines: { lecture: { couleur: "violette", essais: [] }, calcul: { couleur: "jaune", essais: [], obtenues: "abîmé" }, ecriture: { couleur: "verte", essais: [], obtenues: [{ couleur: "jaune", jour: "2026-10-01" }, { couleur: 3 }] } } } },
+    });
+    const dom = d.progression.a.domaines;
+    expect(dom.lecture).toBeUndefined();
+    expect(dom.calcul.obtenues).toBeUndefined();
+    expect(dom.ecriture.obtenues).toHaveLength(1);
   });
 });

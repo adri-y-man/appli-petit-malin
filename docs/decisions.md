@@ -350,3 +350,25 @@ Mécanique commune : `dessin(q, cache, apres)` reçoit « faux » juste après u
 - **Le train des animaux** : il ne transporte plus que des animaux (18).
 - **Lettre manquante** : 19 mots au lieu de 8.
 - Des tests vérifient l'absence d'ambiguïté (une seule bonne réponse, trois choix distincts).
+
+## Offre commerciale (11 décembre 2026, validée par l'utilisateur)
+
+- **Une seule formule « Famille »** : tous les enfants (jusqu'à 6 profils) et les deux parents, sans supplément par enfant.
+- **7,99 €/mois ou 59,99 €/an**, avec un essai gratuit de 7 jours. C'est dans la fourchette des applis françaises comparables (BayaM 6,99 €/54,99 €, Pili Pop 6,90 €/49 €, Kaligo 7,99 €/mois par enfant), et nettement sous Lingokids (14,99 €/89,99 €).
+- **Toujours gratuit** : le test de départ et la première ceinture de chaque domaine.
+- Sur un abonnement annuel, il reste environ 42 € par famille, une fois retirées la TVA et la commission des stores (15 %).
+- **Partage familial** activé côté Apple. Côté Google Play, la possibilité est à vérifier avant de la promettre.
+- **Deux parents sur deux téléphones** : il faut le compte parent et la synchronisation (vague 2), qui passent donc en priorité.
+- **Plus tard** : une offre écoles, à environ 4,50 € par élève et par an.
+
+## Corrections du test fonctionnel et de la revue UX/UI (11 décembre 2026, 3e passe)
+
+- Plus d'écran blanc : le stockage est lu dans un try (cookies bloqués) ; les couleurs inconnues et les « obtenues » abîmées sont écartées ; un domaine manquant repart de son état neuf (`etatComplet`).
+- Les minuteurs des jeux sont annulés quand on quitte un jeu (`useMinuteurs`) : quitter juste après la dernière réponse ne donne plus la ceinture.
+- Mes premières lectures : les mots-leurres n'utilisent que des lettres de la période 1, et le « ch » n'est plus coupé.
+- Leurres moins devinables : un seul piège par question dans les maisons du nombre. Problèmes du CP à 10 en jaune et 20 en orange, avec un résultat tiré uniformément. L'information inutile nomme l'enfant. Choix plafonnés à 10 en GS et à 30 dans la comptine.
+- Corrections animées plus lisibles : numéros de pas du jeu de l'oie en pastilles de 15 px, étiquettes de la droite graduée en 16 px, contrastes renforcés, « ? » des maisons en orange.
+- Le renard reste neutre pendant la question (il avait l'air contrarié).
+- Victoire : le judoka porte l'ancienne ceinture, la nouvelle tombe sous lui ; la ceinture portée n'est plus coupée. L'armoire ne compte plus les blanches.
+- Consignes écrites alignées sur la voix (Trace la lettre, Trouve le bon son). Plus de « bouton Go », et « C'est l'heure de l'épreuve ! » à la place de « Tu es prêt ! ».
+- Téléphone en paysage et écrans de 360 px : renard masqué, mots et dessins réduits, plus aucun défilement dans Mes premières lectures.

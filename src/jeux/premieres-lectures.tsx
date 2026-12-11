@@ -1,6 +1,5 @@
 import { contenuObjet, type ObjetDessin } from "../ui/objets-svg";
 import { useEtape } from "../ui/correction";
-import { leurres } from "./lecture";
 import { melanger, type Apres, type JeuChoixDef, type QuestionChoix, type Rand } from "./types";
 
 // Mes premières lectures (CP, ceinture jaune de lecture, période 1).
@@ -67,6 +66,28 @@ interface Donnees {
 
 const parMot = (mot: string) => PREMIERS_MOTS.find((m) => m.mot === mot);
 
+/** Les graphèmes de la période 1 qui se confondent à l'œil (« ch » compte pour une seule unité). */
+const CONFUSIONS_P1: Record<string, string[]> = {
+  m: ["n"], n: ["m", "u"], u: ["n", "o"], l: ["t", "i"], t: ["l", "f"], f: ["t"], r: ["n"], p: ["n"], s: ["ch"], ch: ["s"],
+  a: ["o"], o: ["a", "u"], i: ["l", "u"], é: ["a"],
+};
+const graphemes = (mot: string) => mot.match(/ch|./g) ?? [];
+
+/**
+ * Deux mots presque identiques, faits uniquement de lettres de la période 1 : un
+ * graphème remplacé par un autre qui lui ressemble, ou deux graphèmes inversés. Le
+ * « ch » n'est jamais coupé en deux. Ce ne sont pas de vrais mots dessinés.
+ */
+export function leurresP1(mot: string, rand: Rand): string[] {
+  const g = graphemes(mot);
+  const candidats = new Set<string>();
+  g.forEach((x, i) => (CONFUSIONS_P1[x] ?? []).forEach((y) => candidats.add([...g.slice(0, i), y, ...g.slice(i + 1)].join(""))));
+  for (let i = 0; i + 1 < g.length; i++) if (g[i] !== g[i + 1]) candidats.add([...g.slice(0, i), g[i + 1], g[i], ...g.slice(i + 2)].join(""));
+  candidats.delete(mot);
+  PREMIERS_MOTS.forEach((m) => candidats.delete(m.mot));
+  return melanger([...candidats], rand).slice(0, 2);
+}
+
 export const PREMIERES_LECTURES: JeuChoixDef<Donnees, string> = {
   id: "premieres-lectures",
   titre: "Mes premières lectures",
@@ -78,7 +99,7 @@ export const PREMIERES_LECTURES: JeuChoixDef<Donnees, string> = {
       const m = tirage.pop()!;
       if (res.length && res[res.length - 1].reponse === m.mot) continue;
       const sens: Sens = k % 2 ? "regarde" : "lis";
-      const autres = sens === "lis" ? melanger(PREMIERS_MOTS.filter((x) => x !== m), rand).slice(0, 2).map((x) => x.mot) : leurres(m.mot, rand);
+      const autres = sens === "lis" ? melanger(PREMIERS_MOTS.filter((x) => x !== m), rand).slice(0, 2).map((x) => x.mot) : leurresP1(m.mot, rand);
       if (autres.length < 2) continue;
       res.push({ phrase: sens === "lis" ? PHRASE_LIS : PHRASE_REGARDE, reponse: m.mot, choix: melanger([m.mot, ...autres], rand), donnees: { sens, mot: m } });
     }

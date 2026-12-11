@@ -36,7 +36,8 @@ export function Armoire({
   const etageres = prog.domaines.map((d) => {
     const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";
     const liste = ceinturesDuDomaine(prog, d.id).map((c) => ({ c, gagnee: rangCouleur(c) <= rangCouleur(actuelle) }));
-    gagnees += liste.filter((x) => x.gagnee).length;
+    // La blanche est donnée au départ : elle n'est pas « gagnée ».
+    gagnees += liste.filter((x) => x.gagnee && x.c !== "blanche").length;
     return { d, liste };
   });
   useEffect(() => {
@@ -51,7 +52,7 @@ export function Armoire({
         <div class="entete-texte">
           <strong>Mon armoire</strong>
           <span>
-            {gagnees} ceinture{gagnees > 1 ? "s" : ""} rangée{gagnees > 1 ? "s" : ""}
+            {gagnees === 0 ? "Gagne ta première ceinture !" : `${gagnees} ceinture${gagnees > 1 ? "s" : ""} gagnée${gagnees > 1 ? "s" : ""}`}
           </span>
         </div>
       </header>

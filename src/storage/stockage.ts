@@ -1,4 +1,4 @@
-import { CLASSES, type Classe } from "../domain/types";
+import { CLASSES, COULEURS, ROUGE, type Classe } from "../domain/types";
 import type { EtatProgression } from "../domain/progression";
 
 // Tout reste sur l'appareil (accès ouvert, sans compte). Les données ne
@@ -29,9 +29,11 @@ export function donneesVides(): Donnees {
  * Données en partie abîmées → on garde ce qui est valide et on répare le reste,
  * pour ne jamais bloquer l'appli sur un écran blanc.
  */
-export function charger(stockage: Pick<Storage, "getItem"> | undefined = globalThis.localStorage): Donnees {
+export function charger(stockage?: Pick<Storage, "getItem">): Donnees {
   try {
-    const brut = stockage?.getItem(CLE);
+    // Lire localStorage peut lever une erreur (cookies bloqués, certains modes privés) :
+    // on le fait dans le try, et l'appli marche alors sans mémoire plutôt que de rester blanche.
+    const brut = (stockage ?? globalThis.localStorage)?.getItem(CLE);
     if (!brut) return donneesVides();
     return reparer(JSON.parse(brut));
   } catch {
@@ -40,6 +42,8 @@ export function charger(stockage: Pick<Storage, "getItem"> | undefined = globalT
 }
 
 const estObjet = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+const COULEURS_CONNUES: readonly string[] = [...COULEURS, ROUGE];
+const estCouleur = (c: unknown): c is string => typeof c === "string" && COULEURS_CONNUES.includes(c);
 
 export function reparer(d: unknown): Donnees {
   if (!estObjet(d) || d.version !== 1) return donneesVides();
@@ -53,8 +57,9 @@ export function reparer(d: unknown): Donnees {
     if (!estObjet(e) || !estObjet(e.domaines)) continue; // l'appli recréera un état neuf
     const domaines: EtatProgression["domaines"] = {};
     for (const [id, dom] of Object.entries(e.domaines)) {
-      if (!estObjet(dom) || typeof dom.couleur !== "string") continue;
-      domaines[id] = { ...(dom as object), couleur: dom.couleur, essais: Array.isArray(dom.essais) ? dom.essais.filter(estObjet) : [] } as unknown as EtatProgression["domaines"][string];
+      if (!estObjet(dom) || !estCouleur(dom.couleur)) continue;
+      const obtenues = Array.isArray(dom.obtenues) ? dom.obtenues.filter((o) => estObjet(o) && estCouleur(o.couleur) && typeof o.jour === "string") : undefined;
+      domaines[id] = { ...(dom as object), couleur: dom.couleur, essais: Array.isArray(dom.essais) ? dom.essais.filter(estObjet).slice(-20) : [], obtenues } as unknown as EtatProgression["domaines"][string];
     }
     progression[p.id] = { ...(e as object), classe: p.classe, domaines, place: e.place === true, activite: estObjet(e.activite) ? (e.activite as Record<string, number>) : {} } as unknown as EtatProgression;
   }
@@ -62,9 +67,9 @@ export function reparer(d: unknown): Donnees {
   return { version: 1, profils: profils.map((p) => ({ ...p, avatar: typeof p.avatar === "string" ? p.avatar : "renard" })), progression, profilActif };
 }
 
-export function sauver(d: Donnees, stockage: Pick<Storage, "setItem"> | undefined = globalThis.localStorage): boolean {
+export function sauver(d: Donnees, stockage?: Pick<Storage, "setItem">): boolean {
   try {
-    stockage?.setItem(CLE, JSON.stringify(d));
+    (stockage ?? globalThis.localStorage)?.setItem(CLE, JSON.stringify(d));
     return true;
   } catch {
     return false;

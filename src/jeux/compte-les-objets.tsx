@@ -77,8 +77,8 @@ function genererUne(classe: Classe, rand: Rand): QuestionChoix<Collection, numbe
     Array.from({ length: 12 }, (_, k) => ({ c: k % 4, l: Math.floor(k / 4) })),
     rand,
   ).slice(0, n);
-  const places = cases.map((p) => ({ ...p, t: 0.7 + rand() * 0.5, dx: rand() * 0.3 - 0.15, dy: rand() * 0.3 - 0.15 }));
-  return { phrase: phraseCompte(o.pluriel), reponse: n, choix: troisChoix(n, 1, Math.max(max, n + 2), rand), donnees: { objet: o.id, places } };
+  const places = cases.map((p) => ({ ...p, t: 0.85 + rand() * 0.25, dx: rand() * 0.3 - 0.15, dy: rand() * 0.3 - 0.15 }));
+  return { phrase: phraseCompte(o.pluriel), reponse: n, choix: troisChoix(n, 1, max, rand), donnees: { objet: o.id, places } };
 }
 
 export const COMPTE_LES_OBJETS: JeuChoixDef<Collection, number> = {
@@ -130,7 +130,7 @@ function DessinCollection({ c, corrige = false }: { c: Collection; corrige?: boo
         const y = (p.l + 0.5 + p.dy) * ch;
         return (
           <g key={`n${k}`} class="pastille-compte" style={{ transformOrigin: `${x}px ${y - 16}px` }}>
-            <circle cx={x} cy={y - 16} r="12" fill="#2f9e6e" stroke="#fff" stroke-width="2.5" />
+            <circle cx={x} cy={y - 16} r="12" fill="#1d7350" stroke="#fff" stroke-width="2.5" />
             <text x={x} y={y - 10.5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#fff">
               {k + 1}
             </text>

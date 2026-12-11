@@ -76,9 +76,12 @@ function Piste({ depart, de, avance = true, corrige = false }: { depart: number;
             <g key={k}>
               <rect x={x} y={y} width={c - 4} height={c - 4} rx="8" fill={k === depart ? "#fdf0e6" : pas(k) ? (etape === de && k === ici ? "#dff3e8" : "#fff4e8") : k % 2 ? "#e3f3fc" : "#fff"} stroke={etape === de && k === ici ? "#2f9e6e" : k === depart ? "#e8743b" : "#1f2a3c"} stroke-width={k === depart || (etape === de && k === ici) ? 3 : 1.6} />
               {pas(k) > 0 && (
-                <text x={x + c - 9} y={y + 13} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="11" fill="#e8743b">
-                  {pas(k)}
-                </text>
+                <g>
+                  <circle cx={x + c - 8} cy={y + 4} r="10" fill="#c4561f" stroke="#fff" stroke-width="2" />
+                  <text x={x + c - 8} y={y + 9.5} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="15" fill="#fff">
+                    {pas(k)}
+                  </text>
+                </g>
               )}
               <text x={x + (c - 4) / 2} y={y + (c - 4) / 2 + 7} text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="20" fill="#1f2a3c" opacity={k === depart ? 0.25 : 1}>
                 {k}
@@ -129,7 +132,7 @@ export const COMPTINE_DU_RENARD: JeuChoixDef<null, number> = {
       const reponse = apres ? v + 1 : v - 1;
       // Pièges : le nombre dit, l'autre voisin, et l'inversion (12 / 21) quand elle existe.
       const inverse = reponse >= 10 ? (reponse % 10) * 10 + Math.floor(reponse / 10) : -1;
-      res.push({ phrase: phraseComptine(v, apres), reponse, choix: troisChoix(reponse, 0, 31, rand, [v, apres ? v - 1 : v + 1, inverse].filter((x) => x >= 0 && x <= 31 && x !== reponse)), donnees: null });
+      res.push({ phrase: phraseComptine(v, apres), reponse, choix: troisChoix(reponse, 0, 30, rand, [v, apres ? v - 1 : v + 1, inverse].filter((x) => x >= 0 && x <= 30 && x !== reponse)), donnees: null });
     }
     return res;
   },

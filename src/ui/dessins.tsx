@@ -56,7 +56,7 @@ export function CeinturePortee({ couleur, largeur = 160 }: { couleur: Couleur; l
   const haut = "M8 38 A52 15 0 0 1 112 38";
   const bas = "M8 38 A52 15 0 0 0 112 38";
   return (
-    <svg viewBox="0 18 120 62" width={largeur} height={(largeur * 62) / 120} aria-label={`ceinture ${couleur}`} role="img" class="ceinture-portee">
+    <svg viewBox="0 12 120 68" width={largeur} height={(largeur * 68) / 120} aria-label={`ceinture ${couleur}`} role="img" class="ceinture-portee">
       <ellipse cx="60" cy="77" rx="40" ry="3.2" fill={ENCRE} opacity=".12" />
       <path d={haut} fill="none" stroke={ENCRE} stroke-width="17" stroke-linecap="round" />
       <path d={haut} fill="none" stroke={p.fonce} stroke-width="12.2" stroke-linecap="round" />

@@ -633,3 +633,30 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 /* Des mots à choisir : l'un sous l'autre, en grand, sur tous les écrans. */
 .choix:has(.mot-choix), .contenu-jeu .choix:has(.mot-choix) { grid-template-columns: 1fr !important; }
 .choix-bouton:has(.mot-choix) { min-height: 64px; aspect-ratio: auto; border-radius: 20px; }
+
+/* ----- corrections du test fonctionnel et de la revue UX/UI (11 décembre, 3e passe) ----- */
+.consigne { min-height: 44px; }
+.choix-bouton.eteint { opacity: 0.6; }
+.bouton-parents { opacity: 0.85; }
+/* Téléphone tenu à l'horizontale : tout tient sans défiler. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .renard-jeu { display: none; }
+  .question-choix .consigne { font-size: 15px; }
+  .choix.jeu-premieres-lectures .choix-bouton:has(.mot-choix) { min-height: 48px; padding-block: 2px; }
+  .mot-choix { font-size: 26px; }
+  .contenu-jeu .choix:has(.mot-choix) { gap: 8px; }
+  .objet-a-lire { width: clamp(90px, 34vh, 150px); }
+  .mot-a-lire { font-size: clamp(44px, 14vh, 64px); padding: 6px; }
+  [data-cycle="1"] .contenu-jeu .choix-bouton { min-height: 72px; }
+  .contenu-jeu .question-choix .dessin > svg, .contenu-jeu .question-choix .dessin svg:not(.objet) { max-height: 56vh; }
+  .oie svg[aria-label^="Dé"] { width: 44px; height: 44px; }
+  .zone-trace svg.trace { max-height: 68vh; width: auto; }
+  .carte-resultat { padding-block: 12px; }
+  .remise .renard, .remise .ceinture-portee { max-height: 26vh; width: auto; }
+}
+/* Petits écrans (360 × 740) : les trois mots à lire restent visibles. */
+@media (max-height: 760px) and (orientation: portrait) {
+  .objet-a-lire { width: clamp(110px, 24vh, 180px); }
+  .choix.jeu-premieres-lectures .choix-bouton:has(.mot-choix) { min-height: 56px; padding-block: 2px; }
+  .contenu-jeu .choix:has(.mot-choix) { gap: 8px; }
+}

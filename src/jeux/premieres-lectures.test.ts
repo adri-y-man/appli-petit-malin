@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PREMIERES_LECTURES, PREMIERS_MOTS } from "./premieres-lectures";
+import { leurresP1, PREMIERES_LECTURES, PREMIERS_MOTS } from "./premieres-lectures";
 import { OBJETS_SVG } from "../ui/objets-svg";
 
 describe("Mes premières lectures", () => {
@@ -25,5 +25,20 @@ describe("Mes premières lectures", () => {
       expect(new Set(q.choix).size).toBe(3);
       if (k) expect(q.reponse).not.toBe(qs[k - 1].reponse);
     });
+  });
+
+  it("les mots-leurres n'utilisent que des lettres de la période 1 et ne coupent pas le « ch »", () => {
+    let g = 13;
+    const rand = () => ((g = (g * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 20; k++)
+      for (const m of PREMIERS_MOTS) {
+        const l = leurresP1(m.mot, rand);
+        expect(l).toHaveLength(2);
+        for (const x of l) {
+          expect(x).toMatch(/^(ch|[lrmsfnptaiouéâe])+$/);
+          expect(x).not.toMatch(/hc|c(?!h)/);
+          expect(x).not.toBe(m.mot);
+        }
+      }
   });
 });

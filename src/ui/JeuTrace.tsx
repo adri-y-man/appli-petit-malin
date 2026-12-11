@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { useMinuteurs } from "./minuteurs";
 import { cycleDe, type Classe } from "../domain/types";
 import { dire, taire } from "../audio/voix";
 import { ecartMax, lettresPour, phraseTrace, progression, type LettreTrace } from "../jeux/lettres-cursives";
@@ -27,6 +28,7 @@ const ECART = 16; // éloignement toléré (unités du carré 100 × 100)
  * l'enfant peut réessayer (sans que cela compte de nouveau).
  */
 export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onReponse, onFin, onQuitter, domaineId }: Props) {
+  const plusTard = useMinuteurs();
   const [lettres] = useState<LettreTrace[]>(() => {
     // Toutes les lettres de la ceinture, mélangées, sans la même deux fois de suite.
     const base = lettresPour(couleur);
@@ -96,7 +98,7 @@ export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onRepons
       k++;
       if (k >= pts.length) {
         clearInterval(t);
-        setTimeout(() => {
+        plusTard(() => {
           setDemo(null);
           setTrace([]);
           setEtat("attente");
@@ -130,12 +132,12 @@ export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onRepons
     if (ok) {
       setEtat("juste");
       dire("Bravo !");
-      setTimeout(suivante, 900);
+      plusTard(suivante, 900);
     } else {
       setEtat("rate");
       if (!epreuve) dire("Essaie encore, suis bien le chemin.");
       // En épreuve, on passe à la lettre suivante ; à l'entraînement, le renard montre le geste.
-      setTimeout(epreuve ? suivante : montrer, 1300);
+      plusTard(epreuve ? suivante : montrer, 1300);
     }
   }
 
@@ -157,8 +159,8 @@ export function JeuTrace({ classe, couleur, questions: n, seuil, titre, onRepons
               <svg class="lettre-modele" viewBox={vue} width="44" height={l.haute ? 37 : 29} role="img" aria-label={l.lettre}>
                 <path d={l.d} fill="none" stroke="#e8743b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
                 {l.complement && <path d={l.complement} fill="none" stroke="#e8743b" stroke-width="7" stroke-linecap="round" />}
-              </svg>{" "}
-              en partant du point vert.
+              </svg>
+              . Commence au point vert.
             </span>
           </button>
           <svg

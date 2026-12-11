@@ -43,6 +43,17 @@ interface Resultat {
 }
 
 
+/**
+ * L'état d'un profil, complété : un domaine qui manque (données réparées, classe
+ * changée, domaine ajouté au programme) repart de son état neuf au lieu de casser l'écran.
+ */
+function etatComplet(e: EtatProgression | undefined, prog: ProgrammeClasse | undefined): EtatProgression | undefined {
+  if (!prog) return e;
+  const neuf = etatInitial(prog);
+  if (!e) return neuf;
+  return { ...neuf, ...e, domaines: { ...neuf.domaines, ...e.domaines } };
+}
+
 export function App() {
   const [donnees, setDonnees] = useState<Donnees>(() => charger());
   const [ecran, setEcran] = useState<Ecran>("enfant");
@@ -134,7 +145,7 @@ export function App() {
   }
   const prog = programmeDe(profil.classe);
   // Un profil dont l'état manque (données réparées) repart d'un état neuf.
-  const etat = donnees.progression[profil.id] ?? (prog ? etatInitial(prog) : undefined);
+  const etat = etatComplet(donnees.progression[profil.id], prog);
   // Le renard grandit avec l'enfant, et le judoka porte sa plus belle ceinture.
   const ceintureRenard = etat ? Object.values(etat.domaines).reduce<Couleur>((a, d) => (rangCouleur(d.couleur) > rangCouleur(a) ? d.couleur : a), "blanche") : "blanche";
   const envelopper = (contenu: preact.JSX.Element) => (
@@ -302,7 +313,8 @@ function EcranResultat({ r, domaine, prenom, cycle, onContinuer, onArmoire }: { 
         <div class="carte carte-resultat">
           {victoire ? (
             <div class="remise">
-              <Renard taille={150} humeur="content" ceinture={r.couleur} />
+              {/* Le judoka porte encore l'ancienne ceinture : la nouvelle tombe sous lui, elle va lui être remise. */}
+              <Renard taille={150} humeur="content" ceinture={r.couleur === "rouge" ? "noire" : COULEURS[Math.max(0, COULEURS.indexOf(r.couleur as (typeof COULEURS)[number]) - 1)]} />
               <span class="ceinture-qui-tombe">
                 <CeinturePortee couleur={r.couleur!} largeur={180} />
               </span>
@@ -518,7 +530,7 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire }: 
             <Ceinture couleur={pret.c.couleur} largeur={52} />
           </span>
           <span class="defi-texte">
-            <strong>{pret.c.couleur === "rouge" ? "Défi de champion !" : "Tu es prêt !"}</strong>
+            <strong>{pret.c.couleur === "rouge" ? "Défi de champion !" : "C'est l'heure de l'épreuve !"}</strong>
             <span>
               {pret.c.couleur === "rouge" ? "La ceinture rouge, au-delà de la noire" : `Passe l'épreuve de la ceinture ${pret.c.couleur}`} : {pret.d.nom.toLowerCase()}
             </span>
@@ -766,7 +778,7 @@ function EspaceParent({
 }) {
   const prog = programmeDe(profil.classe);
   // Un profil dont l'état manque (données réparées) repart d'un état neuf.
-  const etat = donnees.progression[profil.id] ?? (prog ? etatInitial(prog) : undefined);
+  const etat = etatComplet(donnees.progression[profil.id], prog);
   const pos = positionScolaire(new Date());
   return (
     <main class="ecran parent">

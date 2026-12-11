@@ -30,7 +30,7 @@ export const TROUVE_LE_BON_SON: JeuChoixDef<{ son: string }, string> = {
     return Array.from({ length: n }, () => {
       const s = liste[Math.floor(rand() * liste.length)];
       const reponse = s.avec[Math.floor(rand() * s.avec.length)];
-      return { phrase: phraseSon(s.son, s.modele), affiche: `Dans quel mot entends-tu « ${s.son} » ?`, reponse, choix: melanger([reponse, ...melanger(s.sans, rand).slice(0, 2)], rand), donnees: { son: s.son } };
+      return { phrase: phraseSon(s.son, s.modele), affiche: `Dans quel mot entends-tu « ${s.son} », comme dans ${s.modele} ?`, reponse, choix: melanger([reponse, ...melanger(s.sans, rand).slice(0, 2)], rand), donnees: { son: s.son } };
     });
   },
   dessin: (q) => <div class="mot-flash grande-lettre">{q.donnees.son}</div>,
@@ -106,9 +106,9 @@ function Droite({ valeur, corrige = false }: { valeur: number; corrige?: boolean
         const a = k ? bonds[k - 1] : 0;
         return (
           <g key={b} class="bond">
-            <path d={`M${x(a)} 48 Q${(x(a) + x(b)) / 2} ${b - a < 10 ? 34 : 26} ${x(b)} 48`} fill="none" stroke="#2f9e6e" stroke-width="2.6" stroke-linecap="round" />
+            <path d={`M${x(a)} 48 Q${(x(a) + x(b)) / 2} ${b - a < 10 ? 34 : 26} ${x(b)} 48`} fill="none" stroke="#21805a" stroke-width="2.6" stroke-linecap="round" />
             {b !== valeur && b !== 50 && (
-              <text x={x(b)} y="72" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="12.5" fill="#2f9e6e">
+              <text x={x(b)} y="72" text-anchor="middle" font-family="Grandstander, sans-serif" font-weight="900" font-size="16" fill="#1d7350">
                 {b}
               </text>
             )}
