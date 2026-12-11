@@ -15,6 +15,8 @@ export const OFFRE: Record<Formule, { prix: string; detail: string; idProduit: s
   annuel: { prix: "59,99 €", detail: "par an, soit 5 € par mois", idProduit: "famille.annuel" },
 };
 export const JOURS_ESSAI = 7;
+/** Profils d'enfants par famille (une formule pour tout le foyer). */
+export const MAX_PROFILS = 6;
 /** Séances gratuites en mode Petits, avant de proposer la formule. */
 export const SEANCES_DECOUVERTE = 3;
 

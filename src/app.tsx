@@ -25,7 +25,7 @@ import { JeuTrace } from "./ui/JeuTrace";
 import { TestDepart, testPossible } from "./ui/TestDepart";
 import { ActiviteSemaine, CourbeAnnee } from "./ui/Courbes";
 import { MOTEURS, estJouable } from "./jeux/registre";
-import { abonnementDeTest, ceintureAccessible, seanceAccessible, type Abonnement } from "./domain/abonnement";
+import { MAX_PROFILS, abonnementDeTest, ceintureAccessible, seanceAccessible, type Abonnement } from "./domain/abonnement";
 import { boutiqueParDefaut } from "./boutique/boutique";
 import { CarteVerrouillee, EcranAbonnement, SectionAbonnement } from "./ui/Abonnement";
 
@@ -986,10 +986,13 @@ function EspaceParent({
                 {p.prenom} · {p.classe}
               </button>
             ))}
-            <button class="puce" onClick={onAjouter}>
-              + Ajouter
-            </button>
+            {donnees.profils.length < MAX_PROFILS && (
+              <button class="puce" onClick={onAjouter}>
+                + Ajouter
+              </button>
+            )}
           </div>
+          {donnees.profils.length >= MAX_PROFILS && <p class="doux petit">{MAX_PROFILS} profils au plus par famille.</p>}
           <GererProfil key={profil.id} profil={profil} prenomsPris={donnees.profils.filter((p) => p.id !== profil.id).map((p) => p.prenom)} onRenommer={onRenommer} onChangerClasse={onChangerClasse} onSupprimer={onSupprimer} />
         </section>
         {prog && etat ? (

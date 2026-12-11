@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { JOURS_ESSAI, OFFRE, SEANCES_DECOUVERTE, enEssai, estActif, type Abonnement, type Formule } from "../domain/abonnement";
+import { JOURS_ESSAI, MAX_PROFILS, OFFRE, SEANCES_DECOUVERTE, enEssai, estActif, type Abonnement, type Formule } from "../domain/abonnement";
 import type { Boutique } from "../boutique/boutique";
 import { FlecheRetour } from "./CadreJeu";
 import { Cadenas } from "./dessins";
@@ -9,7 +9,7 @@ const date = (t: number) => new Date(t).toLocaleDateString("fr-FR", { day: "nume
 
 const AVANTAGES = [
   "Tout le chemin de l'année, de la ceinture jaune à la rouge, dans tous les domaines",
-  "Tous vos enfants, jusqu'à 6 profils, de la petite section au CP",
+  `Tous vos enfants, jusqu'à ${MAX_PROFILS} profils, de la petite section au CP`,
   "Le mode Petits sans limite, après les séances découverte",
   "Sans publicité ni collecte de données : tout reste sur cet appareil",
 ];
