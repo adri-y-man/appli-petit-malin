@@ -30,10 +30,37 @@ function pairesCE1(couleur: string, rand: Rand): [number, number] {
   return [a, entre(rand, 100, max)];
 }
 
-export const CROCODILE: JeuChoixDef<{ a: number; b: number; ce1?: boolean }, Signe> = {
+export const CORRECTION_CROCODILE_CE2 = "Presque ! Compare les milliers, puis les centaines, puis les dizaines, puis les unités.";
+/** CE2 : deux nombres à quatre chiffres qui se ressemblent (6 234 et 6 243, 6 239 et 6 300…). */
+function pairesCE2(couleur: string, rand: Rand): [number, number] {
+  const a = entre(rand, 1000, couleur === "jaune" ? 2999 : 9999);
+  const t = rand();
+  const ch = String(a).split("");
+  if (t < 0.12) return [a, a];
+  if (couleur === "rouge" || t < 0.35) return [a, a + (rand() < 0.5 ? -1 : 1) * entre(rand, 1, 9) * (rand() < 0.5 ? 1 : 10)];
+  if (t < 0.6) {
+    const i = entre(rand, 1, 2);
+    [ch[i], ch[i + 1]] = [ch[i + 1], ch[i]];
+    return [a, Number(ch.join(""))];
+  }
+  if (t < 0.85) return [a, Math.floor(a / 1000) * 1000 + entre(rand, 0, 999)];
+  return [a, entre(rand, 1000, 9999)];
+}
+const ecrireCE2 = (n: number) => (n >= 1000 ? `${Math.floor(n / 1000)}\u202f${String(n % 1000).padStart(3, "0")}` : String(n));
+
+export const CROCODILE: JeuChoixDef<{ a: number; b: number; ce1?: boolean; ce2?: boolean }, Signe> = {
   id: "crocodile",
   titre: "Le crocodile",
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
+    if (classe === "CE2") {
+      const res: QuestionChoix<{ a: number; b: number; ce1?: boolean; ce2?: boolean }, Signe>[] = [];
+      while (res.length < n) {
+        const [a, b] = pairesCE2(couleur, rand);
+        if (b < 1000 || b > 9999) continue;
+        res.push({ phrase: PHRASE_CROCODILE, reponse: a < b ? "<" : a > b ? ">" : "=", choix: ["<", "=", ">"], donnees: { a, b, ce2: true } });
+      }
+      return res;
+    }
     if (classe === "CE1") {
       const res: QuestionChoix<{ a: number; b: number; ce1?: boolean }, Signe>[] = [];
       while (res.length < n) {
@@ -62,14 +89,14 @@ export const CROCODILE: JeuChoixDef<{ a: number; b: number; ce1?: boolean }, Sig
   },
   dessin: (q) => (
     <div class="comparaison" aria-label={`${q.donnees.a} et ${q.donnees.b}`}>
-      <span>{q.donnees.a}</span>
+      <span>{ecrireCE2(q.donnees.a)}</span>
       <span class="case-signe">?</span>
-      <span>{q.donnees.b}</span>
+      <span>{ecrireCE2(q.donnees.b)}</span>
     </div>
   ),
   libelle: (x) => (x === "<" ? "plus petit que" : x === ">" ? "plus grand que" : "égal à"),
-  correction: (q) => (q.donnees.ce1 ? CORRECTION_CROCODILE_CE1 : CORRECTION_CROCODILE),
-  phrases: () => [PHRASE_CROCODILE, CORRECTION_CROCODILE, CORRECTION_CROCODILE_CE1],
+  correction: (q) => (q.donnees.ce2 ? CORRECTION_CROCODILE_CE2 : q.donnees.ce1 ? CORRECTION_CROCODILE_CE1 : CORRECTION_CROCODILE),
+  phrases: () => [PHRASE_CROCODILE, CORRECTION_CROCODILE, CORRECTION_CROCODILE_CE1, CORRECTION_CROCODILE_CE2],
 };
 
 /* ---------- Qui en a le plus ? (GS, nombres) ---------- */

@@ -38,7 +38,7 @@ function niveau(classe: Classe, couleur: CouleurVisee): { sortes: Sorte[]; max: 
     if (couleur === "rouge") return { sortes: ["ajout", "retrait", "comparer"], max: 10, inutile: true };
     return { sortes: ["ajout", "retrait", "reunir"], max: couleur === "noire" ? 10 : 6, inutile: false };
   }
-  if (classe === "CE1") {
+  if (classe === "CE1" || classe === "CE2") {
     // CE1 (programme) : nombres jusqu'à 1 000 ; parties d'un tout, transformations
     // (y compris l'état de départ), comparaisons, groupes égaux, partages, deux étapes.
     if (couleur === "jaune") return { sortes: ["reunir", "partie", "ajout", "retrait"], max: 300, inutile: false };
@@ -172,7 +172,7 @@ const banques = new Map<string, QuestionChoix<Probleme, number>[]>();
 /** La banque fixe d'un niveau : 30 énoncés, toujours les mêmes. */
 export function banqueProblemes(classe: Classe, couleur: CouleurVisee): QuestionChoix<Probleme, number>[] {
   const cycle1 = classe === "PS" || classe === "MS" || classe === "GS";
-  const ce1 = classe === "CE1";
+  const ce1 = classe === "CE1" || classe === "CE2";
   const cle = `${cycle1 ? "GS" : ce1 ? "CE1" : "CP"}-${couleur}`;
   if (!banques.has(cle)) {
     const { sortes, max, inutile } = niveau(classe, couleur);

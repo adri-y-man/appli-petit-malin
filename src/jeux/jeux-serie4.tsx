@@ -329,11 +329,30 @@ function poseeCE1(couleur: string, rand: Rand): { a: number; b: number; c?: numb
   return { a, b, op: "−", reponse: a - b, pieges: [soustractionColonnes(a, b), a - b + 10, a - b - 10] };
 }
 
+/** CE2 : additions et soustractions posées avec des nombres jusqu'à 10 000. */
+function poseeCE2(couleur: string, rand: Rand): { a: number; b: number; op: "+" | "−"; reponse: number; pieges: number[] } {
+  const grand = couleur !== "jaune";
+  if (rand() < 0.5) {
+    const a = entre(rand, grand ? 1050 : 250, grand ? 7999 : 999);
+    const b = entre(rand, 105, Math.min(grand ? 1999 : 899, 9999 - a));
+    const r = a + b;
+    return { a, b, op: "+", reponse: r, pieges: [r - 10, r + 100, r - 1000, r + 10] };
+  }
+  const a = entre(rand, grand ? 2000 : 500, grand ? 9999 : 999);
+  const b = entre(rand, 105, a - 100);
+  const r = a - b;
+  return { a, b, op: "−", reponse: r, pieges: [soustractionColonnes(a, b), r + 10, r - 100, r + 100] };
+}
+
 export const OPERATIONS_POSEES: JeuChoixDef<{ a: number; b: number; c?: number; op?: "+" | "−" }, number> = {
   id: "operations-posees",
   titre: "Les opérations posées",
   generer: (classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
+      if (classe === "CE2") {
+        const { a, b, op, reponse, pieges } = poseeCE2(couleur, rand);
+        return { phrase: op === "+" ? PHRASE_POSEE : PHRASE_POSEE_MOINS, reponse, choix: troisChoix(reponse, 0, 9999, rand, pieges.filter((x) => x !== reponse && x >= 0 && x <= 9999)), donnees: { a, b, op } };
+      }
       if (classe === "CE1") {
         const { a, b, c, op, reponse, pieges } = poseeCE1(couleur, rand);
         return { phrase: op === "+" ? PHRASE_POSEE : PHRASE_POSEE_MOINS, reponse, choix: troisChoix(reponse, 0, 999, rand, pieges.filter((x) => x !== reponse && x >= 0 && x <= 999)), donnees: { a, b, c, op } };

@@ -23,17 +23,19 @@ function graine(s: number) {
 }
 
 describe("Calcul flash", () => {
-  it("chaque procédure produit des égalités justes, entre 0 et 100 au CP et 1 000 au CE1", () => {
+  it("chaque procédure produit des égalités justes, entre 0 et 100 au CP, 1 000 au CE1 et 10 000 au CE2", () => {
     const r = graine(42);
     const duCP = new Set(Object.values(PROCEDURES_PAR_CEINTURE).flat());
+    const avantCE2 = new Set([...duCP, ...Object.values(PROCEDURES_CE1).flat()]);
     for (const [id, p] of Object.entries(PROCEDURES)) {
       for (let i = 0; i < 300; i++) {
         const qn = p.generer(r);
         expect(qn.enonce, id).toContain("?");
         expect(Number.isInteger(qn.reponse), qn.enonce).toBe(true);
         expect(qn.reponse, qn.enonce).toBeGreaterThanOrEqual(0);
-        expect(qn.reponse, qn.enonce).toBeLessThanOrEqual(duCP.has(id) ? 100 : 1000);
-        expect(egaliteVraie(qn.enonce, qn.reponse), `${qn.enonce} → ${qn.reponse}`).toBe(true);
+        expect(qn.reponse, qn.enonce).toBeLessThanOrEqual(duCP.has(id) ? 100 : avantCE2.has(id) ? 1000 : 10000);
+        // Au CE2, les milliers sont séparés par une espace fine (4 635) : on la retire pour vérifier le calcul.
+        expect(egaliteVraie(qn.enonce.replace(/\u202f/g, ""), qn.reponse), `${qn.enonce} → ${qn.reponse}`).toBe(true);
       }
     }
   });

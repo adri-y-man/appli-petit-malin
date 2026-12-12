@@ -10,12 +10,13 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
 avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
 
-- Phrases que l'appli peut dire : 3762
-- **Phrases sans fichier audio : 345**
+- Phrases que l'appli peut dire : 3888
+- **Phrases sans fichier audio : 471**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
 
+- `caa7f4c1` Presque ! Compare les milliers, puis les centaines, puis les dizaines, puis les unités.
 - `2139bfc7` La balance est en équilibre : l'objet pèse autant que toutes les masses marquées ensemble. Ajoute-les.
 - `59c58fe6` Voici ce que la balance a mesuré. Quel objet est le plus lourd ?
 - `d6563183` Voici ce que la balance a mesuré. Quel objet est le plus léger ?
@@ -185,6 +186,131 @@ avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer
 - `92a298d4` Quel programme amène le robot jusqu'au drapeau ?
 - `7634f096` Le robot suit ce programme. Sur quelle lettre arrive-t-il ?
 - `512f20e1` Suis le programme pas à pas : la flèche droite fait avancer d'une case, les flèches courbes font tourner le robot sur place.
+- `db2ab4e2` Quel nombre le matériel représente-t-il ?
+- `7e70e02e` Quel nombre est écrit ici ?
+- `fbae8a24` Dans ce nombre, quel est le chiffre des unités ?
+- `a8c97a03` Dans ce nombre, quel est le chiffre des dizaines ?
+- `4ccb7a3a` Dans ce nombre, quel est le chiffre des centaines ?
+- `49c19ea9` Dans ce nombre, quel est le chiffre des milliers ?
+- `dbab6d20` Combien y a-t-il de dizaines en tout dans ce nombre ?
+- `aac43245` Combien y a-t-il de centaines en tout dans ce nombre ?
+- `ac8e9eba` Quel est le plus grand de ces nombres ?
+- `658aadac` Quel est le plus petit de ces nombres ?
+- `ad457970` Quel nombre manque dans la bande ?
+- `d0e2634a` Combien de paquets de cent faut-il acheter, au minimum ?
+- `83aef21b` Compte les gros cubes, ils valent mille ; les plaques valent cent ; les barres, dix ; les petits cubes, un.
+- `63c7cfeb` Regarde bien chaque rang : les milliers, les centaines, les dizaines et les unités.
+- `8b2dcf22` En partant de la droite : les unités, puis les dizaines, puis les centaines, puis les milliers.
+- `0944b6d5` Cache les chiffres de droite : ce qui reste donne le nombre de dizaines, ou de centaines, en tout.
+- `000b79d3` Compare d'abord les milliers, puis les centaines, puis les dizaines.
+- `29a6ac5d` Dans la bande, chaque nombre a un de plus que celui d'avant.
+- `a598f0c1` Avec un paquet de moins, il n'y en aurait pas assez : il faut un paquet de plus pour le reste.
+- `f410d0d4` Quelle fraction est égale à celle du dessin ?
+- `a8f464aa` Quel nombre manque pour que les deux fractions soient égales ?
+- `d8ac636c` Compare les deux fractions : plus petite, égale, ou plus grande ?
+- `ddcb2d7d` Calcule. Quelle fraction trouves-tu ?
+- `31ca1175` La bande unité est graduée. Quelle est la longueur du segment rouge ?
+- `ee2017c2` Si on fait des parts deux fois plus petites et qu'on en prend deux fois plus, on prend la même quantité.
+- `11d03882` Les deux fractions parlent de la même quantité : multiplie en haut comme en bas.
+- `eac7fe25` Même nombre en bas : la plus grande a le plus de parts. Même nombre en haut : la plus grande a les parts les plus grandes.
+- `96e51275` Quand les parts ont la même taille, on ajoute ou on retire seulement les parts.
+- `e2b541bd` Compte les graduations depuis zéro jusqu'au bout du segment.
+- `9208fc03` Lis bien la phrase. Quel nombre la complète ?
+- `5d01c43f` Lequel de ces nombres répond à la question ?
+- `0ab767d8` La multiplication t'aide. Quel est le résultat de la division ?
+- `f93c863c` Quel est le résultat de la multiplication posée ?
+- `76662227` La somme est le résultat d'une addition, la différence celui d'une soustraction, le produit celui d'une multiplication.
+- `5ffc1bea` Un multiple de 2 est pair : il se termine par 0, 2, 4, 6 ou 8. Un multiple de 5 se termine par 0 ou 5.
+- `d3321b83` La division est l'opération inverse de la multiplication : si 7 fois 13 font 91, alors 91 divisé par 7 fait 13.
+- `bf804c4d` Multiplie d'abord par les unités, puis par les dizaines en décalant d'un rang, et ajoute les deux lignes.
+- `23763f57` La maîtresse partage 48 billes entre 6 enfants. Combien de billes chaque enfant reçoit-il ?
+- `64ba742d` 48 divisé par 6, cela fait 8 : chaque enfant reçoit 8 billes.
+- `da7e2f91` On range 72 œufs dans des boîtes de 6. Combien de boîtes faut-il ?
+- `9c85bffe` 72 divisé par 6, cela fait 12 boîtes.
+- `a17e077d` Un livre coûte 7 euros. Combien coûtent 9 livres ?
+- `379dec72` 9 fois 7, cela fait 63 euros.
+- `83136645` Une école a 245 élèves. 128 sont des filles. Combien y a-t-il de garçons ?
+- `6b79f156` 245 moins 128, cela fait 117 garçons.
+- `75cb3531` Un camion transporte 1 250 kilos. On ajoute 875 kilos. Combien transporte-t-il ?
+- `3ac7ac9a` 1 250 plus 875, cela fait 2 125 kilos.
+- `34709773` La maîtresse de CE2 a acheté 6 dictionnaires à 12 euros. Combien a-t-elle payé ?
+- `9b6083b7` 6 fois 12, cela fait 72 euros.
+- `0cf40c54` Léa a 50 euros. Elle achète 3 livres à 8 euros. Combien lui reste-t-il ?
+- `d77aa5c9` 3 livres coûtent 24 euros ; 50 moins 24, il reste 26 euros.
+- `92b3f19f` Un bus a 4 rangées de 9 places et 3 places au fond. Combien de places en tout ?
+- `45325476` 4 fois 9, cela fait 36, plus 3 : 39 places.
+- `c12324b4` Un gâteau est coupé en 10 parts. Marc en mange 1, Ange 3 et Saïd 2. Combien de parts reste-t-il ?
+- `b31795c4` Ils ont mangé 6 parts sur 10 : il en reste 4.
+- `7596f12f` On partage 96 cartes en 4 paquets égaux. Combien de cartes dans chaque paquet ?
+- `69f25531` 96 divisé par 4, cela fait 24 cartes par paquet.
+- `8eb29c37` Complète l'égalité. Quel nombre manque ?
+- `c9d440db` Rappelle-toi : 1 cm = 10 mm, 1 m = 100 cm, 1 km = 1 000 m, 1 kg = 1 000 g, 1 t = 1 000 kg.
+- `e6fe5cf1` Quelle est l'unité qui convient ?
+- `94fb5342` Pense à des objets que tu connais : un mètre, c'est un grand pas ; un kilogramme, c'est un paquet de sucre.
+- `52026e77` Quel est le périmètre de la figure ? Ajoute la longueur de tous les côtés.
+- `6b9c9700` Le périmètre est la longueur du tour de la figure : on ajoute tous les côtés.
+- `df5bb76c` Quel dessin montre un carré ?
+- `e3521d3b` Le carré : quatre côtés de même longueur et quatre angles droits.
+- `a1f748c2` Quel dessin montre un rectangle ?
+- `46d8bd0a` Le rectangle : quatre angles droits, et les côtés opposés de même longueur.
+- `b098893a` Quel dessin montre un losange ?
+- `be8ebc89` Le losange : quatre côtés de même longueur, sans angle droit.
+- `1577164e` Quel dessin montre un triangle rectangle ?
+- `34c913ed` Le triangle rectangle : trois côtés, dont deux forment un angle droit.
+- `9a9f5b43` Quel dessin montre un triangle ?
+- `24175e64` Le triangle : trois côtés.
+- `5e584f7f` Quel dessin montre un cercle ?
+- `5566ac24` Le cercle : tous ses points sont à la même distance du centre.
+- `f3fd9300` Cet angle est-il droit, aigu, ou obtus ?
+- `091b1802` Compare avec le coin d'une équerre : plus fermé, l'angle est aigu ; plus ouvert, il est obtus.
+- `668e0cd6` Le segment rouge est-il un rayon ou un diamètre du cercle ?
+- `202276b1` Le rayon va du centre au cercle ; le diamètre traverse le cercle en passant par le centre.
+- `b4e8fcae` Combien d'angles droits a un rectangle ?
+- `07aba3b9` Un rectangle a quatre angles droits.
+- `0a99596d` Un carré a quatre côtés… 
+- `c281b94c` Un carré a quatre côtés de même longueur et quatre angles droits.
+- `bf8af227` Un losange a quatre côtés… 
+- `545bd415` Un losange a quatre côtés de même longueur, mais pas forcément d'angle droit.
+- `31abdfc6` Les faces d'une pyramide, sauf la base, sont des…
+- `b753e734` Les faces d'une pyramide sont des triangles qui ont un sommet commun, sauf la base.
+- `c194872f` Combien de faces a un cube ?
+- `df69f9ec` Un cube a six faces, toutes des carrés.
+- `21d27f32` Un triangle rectangle a…
+- `8ecb19f0` Un triangle rectangle a un angle droit.
+- `e40d15bf` Le diamètre d'un cercle est… que le rayon.
+- `66a154be` Le diamètre est deux fois plus long que le rayon : il passe par le centre.
+- `6a22072e` Lis la phrase. Quelle forme du verbe faut-il écrire ?
+- `6ad3f8af` Regarde le mot du début : en ce moment, c'est le présent ; autrefois, l'imparfait ; demain, le futur ; hier, le passé composé.
+- `5cb5eb8f` Quel est l'infinitif de ce verbe conjugué ?
+- `e4229809` L'infinitif est le nom du verbe, celui qu'on trouve dans le dictionnaire.
+- `a9e77ee8` Dans ce verbe conjugué, quelle est la terminaison ?
+- `4e51a029` Le radical porte le sens du verbe ; la terminaison change avec la personne et le temps.
+- `d0072059` Quelle phrase est la même phrase, mais à la forme négative ?
+- `e825001d` Dans cette phrase, quel mot est un adverbe ?
+- `50bd2908` Par quel pronom peut-on remplacer le groupe sujet ?
+- `4836846b` Quelle phrase contient des paroles rapportées entre guillemets ?
+- `e12ac376` Quelle est la classe du mot entre crochets ?
+- `25df9604` À la forme négative, le verbe est encadré par « ne » et « pas ».
+- `16ae9bb2` L'adverbe est invariable : il précise le verbe ou l'adjectif, comme bien, très, vite ou lentement.
+- `681bc49e` Le pronom remplace le groupe sujet : il, elle, ils, elles, nous ou vous.
+- `05b41f31` Les paroles rapportées sont entre guillemets, souvent après deux-points.
+- `82b091c7` Demande-toi ce que fait le mot : un nom nomme, un verbe dit l'action, un adjectif décrit, un adverbe précise.
+- `e903f679` Comment écrit-on ce mot au pluriel ?
+- `7791035e` Comment écrit-on ce mot au féminin ?
+- `ae47322f` Quel groupe du nom est bien accordé ?
+- `4f44226a` Les mots en -al font -aux, ceux en -eau et en -eu prennent un x ; bijou, caillou, chou, genou, hibou, joujou et pou aussi.
+- `830609db` Au féminin, -eur devient souvent -euse ou -rice, -eux devient -euse, -if devient -ive.
+- `a49605e4` Dans le groupe du nom, le déterminant, le nom et l'adjectif s'accordent ensemble.
+- `2846bcd8` Dans cette phrase, le mot est-il employé au sens propre ou au sens figuré ?
+- `8bc60475` Ce mot appartient-il au langage familier, courant, ou soutenu ?
+- `79530d8d` Lis la question et choisis le bon mot.
+- `33c75c1b` Ces mots disent la même idée, plus ou moins fort. Lequel est le plus fort ?
+- `dead07cc` Quel mot désigne toute la famille ?
+- `c730c32b` Au sens propre, le mot dit exactement ce qu'il veut dire ; au sens figuré, c'est une image.
+- `fe165fb3` On parle familier avec les copains, courant à l'école, et soutenu dans les livres ou les discours.
+- `424d1e73` Cherche le radical, puis regarde le préfixe au début et le suffixe à la fin.
+- `11dfbd76` Range les mots du plus faible au plus fort : le dernier est le plus fort.
+- `c07d8150` Le mot générique désigne toute la catégorie : une pomme est un fruit.
 - `b3f7a6c3` « Il y a dix jours, j'ai perdu une dent. » Est-ce le passé proche, ou le passé lointain ?
 - `fbb4ab8f` « L'année dernière, j'étais au CP. » Est-ce le passé proche, ou le passé lointain ?
 - `79887b11` « Hier, il a plu toute la journée. » Est-ce le passé proche, ou le passé lointain ?

@@ -885,3 +885,18 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 @media (min-width: 900px) {
   .choix.jeu-histoire-geo-villes .choix-bouton svg.planisphere.petit, .choix.jeu-histoire-geo-milieux .choix-bouton svg.planisphere.petit { max-height: min(22vh, 220px); }
 }
+
+/* ---------- CE2 : maths et français ---------- */
+.ecrit-maths { font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: clamp(26px, 7vw, 40px); color: var(--encre); text-align: center; line-height: 1.25; padding: 8px 12px; text-wrap: balance; }
+.ecrit-maths.petit { font-size: clamp(20px, 5.4vw, 30px); }
+.ecrit-maths.phrase-ecrite { font-size: clamp(21px, 5.6vw, 30px); background: var(--carte); border-radius: 16px; border: 2px dashed #c9d6e2; }
+.ecrit-maths.formule { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.ecrit-maths .signe { font: 900 38px Grandstander, sans-serif; }
+.fraction-et-figure { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; }
+.fraction-et-figure > svg { width: 60%; max-width: 280px; height: auto; }
+.bande-nombres { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.bande-nombres span { min-width: 4.2em; padding: 10px 6px; border: 2px solid var(--encre); border-radius: 10px; background: #fff; font: 800 clamp(15px, 4vw, 22px) Nunito, sans-serif; text-align: center; color: #1f2a3c; font-variant-numeric: tabular-nums; }
+.bande-nombres span.trou { border-style: dashed; background: #fff7e0; }
+.contenu-jeu .question-choix .dessin > svg.blocs, .contenu-jeu .question-choix .dessin > svg.bande-unite, .contenu-jeu .question-choix .dessin > svg.polygone { width: 100%; max-width: 520px; }
+.contenu-jeu .question-choix .dessin > svg.forme { width: min(50vw, 220px); height: auto; }
+.choix .choix-bouton svg.forme { max-width: 90px; }

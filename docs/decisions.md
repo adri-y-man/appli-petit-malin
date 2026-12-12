@@ -575,3 +575,22 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
   - « Les villes du monde » : une ville très peuplée par continent (Tokyo, Le Caire, Paris, New York, Sydney), ville ou village, les grands foyers de peuplement ;
   - « Les milieux de vie » : les trois zones climatiques sur le planisphère (avec la Guyane, La Réunion, la Martinique : le programme demande d'y inscrire les territoires français), les paysages deux par deux (forêt tempérée ou tropicale, désert chaud ou froid, prairie ou savane), le relief, fleuve ou rivière, puis localiser montagnes, fleuves, déserts et forêts.
 - **Figures choisies** : le programme demande « une ou deux figures par période » sans les nommer ; la liste est une proposition, à revoir si l'utilisateur le souhaite.
+
+## CE2 : français et mathématiques (12 décembre 2026)
+
+- **Source** : programmes de français et de mathématiques du cycle 2 (BO n°41 du 31 octobre 2024), partie CE2 (`src/data/programme-ce2.ts`). Sont marqués officiels les repères datés ou chiffrés : 90 mots par minute et un texte d'une vingtaine de lignes en fin d'année ; nombres au-delà de mille dès la période 1, jusqu'à 10 000 au plus tard en période 2 ; fractions d'unité à partir de la période 3 ; multiplication posée au plus tard en période 4 ; 15 résultats en 3 minutes, 15 égalités d'addition et 12 de multiplication en 1 minute en fin d'année.
+- **Mathématiques** (`src/jeux/jeux-ce2-maths.tsx`), cinq nouveaux jeux :
+  - « Les milliers » : le matériel de numération (avec plus de neuf unités d'un rang à partir de la ceinture verte), les écritures du programme (4 000 + 600 + 30 + 5, (4 × 1 000) + …, « 32 centaines et 2 milliers et 8 dizaines », en lettres selon l'orthographe rectifiée), la valeur des chiffres, ranger, la bande lacunaire, les paquets de cent ;
+  - « Les fractions » : égalités (6/8 = 3/4, ?/8 = 1/2), comparer (même dénominateur, même numérateur, dénominateur multiple), additionner et soustraire, mesurer avec une bande unité graduée en quarts ou en dixièmes ;
+  - « Les quatre opérations » : somme, différence, produit, multiple, pair ; la division inverse de la multiplication (7 × 13 = 91, donc 91 ÷ 7 = 13) ; la multiplication posée ; des problèmes du programme ;
+  - « Longueurs et masses » : conversions (cm-mm, m-cm, m-dm, km-m, kg-g, t-kg, unités composées), l'unité qui convient, le périmètre ;
+  - « Les figures » : carré, rectangle, losange, triangle rectangle, cercle (proposés avec les formes voisines), angles droits, aigus, obtus, rayon et diamètre, propriétés.
+- **Calcul mental** : les procédures du CE2 (`PROCEDURES_CE2` dans `calcul-flash.ts`) : doubles et moitiés des listes du programme, décompositions de 60, multiples de 25, × 10 et × 100, ajouter 8 à 39, soustraire 9 à 39, × 4 et × 8, × des dizaines, 23 × 7. Les nombres de quatre chiffres s'écrivent avec une espace fine (4 635).
+- **Jeux repris du CE1, à l'échelle du CE2** : le crocodile (nombres à quatre chiffres), la droite graduée (0 à 10 000), les opérations posées (jusqu'à 10 000) ; la boutique, l'heure, les problèmes, la lecture et la dictée suivent le chemin du CE1.
+- **Français** (`src/jeux/jeux-ce2-francais.tsx`), quatre nouveaux jeux :
+  - « Les verbes du 3e groupe » : faire, aller, dire, venir, pouvoir, voir, vouloir, prendre aux quatre temps (passé composé avec être accordé), l'infinitif, le radical et la terminaison ; les pièges ne sont jamais un temps qui conviendrait aussi (l'imparfait avec « hier », le présent avec « demain ») ;
+  - « La phrase et les mots » : la forme négative, l'adverbe, le pronom qui remplace le groupe sujet, les paroles rapportées, les classes de mots ;
+  - « Pluriels et féminins » : -al/-aux, -eau/-eaux, bijou, caillou… (et clou, trou au pluriel en -s), lecteur/lectrice, joyeux/joyeuse, les accords du groupe du nom ;
+  - « Le sens des mots » : sens propre et sens figuré, niveaux de langue, préfixes et suffixes, gradation, mots génériques.
+- **Voix** : l'enfant de CE2 lit. La voix dit une consigne générale (« Conjugue… », « Quel nombre est écrit ici ? ») ; la question précise est écrite à l'écran. Le nombre de phrases à enregistrer reste ainsi raisonnable.
+- **Reste à faire au CE2** : des textes de lecture plus longs (une vingtaine de lignes) ; pour l'instant, « Lis et comprends » reprend les textes du CE1.

@@ -81,6 +81,16 @@ const liste: JeuDef[] = [
   { id: "mesurer-et-peser", nom: "Mesurer et peser", disponible: true },
   { id: "les-solides", nom: "Les solides", disponible: true },
   { id: "rangs-et-suites", nom: "Rangs et suites", disponible: true },
+  // CE2
+  { id: "les-milliers", nom: "Les milliers", disponible: true },
+  { id: "fractions-ce2", nom: "Les fractions", disponible: true },
+  { id: "operations-ce2", nom: "Les quatre opérations", disponible: true },
+  { id: "mesures-ce2", nom: "Longueurs et masses", disponible: true },
+  { id: "figures-ce2", nom: "Les figures", disponible: true },
+  { id: "conjugaison-ce2", nom: "Les verbes du 3e groupe", disponible: true },
+  { id: "grammaire-ce2", nom: "La phrase et les mots", disponible: true },
+  { id: "accords-ce2", nom: "Pluriels et féminins", disponible: true },
+  { id: "vocabulaire-ce2", nom: "Le sens des mots", disponible: true },
   // Anglais
   { id: "anglais-ou-est", nom: "Where is…?", disponible: true },
   { id: "anglais-couleurs", nom: "Les couleurs en anglais", disponible: true },

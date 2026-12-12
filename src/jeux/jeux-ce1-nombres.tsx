@@ -223,7 +223,7 @@ function Jetons({ rangees, parRangee, corrige = false }: { rangees: number; parR
 // Une figure partagée en parts égales, quelques parts coloriées : quelle fraction ?
 // Piège : compter les parts coloriées et les parts blanches (1/3 lu « 1/2 »).
 
-type FormeFraction = "disque" | "rectangle" | "bande";
+export type FormeFraction = "disque" | "rectangle" | "bande";
 export const PHRASE_FRACTION = "Quelle fraction de la figure est coloriée ?";
 export const CORRECTION_FRACTION = "Presque ! Compte toutes les parts égales, puis les parts coloriées.";
 const NOMS_FRACTIONS: Record<string, string> = { "1/2": "un demi", "1/3": "un tiers", "1/4": "un quart", "1/5": "un cinquième", "1/6": "un sixième", "1/8": "un huitième", "2/3": "deux tiers", "3/4": "trois quarts", "2/4": "deux quarts", "2/5": "deux cinquièmes", "3/5": "trois cinquièmes", "5/6": "cinq sixièmes", "3/8": "trois huitièmes", "1/10": "un dixième", "4/5": "quatre cinquièmes", "5/8": "cinq huitièmes", "3/10": "trois dixièmes", "7/10": "sept dixièmes" };
@@ -313,7 +313,7 @@ export const FRACTIONS_EN_PARTS: JeuChoixDef<DonneesFraction, string> = {
   phrases: () => [PHRASE_FRACTION, PHRASE_FRACTION_PLUS_GRANDE, PHRASE_FRACTION_RESTE, CORRECTION_FRACTION, CORRECTION_FRACTION_UNITE, CORRECTION_FRACTION_MEME],
 };
 
-function Fraction({ f }: { f: string }) {
+export function Fraction({ f }: { f: string }) {
   const [a, b] = f.split("/");
   return (
     <span class="fraction" aria-hidden="true">
@@ -324,7 +324,7 @@ function Fraction({ f }: { f: string }) {
   );
 }
 
-function Figure({ k, n, forme }: { k: number; n: number; forme: FormeFraction }) {
+export function Figure({ k, n, forme }: { k: number; n: number; forme: FormeFraction }) {
   const plein = "#e8743b";
   const vide = "#fff";
   if (forme === "disque") {

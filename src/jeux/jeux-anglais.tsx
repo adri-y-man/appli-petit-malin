@@ -101,7 +101,7 @@ export const NOMBRES_ANGLAIS = ["zero", "one", "two", "three", "four", "five", "
 export const phraseNombre = (n: number) => `${EN}Touch number ${NOMBRES_ANGLAIS[n]}.`;
 export const correctionNombre = (n: number) => `${EN}This is ${NOMBRES_ANGLAIS[n]}.`;
 /** Jusqu'à 5, puis 10 ; au CE1, jusqu'à 20 en fin d'année. */
-const maxNombre = (classe: string, c: CouleurVisee) => (c === "jaune" ? 5 : c === "orange" || c === "verte" ? 10 : classe === "CE1" ? 20 : 12);
+const maxNombre = (classe: string, c: CouleurVisee) => (c === "jaune" ? 5 : c === "orange" || c === "verte" ? 10 : classe === "CP" ? 12 : 20);
 
 export const ANGLAIS_NOMBRES: JeuChoixDef<null, number> = {
   id: "anglais-nombres",

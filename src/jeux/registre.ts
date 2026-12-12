@@ -20,6 +20,8 @@ import { AUTANT_QUE } from "./autant-que";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { DETECTIVE_DE_LA_PHRASE, FAMILLES_DE_MOTS, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LE_TYPE_DE_PHRASE, LES_VERBES_DU_RENARD, ORDRE_ALPHABETIQUE, TRI_DES_MOTS } from "./jeux-ce1-langue";
 import { ANGLAIS_COULEURS, ANGLAIS_NOMBRES, ANGLAIS_OU_EST } from "./jeux-anglais";
+import { FIGURES_CE2, FRACTIONS_CE2, LES_MILLIERS, MESURES_CE2, OPERATIONS_CE2 } from "./jeux-ce2-maths";
+import { ACCORDS_CE2, CONJUGAISON_CE2, GRAMMAIRE_CE2, VOCABULAIRE_CE2 } from "./jeux-ce2-francais";
 import { HG_MILIEUX, HG_PASSE, HG_PERIODES, HG_TRACES, HG_VILLES } from "./jeux-histoire-geo-ce1";
 import { HG_AVANT_APRES, HG_CALENDRIER, HG_MONDE, HG_SAISONS, HG_SE_REPERER } from "./jeux-histoire-geo";
 import { SCIENCES_DENTS, SCIENCES_ELECTRICITE, SCIENCES_ETATS, SCIENCES_PESER, SCIENCES_PLANTES, SCIENCES_REPAS, SCIENCES_ROBOT, SCIENCES_SENS } from "./jeux-sciences-ce1";
@@ -124,6 +126,15 @@ export const MOTEURS: Record<string, Moteur> = {
   "sciences-repas": { type: "choix", def: SCIENCES_REPAS },
   "sciences-dents": { type: "choix", def: SCIENCES_DENTS },
   "sciences-robot": { type: "choix", def: SCIENCES_ROBOT },
+  "les-milliers": { type: "choix", def: LES_MILLIERS },
+  "fractions-ce2": { type: "choix", def: FRACTIONS_CE2 },
+  "operations-ce2": { type: "choix", def: OPERATIONS_CE2 },
+  "mesures-ce2": { type: "choix", def: MESURES_CE2 },
+  "figures-ce2": { type: "choix", def: FIGURES_CE2 },
+  "conjugaison-ce2": { type: "choix", def: CONJUGAISON_CE2 },
+  "grammaire-ce2": { type: "choix", def: GRAMMAIRE_CE2 },
+  "accords-ce2": { type: "choix", def: ACCORDS_CE2 },
+  "vocabulaire-ce2": { type: "choix", def: VOCABULAIRE_CE2 },
   "histoire-geo-saisons": { type: "choix", def: HG_SAISONS },
   "histoire-geo-calendrier": { type: "choix", def: HG_CALENDRIER },
   "histoire-geo-avant-apres": { type: "choix", def: HG_AVANT_APRES },

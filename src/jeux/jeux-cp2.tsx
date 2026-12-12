@@ -75,7 +75,8 @@ export const DROITE_GRADUEE: JeuChoixDef<{ valeur: number; pas: number; max: num
     Array.from({ length: n }, () => {
       // CP : de 0 à 100, graduée de 10 en 10. CE1 : de 0 à 1 000, graduée de 100 en 100.
       // La flèche tombe sur une graduation (ou à mi-chemin en ceinture rouge).
-      const max = classe === "CE1" ? 1000 : 100;
+      // CE2 : de 0 à 10 000, graduée de 1 000 en 1 000.
+      const max = classe === "CE2" ? 10000 : classe === "CE1" ? 1000 : 100;
       const grand = max / 10;
       const pas = couleur === "rouge" ? grand / 2 : grand;
       const valeur = entre(rand, 1, max / pas - 1) * pas;
@@ -168,7 +169,7 @@ export const BOUTIQUE_DU_RENARD: JeuChoixDef<{ argent: number[]; centimes?: bool
   titre: "La boutique du renard",
   generer: (classe, couleur, n, rand: Rand = Math.random) =>
     Array.from({ length: n }, () => {
-      if (classe === "CE1") return boutiqueCE1(couleur, rand);
+      if (classe === "CE1" || classe === "CE2") return boutiqueCE1(couleur, rand);
       const nb = couleur === "rouge" ? entre(rand, 5, 7) : entre(rand, 3, 5);
       const argent = Array.from({ length: nb }, () => VALEURS[Math.floor(rand() * (couleur === "verte" ? 4 : 5))]).sort((a, b) => b - a);
       const reponse = argent.reduce((s, x) => s + x, 0);

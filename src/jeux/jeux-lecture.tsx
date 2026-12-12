@@ -45,7 +45,7 @@ export const LECTURE_FLASH: JeuChoixDef<{ mot: string }, string> = {
   titre: "Lecture flash",
   texte: true,
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
-    const ce1 = classe === "CE1";
+    const ce1 = classe === "CE1" || classe === "CE2";
     const tirage = melanger(ce1 ? banqueFlashCE1(couleur, motsJusqua(4)) : banquePour(couleur), rand);
     const res: QuestionChoix<{ mot: string }, string>[] = [];
     for (let k = 0; res.length < n; k++) {

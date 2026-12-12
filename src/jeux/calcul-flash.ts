@@ -2,7 +2,7 @@ import type { Classe, Couleur } from "../domain/types";
 
 // Calcul flash : séries de calcul mental organisées par procédure, comme le
 // programme du cycle 2 (BO du 31 octobre 2024). Au CP, toutes les réponses
-// restent entre 0 et 100 ; au CE1, jusqu'à 1 000.
+// restent entre 0 et 100 ; au CE1, jusqu'à 1 000 ; au CE2, jusqu'à 10 000.
 
 export interface QuestionCalcul {
   /** Texte affiché, avec « ? » à la place du nombre cherché. */
@@ -286,7 +286,105 @@ export const PROCEDURES: Record<string, Procedure> = {
       return r() < 0.5 ? q(`Le double de ${n} = ?`, 2 * n, "doubles-centaines") : q(`La moitié de ${2 * n} = ?`, n, "doubles-centaines");
     },
   },
+  // ---------- CE2 : nombres et résultats jusqu'à 10 000 ----------
+  "doubles-ce2": {
+    // Les listes du programme de CE2.
+    nom: "Doubles et moitiés du CE2",
+    generer: (r) => {
+      if (r() < 0.5) {
+        const liste = [...Array.from({ length: 20 }, (_, k) => k + 1), 20, 25, 30, 35, 40, 45, 50, 60, 75, 100, 150, 200, 250, 300, 400, 500, 600];
+        const n = liste[entre(r, 0, liste.length - 1)];
+        return q(`Le double de ${n} = ?`, 2 * n, "doubles-ce2");
+      }
+      const liste = [...Array.from({ length: 20 }, (_, k) => 2 * (k + 1)), 40, 50, 60, 70, 80, 90, 100, 120, 150, 200, 300, 400, 500, 600, 800, 1000, 1200];
+      const n = liste[entre(r, 0, liste.length - 1)];
+      return q(`La moitié de ${ecrire(n)} = ?`, n / 2, "doubles-ce2");
+    },
+  },
+  "decompositions-60": {
+    nom: "Les décompositions de 60 et les multiples de 25",
+    generer: (r) => {
+      if (r() < 0.6) {
+        const [a, b] = [[1, 60], [2, 30], [3, 20], [4, 15], [5, 12], [6, 10]][entre(r, 0, 5)];
+        return r() < 0.5 ? q(`60 = ${a} × ?`, b, "decompositions-60") : q(`${a} × ${b} = ?`, 60, "decompositions-60");
+      }
+      const n = entre(r, 1, 4);
+      return q(`${n} × 25 = ?`, n * 25, "decompositions-60");
+    },
+  },
+  "fois-10-100": {
+    nom: "Multiplier par 10 ou par 100",
+    generer: (r) => {
+      if (r() < 0.5) {
+        const n = entre(r, 11, 999);
+        return q(`${n} × 10 = ?`, n * 10, "fois-10-100");
+      }
+      const n = entre(r, 2, 99);
+      return q(`${n} × 100 = ?`, n * 100, "fois-10-100");
+    },
+  },
+  "plus-8-39": {
+    nom: "Ajouter 8, 9, 18, 19, 28, 29, 38 ou 39",
+    generer: (r) => {
+      const k = [8, 9, 18, 19, 28, 29, 38, 39][entre(r, 0, 7)];
+      const n = entre(r, 120, 9900);
+      return q(`${ecrire(n)} + ${k} = ?`, n + k, "plus-8-39");
+    },
+  },
+  "moins-9-39": {
+    nom: "Soustraire 9, 19, 29 ou 39",
+    generer: (r) => {
+      const k = [9, 19, 29, 39][entre(r, 0, 3)];
+      const n = entre(r, 120, 9999);
+      return q(`${ecrire(n)} − ${k} = ?`, n - k, "moins-9-39");
+    },
+  },
+  "fois-4-8": {
+    nom: "Multiplier par 4 ou par 8",
+    generer: (r) => {
+      if (r() < 0.6) {
+        const n = entre(r, 11, 60);
+        return q(`${n} × 4 = ?`, n * 4, "fois-4-8");
+      }
+      const n = entre(r, 11, 30);
+      return q(`${n} × 8 = ?`, n * 8, "fois-4-8");
+    },
+  },
+  "fois-dizaines": {
+    nom: "Multiplier par un nombre entier de dizaines (6 × 40)",
+    generer: (r) => {
+      const a = entre(r, 2, 9);
+      const d = entre(r, 2, 9) * 10;
+      return r() < 0.5 ? q(`${a} × ${d} = ?`, a * d, "fois-dizaines") : q(`${d} × ${a} = ?`, a * d, "fois-dizaines");
+    },
+  },
+  "produit-decompose": {
+    // 23 × 7 = 20 × 7 + 3 × 7.
+    nom: "Multiplier un nombre de 11 à 99 par un nombre à un chiffre",
+    generer: (r) => {
+      const a = entre(r, 11, 99);
+      const b = entre(r, 2, 9);
+      return q(`${a} × ${b} = ?`, a * b, "produit-decompose");
+    },
+  },
+  "milliers-ce2": {
+    nom: "Ajouter ou retirer des centaines et des milliers",
+    generer: (r) => {
+      const k = r() < 0.5 ? entre(r, 1, 9) * 100 : entre(r, 1, 5) * 1000;
+      if (r() < 0.5) {
+        const n = entre(r, 1000, 9999 - k);
+        return q(`${ecrire(n)} + ${ecrire(k)} = ?`, n + k, "milliers-ce2");
+      }
+      const n = entre(r, k + 1000, 9999);
+      return q(`${ecrire(n)} − ${ecrire(k)} = ?`, n - k, "milliers-ce2");
+    },
+  },
 };
+
+/** Un nombre écrit à la française : une espace fine entre les milliers et les centaines. */
+function ecrire(n: number): string {
+  return n >= 1000 ? `${Math.floor(n / 1000)}\u202f${String(n % 1000).padStart(3, "0")}` : String(n);
+}
 
 /** Une multiplication de la table de t, dans un sens ou dans l'autre (3 × 7, 7 × 3). */
 function table(r: Rand, t: number, procedure: string): QuestionCalcul {
@@ -322,8 +420,19 @@ export const PROCEDURES_CE1: Record<Exclude<Couleur, "blanche">, string[]> = {
   rouge: ["tables-a-trou", "produit-11-19", "moitie-pair", "somme-2-chiffres", "difference-2-chiffres", "complement-100-ce1"],
 };
 
+/** CE2 : les procédures du CP et du CE1 restent travaillées, sur des nombres jusqu'à 10 000. */
+export const PROCEDURES_CE2: Record<Exclude<Couleur, "blanche">, string[]> = {
+  jaune: ["egalites-a-trou", "milliers-ce2", "dizaines-3-chiffres", "plus-9-19-29", "table-2", "table-5"],
+  orange: ["tables-a-trou", "doubles-ce2", "decompositions-60", "table-3", "table-4"],
+  verte: ["fois-10-100", "plus-8-39", "moins-9-39", "table-6", "table-7", "doubles-ce2"],
+  bleue: ["fois-4-8", "fois-dizaines", "table-8", "table-9", "milliers-ce2", "tables-a-trou"],
+  // Fin d'année : 15 résultats en 3 minutes, toutes procédures confondues.
+  noire: ["produit-decompose", "fois-4-8", "fois-dizaines", "fois-10-100", "plus-8-39", "moins-9-39", "doubles-ce2", "decompositions-60", "tables-a-trou", "milliers-ce2"],
+  rouge: ["produit-decompose", "tables-a-trou", "fois-4-8", "moitie-pair", "plus-8-39", "moins-9-39"],
+};
+
 export function proceduresDe(classe: Classe | undefined, couleur: Exclude<Couleur, "blanche">): string[] {
-  return (classe === "CE1" ? PROCEDURES_CE1 : PROCEDURES_PAR_CEINTURE)[couleur];
+  return (classe === "CE2" ? PROCEDURES_CE2 : classe === "CE1" ? PROCEDURES_CE1 : PROCEDURES_PAR_CEINTURE)[couleur];
 }
 
 /** Une série de n questions pour une ceinture, sans deux questions identiques d'affilée. */

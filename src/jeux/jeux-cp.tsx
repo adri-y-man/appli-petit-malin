@@ -29,7 +29,7 @@ export const DICTEE_DU_RENARD: JeuChoixDef<null, string> = {
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
     // Au CE1, les mots invariables : les dix premiers d'abord, puis tous.
     const banque =
-      classe === "CE1"
+      classe === "CE1" || classe === "CE2"
         ? INVARIABLES.slice(0, couleur === "noire" || couleur === "rouge" ? undefined : 10).map(([m, l]) => [m, l, "noire"] as [string, string[], "noire"])
         : DICTEE.filter(([, , niveau]) => (couleur === "noire" || couleur === "rouge" ? niveau === "noire" : niveau === "orange"));
     return Array.from({ length: n }, () => banque[Math.floor(rand() * banque.length)]).map(([mot, leurres]) => ({
@@ -224,7 +224,7 @@ export const LIS_ET_COMPRENDS: JeuChoixDef<{ texte: string; question: string }, 
   titre: "Lis et comprends",
   texte: true,
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
-    const b = melanger(classe === "CE1" ? textesCE1(couleur) : couleur === "noire" || couleur === "rouge" ? TEXTES_LONGS : TEXTES, rand);
+    const b = melanger(classe === "CE1" || classe === "CE2" ? textesCE1(couleur) : couleur === "noire" || couleur === "rouge" ? TEXTES_LONGS : TEXTES, rand);
     return Array.from({ length: n }, (_, k) => {
       const t = b[k % b.length];
       return { phrase: PHRASE_LIS, reponse: t.reponse, choix: melanger([t.reponse, ...t.leurres], rand), donnees: { texte: t.texte, question: t.question } };
@@ -278,8 +278,8 @@ export const QUELLE_HEURE: JeuChoixDef<DonneesHeure, string> = {
   titre: "Quelle heure est-il ?",
   generer: (classe, couleur, n, rand: Rand = Math.random) => {
     const res: QuestionChoix<DonneesHeure, string>[] = [];
-    const minutes = classe === "CE1" ? minutesCE1(couleur) : [0];
-    const apresMidi = classe === "CE1" && (couleur === "noire" || couleur === "rouge");
+    const minutes = classe === "CE1" || classe === "CE2" ? minutesCE1(couleur) : [0];
+    const apresMidi = (classe === "CE1" || classe === "CE2") && (couleur === "noire" || couleur === "rouge");
     while (res.length < n) {
       const avant = res.length;
       const m = minutes[Math.floor(rand() * minutes.length)];

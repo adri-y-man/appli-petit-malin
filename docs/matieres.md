@@ -111,4 +111,4 @@ Les nouvelles matières (sciences, histoire-géographie) suivent les mêmes règ
 1. Sciences et technologie du CP : **fait**.
 2. Histoire-géographie du CP : **fait**.
 3. Sciences et histoire-géographie du CE1 : **fait**.
-4. Le CE2.
+4. Le CE2 : français et mathématiques **faits** ; anglais repris du CE1 ; sciences et histoire-géographie en cours.
