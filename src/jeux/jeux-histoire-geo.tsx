@@ -42,9 +42,11 @@ const consigneSeule = () => <div class="consigne-seule" aria-hidden="true" />;
  * Le jour, la nuit et les saisons
  * ===================================================================== */
 
-export type Saison = "printemps" | "ete" | "automne" | "hiver";
+export type Saison = "printemps" | "ete" | "automne" | "hiver" | "saisonSeche" | "saisonPluies";
 export const SAISONS: Saison[] = ["printemps", "ete", "automne", "hiver"];
-const NOM_SAISON: Record<Saison, string> = { printemps: "le printemps", ete: "l'été", automne: "l'automne", hiver: "l'hiver" };
+/** Dans les outre-mer tropicaux (Antilles, Guyane, La Réunion, Mayotte, Pacifique) : deux saisons. */
+export const SAISONS_TROPICALES: Saison[] = ["saisonSeche", "saisonPluies"];
+const NOM_SAISON: Record<Saison, string> = { printemps: "le printemps", ete: "l'été", automne: "l'automne", hiver: "l'hiver", saisonSeche: "la saison sèche", saisonPluies: "la saison des pluies" };
 export const INDICES_SAISON: Array<[string, Saison]> = [
   ["Il fait froid, il neige parfois et les arbres n'ont plus de feuilles. Quelle saison est-ce ?", "hiver"],
   ["Les jours sont courts et il faut un bonnet pour sortir. Quelle saison est-ce ?", "hiver"],
@@ -55,9 +57,19 @@ export const INDICES_SAISON: Array<[string, Saison]> = [
   ["Les feuilles des arbres jaunissent et tombent. Quelle saison est-ce ?", "automne"],
   ["C'est la rentrée des classes et on ramasse les châtaignes. Quelle saison est-ce ?", "automne"],
 ];
+export const INDICES_TROPICAUX: Array<[string, Saison]> = [
+  ["Il pleut très peu, le ciel est souvent bleu et la terre devient sèche. Quelle saison est-ce ?", "saisonSeche"],
+  ["Les rivières baissent et il faut arroser le jardin. Quelle saison est-ce ?", "saisonSeche"],
+  ["De grosses averses tombent presque chaque jour. Quelle saison est-ce ?", "saisonPluies"],
+  ["Il fait chaud et humide, avec de gros orages, et les rivières grossissent. Quelle saison est-ce ?", "saisonPluies"],
+];
 export const phraseApresSaison = (s: Saison) => `Quelle saison vient après ${NOM_SAISON[s]} ?`;
 export const correctionSaison = (s: Saison) => `C'était ${NOM_SAISON[s]}.`;
-export const correctionApresSaison = (s: Saison) => `Après ${NOM_SAISON[s]} vient ${NOM_SAISON[SAISONS[(SAISONS.indexOf(s) + 1) % 4]]}.`;
+const suivante = (s: Saison) => {
+  const cycle = SAISONS.includes(s) ? SAISONS : SAISONS_TROPICALES;
+  return cycle[(cycle.indexOf(s) + 1) % cycle.length];
+};
+export const correctionApresSaison = (s: Saison) => `Après ${NOM_SAISON[s]} vient ${NOM_SAISON[suivante(s)]}.`;
 
 export const PHRASE_JOUR_NUIT = "Le Soleil éclaire la Terre. Dans la maison, fait-il jour ou fait-il nuit ?";
 export const CORRECTION_JOUR = "La maison est du côté éclairé par le Soleil : il fait jour.";
@@ -100,8 +112,12 @@ type DonneesSaison = { sorte: "indice" | "ordre" | "jour-nuit"; i?: number; sais
 export const HG_SAISONS: JeuChoixDef<DonneesSaison, string> = {
   id: "histoire-geo-saisons",
   titre: "Jour, nuit et saisons",
-  generer: (_classe, couleur, n, rand: Rand = Math.random) => {
+  generer: (_classe, couleur, n, rand: Rand = Math.random, contexte) => {
     const sortes: DonneesSaison["sorte"][] = couleur === "jaune" || couleur === "orange" ? ["indice"] : ["indice", "ordre", "jour-nuit"];
+    // Les saisons du lieu de vie de l'enfant : quatre en métropole, deux dans les outre-mer tropicaux.
+    const tropiques = contexte?.saisons === "tropicales";
+    const cycle = tropiques ? SAISONS_TROPICALES : SAISONS;
+    const indices = tropiques ? INDICES_TROPICAUX : INDICES_SAISON;
     return serie<DonneesSaison, string>(n, () => {
       const sorte = tirer(sortes, rand);
       if (sorte === "jour-nuit") {
@@ -110,15 +126,15 @@ export const HG_SAISONS: JeuChoixDef<DonneesSaison, string> = {
         const angle = (jour ? 125 : -55) + Math.floor(rand() * 7) * 18;
         return { phrase: PHRASE_JOUR_NUIT, affiche: "Dans la maison, fait-il jour ou nuit ?", reponse: jour ? "jour" : "nuit", choix: ["jour", "nuit"], donnees: { sorte, angle } };
       }
-      const avec = (rep: Saison) => melanger([rep, ...melanger(SAISONS.filter((x) => x !== rep), rand).slice(0, 2)], rand);
+      const avec = (rep: Saison) => (tropiques ? [...SAISONS_TROPICALES] : melanger([rep, ...melanger(SAISONS.filter((x) => x !== rep), rand).slice(0, 2)], rand));
       if (sorte === "ordre") {
-        const s = tirer(SAISONS, rand);
-        const rep = SAISONS[(SAISONS.indexOf(s) + 1) % 4];
+        const s = tirer(cycle, rand);
+        const rep = suivante(s);
         return { phrase: phraseApresSaison(s), reponse: rep, choix: avec(rep), donnees: { sorte, saison: s } };
       }
-      const i = Math.floor(rand() * INDICES_SAISON.length);
-      const rep = INDICES_SAISON[i][1];
-      return { phrase: INDICES_SAISON[i][0], reponse: rep, choix: avec(rep), donnees: { sorte, i } };
+      const i = Math.floor(rand() * indices.length);
+      const rep = indices[i][1];
+      return { phrase: indices[i][0], reponse: rep, choix: avec(rep), donnees: { sorte, i } };
     });
   },
   dessin: (q) => (q.donnees.sorte === "jour-nuit" ? <JourNuit angle={q.donnees.angle!} /> : consigneSeule()),
@@ -126,7 +142,7 @@ export const HG_SAISONS: JeuChoixDef<DonneesSaison, string> = {
   libelle: (x) => (x in NOM_SAISON ? NOM_SAISON[x as Saison] : x),
   correction: (q) =>
     q.donnees.sorte === "jour-nuit" ? (q.reponse === "jour" ? CORRECTION_JOUR : CORRECTION_NUIT) : q.donnees.sorte === "ordre" ? correctionApresSaison(q.donnees.saison!) : correctionSaison(q.reponse as Saison),
-  phrases: () => [PHRASE_JOUR_NUIT, CORRECTION_JOUR, CORRECTION_NUIT, ...INDICES_SAISON.map(([p]) => p), ...SAISONS.flatMap((s) => [correctionSaison(s), phraseApresSaison(s), correctionApresSaison(s)])],
+  phrases: () => [PHRASE_JOUR_NUIT, CORRECTION_JOUR, CORRECTION_NUIT, ...[...INDICES_SAISON, ...INDICES_TROPICAUX].map(([p]) => p), ...[...SAISONS, ...SAISONS_TROPICALES].flatMap((s) => [correctionSaison(s), phraseApresSaison(s), correctionApresSaison(s)])],
 };
 
 /* =====================================================================

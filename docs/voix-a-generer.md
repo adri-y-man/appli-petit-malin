@@ -10,8 +10,8 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
 avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
 
-- Phrases que l'appli peut dire : 3407
-- **Phrases sans fichier audio : 278**
+- Phrases que l'appli peut dire : 3417
+- **Phrases sans fichier audio : 288**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
@@ -27,6 +27,10 @@ avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer
 - `c96dacc8` Les fruits mûrissent au soleil et on va se baigner. Quelle saison est-ce ?
 - `05cb41fc` Les feuilles des arbres jaunissent et tombent. Quelle saison est-ce ?
 - `0223f1f8` C'est la rentrée des classes et on ramasse les châtaignes. Quelle saison est-ce ?
+- `b306d018` Il pleut très peu, le ciel est souvent bleu et la terre devient sèche. Quelle saison est-ce ?
+- `24d2fe9c` Les rivières baissent et il faut arroser le jardin. Quelle saison est-ce ?
+- `c0a770f1` De grosses averses tombent presque chaque jour. Quelle saison est-ce ?
+- `c557c9f4` Il fait chaud et humide, avec de gros orages, et les rivières grossissent. Quelle saison est-ce ?
 - `016cd64f` C'était le printemps.
 - `6beb93e2` Quelle saison vient après le printemps ?
 - `74b07b67` Après le printemps vient l'été.
@@ -39,6 +43,12 @@ avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer
 - `bb5b310f` C'était l'hiver.
 - `2869ecc2` Quelle saison vient après l'hiver ?
 - `e8a29c69` Après l'hiver vient le printemps.
+- `28aa591b` C'était la saison sèche.
+- `b506e0d6` Quelle saison vient après la saison sèche ?
+- `cfb0aaea` Après la saison sèche vient la saison des pluies.
+- `1be55d30` C'était la saison des pluies.
+- `d3a0f467` Quelle saison vient après la saison des pluies ?
+- `06cf1e34` Après la saison des pluies vient la saison sèche.
 - `3c3f4110` Lequel de ces objets sert à mesurer le temps ?
 - `42c33479` Le sablier mesure le temps : le sable coule pendant quelques minutes.
 - `185e0238` La montre donne l'heure : elle mesure le temps.

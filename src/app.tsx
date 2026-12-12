@@ -7,7 +7,7 @@ import { programmeDe } from "./data/programmes";
 import { JEUX } from "./data/jeux";
 import { PHRASES_APP, de } from "./audio/phrases-app";
 import { dire } from "./audio/voix";
-import { charger, nouvelId, sauver, type Donnees, type Profil } from "./storage/stockage";
+import { charger, nouvelId, sauver, type Donnees, type Profil, type Saisons } from "./storage/stockage";
 import { COULEUR_HEX, Cadenas, Ceinture, CeinturePliee } from "./ui/dessins";
 import { FournisseurRenard, Renard } from "./ui/renard";
 import { Armoire } from "./ui/Armoire";
@@ -164,6 +164,7 @@ export function App() {
         onChoisir={(id) => setDonnees((d) => ({ ...d, profilActif: id }))}
         onAjouter={() => setEcran("nouveau-profil")}
         onRenommer={(id, prenom) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, prenom, modifieLe: Date.now() } : p)) }))}
+        onSaisons={(id, saisons) => setDonnees((d) => ({ ...d, profils: d.profils.map((p) => (p.id === id ? { ...p, saisons, modifieLe: Date.now() } : p)) }))}
         onChangerClasse={(id, classe) =>
           setDonnees((d) => {
             const prog = programmeDe(classe);
@@ -311,6 +312,7 @@ export function App() {
             titre={JEUX[partie.jeuId]?.nom}
             classe={profil.classe}
             prenom={profil.prenom}
+            saisons={profil.saisons}
             couleur={cible.couleur}
             questions={ep ? ep.questions : 10}
             seuil={ep?.seuil}
@@ -835,12 +837,14 @@ function GererProfil({
   profil,
   prenomsPris,
   onRenommer,
+  onSaisons,
   onChangerClasse,
   onSupprimer,
 }: {
   profil: Profil;
   prenomsPris: string[];
   onRenommer: (id: string, p: string) => void;
+  onSaisons: (id: string, s: Saisons) => void;
   onChangerClasse: (id: string, c: Classe) => void;
   onSupprimer: (id: string) => void;
 }) {
@@ -888,6 +892,18 @@ function GererProfil({
             </button>
           </div>
         )}
+      </div>
+      <div class="changer-classe">
+        <span class="etiquette">Saisons de son lieu de vie</span>
+        <div class="choix-classes" role="group" aria-label="Saisons de son lieu de vie">
+          <button type="button" class="puce" aria-pressed={(profil.saisons ?? "quatre") === "quatre"} onClick={() => onSaisons(profil.id, "quatre")}>
+            Quatre saisons
+          </button>
+          <button type="button" class="puce" aria-pressed={profil.saisons === "tropicales"} onClick={() => onSaisons(profil.id, "tropicales")}>
+            Saison sèche et saison des pluies
+          </button>
+        </div>
+        <p class="doux petit">Les quatre saisons pour la métropole et Saint-Pierre-et-Miquelon ; la saison sèche et la saison des pluies pour les Antilles, la Guyane, La Réunion, Mayotte et le Pacifique.</p>
       </div>
       {confirmer ? (
         <div class="confirmation">
@@ -956,6 +972,7 @@ function EspaceParent({
   onChoisir,
   onAjouter,
   onRenommer,
+  onSaisons,
   onChangerClasse,
   onSupprimer,
   onFermer,
@@ -973,6 +990,7 @@ function EspaceParent({
   onChoisir: (id: string) => void;
   onAjouter: () => void;
   onRenommer: (id: string, prenom: string) => void;
+  onSaisons: (id: string, s: Saisons) => void;
   onChangerClasse: (id: string, classe: Classe) => void;
   onSupprimer: (id: string) => void;
   onFermer: () => void;
@@ -1011,7 +1029,7 @@ function EspaceParent({
             )}
           </div>
           {donnees.profils.length >= MAX_PROFILS && <p class="doux petit">{MAX_PROFILS} profils au plus par famille.</p>}
-          <GererProfil key={profil.id} profil={profil} prenomsPris={donnees.profils.filter((p) => p.id !== profil.id).map((p) => p.prenom)} onRenommer={onRenommer} onChangerClasse={onChangerClasse} onSupprimer={onSupprimer} />
+          <GererProfil key={profil.id} profil={profil} prenomsPris={donnees.profils.filter((p) => p.id !== profil.id).map((p) => p.prenom)} onRenommer={onRenommer} onSaisons={onSaisons} onChangerClasse={onChangerClasse} onSupprimer={onSupprimer} />
         </section>
         {prog && etat ? (
           <>

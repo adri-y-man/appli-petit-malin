@@ -59,6 +59,6 @@ Il faut : une authentification par e-mail sans mot de passe et avec Apple, une p
 
 Il faudra aussi un nom de domaine (pour les liens de connexion envoyés par e-mail) et un expéditeur d'e-mails.
 
-## Saisons dans les outre-mer (12 décembre 2026)
+## Saisons dans les outre-mer (12 décembre 2026) — tranché
 
-Le programme d'histoire-géographie du CP demande les saisons « en fonction du lieu de vie de l'élève ». L'appli décrit les quatre saisons de France métropolitaine. Pour un enfant des Antilles, de Guyane, de La Réunion ou de Mayotte, il faudrait une variante (saison sèche, saison des pluies), réglée dans le profil. À décider.
+Oui (réponse de l'utilisateur) : réglage « Saisons de son lieu de vie » dans le profil, voir `docs/decisions.md`.
