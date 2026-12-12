@@ -1017,6 +1017,8 @@ function EspaceParent({
                           </span>
                           {etat.domaines[d.id]?.estime ? (
                             <span class="pilule neutre">pas encore mesuré</span>
+                          ) : d.id === "anglais" ? (
+                            <span class="pilule neutre">à son rythme</span>
                           ) : (
                             <span class={`pilule ${etat.domaines[d.id]?.couleur === "rouge" ? "rouge" : CLASSE_RYTHME[r]}`}>{etat.domaines[d.id]?.couleur === "rouge" ? "au-delà du programme" : r}</span>
                           )}

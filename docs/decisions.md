@@ -504,3 +504,15 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
   - la soustraction posée chiffre par chiffre, avec la méthode de l'école (réglage parent) ;
   - les tableaux et diagrammes du CE1 et les tracés à la règle et à l'équerre, qui demandent une manipulation difficile à reproduire à l'écran.
 - **CP vérifié** avec le même texte : les repères marqués officiels sont exacts, rien à changer.
+
+## Anglais (12 décembre 2026)
+
+- **Matière ajoutée à la demande de l'utilisateur** : un domaine « Anglais » au CP et au CE1, 5 ceintures et la rouge (`src/data/programme-anglais.ts`). Les autres matières (Questionner le monde, EMC, arts) ne sont pas traitées.
+- **L'oral d'abord** : le renard parle anglais, l'enfant répond en touchant une image, une couleur ou un chiffre (il ne lit pas encore l'anglais). Trois jeux : « Where is…? » (animaux, fruits, objets, nature, avec les 68 dessins de l'appli), « Les couleurs en anglais », « Les nombres en anglais » (jusqu'à 12 au CP, 20 au CE1). Après une erreur, le renard redit le bon mot (« This is a cat. »).
+- **Voix anglaise** : une phrase qui commence par `en|` est générée avec la voix `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN`), et dite en anglais britannique par le téléphone en secours. La liste `docs/voix-a-generer.md` les marque « (anglais) ».
+- **Ni testé, ni estimé** : l'anglais ne fait pas partie du test de départ et ne compte pas dans le rythme de l'année (« à son rythme » dans l'espace parents) ; l'enfant y commence à la ceinture blanche.
+- **À aligner** sur le programme officiel de langues vivantes du cycle 2 dès qu'il aura été relu : aucun repère n'est marqué officiel pour l'instant.
+
+## Majuscules cursives (12 décembre 2026)
+
+- 26 modèles en traits ordonnés (`src/jeux/majuscules-cursives.ts`), rangés par familles de gestes (rondes, ponts, cannes, boucles, croisées), soumis à l'utilisateur sur la planche « Majuscules cursives » (avis par lettre). Ils seront intégrés à « Trace la lettre » une fois validés.

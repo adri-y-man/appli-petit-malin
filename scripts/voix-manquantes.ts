@@ -20,13 +20,16 @@ Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui
 un fichier dans \`public/voix/\` sont ignorées), puis met à jour \`public/voix/manifest.json\`.
 Relancer ensuite \`npm run voix:manquantes\` : la liste doit être vide.
 
+Les phrases marquées **(anglais)** commencent par \`en|\` dans le code : le script les génère
+avec la voix anglaise \`en-GB-Chirp3-HD-Leda\` (variable \`VOIX_EN\` pour en changer), sans le préfixe.
+
 - Phrases que l'appli peut dire : ${phrases.length}
 - **Phrases sans fichier audio : ${manquantes.length}**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : ${inutiles.length}
 
 ## Phrases sans fichier audio
 
-${manquantes.length ? manquantes.map((p) => `- \`${cleVoix(p)}\` ${p}`).join("\n") : "Aucune : tout est généré."}
+${manquantes.length ? manquantes.map((p) => `- \`${cleVoix(p)}\` ${p.startsWith("en|") ? `**(anglais)** ${p.slice(3)}` : p}`).join("\n") : "Aucune : tout est généré."}
 
 ## Fichiers qui ne servent plus
 

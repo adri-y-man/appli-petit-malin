@@ -1,5 +1,6 @@
 import type { ProgrammeClasse } from "../domain/types";
 import { ceintureRouge, ceintures, chrono } from "./construire";
+import { domaineAnglais } from "./programme-anglais";
 
 // CP : programme du cycle 2. Les objectifs marqués « ! » sont datés ou chiffrés
 // par le programme lui-même ; le reste du découpage est une proposition.
@@ -56,5 +57,6 @@ export const PROGRAMME_CP: ProgrammeClasse = {
       ]),
       rouge: ceintureRouge({ objectifs: ["Plus de 9 unités : regrouper soi-même une dizaine", "Comparer des nombres très proches jusqu'à 100", "Problèmes avec une donnée inutile"], jeux: ["dizaines-et-unites", "crocodile", "problemes-du-renard"] }),
     },
+    domaineAnglais("CP"),
   ],
 };

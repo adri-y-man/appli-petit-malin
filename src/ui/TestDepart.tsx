@@ -3,6 +3,7 @@ import { ceinturesDe, cycleDe, type CeintureDef, type ProgrammeClasse } from "..
 import { QUESTIONS_PAR_PALIER, avancerTest, etatTestInitial, palierDuTest, palierSuivant, placer, type EtatProgression, type EtatTest } from "../domain/progression";
 import type { Periode } from "../domain/types";
 import { MOTEURS } from "../jeux/registre";
+import { estJeuAnglais } from "../data/programme-anglais";
 import { jourLocal } from "../domain/calendrier";
 import { dire } from "../audio/voix";
 import { PHRASES_APP } from "../audio/phrases-app";
@@ -23,7 +24,8 @@ interface Props {
 /** Le premier jeu de la ceinture qui peut servir au test. */
 export function jeuDeTest(c: CeintureDef): string | undefined {
   // Le tracé au doigt ne sert pas au test de départ : trop long et trop dépendant de l'appareil.
-  return c.jeux.find((j) => j in MOTEURS && MOTEURS[j].type !== "trace");
+  // L'anglais non plus : l'enfant y débute, il commence à la ceinture blanche.
+  return c.jeux.find((j) => j in MOTEURS && MOTEURS[j].type !== "trace" && !estJeuAnglais(j));
 }
 
 const testable = (c: CeintureDef) => jeuDeTest(c) !== undefined;

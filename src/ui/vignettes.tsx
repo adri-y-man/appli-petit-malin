@@ -283,6 +283,9 @@ const VIGNETTES: Record<string, Def> = {
   "mesurer-et-peser": { picto: "regle" },
   "les-solides": { picto: "cube" },
   "rangs-et-suites": { texte: "17e" },
+  "anglais-ou-est": { objet: "chat" },
+  "anglais-couleurs": { texte: "red" },
+  "anglais-nombres": { texte: "one" },
 };
 
 export function Vignette({ jeuId, taille = 48 }: { jeuId: string; taille?: number }) {

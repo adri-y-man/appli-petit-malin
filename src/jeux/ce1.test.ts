@@ -20,12 +20,13 @@ const COULEURS = ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as cons
 const sansAccents = (m: string) => m.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 describe("programme du CE1", () => {
-  it("4 domaines ; chaque ceinture a un jeu jouable et un jeu pour le test de départ", () => {
-    expect(PROGRAMME_CE1.domaines.map((d) => d.id)).toEqual(["lecture", "langue", "calcul", "nombres-problemes"]);
+  it("4 domaines et l'anglais ; chaque ceinture a un jeu jouable et (sauf l'anglais) un jeu pour le test de départ", () => {
+    expect(PROGRAMME_CE1.domaines.map((d) => d.id)).toEqual(["lecture", "langue", "calcul", "nombres-problemes", "anglais"]);
     for (const d of PROGRAMME_CE1.domaines)
       for (const c of ceinturesDe(d)) {
         expect(c.jeux.some(estJouable), `${d.id} ${c.couleur}`).toBe(true);
-        expect(jeuDeTest(c), `${d.id} ${c.couleur}`).toBeDefined();
+        if (d.id === "anglais") expect(jeuDeTest(c)).toBeUndefined();
+        else expect(jeuDeTest(c), `${d.id} ${c.couleur}`).toBeDefined();
       }
   });
   it("au plus 6 jeux par ceinture : le chemin du jour les montre tous", () => {

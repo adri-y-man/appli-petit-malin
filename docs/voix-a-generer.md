@@ -1,14 +1,17 @@
 # Voix du renard : phrases à générer
 
-Fichier écrit par `npm run voix:manquantes` (dernière mise à jour : 2026-12-11). **Ne pas modifier à la main.**
+Fichier écrit par `npm run voix:manquantes` (dernière mise à jour : 2026-12-12). **Ne pas modifier à la main.**
 
 **Pour la session voix** : récupérer la branche `nouvelle-appli`, puis lancer `npm run voix`.
 Le script génère toutes les phrases ci-dessous, et seulement elles (celles qui ont déjà
 un fichier dans `public/voix/` sont ignorées), puis met à jour `public/voix/manifest.json`.
 Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 
-- Phrases que l'appli peut dire : 2595
-- **Phrases sans fichier audio : 168**
+Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
+avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
+
+- Phrases que l'appli peut dire : 2745
+- **Phrases sans fichier audio : 318**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
@@ -181,6 +184,156 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 - `d934c82d` Dans cette suite, quelle est la 40e lettre ?
 - `e7db0185` Presque ! Avant le cinquième, il y a quatre coureurs : on enlève toujours un.
 - `b459664f` Presque ! Le motif se répète : compte de motif en motif.
+- `49e6875d` **(anglais)** Where is the cat?
+- `c14aa175` **(anglais)** This is a cat.
+- `b1ed8bbb` **(anglais)** Where is the dog?
+- `0ccaba43` **(anglais)** This is a dog.
+- `7830fc51` **(anglais)** Where is the rabbit?
+- `8e8ee8f7` **(anglais)** This is a rabbit.
+- `365964d0` **(anglais)** Where is the hen?
+- `bdfdf6b4` **(anglais)** This is a hen.
+- `e2396aae` **(anglais)** Where is the duck?
+- `bc9a28ec` **(anglais)** This is a duck.
+- `93bfc634` **(anglais)** Where is the sheep?
+- `861cecb0` **(anglais)** This is a sheep.
+- `07a46534` **(anglais)** Where is the cow?
+- `dd21182c` **(anglais)** This is a cow.
+- `117fadf0` **(anglais)** Where is the mouse?
+- `14ba3574` **(anglais)** This is a mouse.
+- `09061fe0` **(anglais)** Where is the bird?
+- `04605d56` **(anglais)** This is a bird.
+- `c665d4d3` **(anglais)** Where is the fish?
+- `ed58a889` **(anglais)** This is a fish.
+- `23459b10` **(anglais)** Where is the butterfly?
+- `78337160` **(anglais)** This is a butterfly.
+- `d1a78306` **(anglais)** Where is the snail?
+- `52ddb732` **(anglais)** This is a snail.
+- `18c6921c` **(anglais)** Where is the tortoise?
+- `9068151e` **(anglais)** This is a tortoise.
+- `fb09f568` **(anglais)** Where is the ladybird?
+- `8ef6f81e` **(anglais)** This is a ladybird.
+- `ca3ebe81` **(anglais)** Where is the apple?
+- `6293bd35` **(anglais)** This is an apple.
+- `2eda6286` **(anglais)** Where is the banana?
+- `a533b330` **(anglais)** This is a banana.
+- `84d978e9` **(anglais)** Where is the pear?
+- `9ff32dd7` **(anglais)** This is a pear.
+- `7f2bc0ce` **(anglais)** Where is the strawberry?
+- `3edec9b0` **(anglais)** This is a strawberry.
+- `15480bea` **(anglais)** Where is the cherry?
+- `0f4d7f68` **(anglais)** This is a cherry.
+- `7510679b` **(anglais)** Where is the tomato?
+- `eae33bd9` **(anglais)** This is a tomato.
+- `dc5a30e0` **(anglais)** Where is the lemon?
+- `1ceec5d0` **(anglais)** This is a lemon.
+- `a897840c` **(anglais)** Where is the carrot?
+- `8838174e` **(anglais)** This is a carrot.
+- `66cbe763` **(anglais)** Where is the pineapple?
+- `b21b2cf7` **(anglais)** This is a pineapple.
+- `5d846dc3` **(anglais)** Where is the mushroom?
+- `b850d265` **(anglais)** This is a mushroom.
+- `9353705a` **(anglais)** Where is the ball?
+- `8d9df8ec` **(anglais)** This is a ball.
+- `ce94ffc9` **(anglais)** Where is the teddy bear?
+- `a2ae469f` **(anglais)** This is a teddy bear.
+- `3967348a` **(anglais)** Where is the book?
+- `93843db4` **(anglais)** This is a book.
+- `562b4262` **(anglais)** Where is the pencil?
+- `7e7cbf20` **(anglais)** This is a pencil.
+- `23232277` **(anglais)** Where is the bag?
+- `00a54b2b` **(anglais)** This is a bag.
+- `6abf7a82` **(anglais)** Where is the hat?
+- `d2a8fe8a` **(anglais)** This is a hat.
+- `7dc958dc` **(anglais)** Where is the key?
+- `2242f530` **(anglais)** This is a key.
+- `2f3e0da0` **(anglais)** Where is the present?
+- `ed6ae2d0` **(anglais)** This is a present.
+- `655f8bf5` **(anglais)** Where is the cup?
+- `dcc3a60d` **(anglais)** This is a cup.
+- `49f591e7` **(anglais)** Where is the car?
+- `414fe823` **(anglais)** This is a car.
+- `65cebd52` **(anglais)** Where is the bike?
+- `6a0f66ec` **(anglais)** This is a bike.
+- `2e1b98bf` **(anglais)** Where is the boat?
+- `21295261` **(anglais)** This is a boat.
+- `07587b93` **(anglais)** Where is the plane?
+- `b3471903` **(anglais)** This is a plane.
+- `4d963d4d` **(anglais)** Where is the house?
+- `f01690dd` **(anglais)** This is a house.
+- `b23f6847` **(anglais)** Where is the sun?
+- `a91cf703` **(anglais)** This is a sun.
+- `dd5c5716` **(anglais)** Where is the moon?
+- `3c49c5b0` **(anglais)** This is a moon.
+- `fd8a8041` **(anglais)** Where is the star?
+- `f8ab48bf` **(anglais)** This is a star.
+- `cc17c45e` **(anglais)** Where is the cloud?
+- `2821b7ee` **(anglais)** This is a cloud.
+- `d28c1614` **(anglais)** Where is the flower?
+- `a61aa56a` **(anglais)** This is a flower.
+- `01062969` **(anglais)** Where is the tree?
+- `5087f03f` **(anglais)** This is a tree.
+- `f283cca1` **(anglais)** Where is the leaf?
+- `86ac1307` **(anglais)** This is a leaf.
+- `2c6ea6e6` **(anglais)** Show me red.
+- `938bf3f1` **(anglais)** This is red.
+- `ec6c7ae9` **(anglais)** Show me blue.
+- `5e36a5c8` **(anglais)** This is blue.
+- `2d5f6b55` **(anglais)** Show me yellow.
+- `c1d5a848` **(anglais)** This is yellow.
+- `ed13b2c6` **(anglais)** Show me green.
+- `71f58ab5` **(anglais)** This is green.
+- `43ff09ef` **(anglais)** Show me orange.
+- `442e0572` **(anglais)** This is orange.
+- `20480749` **(anglais)** Show me pink.
+- `57c2c7cc` **(anglais)** This is pink.
+- `17544ab3` **(anglais)** Show me purple.
+- `3cff86a6` **(anglais)** This is purple.
+- `12f0934e` **(anglais)** Show me black.
+- `26c032d5` **(anglais)** This is black.
+- `7b93e668` **(anglais)** Show me white.
+- `b39ddfef` **(anglais)** This is white.
+- `73725b23` **(anglais)** Show me brown.
+- `4b5fd54c` **(anglais)** This is brown.
+- `b07a1bf4` **(anglais)** Touch number one.
+- `7720ae38` **(anglais)** This is one.
+- `e55a5e32` **(anglais)** Touch number two.
+- `ec015536` **(anglais)** This is two.
+- `e63349cc` **(anglais)** Touch number three.
+- `2c4d3100` **(anglais)** This is three.
+- `5df8ee9c` **(anglais)** Touch number four.
+- `d0db2a28` **(anglais)** This is four.
+- `228705e4` **(anglais)** Touch number five.
+- `d0727a90` **(anglais)** This is five.
+- `3c54c94c` **(anglais)** Touch number six.
+- `73b67a08` **(anglais)** This is six.
+- `30f98a4b` **(anglais)** Touch number seven.
+- `ef539427` **(anglais)** This is seven.
+- `d42d1839` **(anglais)** Touch number eight.
+- `12e2ab3d` **(anglais)** This is eight.
+- `6027dad4` **(anglais)** Touch number nine.
+- `b1693240` **(anglais)** This is nine.
+- `2d9be835` **(anglais)** Touch number ten.
+- `59972cf9` **(anglais)** This is ten.
+- `4ddb7863` **(anglais)** Touch number eleven.
+- `711a5c07` **(anglais)** This is eleven.
+- `4a8da77b` **(anglais)** Touch number twelve.
+- `f9a1504f` **(anglais)** This is twelve.
+- `74952475` **(anglais)** Touch number thirteen.
+- `f4cf3da1` **(anglais)** This is thirteen.
+- `2aa6eed4` **(anglais)** Touch number fourteen.
+- `f7c80480` **(anglais)** This is fourteen.
+- `42e29ce7` **(anglais)** Touch number fifteen.
+- `9c4ea353` **(anglais)** This is fifteen.
+- `d504f8e4` **(anglais)** Touch number sixteen.
+- `c684dbe0` **(anglais)** This is sixteen.
+- `65d28a2b` **(anglais)** Touch number seventeen.
+- `d74f3af7` **(anglais)** This is seventeen.
+- `e2e70f7f` **(anglais)** Touch number eighteen.
+- `3520fde3` **(anglais)** This is eighteen.
+- `218ca4fc` **(anglais)** Touch number nineteen.
+- `55de77c8` **(anglais)** This is nineteen.
+- `5028411b` **(anglais)** Touch number twenty.
+- `65a3ae87` **(anglais)** This is twenty.
 
 ## Fichiers qui ne servent plus
 

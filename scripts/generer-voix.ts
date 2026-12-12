@@ -6,20 +6,24 @@
 // Les fichiers vont dans public/voix/<clé>.mp3 et la liste dans public/voix/manifest.json.
 import { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { toutesLesPhrases } from "../src/audio/phrases";
-import { cleVoix } from "../src/audio/voix";
+import { cleVoix, estAnglais, sansLangue } from "../src/audio/voix";
 
 const DOSSIER = "public/voix";
 const VOIX = process.env.VOIX ?? "fr-FR-Chirp3-HD-Leda";
+/** Les phrases en anglais (préfixe « en| ») : voix anglaise britannique, un peu plus lente. */
+const VOIX_EN = process.env.VOIX_EN ?? "en-GB-Chirp3-HD-Leda";
 const URL_API = "https://texttospeech.googleapis.com/v1/text:synthesize";
 
-async function synthetiser(texte: string): Promise<Buffer> {
+async function synthetiser(phrase: string): Promise<Buffer> {
+  const anglais = estAnglais(phrase);
+  const texte = sansLangue(phrase);
   const r = await fetch(URL_API, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Goog-Api-Key": process.env.GOOGLE_TTS_API_KEY ?? process.env.GOOGLE_TTS_KEY ?? "" },
     body: JSON.stringify({
       input: { text: texte },
-      voice: { languageCode: "fr-FR", name: VOIX },
-      audioConfig: { audioEncoding: "MP3", speakingRate: 0.92 },
+      voice: anglais ? { languageCode: "en-GB", name: VOIX_EN } : { languageCode: "fr-FR", name: VOIX },
+      audioConfig: { audioEncoding: "MP3", speakingRate: anglais ? 0.85 : 0.92 },
     }),
   });
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);

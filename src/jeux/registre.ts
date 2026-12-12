@@ -19,6 +19,7 @@ import { PREMIERES_LETTRES } from "./premieres-lettres";
 import { AUTANT_QUE } from "./autant-que";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { DETECTIVE_DE_LA_PHRASE, FAMILLES_DE_MOTS, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LE_TYPE_DE_PHRASE, LES_VERBES_DU_RENARD, ORDRE_ALPHABETIQUE, TRI_DES_MOTS } from "./jeux-ce1-langue";
+import { ANGLAIS_COULEURS, ANGLAIS_NOMBRES, ANGLAIS_OU_EST } from "./jeux-anglais";
 import { LES_SOLIDES, MESURER_ET_PESER, RANGS_ET_SUITES } from "./jeux-ce1-mesures";
 import { CENTAINES_DIZAINES_UNITES, FRACTIONS_EN_PARTS, SYMETRIE, TABLES_DU_RENARD } from "./jeux-ce1-nombres";
 import { CONJUGUE, DICTEE_DU_RENARD, LIS_ET_COMPRENDS, QUELLE_HEURE, REMETS_LA_PHRASE, TROUVE_LE_BON_ARTICLE } from "./jeux-cp";
@@ -99,6 +100,10 @@ export const MOTEURS: Record<string, Moteur> = {
   "mesurer-et-peser": { type: "choix", def: MESURER_ET_PESER },
   "les-solides": { type: "choix", def: LES_SOLIDES },
   "rangs-et-suites": { type: "choix", def: RANGS_ET_SUITES },
+  // Anglais (CP, CE1)
+  "anglais-ou-est": { type: "choix", def: ANGLAIS_OU_EST },
+  "anglais-couleurs": { type: "choix", def: ANGLAIS_COULEURS },
+  "anglais-nombres": { type: "choix", def: ANGLAIS_NOMBRES },
 };
 
 export function estJouable(jeuId: string): boolean {

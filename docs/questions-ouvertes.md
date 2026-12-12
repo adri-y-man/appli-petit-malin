@@ -36,6 +36,12 @@ Réglé le 11 décembre 2026 : programme relu avec les annexes 3 et 4 du BO n°4
 refusent les accès automatisés (protection Cloudflare) : pour les prochaines
 classes, déposer les PDF des programmes dans le Drive.
 
+## Programme d'anglais (à fournir)
+
+Les jeux d'anglais du CP et du CE1 suivent pour l'instant un découpage proposé.
+Pour l'aligner sur le texte officiel, déposer dans le Drive le programme de
+langues vivantes du cycle 2 (et ses repères annuels, s'il y en a).
+
 ## Durée du test de départ
 
 Réglé le 10 décembre 2026 : après un sans-faute, le test saute une ceinture

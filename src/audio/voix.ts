@@ -15,6 +15,15 @@ export function cleVoix(texte: string): string {
   return h.toString(16).padStart(8, "0");
 }
 
+/**
+ * Une phrase en anglais commence par « en| » : elle est générée avec une voix
+ * anglaise (scripts/generer-voix.ts) et, en secours, dite par la voix anglaise
+ * du téléphone. Le préfixe ne s'affiche jamais.
+ */
+export const EN = "en|";
+export const estAnglais = (texte: string) => texte.startsWith(EN);
+export const sansLangue = (texte: string) => (estAnglais(texte) ? texte.slice(EN.length) : texte);
+
 let disponibles: Set<string> = new Set();
 let audioEnCours: HTMLAudioElement | null = null;
 let muet = false;
@@ -85,11 +94,12 @@ function direAvecLeTelephone(texte: string) {
   try {
     const s = globalThis.speechSynthesis;
     if (!s) return;
-    const u = new SpeechSynthesisUtterance(texte);
-    u.lang = "fr-FR";
-    u.rate = 0.95;
-    const fr = s.getVoices().find((v) => v.lang.startsWith("fr"));
-    if (fr) u.voice = fr;
+    const anglais = estAnglais(texte);
+    const u = new SpeechSynthesisUtterance(sansLangue(texte));
+    u.lang = anglais ? "en-GB" : "fr-FR";
+    u.rate = anglais ? 0.85 : 0.95;
+    const voix = s.getVoices().find((v) => v.lang.startsWith(anglais ? "en" : "fr"));
+    if (voix) u.voice = voix;
     s.speak(u);
   } catch {
     /* pas de synthèse disponible : la consigne reste écrite à l'écran */
