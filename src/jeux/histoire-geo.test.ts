@@ -85,3 +85,16 @@ describe("histoire-géographie du CP", () => {
     expect(e.domaines["histoire-geo"].couleur).toBe("blanche");
   });
 });
+
+describe("les saisons des outre-mer", () => {
+  it("avec les saisons tropicales, seulement la saison sèche et la saison des pluies", () => {
+    const phrases = new Set(HG_SAISONS.phrases());
+    for (const q of HG_SAISONS.generer("CP", "noire", 80, graine(40), { saisons: "tropicales" })) {
+      const d = q.donnees as { sorte: string };
+      if (d.sorte === "jour-nuit") continue;
+      expect(q.choix.sort()).toEqual(["saisonPluies", "saisonSeche"]);
+      expect(phrases.has(q.phrase) && phrases.has(HG_SAISONS.correction!(q))).toBe(true);
+    }
+    for (const q of HG_SAISONS.generer("CP", "noire", 80, graine(41))) expect(q.choix.some((c) => c.startsWith("saison"))).toBe(false);
+  });
+});

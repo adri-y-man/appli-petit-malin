@@ -16,7 +16,11 @@ export interface Profil {
   modifieLe?: number;
   /** Année scolaire de sa classe actuelle (« 2026-2027 ») : à la rentrée, la classe suivante est proposée. */
   annee?: string;
+  /** Les saisons de son lieu de vie : les quatre saisons (par défaut) ou saison sèche et saison des pluies (outre-mer tropicaux). */
+  saisons?: Saisons;
 }
+
+export type Saisons = "quatre" | "tropicales";
 
 export interface Donnees {
   version: 1;

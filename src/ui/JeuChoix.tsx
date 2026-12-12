@@ -29,6 +29,8 @@ interface Props {
   domaineId?: string;
   /** Prénom de l'enfant (pour « Mon prénom »). */
   prenom?: string;
+  /** Les saisons de son lieu de vie. */
+  saisons?: "quatre" | "tropicales";
 }
 
 /**
@@ -61,9 +63,9 @@ export function eviterRepetitions<T extends QuestionChoix>(qs: T[]): T[] {
 const MODE_TEST = (globalThis as { __TEST_BOUT_EN_BOUT__?: boolean }).__TEST_BOUT_EN_BOUT__ === true;
 
 /** Jeu à choix : le renard dit la consigne, l'enfant touche une des trois réponses. */
-export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre, domaineId, prenom }: Props) {
+export function JeuChoix({ def, classe, couleur, questions: n, seuil, neutre, entete, onReponse, onFin, onQuitter, titre, domaineId, prenom, saisons }: Props) {
   const plusTard = useMinuteurs();
-  const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n, undefined, { prenom })));
+  const [questions] = useState<QuestionChoix[]>(() => eviterRepetitions(def.generer(classe, couleur, n, undefined, { prenom, saisons })));
   const [i, setI] = useState(0);
   const [bonnes, setBonnes] = useState(0);
   const [touche, setTouche] = useState<Reponse | null>(null);

@@ -23,6 +23,8 @@ export interface QuestionChoix<D = unknown, R extends Reponse = Reponse> {
 /** Ce que le jeu sait de l'enfant (pour « Mon prénom »). */
 export interface ContexteJeu {
   prenom?: string;
+  /** Les saisons du lieu de vie de l'enfant (le programme demande les saisons « en fonction du lieu de vie »). */
+  saisons?: "quatre" | "tropicales";
 }
 
 /** Juste après la réponse de l'enfant (null tant qu'il n'a pas répondu). */
