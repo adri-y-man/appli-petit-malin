@@ -3,16 +3,17 @@
 Proposition à valider (décembre 2026). Ce document fixe **quelles matières l'appli couvre dans chaque
 classe**, comment elles se découpent en domaines de ceintures et d'où vient le contenu officiel.
 
-## Choix de l'utilisateur
+## Matières retenues
+
+L'utilisateur a demandé de **coller au plus près des programmes officiels**. Les nouveaux programmes
+d'histoire-géographie et de sciences et technologie du cycle 2 couvrent le CP, le CE1 et le CE2 : ils
+remplacent « Questionner le monde » (programme de 2015). L'appli suit donc les mêmes matières dans les trois classes.
 
 | Classe | Matières |
 |---|---|
-| CP | Français · Mathématiques · Histoire-géographie · Anglais · Sciences et technologie |
-| CE1 | Français · Mathématiques · Anglais · Questionner le monde |
-| CE2 | Français · Mathématiques · Anglais · Questionner le monde |
-
-Questionner le monde se divise en deux parties : **l'espace et le temps** d'un côté, **le vivant, la matière
-et les objets** de l'autre.
+| CP | Français · Mathématiques · Anglais · Sciences et technologie · Histoire-géographie |
+| CE1 | Français · Mathématiques · Anglais · Sciences et technologie · Histoire-géographie |
+| CE2 | Français · Mathématiques · Anglais · Sciences et technologie · Histoire-géographie |
 
 ## Sources (PDF dans le Drive)
 
@@ -22,13 +23,7 @@ et les objets** de l'autre.
 | Anglais | Langues vivantes cycle 2 (programme annuel) | CP, CE1, CE2 |
 | Histoire-géographie | Nouveau programme cycle 2 | CP, CE1, CE2 |
 | Sciences et technologie | Nouveau programme cycle 2 (arrêté de juin 2026) | CP, CE1, CE2 |
-| Questionner le monde | Programme cycle 2 de 2015 (BO spécial n° 11) | cycle 2 entier, sans découpage par année |
-
-> **Point d'attention.** Les nouveaux programmes d'histoire-géographie et de sciences ont aussi un contenu
-> pour le CE1 et le CE2. Ils remplacent Questionner le monde à mesure qu'ils entrent en vigueur. La
-> matrice suit le choix demandé (Questionner le monde en CE1 et CE2), mais le contenu de chaque domaine est
-> pris dans les nouveaux textes quand ils précisent l'année, et dans le texte de 2015 sinon. Si l'école
-> passe aux nouveaux intitulés, il suffira de renommer les deux domaines : les jeux resteront valables.
+| Questionner le monde | Programme cycle 2 de 2015 (BO spécial n° 11) | remplacé par les deux programmes ci-dessus, gardé pour mémoire |
 
 ## Découpage en domaines de ceintures
 
@@ -37,19 +32,15 @@ Chaque domaine a ses 5 ceintures, puis la ceinture rouge. Les matières regroupe
 | Matière | CP | CE1 | CE2 |
 |---|---|---|---|
 | Français | Lecture · Écriture | Lecture · Langue | Lecture · Langue |
-| Mathématiques | Calcul mental · Nombres et problèmes | Calcul mental · Nombres et problèmes | Calcul mental · Nombres et problèmes |
+| Mathématiques | Calcul mental · Nombres et problèmes | idem | idem |
 | Anglais | Anglais | Anglais | Anglais |
-| Histoire-géographie | Le temps et l'espace | — | — |
-| Sciences et technologie | Sciences | — | — |
-| Questionner le monde | — | L'espace et le temps · Le vivant, la matière et les objets | idem |
+| Sciences et technologie | Sciences (**fait**) | Sciences | Sciences |
+| Histoire-géographie | Histoire-géo | Histoire-géo | Histoire-géo |
 | **Total** | **7 domaines** | **7 domaines** | **7 domaines** |
-
-On garde ainsi le même nombre de domaines dans chaque classe et un enfant qui passe du CP au CE1
-retrouve la même forme d'écran.
 
 ## Contenu officiel par domaine
 
-### CP — Histoire-géographie : « Le temps et l'espace »
+### CP — Histoire-géographie
 
 Histoire (toute l'année) :
 - **Le temps de la nature** : jour et nuit, les saisons.
@@ -67,7 +58,7 @@ Ceintures proposées : blanche jour, nuit et saisons · jaune jours de la semain
 verte avant / après et frise · bleue se repérer et lire un plan · marron continents, océans, points
 cardinaux · rouge mélange chronométré.
 
-### CP — Sciences et technologie : « Sciences »
+### CP — Sciences et technologie (implémenté, voir `docs/decisions.md`)
 
 - **La matière** : comparer des masses (plus lourd, plus léger), lire un thermomètre, l'eau solide ou
   liquide.
@@ -81,14 +72,14 @@ Ceintures proposées : blanche vivant ou non vivant · jaune les parties du corp
 d'aliments · verte plus lourd, plus léger · bleue glace ou eau, chaud ou froid · marron objets et besoins ·
 rouge mélange chronométré.
 
-### CE1 et CE2 — Questionner le monde : « L'espace et le temps »
+### CE1 et CE2 — Histoire-géographie
 
 | | CE1 | CE2 |
 |---|---|---|
 | Temps | années, décennies, siècles, millénaires ; les grandes périodes (Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine) ; les traces du passé | la Préhistoire ; Rome et la Gaule ; le royaume de France du X<sup>e</sup> au XV<sup>e</sup> siècle |
 | Espace | la Terre est peuplée (une grande ville par continent, ville et village) ; les milieux de vie (3 zones climatiques, relief, fleuves et montagnes : Amazone, Mississippi, Nil, Andes, Alpes, Atlas, Himalaya, Rocheuses, Antarctique, Sahara) | la population de la France et ses 5 premières agglomérations ; massifs et fleuves (Garonne, Loire, Maroni, Rhin, Rhône, Seine) ; se loger, travailler |
 
-### CE1 et CE2 — Questionner le monde : « Le vivant, la matière et les objets »
+### CE1 et CE2 — Sciences et technologie
 
 | | CE1 | CE2 |
 |---|---|---|
@@ -109,19 +100,15 @@ rouge mélange chronométré.
 
 ## Règles communes aux nouvelles matières
 
-Les nouvelles matières (histoire-géographie, sciences, Questionner le monde) suivent les mêmes règles que
-l'anglais :
-- **pas dans le test de départ** : elles reposent sur des connaissances apprises en classe, pas sur un
-  niveau qu'on peut estimer ; l'enfant commence à la ceinture blanche ;
+Les nouvelles matières (sciences, histoire-géographie) suivent les mêmes règles que l'anglais :
+- **pas dans le test de départ** : elles reposent sur des connaissances apprises en classe ; l'enfant commence à la ceinture blanche ;
 - **pas dans le rythme global** : l'espace parent affiche « à son rythme » ;
+- **une par jour sur le chemin**, à tour de rôle avec l'anglais ;
 - **tout est lu à voix haute**, pour qu'un enfant de CP qui lit encore peu puisse jouer seul.
 
-## Questions à trancher avant d'implémenter
+## Ordre d'implémentation (validé)
 
-1. **Le chemin du jour.** Avec 7 domaines, proposer chaque jour un jeu de chacun ferait des séances trop
-   longues. Proposition : français et maths tous les jours, plus **une matière découverte** par jour à
-   tour de rôle (anglais, puis histoire-géo, puis sciences…).
-2. **L'écran « Mes ceintures »**. Proposition : regrouper les barres par matière, avec le nom de la
-   matière en titre et ses domaines dessous.
-3. **Ordre d'implémentation.** Proposition : sciences du CP, puis histoire-géo du CP, puis les deux
-   domaines de Questionner le monde au CE1, puis le CE2.
+1. Sciences et technologie du CP : **fait**.
+2. Histoire-géographie du CP.
+3. Sciences et histoire-géographie du CE1.
+4. Le CE2.

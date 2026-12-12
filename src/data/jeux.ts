@@ -85,6 +85,15 @@ const liste: JeuDef[] = [
   { id: "anglais-ou-est", nom: "Where is…?", disponible: true },
   { id: "anglais-couleurs", nom: "Les couleurs en anglais", disponible: true },
   { id: "anglais-nombres", nom: "Les nombres en anglais", disponible: true },
+  // Sciences et technologie
+  { id: "sciences-vivant", nom: "Vivant ou pas ?", disponible: true },
+  { id: "sciences-corps", nom: "Mon corps", disponible: true },
+  { id: "sciences-aliments", nom: "Les familles d'aliments", disponible: true },
+  { id: "sciences-balance", nom: "Plus lourd, plus léger", disponible: true },
+  { id: "sciences-eau", nom: "Liquide ou solide ?", disponible: true },
+  { id: "sciences-thermometre", nom: "Le thermomètre", disponible: true },
+  { id: "sciences-objets", nom: "Les objets", disponible: true },
+  { id: "sciences-gestes", nom: "Les bons gestes", disponible: true },
 ];
 
 export const JEUX: Record<string, JeuDef> = Object.fromEntries(liste.map((j) => [j.id, j]));

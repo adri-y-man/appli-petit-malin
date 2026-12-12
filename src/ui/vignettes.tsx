@@ -1,5 +1,6 @@
 import type { JSX } from "preact";
 import { contenuObjet, type ObjetDessin } from "./objets-svg";
+import { contenuSciences, type DessinSciences } from "./dessins-sciences";
 
 // Une vignette par jeu, pour que le chemin du jour se lise sans savoir lire.
 // Trois sortes : un objet dessiné, un petit pictogramme, ou quelques caractères
@@ -210,7 +211,7 @@ const PICTOS: Record<string, JSX.Element> = {
   ),
 };
 
-type Def = { objet: ObjetDessin } | { picto: keyof typeof PICTOS } | { texte: string };
+type Def = { objet: ObjetDessin } | { sciences: DessinSciences } | { picto: keyof typeof PICTOS } | { texte: string };
 
 const VIGNETTES: Record<string, Def> = {
   "calcul-flash": { texte: "3+4" },
@@ -286,11 +287,20 @@ const VIGNETTES: Record<string, Def> = {
   "anglais-ou-est": { objet: "chat" },
   "anglais-couleurs": { texte: "red" },
   "anglais-nombres": { texte: "one" },
+  "sciences-vivant": { sciences: "pousse" },
+  "sciences-corps": { sciences: "plie" },
+  "sciences-aliments": { sciences: "fromage" },
+  "sciences-balance": { sciences: "plume" },
+  "sciences-eau": { sciences: "glacons" },
+  "sciences-thermometre": { texte: "°C" },
+  "sciences-objets": { sciences: "ciseaux" },
+  "sciences-gestes": { sciences: "savon" },
 };
 
 export function Vignette({ jeuId, taille = 48 }: { jeuId: string; taille?: number }) {
   const v = VIGNETTES[jeuId] ?? { texte: "?" };
   if ("objet" in v) return <svg class="vignette" viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuObjet(v.objet) }} />;
+  if ("sciences" in v) return <svg class="vignette" viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true" dangerouslySetInnerHTML={{ __html: contenuSciences(v.sciences) }} />;
   if ("picto" in v)
     return (
       <svg class="vignette" viewBox="0 0 48 48" width={taille} height={taille} aria-hidden="true">

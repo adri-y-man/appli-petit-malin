@@ -516,3 +516,25 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 ## Majuscules cursives (12 décembre 2026)
 
 - 26 modèles en traits ordonnés (`src/jeux/majuscules-cursives.ts`), rangés par familles de gestes (rondes, ponts, cannes, boucles, croisées), soumis à l'utilisateur sur la planche « Majuscules cursives » (avis par lettre). Ils seront intégrés à « Trace la lettre » une fois validés.
+
+## Sciences et technologie au CP (12 décembre 2026)
+
+- **Source** : programme de sciences et technologie du cycle 2 publié en juin 2026 (arrêté MENE2611650A). Il ne fixe ni période ni ordre : le découpage en ceintures est une proposition, aucun repère n'est marqué officiel (`src/data/programme-sciences.ts`).
+- **Huit jeux, un par grand objectif du programme de CP** (`src/jeux/jeux-sciences.tsx`) :
+  - « Vivant ou pas ? » : vivant / non vivant, puis fabriqué par un être vivant (nid, lait, œuf, laine, miel, toile), puis où vit l'animal (mare, sol, arbres) ;
+  - « Mon corps » : les parties du corps, puis les articulations, puis « ça plie ou ça tourne » (rotation et flexion, comme dans le programme) ;
+  - « Les familles d'aliments » : les six familles, puis l'origine (animal, plante, minéral) ;
+  - « Plus lourd, plus léger » : lire une balance de Roberval, puis trouver le plus lourd de trois objets avec deux pesées ;
+  - « Liquide ou solide ? » : l'état de l'eau dans la pluie, la mer, la neige, la banquise… ;
+  - « Le thermomètre » : de 0 à 40 °C, par dizaines, puis de 5 en 5, puis au degré près ;
+  - « Les objets » : fabriqué par l'humain ou trouvé dans la nature, à quel besoin répond l'objet, avec quelle matière on le fabrique (laine, bois, argile, les exemples du programme) ;
+  - « Les bons gestes » : hygiène de vie et protection de l'environnement.
+- **Sans culpabiliser** : comme le demande le programme, on part d'une situation de la journée et on cherche ce qui aide (« Tu vas passer à table. Que fais-tu avant de manger ? »), jamais ce qui est « mal ». Après une erreur, le renard donne la raison (« Le caillou n'est pas vivant : il ne se nourrit pas, il ne fait pas de petits. »).
+- **Une seule bonne réponse** : les choix qui seraient aussi justes sont écartés (deux objets pour se laver, deux points du corps trop proches, une carte de famille qui montrerait l'aliment demandé).
+- **Une soixantaine de nouveaux dessins** dans le style des objets à compter (`src/ui/dessins-sciences.ts`), plus un enfant de face, une balance et un thermomètre dessinés en SVG.
+
+## Matières découverte et matières à l'écran (12 décembre 2026, validé par l'utilisateur)
+
+- **Matières découverte** : l'anglais, les sciences et, plus tard, l'histoire-géographie (`src/data/matieres.ts`). Elles ne passent pas par le test de départ, ne comptent pas dans le rythme de l'année (« à son rythme » dans l'espace parents) et l'enfant y commence à la ceinture blanche.
+- **Chemin du jour** : le français et les maths tous les jours, et une seule matière découverte par jour, à tour de rôle. Les jeux des autres restent dans « Voir tous les jeux ».
+- **Mes ceintures** : rangées par matière (Français, Mathématiques…). Une matière d'un seul domaine porte directement son nom (« Anglais », « Sciences et technologie »).

@@ -17,6 +17,7 @@ import { AccueilPetits, AlbumPetits, ParentPetits, SeancePetits } from "./ui/Pet
 import { estPetit, etatPetitsVide, type EtatPetits } from "./domain/petits";
 import { anneeCourante, bilanDe, classeSuivante, nouvelleAnnee } from "./domain/annee";
 import { varsDomaine } from "./ui/domaines";
+import { NOMS_MATIERES, decouverteDuJour, estDomaineDecouverte, parMatiere } from "./data/matieres";
 import { FlecheRetour } from "./ui/CadreJeu";
 import { Vignette } from "./ui/vignettes";
 import { JeuCalcul } from "./ui/JeuCalcul";
@@ -638,19 +639,53 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire, ac
       const jeux = c ? c.jeux.filter(estJouable) : [];
       return { d, jeux: jeux.length ? jeux : c ? c.jeux.slice(0, 1) : [] };
     });
+    // Français et maths tous les jours ; une seule matière découverte (anglais, sciences…)
+    // par jour, à tour de rôle. Les autres restent dans « Voir tous les jeux ».
+    const duJour = decouverteDuJour(prog, jour);
+    const duJourOuPrincipal = ({ d }: { d: { id: string } }) => !estDomaineDecouverte(d.id) || d.id === duJour;
     const liste: Array<{ jeuId: string; domaineId: string }> = [];
-    for (let rang = 0; rang < 6; rang++)
-      for (const { d, jeux } of parDomaine) {
-        const id = jeux[rang];
-        if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
-      }
+    for (const groupe of [parDomaine.filter(duJourOuPrincipal), parDomaine.filter((x) => !duJourOuPrincipal(x))])
+      for (let rang = 0; rang < 6; rang++)
+        for (const { d, jeux } of groupe) {
+          const id = jeux[rang];
+          if (id && !liste.some((x) => x.jeuId === id)) liste.push({ jeuId: id, domaineId: d.id });
+        }
     // Après une épreuve ratée, les jeux de ce domaine passent en tête : c'est l'entraînement promis.
     const rate = (id: string) => (etat.domaines[id]?.epreuveRateeLe === jour ? 1 : 0);
     return liste.sort((a, b) => Number(estJouable(b.jeuId)) - Number(estJouable(a.jeuId)) || rate(b.domaineId) - rate(a.domaineId));
-  }, [prog, etat]);
+  }, [prog, etat, jour]);
   // Les jeux ouverts d'abord, les jeux fermés ensuite (on les montre : l'enfant voit ce qui l'attend).
   const jeuxTries = useMemo(() => [...jeuxDuJour].sort((a, b) => Number(ferme(a.domaineId)) - Number(ferme(b.domaineId))), [jeuxDuJour, accessible]);
   const proposeTest = !etat.place && testPossible(prog);
+  // Au CP et après, les ceintures sont rangées par matière (Français, Mathématiques…) ;
+  // une matière d'un seul domaine (l'anglais, les sciences) porte directement son nom.
+  const matieres = parMatiere(prog);
+  const ligneCeinture = (d: ProgrammeClasse["domaines"][number], nom: string) => {
+    const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";
+    const prochaine = prochaineCeinture(prog, etat, d.id);
+    const pct = avancement(etat, d.id, jour);
+    const pretIci = !!prochaine && epreuvePrete(etat, d.id, jour);
+    const demain = etat.domaines[d.id]?.epreuveRateeLe === jour;
+    return (
+      <li key={d.id} style={varsDomaine(d.id)}>
+        <Ceinture couleur={actuelle} />
+        <div class="ceinture-texte">
+          <span class="ceinture-nom">
+            {nom}
+            {pretIci && <span class="etat-ceinture pret">Prêt !</span>}
+            {demain && <span class="etat-ceinture demain">Demain</span>}
+          </span>
+          <div class="barre-ligne">
+            <div class="barre" role="progressbar" aria-valuenow={prochaine ? pct : 100} aria-valuemin={0} aria-valuemax={100}>
+              <i style={{ width: `${prochaine ? pct : 100}%` }} />
+            </div>
+            {prochaine && <Ceinture couleur={prochaine.couleur} largeur={36} estompee={pct < 100} />}
+          </div>
+          <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
+        </div>
+      </li>
+    );
+  };
   const toutGagne = prog.domaines.every((d) => !prochaineCeinture(prog, etat, d.id));
   // La plus belle ceinture de l'enfant, pour le bouton de l'armoire.
   const meilleure = prog.domaines.map((d) => etat.domaines[d.id]?.couleur ?? "blanche").reduce<Couleur>((a, c) => (rangCouleur(c) > rangCouleur(a) ? c : a), "blanche");
@@ -745,34 +780,16 @@ function Ceintures({ prog, etat, jour, onJouer, onEpreuve, onTest, onArmoire, ac
               Mon armoire
             </button>
           </div>
-          <ul class="ceintures">
-            {prog.domaines.map((d) => {
-              const actuelle = etat.domaines[d.id]?.couleur ?? "blanche";
-              const prochaine = prochaineCeinture(prog, etat, d.id);
-              const pct = avancement(etat, d.id, jour);
-              const pretIci = !!prochaine && epreuvePrete(etat, d.id, jour);
-              const demain = etat.domaines[d.id]?.epreuveRateeLe === jour;
-              return (
-                <li key={d.id} style={varsDomaine(d.id)}>
-                  <Ceinture couleur={actuelle} />
-                  <div class="ceinture-texte">
-                    <span class="ceinture-nom">
-                      {d.nom}
-                      {pretIci && <span class="etat-ceinture pret">Prêt !</span>}
-                      {demain && <span class="etat-ceinture demain">Demain</span>}
-                    </span>
-                    <div class="barre-ligne">
-                      <div class="barre" role="progressbar" aria-valuenow={prochaine ? pct : 100} aria-valuemin={0} aria-valuemax={100}>
-                        <i style={{ width: `${prochaine ? pct : 100}%` }} />
-                      </div>
-                      {prochaine && <Ceinture couleur={prochaine.couleur} largeur={36} estompee={pct < 100} />}
-                    </div>
-                    <span class="doux petit">{prochaine ? (prochaine.couleur === "rouge" ? "Défi : vers la ceinture rouge" : `Vers la ceinture ${prochaine.couleur}`) : `Ceinture ${actuelle} !`}</span>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          {matieres.length ? (
+            matieres.map(({ matiere, domaines }) => (
+              <div class="matiere" key={matiere}>
+                {domaines.length > 1 && <h3 class="matiere-nom">{NOMS_MATIERES[matiere]}</h3>}
+                <ul class="ceintures">{domaines.map((d) => ligneCeinture(d, domaines.length > 1 ? d.nom : NOMS_MATIERES[matiere]))}</ul>
+              </div>
+            ))
+          ) : (
+            <ul class="ceintures">{prog.domaines.map((d) => ligneCeinture(d, d.nom))}</ul>
+          )}
         </section>
       )}
     </div>
@@ -1017,7 +1034,7 @@ function EspaceParent({
                           </span>
                           {etat.domaines[d.id]?.estime ? (
                             <span class="pilule neutre">pas encore mesuré</span>
-                          ) : d.id === "anglais" ? (
+                          ) : estDomaineDecouverte(d.id) ? (
                             <span class="pilule neutre">à son rythme</span>
                           ) : (
                             <span class={`pilule ${etat.domaines[d.id]?.couleur === "rouge" ? "rouge" : CLASSE_RYTHME[r]}`}>{etat.domaines[d.id]?.couleur === "rouge" ? "au-delà du programme" : r}</span>

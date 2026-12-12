@@ -10,330 +10,396 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
 avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
 
-- Phrases que l'appli peut dire : 2745
-- **Phrases sans fichier audio : 318**
+- Phrases que l'appli peut dire : 3129
+- **Phrases sans fichier audio : 384**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
 
-- `b98045b0` C'est l'après-midi. Quelle heure est-il ?
-- `da2bf466` Presque ! Il est 13 heures.
-- `390bf5c4` Presque ! Il est 13 heures et quart.
-- `9cbb252d` Presque ! Il est 13 heures et demie.
-- `d5b1ed63` Presque ! Il est 13 heures 45.
-- `e13b874f` Presque ! Il est 14 heures.
-- `db0a28cb` Presque ! Il est 14 heures et quart.
-- `66a896ae` Presque ! Il est 14 heures et demie.
-- `aab873c0` Presque ! Il est 14 heures 45.
-- `db288c84` Presque ! Il est 15 heures.
-- `4f9ebaea` Presque ! Il est 15 heures et quart.
-- `417be91f` Presque ! Il est 15 heures et demie.
-- `bf273875` Presque ! Il est 15 heures 45.
-- `0c097b4d` Presque ! Il est 16 heures.
-- `1b438a21` Presque ! Il est 16 heures et quart.
-- `edf72060` Presque ! Il est 16 heures et demie.
-- `89b8150a` Presque ! Il est 16 heures 45.
-- `22e95a3a` Presque ! Il est 17 heures.
-- `b195e8b0` Presque ! Il est 17 heures et quart.
-- `97413a89` Presque ! Il est 17 heures et demie.
-- `d6ed01cf` Presque ! Il est 17 heures 45.
-- `bda561d3` Presque ! Il est 18 heures.
-- `eabaccc7` Presque ! Il est 18 heures et quart.
-- `e1788b8a` Presque ! Il est 18 heures et demie.
-- `3226981c` Presque ! Il est 18 heures 45.
-- `f6911f48` Presque ! Il est 19 heures.
-- `29942026` Presque ! Il est 19 heures et quart.
-- `2011269b` Presque ! Il est 19 heures et demie.
-- `f0cf3101` Presque ! Il est 19 heures 45.
-- `2f4712ac` Presque ! Il est 20 heures.
-- `f60a18e2` Presque ! Il est 20 heures et quart.
-- `050cbe57` Presque ! Il est 20 heures et demie.
-- `aa62b94d` Presque ! Il est 20 heures 45.
-- `af0e97f7` Presque ! Il est 21 heures.
-- `87645783` Presque ! Il est 21 heures et quart.
-- `3522c366` Presque ! Il est 21 heures et demie.
-- `e98d6bd8` Presque ! Il est 21 heures 45.
-- `5bd859c2` Presque ! Il est 22 heures.
-- `5c27bf68` Presque ! Il est 22 heures et quart.
-- `2e567c81` Presque ! Il est 22 heures et demie.
-- `55191d27` Presque ! Il est 22 heures 45.
-- `1f064295` Presque ! Il est 23 heures.
-- `e04bd0d9` Presque ! Il est 23 heures et quart.
-- `a29f9bf8` Presque ! Il est 23 heures et demie.
-- `b00e6ae2` Presque ! Il est 23 heures 45.
-- `dcdbf2d6` Combien mesure une trousse, à peu près ?
-- `72e9568a` Presque ! Une trousse mesure environ 20 centimètres.
-- `14e48942` Combien mesure un crayon neuf, à peu près ?
-- `e14dd3e3` Presque ! Un crayon neuf mesure environ 18 centimètres.
-- `b9f672c3` Combien mesure une porte, à peu près ?
-- `c531fa62` Presque ! Une porte mesure environ 2 mètres.
-- `82f94a6a` Combien mesure une gomme, à peu près ?
-- `b5cd4618` Presque ! Une gomme mesure environ 4 centimètres.
-- `839028a8` Combien mesure un bus, à peu près ?
-- `aa789c26` Presque ! Un bus mesure environ 12 mètres.
-- `705e5223` Combien mesure une table de classe, à peu près ?
-- `48fcb254` Presque ! Une table de classe mesure environ 1 mètre.
-- `96791689` Combien mesure une fourmi, à peu près ?
-- `04ec19ee` Presque ! Une fourmi mesure environ 5 millimètres.
-- `c61c32a3` Combien mesure un terrain de football, à peu près ?
-- `fa4a7247` Presque ! Un terrain de football mesure environ 100 mètres.
-- `3d3465a0` Combien pèse un paquet de sucre, à peu près ?
-- `1cf2e0c8` Presque ! Un paquet de sucre pèse environ 1 kilo.
-- `ad9d3251` Combien pèse un sachet de levure, à peu près ?
-- `bab4d554` Presque ! Un sachet de levure pèse environ 10 grammes.
-- `6c365004` Combien pèse une pomme, à peu près ?
-- `d64332ba` Presque ! Une pomme pèse environ 150 grammes.
-- `bac3eabb` Combien pèse un enfant de CE1, à peu près ?
-- `eb1e11f0` Presque ! Un enfant de CE1 pèse environ 25 kilos.
-- `ea685cdb` Combien pèse une plume, à peu près ?
-- `ceb9f463` Presque ! Une plume pèse environ 1 gramme.
-- `5ef1ec92` Combien pèse un cartable rempli, à peu près ?
-- `2cc4ce23` Presque ! Un cartable rempli pèse environ 3 kilos.
-- `3b1bc212` Combien pèse une voiture, à peu près ?
-- `0dc3b19f` Presque ! Une voiture pèse environ 1 000 kilos.
-- `3013be21` Combien de centimètres en tout ?
-- `b509b877` Combien de mètres ?
-- `b4847554` Combien de grammes ?
-- `c37e70b5` Quelle masse est la plus lourde ?
-- `18a500a8` Presque ! Un mètre, c'est cent centimètres.
-- `63b05669` Presque ! Un kilomètre, c'est mille mètres.
-- `0f454583` Presque ! Un kilogramme, c'est mille grammes.
-- `6cc01522` Comment s'appelle ce solide ?
-- `2d7aca2c` Presque ! Compte bien, sans oublier ce qui est caché derrière.
-- `291d820e` Quelle forme a une boîte à chaussures ?
-- `38b56dce` Quelle forme a une boîte de conserve ?
-- `451f54ce` Quelle forme a une balle de tennis ?
-- `fbb79d9d` Quelle forme a un dé à jouer ?
-- `4f427383` Quelle forme a un cornet de glace ?
-- `6317b51d` Quelle forme a une brique de lait ?
-- `cc9a0914` Quelle forme a une orange ?
-- `be2e3efe` Quelle forme a un rouleau de papier ?
-- `f025ae80` Quelle forme a un chapeau de clown ?
-- `8004cc40` Quelle forme a un morceau de sucre ?
-- `499124fa` Combien de faces a ce cube ?
-- `a8aa627e` Combien de sommets a ce cube ?
-- `f7281f03` Combien d'arêtes a ce cube ?
-- `9c898f89` Combien de faces a ce pavé ?
-- `5da817d1` Combien de faces a cette pyramide ?
-- `c76e1c8d` Combien de sommets a cette pyramide ?
-- `99a8b6a1` Presque ! C'est un cube.
-- `4297aaf4` Presque ! C'est un pavé.
-- `4a1e8ae2` Presque ! C'est un cylindre.
-- `b9d431fc` Presque ! C'est un cône.
-- `9daa25f0` Presque ! C'est une pyramide.
-- `1ec0f910` Presque ! C'est une boule.
-- `958c49ff` Dans une course de 37 coureurs, Jade arrive 16e. Combien de coureurs sont arrivés avant Jade ?
-- `b3634e0a` Dans cette suite, quelle est la 12e lettre ?
-- `dff02a30` Dans cette suite, quelle est la 18e lettre ?
-- `aaf94a0b` Dans une course de 24 coureurs, Inès arrive 9e. Combien de coureurs sont arrivés avant Inès ?
-- `54963b4d` Dans une course de 22 coureurs, Lou arrive 14e. Combien de coureurs sont arrivés avant Lou ?
-- `a29165d7` Dans cette suite, quelle est la 20e lettre ?
-- `6a08ea0a` Dans une course de 33 coureurs, Sam arrive 22e. Combien de coureurs sont arrivés avant Sam ?
-- `905144e3` Dans une course de 34 coureurs, Inès arrive 22e. Combien de coureurs sont arrivés avant Inès ?
-- `cfd52f16` Dans cette suite, quelle est la 16e lettre ?
-- `1ec92c2f` Dans cette suite, quelle est la 8e lettre ?
-- `17311bff` Dans une course de 23 coureurs, Inès arrive 6e. Combien de coureurs sont arrivés avant Inès ?
-- `1cd778dd` Dans une course de 17 coureurs, Inès arrive 16e. Combien de coureurs sont arrivés avant Inès ?
-- `f05d9218` Dans cette suite, quelle est la 10e lettre ?
-- `9ad98b67` Dans cette suite, quelle est la 15e lettre ?
-- `91c5fc11` Dans une course de 32 coureurs, Jade arrive 31e. Combien de coureurs sont arrivés avant Jade ?
-- `7a4b77e1` Dans une course de 21 coureurs, Noé arrive 6e. Combien de coureurs sont arrivés avant Noé ?
-- `280a7c1c` Dans une course de 39 coureurs, Inès arrive 28e. Combien de coureurs sont arrivés avant Inès ?
-- `314aafcd` Dans cette suite, quelle est la 13e lettre ?
-- `6447b122` Dans une course de 29 coureurs, Léo arrive 14e. Combien de coureurs sont arrivés avant Léo ?
-- `6a9d2ff9` Dans cette suite, quelle est la 17e lettre ?
-- `2839d041` Dans une course de 19 coureurs, Inès arrive 18e. Combien de coureurs sont arrivés avant Inès ?
-- `fa905818` Dans une course de 18 coureurs, Sam arrive 14e. Combien de coureurs sont arrivés avant Sam ?
-- `57bde931` Dans une course de 40 coureurs, Léo arrive 25e. Combien de coureurs sont arrivés avant Léo ?
-- `e9665ba8` Dans une course de 37 coureurs, Sam arrive 11e. Combien de coureurs sont arrivés avant Sam ?
-- `f342800f` Dans une course de 37 coureurs, Lou arrive 21e. Combien de coureurs sont arrivés avant Lou ?
-- `81fa6121` Dans une course de 40 coureurs, Inès arrive 30e. Combien de coureurs sont arrivés avant Inès ?
-- `e93c7c1b` Dans cette suite, quelle est la 11e lettre ?
-- `a0d09ee4` Dans cette suite, quelle est la 14e lettre ?
-- `804955ce` Dans une course de 22 coureurs, Lou arrive 13e. Combien de coureurs sont arrivés avant Lou ?
-- `58aaac59` Dans une course de 30 coureurs, Noé arrive 28e. Combien de coureurs sont arrivés avant Noé ?
-- `3b52f25d` Dans une course de 100 coureurs, Jade arrive 31e. Combien de coureurs sont arrivés avant Jade ?
-- `945b70e1` Dans cette suite, quelle est la 66e lettre ?
-- `fd5110c2` Dans cette suite, quelle est la 49e lettre ?
-- `9573e197` Dans cette suite, quelle est la 82e lettre ?
-- `53ac75d0` Dans cette suite, quelle est la 72e lettre ?
-- `3529c4ac` Dans une course de 82 coureurs, Inès arrive 80e. Combien de coureurs sont arrivés avant Inès ?
-- `7a0f2924` Dans une course de 69 coureurs, Lou arrive 12e. Combien de coureurs sont arrivés avant Lou ?
-- `630d27c7` Dans cette suite, quelle est la 46e lettre ?
-- `9505de9b` Dans une course de 78 coureurs, Jade arrive 31e. Combien de coureurs sont arrivés avant Jade ?
-- `d1d69028` Dans cette suite, quelle est la 98e lettre ?
-- `cbf8a86d` Dans cette suite, quelle est la 79e lettre ?
-- `d74a2424` Dans une course de 76 coureurs, Lou arrive 70e. Combien de coureurs sont arrivés avant Lou ?
-- `1baacec7` Dans cette suite, quelle est la 33e lettre ?
-- `6bf15bae` Dans une course de 73 coureurs, Lou arrive 59e. Combien de coureurs sont arrivés avant Lou ?
-- `be0000cc` Dans cette suite, quelle est la 29e lettre ?
-- `d40872bc` Dans une course de 73 coureurs, Lou arrive 35e. Combien de coureurs sont arrivés avant Lou ?
-- `682c4635` Dans cette suite, quelle est la 62e lettre ?
-- `02a70820` Dans une course de 76 coureurs, Inès arrive 18e. Combien de coureurs sont arrivés avant Inès ?
-- `47222dba` Dans une course de 68 coureurs, Noé arrive 42e. Combien de coureurs sont arrivés avant Noé ?
-- `a0d8a706` Dans une course de 81 coureurs, Inès arrive 9e. Combien de coureurs sont arrivés avant Inès ?
-- `a51bd627` Dans une course de 77 coureurs, Inès arrive 5e. Combien de coureurs sont arrivés avant Inès ?
-- `33f7feb3` Dans une course de 88 coureurs, Léo arrive 41e. Combien de coureurs sont arrivés avant Léo ?
-- `ccc29289` Dans une course de 79 coureurs, Lou arrive 10e. Combien de coureurs sont arrivés avant Lou ?
-- `56570f91` Dans une course de 82 coureurs, Inès arrive 54e. Combien de coureurs sont arrivés avant Inès ?
-- `db147aaa` Dans cette suite, quelle est la 78e lettre ?
-- `85e39755` Dans une course de 92 coureurs, Lou arrive 28e. Combien de coureurs sont arrivés avant Lou ?
-- `46034740` Dans une course de 60 coureurs, Jade arrive 8e. Combien de coureurs sont arrivés avant Jade ?
-- `aa51194e` Dans une course de 85 coureurs, Noé arrive 7e. Combien de coureurs sont arrivés avant Noé ?
-- `a263110b` Dans cette suite, quelle est la 86e lettre ?
-- `d934c82d` Dans cette suite, quelle est la 40e lettre ?
-- `e7db0185` Presque ! Avant le cinquième, il y a quatre coureurs : on enlève toujours un.
-- `b459664f` Presque ! Le motif se répète : compte de motif en motif.
-- `49e6875d` **(anglais)** Where is the cat?
-- `c14aa175` **(anglais)** This is a cat.
-- `b1ed8bbb` **(anglais)** Where is the dog?
-- `0ccaba43` **(anglais)** This is a dog.
-- `7830fc51` **(anglais)** Where is the rabbit?
-- `8e8ee8f7` **(anglais)** This is a rabbit.
-- `365964d0` **(anglais)** Where is the hen?
-- `bdfdf6b4` **(anglais)** This is a hen.
-- `e2396aae` **(anglais)** Where is the duck?
-- `bc9a28ec` **(anglais)** This is a duck.
-- `93bfc634` **(anglais)** Where is the sheep?
-- `861cecb0` **(anglais)** This is a sheep.
-- `07a46534` **(anglais)** Where is the cow?
-- `dd21182c` **(anglais)** This is a cow.
-- `117fadf0` **(anglais)** Where is the mouse?
-- `14ba3574` **(anglais)** This is a mouse.
-- `09061fe0` **(anglais)** Where is the bird?
-- `04605d56` **(anglais)** This is a bird.
-- `c665d4d3` **(anglais)** Where is the fish?
-- `ed58a889` **(anglais)** This is a fish.
-- `23459b10` **(anglais)** Where is the butterfly?
-- `78337160` **(anglais)** This is a butterfly.
-- `d1a78306` **(anglais)** Where is the snail?
-- `52ddb732` **(anglais)** This is a snail.
-- `18c6921c` **(anglais)** Where is the tortoise?
-- `9068151e` **(anglais)** This is a tortoise.
-- `fb09f568` **(anglais)** Where is the ladybird?
-- `8ef6f81e` **(anglais)** This is a ladybird.
-- `ca3ebe81` **(anglais)** Where is the apple?
-- `6293bd35` **(anglais)** This is an apple.
-- `2eda6286` **(anglais)** Where is the banana?
-- `a533b330` **(anglais)** This is a banana.
-- `84d978e9` **(anglais)** Where is the pear?
-- `9ff32dd7` **(anglais)** This is a pear.
-- `7f2bc0ce` **(anglais)** Where is the strawberry?
-- `3edec9b0` **(anglais)** This is a strawberry.
-- `15480bea` **(anglais)** Where is the cherry?
-- `0f4d7f68` **(anglais)** This is a cherry.
-- `7510679b` **(anglais)** Where is the tomato?
-- `eae33bd9` **(anglais)** This is a tomato.
-- `dc5a30e0` **(anglais)** Where is the lemon?
-- `1ceec5d0` **(anglais)** This is a lemon.
-- `a897840c` **(anglais)** Where is the carrot?
-- `8838174e` **(anglais)** This is a carrot.
-- `66cbe763` **(anglais)** Where is the pineapple?
-- `b21b2cf7` **(anglais)** This is a pineapple.
-- `5d846dc3` **(anglais)** Where is the mushroom?
-- `b850d265` **(anglais)** This is a mushroom.
-- `9353705a` **(anglais)** Where is the ball?
-- `8d9df8ec` **(anglais)** This is a ball.
-- `ce94ffc9` **(anglais)** Where is the teddy bear?
-- `a2ae469f` **(anglais)** This is a teddy bear.
-- `3967348a` **(anglais)** Where is the book?
-- `93843db4` **(anglais)** This is a book.
-- `562b4262` **(anglais)** Where is the pencil?
-- `7e7cbf20` **(anglais)** This is a pencil.
-- `23232277` **(anglais)** Where is the bag?
-- `00a54b2b` **(anglais)** This is a bag.
-- `6abf7a82` **(anglais)** Where is the hat?
-- `d2a8fe8a` **(anglais)** This is a hat.
-- `7dc958dc` **(anglais)** Where is the key?
-- `2242f530` **(anglais)** This is a key.
-- `2f3e0da0` **(anglais)** Where is the present?
-- `ed6ae2d0` **(anglais)** This is a present.
-- `655f8bf5` **(anglais)** Where is the cup?
-- `dcc3a60d` **(anglais)** This is a cup.
-- `49f591e7` **(anglais)** Where is the car?
-- `414fe823` **(anglais)** This is a car.
-- `65cebd52` **(anglais)** Where is the bike?
-- `6a0f66ec` **(anglais)** This is a bike.
-- `2e1b98bf` **(anglais)** Where is the boat?
-- `21295261` **(anglais)** This is a boat.
-- `07587b93` **(anglais)** Where is the plane?
-- `b3471903` **(anglais)** This is a plane.
-- `4d963d4d` **(anglais)** Where is the house?
-- `f01690dd` **(anglais)** This is a house.
-- `b23f6847` **(anglais)** Where is the sun?
-- `a91cf703` **(anglais)** This is a sun.
-- `dd5c5716` **(anglais)** Where is the moon?
-- `3c49c5b0` **(anglais)** This is a moon.
-- `fd8a8041` **(anglais)** Where is the star?
-- `f8ab48bf` **(anglais)** This is a star.
-- `cc17c45e` **(anglais)** Where is the cloud?
-- `2821b7ee` **(anglais)** This is a cloud.
-- `d28c1614` **(anglais)** Where is the flower?
-- `a61aa56a` **(anglais)** This is a flower.
-- `01062969` **(anglais)** Where is the tree?
-- `5087f03f` **(anglais)** This is a tree.
-- `f283cca1` **(anglais)** Where is the leaf?
-- `86ac1307` **(anglais)** This is a leaf.
-- `2c6ea6e6` **(anglais)** Show me red.
-- `938bf3f1` **(anglais)** This is red.
-- `ec6c7ae9` **(anglais)** Show me blue.
-- `5e36a5c8` **(anglais)** This is blue.
-- `2d5f6b55` **(anglais)** Show me yellow.
-- `c1d5a848` **(anglais)** This is yellow.
-- `ed13b2c6` **(anglais)** Show me green.
-- `71f58ab5` **(anglais)** This is green.
-- `43ff09ef` **(anglais)** Show me orange.
-- `442e0572` **(anglais)** This is orange.
-- `20480749` **(anglais)** Show me pink.
-- `57c2c7cc` **(anglais)** This is pink.
-- `17544ab3` **(anglais)** Show me purple.
-- `3cff86a6` **(anglais)** This is purple.
-- `12f0934e` **(anglais)** Show me black.
-- `26c032d5` **(anglais)** This is black.
-- `7b93e668` **(anglais)** Show me white.
-- `b39ddfef` **(anglais)** This is white.
-- `73725b23` **(anglais)** Show me brown.
-- `4b5fd54c` **(anglais)** This is brown.
-- `b07a1bf4` **(anglais)** Touch number one.
-- `7720ae38` **(anglais)** This is one.
-- `e55a5e32` **(anglais)** Touch number two.
-- `ec015536` **(anglais)** This is two.
-- `e63349cc` **(anglais)** Touch number three.
-- `2c4d3100` **(anglais)** This is three.
-- `5df8ee9c` **(anglais)** Touch number four.
-- `d0db2a28` **(anglais)** This is four.
-- `228705e4` **(anglais)** Touch number five.
-- `d0727a90` **(anglais)** This is five.
-- `3c54c94c` **(anglais)** Touch number six.
-- `73b67a08` **(anglais)** This is six.
-- `30f98a4b` **(anglais)** Touch number seven.
-- `ef539427` **(anglais)** This is seven.
-- `d42d1839` **(anglais)** Touch number eight.
-- `12e2ab3d` **(anglais)** This is eight.
-- `6027dad4` **(anglais)** Touch number nine.
-- `b1693240` **(anglais)** This is nine.
-- `2d9be835` **(anglais)** Touch number ten.
-- `59972cf9` **(anglais)** This is ten.
-- `4ddb7863` **(anglais)** Touch number eleven.
-- `711a5c07` **(anglais)** This is eleven.
-- `4a8da77b` **(anglais)** Touch number twelve.
-- `f9a1504f` **(anglais)** This is twelve.
-- `74952475` **(anglais)** Touch number thirteen.
-- `f4cf3da1` **(anglais)** This is thirteen.
-- `2aa6eed4` **(anglais)** Touch number fourteen.
-- `f7c80480` **(anglais)** This is fourteen.
-- `42e29ce7` **(anglais)** Touch number fifteen.
-- `9c4ea353` **(anglais)** This is fifteen.
-- `d504f8e4` **(anglais)** Touch number sixteen.
-- `c684dbe0` **(anglais)** This is sixteen.
-- `65d28a2b` **(anglais)** Touch number seventeen.
-- `d74f3af7` **(anglais)** This is seventeen.
-- `e2e70f7f` **(anglais)** Touch number eighteen.
-- `3520fde3` **(anglais)** This is eighteen.
-- `218ca4fc` **(anglais)** Touch number nineteen.
-- `55de77c8` **(anglais)** This is nineteen.
-- `5028411b` **(anglais)** Touch number twenty.
-- `65a3ae87` **(anglais)** This is twenty.
+- `297f9578` Vivant ou non vivant ? Le chat.
+- `e8517d62` Vivant, non vivant, ou fabriqué par un être vivant ? Le chat.
+- `e83a958c` Le chat est vivant : il naît, il grandit, il se nourrit.
+- `de5e3a39` Vivant ou non vivant ? Le chien.
+- `f96d617b` Vivant, non vivant, ou fabriqué par un être vivant ? Le chien.
+- `d9b5db8d` Le chien est vivant : il naît, il grandit, il se nourrit.
+- `c48dd578` Vivant ou non vivant ? Le lapin.
+- `ed957e86` Vivant, non vivant, ou fabriqué par un être vivant ? Le lapin.
+- `e9342b88` Le lapin est vivant : il naît, il grandit, il se nourrit.
+- `36f5276b` Vivant ou non vivant ? La poule.
+- `328426c1` Vivant, non vivant, ou fabriqué par un être vivant ? La poule.
+- `cb9fcebf` La poule est vivante : elle naît, elle grandit, elle se nourrit.
+- `4bbdb040` Vivant ou non vivant ? L'escargot.
+- `297dd67a` Vivant, non vivant, ou fabriqué par un être vivant ? L'escargot.
+- `5833ceb4` L'escargot est vivant : il naît, il grandit, il se nourrit.
+- `a259b782` Vivant ou non vivant ? L'oiseau.
+- `1d9242f0` Vivant, non vivant, ou fabriqué par un être vivant ? L'oiseau.
+- `983bcdce` L'oiseau est vivant : il naît, il grandit, il se nourrit.
+- `73b394d7` Vivant ou non vivant ? Le poisson.
+- `ea44576d` Vivant, non vivant, ou fabriqué par un être vivant ? Le poisson.
+- `f086a74b` Le poisson est vivant : il naît, il grandit, il se nourrit.
+- `b2d53dad` Vivant ou non vivant ? Le papillon.
+- `3111f633` Vivant, non vivant, ou fabriqué par un être vivant ? Le papillon.
+- `06bd2835` Le papillon est vivant : il naît, il grandit, il se nourrit.
+- `71f02361` Vivant ou non vivant ? La coccinelle.
+- `6f6af133` Vivant, non vivant, ou fabriqué par un être vivant ? La coccinelle.
+- `d0fb1531` La coccinelle est vivante : elle naît, elle grandit, elle se nourrit.
+- `e7cbe39e` Vivant ou non vivant ? La grenouille.
+- `c6816b5c` Vivant, non vivant, ou fabriqué par un être vivant ? La grenouille.
+- `5f16e88c` La grenouille est vivante : elle naît, elle grandit, elle se nourrit.
+- `cebf2a10` Vivant ou non vivant ? Le ver de terre.
+- `3e48fc1e` Vivant, non vivant, ou fabriqué par un être vivant ? Le ver de terre.
+- `e2baf320` Le ver de terre est vivant : il naît, il grandit, il se nourrit.
+- `93555a04` Vivant ou non vivant ? La fourmi.
+- `399eedf6` Vivant, non vivant, ou fabriqué par un être vivant ? La fourmi.
+- `6a7f9f5e` La fourmi est vivante : elle naît, elle grandit, elle se nourrit.
+- `9dd2cd44` Vivant ou non vivant ? L'écureuil.
+- `d3855442` Vivant, non vivant, ou fabriqué par un être vivant ? L'écureuil.
+- `d5a7293c` L'écureuil est vivant : il naît, il grandit, il se nourrit.
+- `fa14873a` Vivant ou non vivant ? L'arbre.
+- `4b930240` Vivant, non vivant, ou fabriqué par un être vivant ? L'arbre.
+- `85d0c2ce` L'arbre est vivant : il naît, il grandit, il se nourrit.
+- `6582b91c` Vivant ou non vivant ? La fleur.
+- `36382d7e` Vivant, non vivant, ou fabriqué par un être vivant ? La fleur.
+- `7dd890c6` La fleur est vivante : elle naît, elle grandit, elle se nourrit.
+- `648718ec` Vivant ou non vivant ? Le champignon.
+- `1a1f9936` Vivant, non vivant, ou fabriqué par un être vivant ? Le champignon.
+- `33721c58` Le champignon est vivant : il naît, il grandit, il se nourrit.
+- `d1c5b47b` Vivant ou non vivant ? L'eau.
+- `9fbe0c1d` Vivant, non vivant, ou fabriqué par un être vivant ? L'eau.
+- `27e120fc` L'eau n'est pas vivante : elle ne se nourrit pas, elle ne fait pas de petits.
+- `56fa0e5a` Vivant ou non vivant ? Le soleil.
+- `52c49fb8` Vivant, non vivant, ou fabriqué par un être vivant ? Le soleil.
+- `fcc42cc6` Le soleil n'est pas vivant : il ne se nourrit pas, il ne fait pas de petits.
+- `b8a0a58c` Vivant ou non vivant ? La lune.
+- `4a5486ee` Vivant, non vivant, ou fabriqué par un être vivant ? La lune.
+- `c7c3ab95` La lune n'est pas vivante : elle ne se nourrit pas, elle ne fait pas de petits.
+- `ebb28c2e` Vivant ou non vivant ? L'étoile.
+- `158b37b0` Vivant, non vivant, ou fabriqué par un être vivant ? L'étoile.
+- `7c0ec677` L'étoile n'est pas vivante : elle ne se nourrit pas, elle ne fait pas de petits.
+- `141777f2` Vivant ou non vivant ? La neige.
+- `4ec35c6c` Vivant, non vivant, ou fabriqué par un être vivant ? La neige.
+- `511ae99b` La neige n'est pas vivante : elle ne se nourrit pas, elle ne fait pas de petits.
+- `26dce1d2` Vivant ou non vivant ? Le sel.
+- `c19d6c88` Vivant, non vivant, ou fabriqué par un être vivant ? Le sel.
+- `3184d0b6` Le sel n'est pas vivant : il ne se nourrit pas, il ne fait pas de petits.
+- `2cc96bdc` Vivant, non vivant, ou fabriqué par un être vivant ? L'œuf.
+- `a012a065` L'œuf n'est pas vivant, mais il est pondu par un être vivant : la poule.
+- `83ad80d2` Vivant, non vivant, ou fabriqué par un être vivant ? Le lait.
+- `a7955b98` Le lait n'est pas vivant, mais il est fabriqué par un être vivant : la vache.
+- `0b5ca141` Vivant, non vivant, ou fabriqué par un être vivant ? La laine.
+- `47a01a53` La laine n'est pas vivante, mais elle est fabriquée par un être vivant : le mouton.
+- `622d9c7d` Vivant, non vivant, ou fabriqué par un être vivant ? Le miel.
+- `fe7ff6a5` Le miel n'est pas vivant, mais il est fabriqué par des êtres vivants : les abeilles.
+- `6d982cfa` Vivant, non vivant, ou fabriqué par un être vivant ? La toile d'araignée.
+- `833d9115` La toile d'araignée n'est pas vivante, mais elle est tissée par un être vivant : l'araignée.
+- `79f38cde` Où vit le poisson ? Dans la mare, dans le sol, ou dans les arbres ?
+- `5eba5646` Le poisson vit dans la mare.
+- `6def6fb7` Où vit la grenouille ? Dans la mare, dans le sol, ou dans les arbres ?
+- `134ceb2d` La grenouille vit dans la mare.
+- `7caef244` Où vit le canard ? Dans la mare, dans le sol, ou dans les arbres ?
+- `0cf096c6` Le canard vit dans la mare.
+- `df8d9475` Où vit le ver de terre ? Dans la mare, dans le sol, ou dans les arbres ?
+- `b90ee498` Le ver de terre vit dans le sol.
+- `91473a45` Où vit la fourmi ? Dans la mare, dans le sol, ou dans les arbres ?
+- `9ba8e030` La fourmi vit dans le sol.
+- `0925bc8f` Où vit l'écureuil ? Dans la mare, dans le sol, ou dans les arbres ?
+- `6b5be85e` L'écureuil vit dans les arbres.
+- `8ef846bd` Où vit l'oiseau ? Dans la mare, dans le sol, ou dans les arbres ?
+- `a6245214` L'oiseau vit dans les arbres.
+- `477ac812` Où est la tête ? Touche le bon dessin.
+- `478ec829` Regarde : le point rouge montre la tête.
+- `f8ff8a47` Où est le bras ? Touche le bon dessin.
+- `3f3f1c92` Regarde : le point rouge montre le bras.
+- `4cdff7a2` Où est la main ? Touche le bon dessin.
+- `091905b1` Regarde : le point rouge montre la main.
+- `7233b179` Où est le ventre ? Touche le bon dessin.
+- `866e984c` Regarde : le point rouge montre le ventre.
+- `cb0e436e` Où est la jambe ? Touche le bon dessin.
+- `49ef28cd` Regarde : le point rouge montre la jambe.
+- `4c8f4a85` Où est le pied ? Touche le bon dessin.
+- `ca40ec78` Regarde : le point rouge montre le pied.
+- `2a80173e` Où est le cou ? Touche le bon dessin.
+- `16388df5` Regarde : le point rouge montre le cou.
+- `898687e5` Où est l'épaule ? Touche le bon dessin.
+- `64c9d3f8` Regarde : le point rouge montre l'épaule.
+- `d1ddd3ed` Où est le coude ? Touche le bon dessin.
+- `2ec11658` Regarde : le point rouge montre le coude.
+- `080c54ff` Où est le poignet ? Touche le bon dessin.
+- `a8bb1d4a` Regarde : le point rouge montre le poignet.
+- `cbfd4258` Où est la hanche ? Touche le bon dessin.
+- `a31ec07f` Regarde : le point rouge montre la hanche.
+- `9df772d1` Où est le genou ? Touche le bon dessin.
+- `5337d30c` Regarde : le point rouge montre le genou.
+- `fad4c335` Où est la cheville ? Touche le bon dessin.
+- `8f0ea068` Regarde : le point rouge montre la cheville.
+- `8786992e` Le coude : est-ce que ça plie, ou est-ce que ça tourne ?
+- `32a255c0` Le coude plie et se déplie.
+- `d31e593e` Le genou : est-ce que ça plie, ou est-ce que ça tourne ?
+- `b7adba50` Le genou plie et se déplie.
+- `6aa8e1d5` Le cou : est-ce que ça plie, ou est-ce que ça tourne ?
+- `dec93bae` Le cou peut tourner.
+- `a9611802` L'épaule : est-ce que ça plie, ou est-ce que ça tourne ?
+- `e88baec5` L'épaule peut tourner.
+- `350741cc` Le poignet : est-ce que ça plie, ou est-ce que ça tourne ?
+- `288cad6b` Le poignet peut tourner.
+- `63715323` La hanche : est-ce que ça plie, ou est-ce que ça tourne ?
+- `cc723f28` La hanche peut tourner.
+- `b53c9e8a` La cheville : est-ce que ça plie, ou est-ce que ça tourne ?
+- `a6bbb9bd` La cheville peut tourner.
+- `c04d5cc5` Dans quelle famille ranges-tu la pomme ?
+- `dba2aa4c` La pomme va avec les fruits et légumes.
+- `b093e452` Dans quelle famille ranges-tu la banane ?
+- `e67d44f9` La banane va avec les fruits et légumes.
+- `2abf25ca` Dans quelle famille ranges-tu la poire ?
+- `b06d1ca1` La poire va avec les fruits et légumes.
+- `f4c4d60e` Dans quelle famille ranges-tu la cerise ?
+- `8dabd6d5` La cerise va avec les fruits et légumes.
+- `e94acdb3` Dans quelle famille ranges-tu la tomate ?
+- `1f26a3ea` La tomate va avec les fruits et légumes.
+- `12ec50d9` Dans quelle famille ranges-tu la carotte ?
+- `ecf24df0` La carotte va avec les fruits et légumes.
+- `c1b6c7d1` Dans quelle famille ranges-tu la fraise ?
+- `69b83998` La fraise va avec les fruits et légumes.
+- `afcd22ae` Dans quelle famille ranges-tu la viande ?
+- `7e250503` La viande va avec la viande, le poisson et les œufs.
+- `56a03894` Dans quelle famille ranges-tu le poisson ?
+- `92ee5855` Le poisson va avec la viande, le poisson et les œufs.
+- `b69fa3a3` Dans quelle famille ranges-tu l'œuf ?
+- `47bff588` L'œuf va avec la viande, le poisson et les œufs.
+- `3516ba05` Dans quelle famille ranges-tu le lait ?
+- `47849789` Le lait va avec les produits laitiers.
+- `44ee7e18` Dans quelle famille ranges-tu le fromage ?
+- `68d2b4ee` Le fromage va avec les produits laitiers.
+- `eb0cec53` Dans quelle famille ranges-tu le yaourt ?
+- `327b26ef` Le yaourt va avec les produits laitiers.
+- `6c779e43` Dans quelle famille ranges-tu le pain ?
+- `726ddbaf` Le pain va avec les féculents.
+- `ee0df9b4` Dans quelle famille ranges-tu les pâtes ?
+- `68bbf5fa` Les pâtes vont avec les féculents.
+- `4737ec78` Dans quelle famille ranges-tu la pomme de terre ?
+- `928c375e` La pomme de terre va avec les féculents.
+- `fcbb1ce4` Dans quelle famille ranges-tu le beurre ?
+- `6cae6510` Le beurre va avec les matières grasses.
+- `ba9d12e4` Dans quelle famille ranges-tu l'huile ?
+- `62b00c60` L'huile va avec les matières grasses.
+- `54628504` Dans quelle famille ranges-tu l'eau ?
+- `1a5a2891` L'eau va avec les boissons.
+- `e7fd0118` D'où vient la pomme ? D'un animal, d'une plante, ou d'un minéral ?
+- `8d1927b9` La pomme vient d'une plante.
+- `2d0adbbf` D'où vient la banane ? D'un animal, d'une plante, ou d'un minéral ?
+- `7adaf352` La banane vient d'une plante.
+- `c4b46edd` D'où vient la poire ? D'un animal, d'une plante, ou d'un minéral ?
+- `065fd50a` La poire vient d'une plante.
+- `5ce8455b` D'où vient la cerise ? D'un animal, d'une plante, ou d'un minéral ?
+- `40050e36` La cerise vient d'une plante.
+- `837f588c` D'où vient la tomate ? D'un animal, d'une plante, ou d'un minéral ?
+- `840ede3b` La tomate vient d'une plante.
+- `249a1824` D'où vient la carotte ? D'un animal, d'une plante, ou d'un minéral ?
+- `c188a425` La carotte vient d'une plante.
+- `fa1741d2` D'où vient la fraise ? D'un animal, d'une plante, ou d'un minéral ?
+- `12ee4ffd` La fraise vient d'une plante.
+- `87c01333` D'où vient la viande ? D'un animal, d'une plante, ou d'un minéral ?
+- `78741ba3` La viande vient d'un animal.
+- `245d9bef` D'où vient le poisson ? D'un animal, d'une plante, ou d'un minéral ?
+- `ba993201` Le poisson vient d'un animal.
+- `91687fa0` D'où vient l'œuf ? D'un animal, d'une plante, ou d'un minéral ?
+- `a8344b2e` L'œuf vient d'un animal : il est pondu par la poule.
+- `e5bb1796` D'où vient le lait ? D'un animal, d'une plante, ou d'un minéral ?
+- `0affdb88` Le lait vient d'un animal : il vient de la vache.
+- `6adcd83b` D'où vient le fromage ? D'un animal, d'une plante, ou d'un minéral ?
+- `11524ffa` Le fromage vient d'un animal : il est fait avec du lait.
+- `da31b064` D'où vient le yaourt ? D'un animal, d'une plante, ou d'un minéral ?
+- `dbf65109` Le yaourt vient d'un animal : il est fait avec du lait.
+- `6f6e47dc` D'où vient le pain ? D'un animal, d'une plante, ou d'un minéral ?
+- `459f7525` Le pain vient d'une plante : il est fait avec du blé.
+- `e1e212dc` D'où viennent les pâtes ? D'un animal, d'une plante, ou d'un minéral ?
+- `1ed02d47` Les pâtes viennent d'une plante : elles sont faites avec du blé.
+- `6a81dca5` D'où vient la pomme de terre ? D'un animal, d'une plante, ou d'un minéral ?
+- `ebd2d89c` La pomme de terre vient d'une plante.
+- `4668f745` D'où vient le beurre ? D'un animal, d'une plante, ou d'un minéral ?
+- `af540586` Le beurre vient d'un animal : il est fait avec du lait.
+- `8a5abe11` D'où vient l'huile ? D'un animal, d'une plante, ou d'un minéral ?
+- `588ad7bf` L'huile vient d'une plante : elle est faite avec des olives ou des graines.
+- `f8c4c5f9` D'où vient l'eau ? D'un animal, d'une plante, ou d'un minéral ?
+- `c1dc761e` L'eau vient de la nature, ni d'un animal ni d'une plante : c'est un minéral.
+- `275b20ee` D'où vient le sel ? D'un animal, d'une plante, ou d'un minéral ?
+- `ee927913` Le sel vient de la mer ou des roches : c'est un minéral.
+- `4c41d1dc` Quel objet est le plus lourd ?
+- `84482c79` Quel objet est le plus léger ?
+- `1adf8791` Les deux balances t'aident. Quel est l'objet le plus lourd des trois ?
+- `634cad14` Les deux balances t'aident. Quel est l'objet le plus léger des trois ?
+- `57799935` La plume est la plus lourde : son plateau descend.
+- `cbca8eb8` La plume est la plus légère : son plateau monte.
+- `36f6bf8e` La plume est la plus lourde des trois.
+- `e68b52da` La plume est la plus légère des trois.
+- `51a275af` Le ballon est le plus lourd : son plateau descend.
+- `f17661a9` Le ballon est le plus léger : son plateau monte.
+- `230b8d3c` Le ballon est le plus lourd des trois.
+- `6ffb734b` Le ballon est le plus léger des trois.
+- `362edffc` La bille est la plus lourde : son plateau descend.
+- `12c4d739` La bille est la plus légère : son plateau monte.
+- `1c0c16ef` La bille est la plus lourde des trois.
+- `ba3461db` La bille est la plus légère des trois.
+- `2477846e` La clé est la plus lourde : son plateau descend.
+- `c0af025f` La clé est la plus légère : son plateau monte.
+- `896798b5` La clé est la plus lourde des trois.
+- `fd40fdd1` La clé est la plus légère des trois.
+- `54f09f4c` La cuillère est la plus lourde : son plateau descend.
+- `121264a9` La cuillère est la plus légère : son plateau monte.
+- `cc6ecfbf` La cuillère est la plus lourde des trois.
+- `c7fe9e4b` La cuillère est la plus légère des trois.
+- `0f2194da` La pomme est la plus lourde : son plateau descend.
+- `cc5b5fab` La pomme est la plus légère : son plateau monte.
+- `e0f851f9` La pomme est la plus lourde des trois.
+- `6940ebb5` La pomme est la plus légère des trois.
+- `ebb67718` La tasse est la plus lourde : son plateau descend.
+- `d57403e5` La tasse est la plus légère : son plateau monte.
+- `aa8a6cc3` La tasse est la plus lourde des trois.
+- `d40dd15f` La tasse est la plus légère des trois.
+- `448a1c7d` Le livre est le plus lourd : son plateau descend.
+- `b4e4d503` Le livre est le plus léger : son plateau monte.
+- `853fde86` Le livre est le plus lourd des trois.
+- `d053a15d` Le livre est le plus léger des trois.
+- `a934d132` Le caillou est le plus lourd : son plateau descend.
+- `089465c8` Le caillou est le plus léger : son plateau monte.
+- `615fb3a1` Le caillou est le plus lourd des trois.
+- `d263c8aa` Le caillou est le plus léger des trois.
+- `62b317ae` Dans la pluie, l'eau est-elle liquide ou solide ?
+- `abf955b6` Dans la pluie, l'eau est liquide : elle coule.
+- `074c40c3` Dans la mer, l'eau est-elle liquide ou solide ?
+- `75a319d5` Dans la mer, l'eau est liquide : elle coule.
+- `75df9899` Dans la cascade, l'eau est-elle liquide ou solide ?
+- `b414d937` Dans la cascade, l'eau est liquide : elle coule.
+- `70ff2b1e` Dans la rivière, l'eau est-elle liquide ou solide ?
+- `b9005fa6` Dans la rivière, l'eau est liquide : elle coule.
+- `b9a20170` Dans la bouteille, l'eau est-elle liquide ou solide ?
+- `a1403bfc` Dans la bouteille, l'eau est liquide : elle coule.
+- `514250e3` Dans la neige, l'eau est-elle liquide ou solide ?
+- `56b03422` Dans la neige, l'eau est solide : c'est de la glace, elle garde sa forme.
+- `e3d5a001` Dans la grêle, l'eau est-elle liquide ou solide ?
+- `1c1ed2ac` Dans la grêle, l'eau est solide : c'est de la glace, elle garde sa forme.
+- `b121f1dd` Dans les glaçons, l'eau est-elle liquide ou solide ?
+- `65257da8` Dans les glaçons, l'eau est solide : c'est de la glace, elle garde sa forme.
+- `bc700016` Dans le glacier, l'eau est-elle liquide ou solide ?
+- `9d1a64b3` Dans le glacier, l'eau est solide : c'est de la glace, elle garde sa forme.
+- `4bcc7e69` Dans la banquise, l'eau est-elle liquide ou solide ?
+- `8d087684` Dans la banquise, l'eau est solide : c'est de la glace, elle garde sa forme.
+- `e182b285` Dans le bonhomme de neige, l'eau est-elle liquide ou solide ?
+- `572dd280` Dans le bonhomme de neige, l'eau est solide : c'est de la glace, elle garde sa forme.
+- `f3c5643b` Quelle température montre le thermomètre ?
+- `ca584f9f` Le liquide rouge s'arrête à 0 : il fait 0 degré.
+- `d5e6fb7f` Le liquide rouge s'arrête à 1 : il fait 1 degré.
+- `abf4902e` Le liquide rouge s'arrête à 2 : il fait 2 degrés.
+- `8438fdf6` Le liquide rouge s'arrête à 3 : il fait 3 degrés.
+- `acf98c52` Le liquide rouge s'arrête à 4 : il fait 4 degrés.
+- `fb3de8b2` Le liquide rouge s'arrête à 5 : il fait 5 degrés.
+- `8d551c56` Le liquide rouge s'arrête à 6 : il fait 6 degrés.
+- `0f1fe2be` Le liquide rouge s'arrête à 7 : il fait 7 degrés.
+- `153cec52` Le liquide rouge s'arrête à 8 : il fait 8 degrés.
+- `dbd00e92` Le liquide rouge s'arrête à 9 : il fait 9 degrés.
+- `8d33dea6` Le liquide rouge s'arrête à 10 : il fait 10 degrés.
+- `d31fe30c` Le liquide rouge s'arrête à 11 : il fait 11 degrés.
+- `047509b6` Le liquide rouge s'arrête à 12 : il fait 12 degrés.
+- `06b67b78` Le liquide rouge s'arrête à 13 : il fait 13 degrés.
+- `ff50bed6` Le liquide rouge s'arrête à 14 : il fait 14 degrés.
+- `98f0e5b4` Le liquide rouge s'arrête à 15 : il fait 15 degrés.
+- `debc0b46` Le liquide rouge s'arrête à 16 : il fait 16 degrés.
+- `d03e23a8` Le liquide rouge s'arrête à 17 : il fait 17 degrés.
+- `eeb4eaf6` Le liquide rouge s'arrête à 18 : il fait 18 degrés.
+- `44f8f9fc` Le liquide rouge s'arrête à 19 : il fait 19 degrés.
+- `1ae3867c` Le liquide rouge s'arrête à 20 : il fait 20 degrés.
+- `0415fa52` Le liquide rouge s'arrête à 21 : il fait 21 degrés.
+- `0582b72c` Le liquide rouge s'arrête à 22 : il fait 22 degrés.
+- `d1192196` Le liquide rouge s'arrête à 23 : il fait 23 degrés.
+- `87a7b164` Le liquide rouge s'arrête à 24 : il fait 24 degrés.
+- `c7337d3a` Le liquide rouge s'arrête à 25 : il fait 25 degrés.
+- `13624f74` Le liquide rouge s'arrête à 26 : il fait 26 degrés.
+- `699b3446` Le liquide rouge s'arrête à 27 : il fait 27 degrés.
+- `b65efb5c` Le liquide rouge s'arrête à 28 : il fait 28 degrés.
+- `ee8707d2` Le liquide rouge s'arrête à 29 : il fait 29 degrés.
+- `bd07fbfe` Le liquide rouge s'arrête à 30 : il fait 30 degrés.
+- `a43c982c` Le liquide rouge s'arrête à 31 : il fait 31 degrés.
+- `1d995356` Le liquide rouge s'arrête à 32 : il fait 32 degrés.
+- `863030d0` Le liquide rouge s'arrête à 33 : il fait 33 degrés.
+- `a9c04776` Le liquide rouge s'arrête à 34 : il fait 34 degrés.
+- `6205f0bc` Le liquide rouge s'arrête à 35 : il fait 35 degrés.
+- `88838ece` Le liquide rouge s'arrête à 36 : il fait 36 degrés.
+- `22d5b648` Le liquide rouge s'arrête à 37 : il fait 37 degrés.
+- `fdaf3f7e` Le liquide rouge s'arrête à 38 : il fait 38 degrés.
+- `5b3f35fc` Le liquide rouge s'arrête à 39 : il fait 39 degrés.
+- `34fbd238` Le liquide rouge s'arrête à 40 : il fait 40 degrés.
+- `b2f55971` Le crayon : fabriqué par l'humain, ou trouvé dans la nature ?
+- `a58fe3f4` Le crayon est fabriqué par l'humain : c'est un objet technique.
+- `35b4b3c1` Le livre : fabriqué par l'humain, ou trouvé dans la nature ?
+- `cc3edea4` Le livre est fabriqué par l'humain : c'est un objet technique.
+- `92e075f8` La gomme : fabriqué par l'humain, ou trouvé dans la nature ?
+- `84b40cb4` La gomme est fabriquée par l'humain : c'est un objet technique.
+- `8a59d61f` La règle : fabriqué par l'humain, ou trouvé dans la nature ?
+- `df628145` La règle est fabriquée par l'humain : c'est un objet technique.
+- `f72529af` Le ballon : fabriqué par l'humain, ou trouvé dans la nature ?
+- `3d1dee52` Le ballon est fabriqué par l'humain : c'est un objet technique.
+- `d22a0123` La tasse : fabriqué par l'humain, ou trouvé dans la nature ?
+- `46099cf1` La tasse est fabriquée par l'humain : c'est un objet technique.
+- `27476db1` La clé : fabriqué par l'humain, ou trouvé dans la nature ?
+- `255c4dcb` La clé est fabriquée par l'humain : c'est un objet technique.
+- `05265ff0` Les ciseaux : fabriqué par l'humain, ou trouvé dans la nature ?
+- `51568c5c` Les ciseaux sont fabriqués par l'humain : c'est un objet technique.
+- `8eb48cc8` Le parapluie : fabriqué par l'humain, ou trouvé dans la nature ?
+- `80f52d51` Le parapluie est fabriqué par l'humain : c'est un objet technique.
+- `7d80039b` Le vélo : fabriqué par l'humain, ou trouvé dans la nature ?
+- `af990a56` Le vélo est fabriqué par l'humain : c'est un objet technique.
+- `2daccb94` La branche : fabriqué par l'humain, ou trouvé dans la nature ?
+- `4f146542` La branche est trouvée dans la nature : personne ne l'a fabriquée.
+- `5fb9e07c` Le caillou : fabriqué par l'humain, ou trouvé dans la nature ?
+- `8c2a1c4c` Le caillou est trouvé dans la nature : personne ne l'a fabriqué.
+- `675dda39` La feuille : fabriqué par l'humain, ou trouvé dans la nature ?
+- `65b461fb` La feuille est trouvée dans la nature : personne ne l'a fabriquée.
+- `133cdb35` Le coquillage : fabriqué par l'humain, ou trouvé dans la nature ?
+- `50e285a9` Le coquillage est trouvé dans la nature : personne ne l'a fabriqué.
+- `467c91b2` La plume : fabriqué par l'humain, ou trouvé dans la nature ?
+- `3d89e480` La plume est trouvée dans la nature : personne ne l'a fabriquée.
+- `8149f25d` La pomme de pin : fabriqué par l'humain, ou trouvé dans la nature ?
+- `e2a61657` La pomme de pin est trouvée dans la nature : personne ne l'a fabriquée.
+- `4a48ef60` Il pleut. Que prends-tu pour rester au sec ?
+- `c94e19b9` Le parapluie protège de la pluie.
+- `936a2f08` Il fait très froid. Que mets-tu sur ta tête ?
+- `141cc525` Le bonnet tient la tête au chaud.
+- `39c764e1` Il fait nuit noire. Que prends-tu pour voir ?
+- `7411cf1a` La lampe torche éclaire dans le noir.
+- `a35916c7` Tu veux découper une feuille de papier. Que prends-tu ?
+- `f170d047` Les ciseaux servent à découper.
+- `2a053d68` Tu veux tracer un trait bien droit. Que prends-tu ?
+- `dfad09cd` La règle sert à tracer des traits droits.
+- `256dbff9` L'école est loin. Que prends-tu pour aller plus vite qu'à pied ?
+- `7a326f41` Le vélo permet d'aller plus vite qu'à pied.
+- `bc826455` Tu veux boire ton lait chaud. Que prends-tu ?
+- `40ec5903` La tasse sert à boire.
+- `e587cb53` Ton dessin au crayon a un trait en trop. Que prends-tu pour l'effacer ?
+- `be42ddd4` La gomme sert à effacer le crayon.
+- `173ec3b9` La porte de la maison est fermée. Que prends-tu pour l'ouvrir ?
+- `b5238a14` La clé sert à ouvrir la porte.
+- `5c4cbb5d` Avec quoi fabrique-t-on le pull ?
+- `c4dd8020` Le pull est fabriqué avec la laine du mouton.
+- `33853fe1` Avec quoi fabrique-t-on la cuillère de cuisine ?
+- `0b37f456` La cuillère de cuisine est fabriquée avec du bois.
+- `012619f0` Avec quoi fabrique-t-on la tuile du toit ?
+- `a5c9a0d1` La tuile du toit est fabriquée avec de l'argile.
+- `d6201f68` Tu vas passer à table. Que fais-tu avant de manger ?
+- `f562aede` Avant de manger, on se lave les mains avec du savon.
+- `19cb4705` Tu as fini ton repas du soir. Que fais-tu ?
+- `71d1d79e` Après le repas, on se brosse les dents.
+- `f5533bef` La journée est finie, c'est le soir. De quoi ton corps a-t-il besoin ?
+- `65bda62b` Le sommeil aide ton corps à se reposer et à grandir.
+- `1261f1a5` Tu as joué dans la boue. Que fais-tu en rentrant à la maison ?
+- `ed52e29d` On se lave le corps pour rester propre.
+- `0b49c827` Tu as envie de courir et de jouer dans la cour. Que prends-tu ?
+- `e85535a8` Bouger et jouer chaque jour aide ton corps à rester en forme.
+- `4cc668c1` La bouteille en plastique est vide. Où la jettes-tu ?
+- `47786c78` La bouteille va dans la poubelle de tri : elle sera recyclée.
+- `2e045076` Tu sors de ta chambre. La lumière est restée allumée. Que fais-tu ?
+- `3e561117` On éteint la lumière en sortant : on économise l'énergie.
+- `770bc9af` Tu te brosses les dents. Que fais-tu du robinet ?
+- `2fce833f` On ferme le robinet pendant le brossage : on économise l'eau.
 
 ## Fichiers qui ne servent plus
 

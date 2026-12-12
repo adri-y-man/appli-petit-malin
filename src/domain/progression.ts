@@ -1,4 +1,5 @@
 import { COULEURS, ROUGE, ceinturesDe, rangCouleur } from "./types";
+import { estDomaineDecouverte } from "../data/matieres";
 import type { CeintureDef, Classe, Couleur, Periode, ProgrammeClasse } from "./types";
 
 // Règles des ceintures (voir docs/decisions.md) :
@@ -246,8 +247,8 @@ export function placer(
   const attendue = COULEURS[periode - 1];
   const domaines = Object.fromEntries(
     programme.domaines.map((d): [string, EtatDomaine] => {
-      // L'anglais n'est pas testé et n'est pas estimé : l'enfant le découvre, il part de la ceinture blanche.
-      if (d.id === "anglais") return [d.id, etat.domaines[d.id] ?? { couleur: "blanche", essais: [] }];
+      // Les matières découverte ne sont ni testées ni estimées : l'enfant les apprend en classe, il part de la ceinture blanche.
+      if (estDomaineDecouverte(d.id)) return [d.id, etat.domaines[d.id] ?? { couleur: "blanche", essais: [] }];
       if (!testes.has(d.id)) return [d.id, { couleur: attendue, essais: [], estime: true }];
       const couleur = valides[d.id] ?? "blanche";
       return [d.id, { couleur, essais: [], obtenues: [{ couleur, jour, parTest: true }] }];
@@ -278,8 +279,8 @@ export function rythmeDomaine(etat: EtatProgression, domaineId: string, periode:
 }
 
 export function rythmeGlobal(programme: ProgrammeClasse, etat: EtatProgression, periode: Periode): Rythme {
-  // L'anglais se découvre à son rythme : il ne compte pas dans le rythme de l'année.
-  const r = programme.domaines.filter((d) => !etat.domaines[d.id]?.estime && d.id !== "anglais").map((d) => rythmeDomaine(etat, d.id, periode));
+  // Les matières découverte s'apprennent à leur rythme : elles ne comptent pas dans le rythme de l'année.
+  const r = programme.domaines.filter((d) => !etat.domaines[d.id]?.estime && !estDomaineDecouverte(d.id)).map((d) => rythmeDomaine(etat, d.id, periode));
   if (r.length === 0) return "dans le rythme"; // rien de mesuré pour l'instant
   if (r.includes("à renforcer")) return "à renforcer";
   if (r.every((x) => x === "en avance")) return "en avance";

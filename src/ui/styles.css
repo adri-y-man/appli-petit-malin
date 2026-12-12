@@ -822,3 +822,24 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .suite-lettres { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 340px; margin: 0 auto; font: 900 28px Grandstander, sans-serif; }
 .suite-lettres span { width: 34px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #fff8ee; border: 2px solid #f1dcc3; }
 .suite-lettres .suite-fin { background: none; border: none; }
+
+/* ---------- Sciences et technologie ---------- */
+.dessin-sciences { width: min(64vw, 260px); height: auto; }
+.bonhomme { width: auto; height: min(40vh, 300px); }
+.bonhomme.petit { height: auto; width: 100%; max-height: 150px; }
+.point-corps { animation: point-corps 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes point-corps { 50% { transform: scale(1.25); } }
+.contenu-jeu .question-choix .dessin > svg.thermometre { width: auto; height: min(44vh, 380px); }
+.contenu-jeu .question-choix .dessin > svg.balance { width: 100%; max-width: 520px; }
+.contenu-jeu .question-choix .dessin > svg.balance.deux-balances { width: auto; height: min(50vh, 440px); max-width: 100%; }
+.choix .categorie { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.choix.images .choix-bouton .categorie svg { width: 100%; max-width: 76px; height: auto; }
+.choix.images .choix-bouton .categorie svg.groupe { max-width: 132px; }
+.categorie-nom { font-family: Andika, "Nunito", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.15; text-align: center; text-wrap: balance; }
+.choix.images.deux .categorie-nom { font-size: 20px; }
+.choix .degres { white-space: nowrap; }
+.choix.jeu-sciences-thermometre .choix-bouton { font-size: 30px; }
+.matiere + .matiere { margin-top: 14px; }
+.matiere-nom { font-family: var(--titre); font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--doux); margin: 0 0 8px; }
+.choix.jeu-sciences-corps .choix-bouton { padding: 6px 4px; }
+.choix.jeu-sciences-corps .choix-bouton svg.bonhomme.petit { max-width: none; width: 100%; max-height: 230px; }
