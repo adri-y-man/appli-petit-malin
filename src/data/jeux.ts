@@ -94,6 +94,12 @@ const liste: JeuDef[] = [
   { id: "sciences-thermometre", nom: "Le thermomètre", disponible: true },
   { id: "sciences-objets", nom: "Les objets", disponible: true },
   { id: "sciences-gestes", nom: "Les bons gestes", disponible: true },
+  // Histoire-géographie
+  { id: "histoire-geo-saisons", nom: "Jour, nuit et saisons", disponible: true },
+  { id: "histoire-geo-calendrier", nom: "Le calendrier", disponible: true },
+  { id: "histoire-geo-avant-apres", nom: "Avant, après", disponible: true },
+  { id: "histoire-geo-se-reperer", nom: "Se repérer", disponible: true },
+  { id: "histoire-geo-monde", nom: "Le monde", disponible: true },
 ];
 
 export const JEUX: Record<string, JeuDef> = Object.fromEntries(liste.map((j) => [j.id, j]));

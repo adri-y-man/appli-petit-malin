@@ -538,3 +538,16 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **Matières découverte** : l'anglais, les sciences et, plus tard, l'histoire-géographie (`src/data/matieres.ts`). Elles ne passent pas par le test de départ, ne comptent pas dans le rythme de l'année (« à son rythme » dans l'espace parents) et l'enfant y commence à la ceinture blanche.
 - **Chemin du jour** : le français et les maths tous les jours, et une seule matière découverte par jour, à tour de rôle. Les jeux des autres restent dans « Voir tous les jeux ».
 - **Mes ceintures** : rangées par matière (Français, Mathématiques…). Une matière d'un seul domaine porte directement son nom (« Anglais », « Sciences et technologie »).
+
+## Histoire-géographie au CP (12 décembre 2026)
+
+- **Source** : programme d'histoire-géographie du cycle 2 (2026). En histoire, pas de durée : les trois thèmes se travaillent ensemble toute l'année. En géographie, « Autour de l'école » (trois périodes) puis « Des représentations du monde » (deux périodes) : les ceintures suivent cet ordre (`src/data/programme-histoire-geo.ts`). Sont marqués officiels les repères chiffrés du programme : les 7 jours, les 12 mois, l'année, la semaine, la journée de 24 heures.
+- **Cinq jeux** (`src/jeux/jeux-histoire-geo.tsx`) :
+  - « Jour, nuit et saisons » : reconnaître une saison à ses caractéristiques, l'ordre des saisons, puis jour ou nuit pour une maison posée sur la Terre éclairée par le Soleil (le programme demande d'expliquer l'alternance avec un globe) ;
+  - « Le calendrier » : le jour d'avant ou d'après, le mois d'avant ou d'après (une bande de cases où seule la case connue porte son nom), les outils de mesure du temps (sablier, montre, réveil, pendule), puis 7 jours, 12 mois, 24 heures ;
+  - « Avant, après » : le matin, le midi, le soir ; hier et demain, puis avant-hier et après-demain ; passé, présent, futur à partir de phrases (« Demain, je ferai du vélo. ») ; les générations (le plus âgé, la maman de ta maman) ;
+  - « Se repérer » : devant, derrière, à gauche, à droite, au-dessus, sous (une table et un ballon), un objet vu d'en haut, puis le plan d'un quartier (« Qu'est-ce qui est à droite de l'école ? ») ;
+  - « Le monde » : globe ou planisphère, les six continents, les trois océans, puis les points cardinaux, la France et les grands foyers de peuplement.
+- **Saisons** : décrites telles qu'on les vit en France métropolitaine. Le programme demande les saisons « en fonction du lieu de vie de l'élève » : une version pour les outre-mer reste à faire (voir `docs/questions-ouvertes.md`).
+- **Continents** : l'usage de l'école française, six continents (Afrique, Amérique, Antarctique, Asie, Europe, Océanie), l'Europe jusqu'à l'Oural, la Guyane en Amérique.
+- **Planisphère** : un vrai planisphère, tiré des données Natural Earth (domaine public) par `scripts/generer-planisphere.mjs` (projection « Natural Earth »), et non dessiné à la main.

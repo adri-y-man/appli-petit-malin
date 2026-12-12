@@ -42,10 +42,10 @@ describe("programmes", () => {
     }
   });
 
-  it("GS : 3 domaines sans chrono ; CP : 4 domaines, l'anglais et les sciences, épreuves de calcul chronométrées", () => {
+  it("GS : 3 domaines sans chrono ; CP : 4 domaines, l'anglais, les sciences et l'histoire-géo, épreuves de calcul chronométrées", () => {
     expect(PROGRAMME_GS.domaines).toHaveLength(3);
     expect(PROGRAMME_GS.domaines.flatMap((d) => d.ceintures).every((c) => c.epreuve.type === "questions")).toBe(true);
-    expect(PROGRAMME_CP.domaines.map((d) => d.id)).toEqual(["lecture", "ecriture", "calcul", "nombres-problemes", "anglais", "sciences"]);
+    expect(PROGRAMME_CP.domaines.map((d) => d.id)).toEqual(["lecture", "ecriture", "calcul", "nombres-problemes", "anglais", "sciences", "histoire-geo"]);
     const calcul = PROGRAMME_CP.domaines.find((d) => d.id === "calcul")!;
     expect(calcul.ceintures.every((c) => c.epreuve.type === "chrono")).toBe(true);
     // Cible officielle de fin de CP : 9 résultats en 3 minutes.

@@ -20,6 +20,7 @@ import { AUTANT_QUE } from "./autant-que";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { DETECTIVE_DE_LA_PHRASE, FAMILLES_DE_MOTS, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LE_TYPE_DE_PHRASE, LES_VERBES_DU_RENARD, ORDRE_ALPHABETIQUE, TRI_DES_MOTS } from "./jeux-ce1-langue";
 import { ANGLAIS_COULEURS, ANGLAIS_NOMBRES, ANGLAIS_OU_EST } from "./jeux-anglais";
+import { HG_AVANT_APRES, HG_CALENDRIER, HG_MONDE, HG_SAISONS, HG_SE_REPERER } from "./jeux-histoire-geo";
 import { SCIENCES_ALIMENTS, SCIENCES_BALANCE, SCIENCES_CORPS, SCIENCES_EAU, SCIENCES_GESTES, SCIENCES_OBJETS, SCIENCES_THERMOMETRE, SCIENCES_VIVANT } from "./jeux-sciences";
 import { LES_SOLIDES, MESURER_ET_PESER, RANGS_ET_SUITES } from "./jeux-ce1-mesures";
 import { CENTAINES_DIZAINES_UNITES, FRACTIONS_EN_PARTS, SYMETRIE, TABLES_DU_RENARD } from "./jeux-ce1-nombres";
@@ -113,6 +114,11 @@ export const MOTEURS: Record<string, Moteur> = {
   "sciences-thermometre": { type: "choix", def: SCIENCES_THERMOMETRE },
   "sciences-objets": { type: "choix", def: SCIENCES_OBJETS },
   "sciences-gestes": { type: "choix", def: SCIENCES_GESTES },
+  "histoire-geo-saisons": { type: "choix", def: HG_SAISONS },
+  "histoire-geo-calendrier": { type: "choix", def: HG_CALENDRIER },
+  "histoire-geo-avant-apres": { type: "choix", def: HG_AVANT_APRES },
+  "histoire-geo-se-reperer": { type: "choix", def: HG_SE_REPERER },
+  "histoire-geo-monde": { type: "choix", def: HG_MONDE },
 };
 
 export function estJouable(jeuId: string): boolean {

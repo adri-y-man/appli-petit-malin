@@ -100,7 +100,7 @@ describe("les matières découverte", () => {
 
   it("une matière découverte par jour, à tour de rôle", () => {
     const jours = ["2027-01-10", "2027-01-11", "2027-01-12", "2027-01-13"].map((j) => decouverteDuJour(PROGRAMME_CP, j));
-    expect(new Set(jours)).toEqual(new Set(["anglais", "sciences"]));
+    expect(new Set(jours)).toEqual(new Set(["anglais", "sciences", "histoire-geo"]));
     expect(jours[0]).not.toBe(jours[1]);
     expect(decouverteDuJour(PROGRAMME_CE1, "2027-01-10")).toBe("anglais");
   });
@@ -111,6 +111,7 @@ describe("les matières découverte", () => {
       ["maths", ["calcul", "nombres-problemes"]],
       ["anglais", ["anglais"]],
       ["sciences", ["sciences"]],
+      ["histoire-geo", ["histoire-geo"]],
     ]);
   });
 });

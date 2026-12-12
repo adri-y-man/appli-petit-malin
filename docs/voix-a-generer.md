@@ -10,8 +10,8 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
 avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
 
-- Phrases que l'appli peut dire : 3129
-- **Phrases sans fichier audio : 384**
+- Phrases que l'appli peut dire : 3407
+- **Phrases sans fichier audio : 662**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
@@ -400,6 +400,284 @@ avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer
 - `3e561117` On éteint la lumière en sortant : on économise l'énergie.
 - `770bc9af` Tu te brosses les dents. Que fais-tu du robinet ?
 - `2fce833f` On ferme le robinet pendant le brossage : on économise l'eau.
+- `eea80837` Le Soleil éclaire la Terre. Dans la maison, fait-il jour ou fait-il nuit ?
+- `7ae45ffa` La maison est du côté éclairé par le Soleil : il fait jour.
+- `de49b9f3` La maison est du côté que le Soleil n'éclaire pas : il fait nuit. La Terre tourne : bientôt, la maison reviendra au soleil.
+- `d5380170` Il fait froid, il neige parfois et les arbres n'ont plus de feuilles. Quelle saison est-ce ?
+- `b123c1f5` Les jours sont courts et il faut un bonnet pour sortir. Quelle saison est-ce ?
+- `e99c127e` Les fleurs poussent et les arbres se couvrent de feuilles. Quelle saison est-ce ?
+- `5acc3c30` Les oiseaux font leur nid et les bourgeons s'ouvrent. Quelle saison est-ce ?
+- `f8e71e30` Il fait chaud, les jours sont longs : ce sont les grandes vacances. Quelle saison est-ce ?
+- `c96dacc8` Les fruits mûrissent au soleil et on va se baigner. Quelle saison est-ce ?
+- `05cb41fc` Les feuilles des arbres jaunissent et tombent. Quelle saison est-ce ?
+- `0223f1f8` C'est la rentrée des classes et on ramasse les châtaignes. Quelle saison est-ce ?
+- `016cd64f` C'était le printemps.
+- `6beb93e2` Quelle saison vient après le printemps ?
+- `74b07b67` Après le printemps vient l'été.
+- `d849f3d7` C'était l'été.
+- `d579211a` Quelle saison vient après l'été ?
+- `5ec54f90` Après l'été vient l'automne.
+- `e2d608ca` C'était l'automne.
+- `0b43f4a5` Quelle saison vient après l'automne ?
+- `17aa7700` Après l'automne vient l'hiver.
+- `bb5b310f` C'était l'hiver.
+- `2869ecc2` Quelle saison vient après l'hiver ?
+- `e8a29c69` Après l'hiver vient le printemps.
+- `3c3f4110` Lequel de ces objets sert à mesurer le temps ?
+- `42c33479` Le sablier mesure le temps : le sable coule pendant quelques minutes.
+- `185e0238` La montre donne l'heure : elle mesure le temps.
+- `d50a4374` Le réveil donne l'heure et sonne au moment choisi.
+- `02fc55b0` La pendule donne l'heure : elle mesure le temps.
+- `7abbceb8` Combien y a-t-il de jours dans une semaine ?
+- `f9e59827` Une semaine a sept jours.
+- `13736892` Combien y a-t-il de mois dans une année ?
+- `d019769c` Une année a douze mois.
+- `122695a9` Combien y a-t-il d'heures dans une journée ?
+- `e6728717` Une journée a vingt-quatre heures.
+- `0f27d884` Combien y a-t-il de saisons dans une année ?
+- `c1f8d0b9` Une année a quatre saisons.
+- `bebe32a5` Quel jour vient après lundi ?
+- `e1647945` Quel jour vient avant lundi ?
+- `44e22549` Après lundi, il y a mardi.
+- `4fa55d0e` Quel jour vient après mardi ?
+- `199366ae` Quel jour vient avant mardi ?
+- `8470a346` Après mardi, il y a mercredi.
+- `8af494d6` Quel jour vient après mercredi ?
+- `dade3bf6` Quel jour vient avant mercredi ?
+- `a834c58a` Après mercredi, il y a jeudi.
+- `b7b25faa` Quel jour vient après jeudi ?
+- `c10bf14a` Quel jour vient avant jeudi ?
+- `9a984110` Après jeudi, il y a vendredi.
+- `0a2bf260` Quel jour vient après vendredi ?
+- `92a91e80` Quel jour vient avant vendredi ?
+- `907d4634` Après vendredi, il y a samedi.
+- `dded4ad8` Quel jour vient après samedi ?
+- `592e7878` Quel jour vient avant samedi ?
+- `a359f820` Après samedi, il y a dimanche.
+- `5bdc8d80` Quel jour vient après dimanche ?
+- `8fb93ba0` Quel jour vient avant dimanche ?
+- `e8d55f81` Après dimanche, il y a lundi.
+- `af788666` Quel mois vient après janvier ?
+- `de7f929e` Quel mois vient avant janvier ?
+- `4c90f80c` Après janvier, il y a février.
+- `2d56744e` Quel mois vient après février ?
+- `dd0a0116` Quel mois vient avant février ?
+- `47d888c0` Après février, il y a mars.
+- `3d0a63b0` Quel mois vient après mars ?
+- `78c96258` Quel mois vient avant mars ?
+- `29304427` Après mars, il y a avril.
+- `20f9372f` Quel mois vient après avril ?
+- `1ff2d8f7` Quel mois vient avant avril ?
+- `ad5b2775` Après avril, il y a mai.
+- `0920bcb0` Quel mois vient après mai ?
+- `4772a5f8` Quel mois vient avant mai ?
+- `f2f4c333` Après mai, il y a juin.
+- `e4b12337` Quel mois vient après juin ?
+- `983b8fff` Quel mois vient avant juin ?
+- `30925a8f` Après juin, il y a juillet.
+- `9d8b0740` Quel mois vient après juillet ?
+- `c4734cc8` Quel mois vient avant juillet ?
+- `1df45ce4` Après juillet, il y a août.
+- `077bb936` Quel mois vient après août ?
+- `f661b72e` Quel mois vient avant août ?
+- `b0f5f41c` Après août, il y a septembre.
+- `2f93761c` Quel mois vient après septembre ?
+- `cee223b4` Quel mois vient avant septembre ?
+- `bc54a8e9` Après septembre, il y a octobre.
+- `dc42a483` Quel mois vient après octobre ?
+- `d388e7ab` Quel mois vient avant octobre ?
+- `ca25f10a` Après octobre, il y a novembre.
+- `04304719` Quel mois vient après novembre ?
+- `1a964961` Quel mois vient avant novembre ?
+- `9c9a0dd5` Après novembre, il y a décembre.
+- `a9b3e0d0` Quel mois vient après décembre ?
+- `e8caeca8` Quel mois vient avant décembre ?
+- `2d58eba8` Après décembre, il y a janvier.
+- `ee812dd6` Tu te réveilles et tu prends ton petit déjeuner. C'est le matin, le midi, ou le soir ?
+- `1535d3e6` Tu pars à l'école, la journée commence. C'est le matin, le midi, ou le soir ?
+- `aad19af0` Tu manges à la cantine, au milieu de la journée. C'est le matin, le midi, ou le soir ?
+- `14184b46` Le soleil est tout en haut dans le ciel. C'est le matin, le midi, ou le soir ?
+- `905faea7` Tu mets ton pyjama et tu vas te coucher. C'est le matin, le midi, ou le soir ?
+- `e8f01693` Le soleil se couche et la nuit arrive. C'est le matin, le midi, ou le soir ?
+- `1c3d30a9` C'est le matin.
+- `42b0c0b5` C'est le midi.
+- `2b5b5415` C'est le soir.
+- `326c5aa0` Aujourd'hui, c'est lundi. Quel jour étions-nous hier ?
+- `237ccbd9` Hier, c'était dimanche.
+- `cc67fb40` Aujourd'hui, c'est lundi. Quel jour serons-nous demain ?
+- `dda797cb` Demain, ce sera mardi.
+- `19ba173b` Aujourd'hui, c'est lundi. Quel jour étions-nous avant-hier ?
+- `fe1f13d8` Avant-hier, c'était samedi.
+- `b2029237` Aujourd'hui, c'est lundi. Quel jour serons-nous après-demain ?
+- `dddb9186` Après-demain, ce sera mercredi.
+- `9be33d93` Aujourd'hui, c'est mardi. Quel jour étions-nous hier ?
+- `c2cd89fa` Hier, c'était lundi.
+- `f09e40db` Aujourd'hui, c'est mardi. Quel jour serons-nous demain ?
+- `7cc35103` Demain, ce sera mercredi.
+- `977f74a8` Aujourd'hui, c'est mardi. Quel jour étions-nous avant-hier ?
+- `67e29cf4` Avant-hier, c'était dimanche.
+- `07201a24` Aujourd'hui, c'est mardi. Quel jour serons-nous après-demain ?
+- `3a3b6b74` Après-demain, ce sera jeudi.
+- `e2f6feb7` Aujourd'hui, c'est mercredi. Quel jour étions-nous hier ?
+- `692551a3` Hier, c'était mardi.
+- `f140e667` Aujourd'hui, c'est mercredi. Quel jour serons-nous demain ?
+- `6cb517bf` Demain, ce sera jeudi.
+- `aa9610bc` Aujourd'hui, c'est mercredi. Quel jour étions-nous avant-hier ?
+- `6d80900d` Avant-hier, c'était lundi.
+- `1bc7fa08` Aujourd'hui, c'est mercredi. Quel jour serons-nous après-demain ?
+- `00d18ec4` Après-demain, ce sera vendredi.
+- `887257af` Aujourd'hui, c'est jeudi. Quel jour étions-nous hier ?
+- `b51876ab` Hier, c'était mercredi.
+- `f8732e0f` Aujourd'hui, c'est jeudi. Quel jour serons-nous demain ?
+- `77e41571` Demain, ce sera vendredi.
+- `e1e55e34` Aujourd'hui, c'est jeudi. Quel jour étions-nous avant-hier ?
+- `f54b2e7c` Avant-hier, c'était mardi.
+- `13da1e30` Aujourd'hui, c'est jeudi. Quel jour serons-nous après-demain ?
+- `2a2d68fc` Après-demain, ce sera samedi.
+- `c662427d` Aujourd'hui, c'est vendredi. Quel jour étions-nous hier ?
+- `32d6cef7` Hier, c'était jeudi.
+- `6489eea5` Aujourd'hui, c'est vendredi. Quel jour serons-nous demain ?
+- `9c103919` Demain, ce sera samedi.
+- `a985e2f2` Aujourd'hui, c'est vendredi. Quel jour étions-nous avant-hier ?
+- `6398618a` Avant-hier, c'était mercredi.
+- `9a962736` Aujourd'hui, c'est vendredi. Quel jour serons-nous après-demain ?
+- `3b66f410` Après-demain, ce sera dimanche.
+- `826f7efd` Aujourd'hui, c'est samedi. Quel jour étions-nous hier ?
+- `b0f509d9` Hier, c'était vendredi.
+- `9b721025` Aujourd'hui, c'est samedi. Quel jour serons-nous demain ?
+- `0c23ea91` Demain, ce sera dimanche.
+- `6e453b72` Aujourd'hui, c'est samedi. Quel jour étions-nous avant-hier ?
+- `97c390a8` Avant-hier, c'était jeudi.
+- `cb22e7b6` Aujourd'hui, c'est samedi. Quel jour serons-nous après-demain ?
+- `53beeda1` Après-demain, ce sera lundi.
+- `d53e9f51` Aujourd'hui, c'est dimanche. Quel jour étions-nous hier ?
+- `0280dfc1` Hier, c'était samedi.
+- `1447dd91` Aujourd'hui, c'est dimanche. Quel jour serons-nous demain ?
+- `d96ad112` Demain, ce sera lundi.
+- `2c2870d6` Aujourd'hui, c'est dimanche. Quel jour étions-nous avant-hier ?
+- `53ac6bf8` Avant-hier, c'était vendredi.
+- `c88801da` Aujourd'hui, c'est dimanche. Quel jour serons-nous après-demain ?
+- `0c78ace0` Après-demain, ce sera mardi.
+- `35623bb0` « Hier, j'ai mangé une glace. » Est-ce dans le passé, le présent, ou le futur ?
+- `9e41f610` « L'année dernière, j'étais en grande section. » Est-ce dans le passé, le présent, ou le futur ?
+- `eb2d5593` « La semaine dernière, il a neigé. » Est-ce dans le passé, le présent, ou le futur ?
+- `6eb14482` « Avant-hier, nous avons visité un musée. » Est-ce dans le passé, le présent, ou le futur ?
+- `add30756` « En ce moment, je lis un livre. » Est-ce dans le passé, le présent, ou le futur ?
+- `f7e5807a` « Maintenant, je joue dans la cour. » Est-ce dans le passé, le présent, ou le futur ?
+- `7487cb9f` « Aujourd'hui, il pleut. » Est-ce dans le passé, le présent, ou le futur ?
+- `8ea5302c` « Demain, je ferai du vélo. » Est-ce dans le passé, le présent, ou le futur ?
+- `c3e381a3` « L'année prochaine, j'irai au CE1. » Est-ce dans le passé, le présent, ou le futur ?
+- `037bc262` « Dans un mois, ce sera mon anniversaire. » Est-ce dans le passé, le présent, ou le futur ?
+- `ff320314` « Après-demain, nous irons à la piscine. » Est-ce dans le passé, le présent, ou le futur ?
+- `4cd892de` C'est déjà arrivé : c'est le passé.
+- `68837561` Cela se passe maintenant : c'est le présent.
+- `36b64c8b` Cela n'est pas encore arrivé : c'est le futur.
+- `3ad372d8` Qui est le plus âgé ?
+- `da55fb23` Qui est le plus jeune ?
+- `b0c20f61` Le bébé est né en premier : c'est le plus âgé.
+- `8606c337` Le bébé est né en dernier : c'est le plus jeune.
+- `26fb44ab` L'enfant est né en premier : c'est le plus âgé.
+- `d1d20a55` L'enfant est né en dernier : c'est le plus jeune.
+- `04ae870b` La maman est née en premier : c'est la plus âgée.
+- `fcddc51c` La maman est née en dernier : c'est la plus jeune.
+- `ebb4f73e` La grand-mère est née en premier : c'est la plus âgée.
+- `696e190b` La grand-mère est née en dernier : c'est la plus jeune.
+- `237b4121` Le grand-père est né en premier : c'est le plus âgé.
+- `a8e31cf7` Le grand-père est né en dernier : c'est le plus jeune.
+- `9f92b866` Qui est la maman de ta maman ?
+- `a49d6e44` La maman de ta maman, c'est ta grand-mère.
+- `7f327d64` Qui est le papa de ton papa ?
+- `3f1b421d` Le papa de ton papa, c'est ton grand-père.
+- `b5f61b07` Touche le dessin où le ballon est au-dessus de la table.
+- `74f0658f` Regarde : ici, le ballon est au-dessus de la table.
+- `74267cce` Touche le dessin où le ballon est sous la table.
+- `ff80a5f6` Regarde : ici, le ballon est sous la table.
+- `9661b998` Touche le dessin où le ballon est à gauche de la table.
+- `bdbc7350` Regarde : ici, le ballon est à gauche de la table.
+- `46eb6d66` Touche le dessin où le ballon est à droite de la table.
+- `57e43c2e` Regarde : ici, le ballon est à droite de la table.
+- `86769030` Touche le dessin où le ballon est devant la table.
+- `07ebcb78` Regarde : ici, le ballon est devant la table.
+- `eab22d37` Touche le dessin où le ballon est derrière la table.
+- `b6437daf` Regarde : ici, le ballon est derrière la table.
+- `984cd393` Voici la voiture. Quel dessin la montre vue d'en haut, comme sur un plan ?
+- `8de46a2f` Regarde : voici la voiture vue d'en haut, comme sur un plan.
+- `03011d64` Voici la maison. Quel dessin la montre vue d'en haut, comme sur un plan ?
+- `31032450` Regarde : voici la maison vue d'en haut, comme sur un plan.
+- `a2e12752` Voici l'arbre. Quel dessin le montre vu d'en haut, comme sur un plan ?
+- `289a67aa` Regarde : voici l'arbre vu d'en haut, comme sur un plan.
+- `ef494487` Voici la table. Quel dessin la montre vue d'en haut, comme sur un plan ?
+- `49b361eb` Regarde : voici la table vue d'en haut, comme sur un plan.
+- `9efef8ba` Cherche d'abord l'école sur le plan, puis regarde à côté.
+- `0691f6f6` Sur le plan, qu'est-ce qui est à gauche de l'école ?
+- `1cb009e8` Sur le plan, qu'est-ce qui est à droite de l'école ?
+- `18cece9b` Sur le plan, qu'est-ce qui est au-dessus de l'école ?
+- `5b6d99f0` Sur le plan, qu'est-ce qui est en dessous de l'école ?
+- `0ad50237` Cherche d'abord la boulangerie sur le plan, puis regarde à côté.
+- `4165bb3b` Sur le plan, qu'est-ce qui est à gauche de la boulangerie ?
+- `88001b89` Sur le plan, qu'est-ce qui est à droite de la boulangerie ?
+- `cd54beb8` Sur le plan, qu'est-ce qui est au-dessus de la boulangerie ?
+- `9c97f371` Sur le plan, qu'est-ce qui est en dessous de la boulangerie ?
+- `41529c05` Cherche d'abord la mairie sur le plan, puis regarde à côté.
+- `1ca05f9d` Sur le plan, qu'est-ce qui est à gauche de la mairie ?
+- `a2e4b0e7` Sur le plan, qu'est-ce qui est à droite de la mairie ?
+- `98bb6ef4` Sur le plan, qu'est-ce qui est au-dessus de la mairie ?
+- `a481450f` Sur le plan, qu'est-ce qui est en dessous de la mairie ?
+- `411f444d` Cherche d'abord la piscine sur le plan, puis regarde à côté.
+- `7d597a31` Sur le plan, qu'est-ce qui est à gauche de la piscine ?
+- `aa4a8787` Sur le plan, qu'est-ce qui est à droite de la piscine ?
+- `9483257a` Sur le plan, qu'est-ce qui est au-dessus de la piscine ?
+- `545fc29f` Sur le plan, qu'est-ce qui est en dessous de la piscine ?
+- `62f1d46a` Cherche d'abord le parc sur le plan, puis regarde à côté.
+- `a0ab216b` Sur le plan, qu'est-ce qui est à gauche du parc ?
+- `1660486d` Sur le plan, qu'est-ce qui est à droite du parc ?
+- `68d420e0` Sur le plan, qu'est-ce qui est au-dessus du parc ?
+- `c83139a5` Sur le plan, qu'est-ce qui est en dessous du parc ?
+- `56278c59` Cherche d'abord la maison sur le plan, puis regarde à côté.
+- `026b2311` Sur le plan, qu'est-ce qui est à gauche de la maison ?
+- `0fd7c78b` Sur le plan, qu'est-ce qui est à droite de la maison ?
+- `1179e7fc` Sur le plan, qu'est-ce qui est au-dessus de la maison ?
+- `45f40ec3` Sur le plan, qu'est-ce qui est en dessous de la maison ?
+- `375c3824` Lequel de ces dessins est un planisphère ?
+- `c3f8fa09` Lequel de ces dessins est un globe ?
+- `6bab0924` Le planisphère montre toute la Terre à plat, sur une feuille.
+- `b0da283e` Le globe est une boule, comme la Terre.
+- `5c76d820` Où est l'Afrique ? Touche la bonne carte.
+- `a8ed5f56` Regarde : l'Afrique est en rouge sur cette carte.
+- `6e5a6056` Où est l'Amérique ? Touche la bonne carte.
+- `77cb5f7c` Regarde : l'Amérique est en rouge sur cette carte.
+- `44efe592` Où est l'Antarctique ? Touche la bonne carte.
+- `3f7cc3bc` Regarde : l'Antarctique est en rouge sur cette carte.
+- `bbb94f87` Où est l'Asie ? Touche la bonne carte.
+- `9f86eb4f` Regarde : l'Asie est en rouge sur cette carte.
+- `9415903b` Où est l'Europe ? Touche la bonne carte.
+- `78891fcf` Regarde : l'Europe est en rouge sur cette carte.
+- `6070adc1` Où est l'Océanie ? Touche la bonne carte.
+- `550677fd` Regarde : l'Océanie est en rouge sur cette carte.
+- `9f55a26b` Où est l'océan Atlantique ? Touche la bonne carte.
+- `ec40d333` Regarde : le point rouge est sur l'océan Atlantique.
+- `18361d62` Où est l'océan Pacifique ? Touche la bonne carte.
+- `c10b976c` Regarde : le point rouge est sur l'océan Pacifique.
+- `cdfefa12` Où est l'océan Indien ? Touche la bonne carte.
+- `f344c83e` Regarde : le point rouge est sur l'océan Indien.
+- `dd89f816` Où est la France ? Touche la bonne carte.
+- `f1649e6e` La France est en Europe : le point rouge est dessus.
+- `bdcb743a` Où vivent beaucoup, beaucoup de personnes ? Touche la bonne carte.
+- `38dfc788` Beaucoup de personnes vivent en Asie, autour de la Chine et de l'Inde, et en Europe.
+- `8b069f2d` Quel continent est au nord de l'Afrique ?
+- `e3b1cb71` Au nord de l'Afrique, il y a l'Europe.
+- `3acd6587` Quel continent est au sud de l'Europe ?
+- `5472f722` Au sud de l'Europe, il y a l'Afrique.
+- `e4337b5a` Quel continent est à l'est de l'Europe ?
+- `7ac9e430` À l'est de l'Europe, il y a l'Asie.
+- `fe2d5b63` Quel continent est à l'ouest de l'Europe, de l'autre côté de l'océan Atlantique ?
+- `87913efc` À l'ouest, de l'autre côté de l'océan Atlantique, il y a l'Amérique.
+- `87ad7485` Quel continent est tout au sud de la Terre ?
+- `f06c7060` Tout au sud de la Terre, il y a l'Antarctique.
+- `93fd8fab` Quel océan est à l'ouest de l'Afrique ?
+- `61d0413d` À l'ouest de l'Afrique, il y a l'océan Atlantique.
+- `9a4e8baf` Quel océan est à l'est de l'Afrique ?
+- `77ce4ebc` À l'est de l'Afrique, il y a l'océan Indien.
 
 ## Fichiers qui ne servent plus
 

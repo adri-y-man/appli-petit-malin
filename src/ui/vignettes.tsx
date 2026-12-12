@@ -10,6 +10,13 @@ const E = "#1f2a3c";
 const t = { stroke: E, "stroke-width": 2, "stroke-linejoin": "round" as const, "stroke-linecap": "round" as const };
 
 const PICTOS: Record<string, JSX.Element> = {
+  globe: (
+    <g>
+      <circle cx="24" cy="24" r="18" fill="#6fb3ee" {...t} />
+      <path d="M14 14c5-2 9 0 10 4s-3 6-6 9-6 2-7-2 0-9 3-11zM28 26c4-1 8 1 8 5s-4 7-7 6-4-10-1-11zM30 10c3 0 6 2 5 4s-5 1-6-1 0-3 1-3z" fill="#8fd16a" stroke="#1f2a3c" stroke-width="1.2" stroke-linejoin="round" />
+      <circle cx="24" cy="24" r="18" fill="none" {...t} />
+    </g>
+  ),
   cube: (
     <g>
       <path d="M8 40 h24 v-24 h-24 z" fill="#7cc6ee" {...t} />
@@ -295,6 +302,11 @@ const VIGNETTES: Record<string, Def> = {
   "sciences-thermometre": { texte: "°C" },
   "sciences-objets": { sciences: "ciseaux" },
   "sciences-gestes": { sciences: "savon" },
+  "histoire-geo-saisons": { sciences: "automne" },
+  "histoire-geo-calendrier": { sciences: "reveil" },
+  "histoire-geo-avant-apres": { sciences: "sablier" },
+  "histoire-geo-se-reperer": { sciences: "maisonDessus" },
+  "histoire-geo-monde": { picto: "globe" },
 };
 
 export function Vignette({ jeuId, taille = 48 }: { jeuId: string; taille?: number }) {

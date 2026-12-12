@@ -2,6 +2,7 @@ import type { ProgrammeClasse } from "../domain/types";
 import { ceintureRouge, ceintures, chrono } from "./construire";
 import { domaineAnglais } from "./programme-anglais";
 import { domaineSciencesCP } from "./programme-sciences";
+import { domaineHistoireGeoCP } from "./programme-histoire-geo";
 
 // CP : programme du cycle 2. Les objectifs marqués « ! » sont datés ou chiffrés
 // par le programme lui-même ; le reste du découpage est une proposition.
@@ -60,5 +61,6 @@ export const PROGRAMME_CP: ProgrammeClasse = {
     },
     domaineAnglais("CP"),
     domaineSciencesCP(),
+    domaineHistoireGeoCP(),
   ],
 };

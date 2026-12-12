@@ -843,3 +843,21 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .matiere-nom { font-family: var(--titre); font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--doux); margin: 0 0 8px; }
 .choix.jeu-sciences-corps .choix-bouton { padding: 6px 4px; }
 .choix.jeu-sciences-corps .choix-bouton svg.bonhomme.petit { max-width: none; width: 100%; max-height: 230px; }
+
+/* ---------- Histoire-géographie ---------- */
+.contenu-jeu .question-choix .dessin > svg.jour-nuit, .contenu-jeu .question-choix .dessin > svg.planisphere { width: 100%; max-width: 640px; }
+.contenu-jeu .question-choix .dessin > svg.bande-temps { width: 100%; max-width: 460px; }
+.contenu-jeu .question-choix .dessin > svg.plan-quartier { width: 100%; max-width: 460px; }
+.choix .choix-bouton svg.planisphere.petit, .choix .choix-bouton svg.plan-quartier.petit { max-width: none; width: 100%; }
+.choix.jeu-histoire-geo-monde .choix-bouton { padding: 6px; }
+.choix.jeu-histoire-geo-avant-apres .categorie svg { max-width: 76px; }
+.contenu-jeu .choix.jeu-histoire-geo-monde:not(.deux), .contenu-jeu .choix.jeu-histoire-geo-se-reperer:has(.scene-position) { grid-template-columns: 1fr !important; }
+.choix.jeu-histoire-geo-monde .choix-bouton, .choix.jeu-histoire-geo-se-reperer:has(.scene-position) .choix-bouton { min-height: 0; aspect-ratio: auto; padding: 4px; }
+.choix.jeu-histoire-geo-monde .choix-bouton svg.planisphere.petit { max-height: min(15vh, 170px); width: auto; max-width: 100%; }
+.choix .choix-bouton svg.scene-position { max-height: min(15vh, 170px); width: auto; max-width: 100%; }
+.contenu-jeu .choix.jeu-histoire-geo-monde:not(.deux):has(.objet) { grid-template-columns: repeat(3, 1fr) !important; }
+.choix.jeu-histoire-geo-monde:has(.objet) .choix-bouton { aspect-ratio: 1; }
+.choix.jeu-histoire-geo-monde:has(.objet) .choix-bouton svg.planisphere.petit { width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .choix.jeu-histoire-geo-monde .choix-bouton svg.planisphere.petit, .choix .choix-bouton svg.scene-position { max-height: min(24vh, 230px); }
+}
