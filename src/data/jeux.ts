@@ -108,6 +108,11 @@ const liste: JeuDef[] = [
   { id: "histoire-geo-avant-apres", nom: "Avant, après", disponible: true },
   { id: "histoire-geo-se-reperer", nom: "Se repérer", disponible: true },
   { id: "histoire-geo-monde", nom: "Le monde", disponible: true },
+  { id: "histoire-geo-passe", nom: "Passé proche, passé lointain", disponible: true },
+  { id: "histoire-geo-periodes", nom: "Les grandes périodes", disponible: true },
+  { id: "histoire-geo-traces", nom: "Les traces du passé", disponible: true },
+  { id: "histoire-geo-villes", nom: "Les villes du monde", disponible: true },
+  { id: "histoire-geo-milieux", nom: "Les milieux de vie", disponible: true },
 ];
 
 export const JEUX: Record<string, JeuDef> = Object.fromEntries(liste.map((j) => [j.id, j]));

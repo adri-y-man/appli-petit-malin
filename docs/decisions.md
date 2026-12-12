@@ -564,3 +564,14 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
   - « Le repas équilibré » : ce qu'apportent les aliments (énergie, calcium, aliments bâtisseurs, eau), compléter un plateau-repas ;
   - « Les dents et l'attention » : incisives, canines, molaires ; dents de lait et définitives, couronne, émail ; le brossage ; l'attention et ce qui distrait ;
   - « Le robot » : choisir le programme qui mène le robot au drapeau, ou trouver où il arrive (avancer d'une case, pivoter sur place).
+
+## Histoire-géographie au CE1 (12 décembre 2026)
+
+- **Source** : la partie CE1 du programme d'histoire-géographie du cycle 2. En histoire, pas de durée : les trois thèmes se travaillent ensemble. En géographie, « La Terre est peuplée » (une ou deux périodes), puis « Les lieux où vivent les êtres humains » (trois ou quatre périodes) : les ceintures suivent cet ordre (`domaineHistoireGeoCE1` dans `src/data/programme-histoire-geo.ts`). Sont marqués officiels les repères chiffrés ou nommés du programme : années, décennies, siècles, millénaires ; 476, 1492, 1789 ; les cinq massifs et les trois plus longs fleuves.
+- **Cinq jeux** (`src/jeux/jeux-histoire-geo-ce1.tsx`) :
+  - « Passé proche, passé lointain » : situer une phrase dans le passé proche ou lointain, décennie-siècle-millénaire, ranger des moments du passé ;
+  - « Les grandes périodes » : la frise des cinq périodes (verticale, de la plus ancienne à aujourd'hui), l'ordre des périodes, des évènements, des figures (dont des femmes, comme le demande le programme : Cléopâtre, Jeanne d'Arc, Marie Curie), puis les dates sans frise à la ceinture noire ;
+  - « Les traces du passé » : grotte peinte, aqueduc romain, château fort, Versailles, tour Eiffel, vieille photo ; archéologue, historien, archiviste ; fossile, témoignage, écrit ;
+  - « Les villes du monde » : une ville très peuplée par continent (Tokyo, Le Caire, Paris, New York, Sydney), ville ou village, les grands foyers de peuplement ;
+  - « Les milieux de vie » : les trois zones climatiques sur le planisphère (avec la Guyane, La Réunion, la Martinique : le programme demande d'y inscrire les territoires français), les paysages deux par deux (forêt tempérée ou tropicale, désert chaud ou froid, prairie ou savane), le relief, fleuve ou rivière, puis localiser montagnes, fleuves, déserts et forêts.
+- **Figures choisies** : le programme demande « une ou deux figures par période » sans les nommer ; la liste est une proposition, à revoir si l'utilisateur le souhaite.

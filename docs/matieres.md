@@ -35,7 +35,7 @@ Chaque domaine a ses 5 ceintures, puis la ceinture rouge. Les matières regroupe
 | Mathématiques | Calcul mental · Nombres et problèmes | idem | idem |
 | Anglais | Anglais | Anglais | Anglais |
 | Sciences et technologie | Sciences (**fait**) | Sciences (**fait**) | Sciences |
-| Histoire-géographie | Histoire-géo (**fait**) | Histoire-géo | Histoire-géo |
+| Histoire-géographie | Histoire-géo (**fait**) | Histoire-géo (**fait**) | Histoire-géo |
 | **Total** | **7 domaines** | **7 domaines** | **7 domaines** |
 
 ## Contenu officiel par domaine
@@ -110,5 +110,5 @@ Les nouvelles matières (sciences, histoire-géographie) suivent les mêmes règ
 
 1. Sciences et technologie du CP : **fait**.
 2. Histoire-géographie du CP : **fait**.
-3. Sciences et histoire-géographie du CE1.
+3. Sciences et histoire-géographie du CE1 : **fait**.
 4. Le CE2.

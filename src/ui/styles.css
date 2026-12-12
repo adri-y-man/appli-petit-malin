@@ -873,3 +873,15 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 .contenu-jeu .choix.jeu-sciences-robot:has(.programme) { grid-template-columns: 1fr !important; }
 .choix.jeu-sciences-robot .choix-bouton:has(.programme) { min-height: 58px; aspect-ratio: auto; }
 .choix .choix-bouton svg.plante.petit { max-width: none; width: auto; height: min(17vh, 150px); }
+
+/* ---------- Histoire-géographie du CE1 ---------- */
+.contenu-jeu .question-choix .dessin > svg.frise { width: auto; height: min(40vh, 360px); max-width: 100%; }
+.choix.jeu-histoire-geo-periodes .categorie-nom, .choix.jeu-histoire-geo-traces .categorie-nom { font-size: 15px; hyphens: manual; }
+.contenu-jeu .choix.jeu-histoire-geo-villes:has(.planisphere), .contenu-jeu .choix.jeu-histoire-geo-milieux:has(.planisphere) { grid-template-columns: 1fr !important; }
+.choix.jeu-histoire-geo-villes .choix-bouton:has(.planisphere), .choix.jeu-histoire-geo-milieux .choix-bouton:has(.planisphere) { min-height: 0; aspect-ratio: auto; padding: 4px; }
+.choix.jeu-histoire-geo-villes .choix-bouton svg.planisphere.petit, .choix.jeu-histoire-geo-milieux .choix-bouton svg.planisphere.petit { max-height: min(14vh, 160px); width: auto; max-width: 100%; }
+.choix.jeu-histoire-geo-milieux .categorie:has(.planisphere) { flex-direction: row; gap: 10px; }
+.choix.jeu-histoire-geo-milieux .categorie:has(.planisphere) .categorie-nom { min-width: 7em; text-align: left; }
+@media (min-width: 900px) {
+  .choix.jeu-histoire-geo-villes .choix-bouton svg.planisphere.petit, .choix.jeu-histoire-geo-milieux .choix-bouton svg.planisphere.petit { max-height: min(22vh, 220px); }
+}

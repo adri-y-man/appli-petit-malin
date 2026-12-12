@@ -2,6 +2,7 @@ import type { ProgrammeClasse } from "../domain/types";
 import { ceintureRouge, ceintures, chrono } from "./construire";
 import { domaineAnglais } from "./programme-anglais";
 import { domaineSciencesCE1 } from "./programme-sciences";
+import { domaineHistoireGeoCE1 } from "./programme-histoire-geo";
 
 // CE1 : programmes de français et de mathématiques du cycle 2 (annexes 3 et 4 du
 // BO n°41 du 31 octobre 2024), relus le 11 décembre 2026.
@@ -63,5 +64,6 @@ export const PROGRAMME_CE1: ProgrammeClasse = {
     },
     domaineAnglais("CE1"),
     domaineSciencesCE1(),
+    domaineHistoireGeoCE1(),
   ],
 };

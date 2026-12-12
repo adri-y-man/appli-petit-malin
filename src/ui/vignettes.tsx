@@ -315,6 +315,11 @@ const VIGNETTES: Record<string, Def> = {
   "histoire-geo-avant-apres": { sciences: "sablier" },
   "histoire-geo-se-reperer": { sciences: "maisonDessus" },
   "histoire-geo-monde": { picto: "globe" },
+  "histoire-geo-passe": { sciences: "photo" },
+  "histoire-geo-periodes": { sciences: "heaume" },
+  "histoire-geo-traces": { sciences: "fossile" },
+  "histoire-geo-villes": { sciences: "ville" },
+  "histoire-geo-milieux": { sciences: "montagne" },
 };
 
 export function Vignette({ jeuId, taille = 48 }: { jeuId: string; taille?: number }) {

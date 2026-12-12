@@ -57,7 +57,13 @@ const fr = pays.find((f) => f.properties.name === "France");
 out.france = d(fr.geometry.coordinates.filter((p) => p[0][0][0] > -10 && p[0][0][0] < 12).map(plan));
 const sphere = geoPath(proj).digits(1)({ type: "Sphere" });
 const pt = (lon, lat) => proj([lon, lat]).map((v) => Math.round(v * 10) / 10);
-const POINTS = { atlantique: pt(-38, 12), pacifique: pt(-140, -5), indien: pt(78, -22), france: pt(2.5, 46.5), "asie-est": pt(115, 32), "asie-sud": pt(80, 23), europe: pt(12, 50), sahara: pt(10, 23), amazonie: pt(-62, -6), siberie: pt(105, 64), australie: pt(133, -25), antarctique: pt(40, -78), canada: pt(-100, 60) };
+const POINTS = { atlantique: pt(-38, 12), pacifique: pt(-140, -5), indien: pt(78, -22), france: pt(2.5, 46.5), "asie-est": pt(115, 32), "asie-sud": pt(80, 23), europe: pt(12, 50), sahara: pt(10, 23), amazonie: pt(-62, -6), siberie: pt(105, 64), australie: pt(133, -25), antarctique: pt(40, -78), canada: pt(-100, 60),
+  // CE1 : une ville très peuplée par continent, les montagnes, les fleuves, les forêts.
+  tokyo: pt(139.7, 35.7), "le-caire": pt(31.2, 30), paris: pt(2.35, 48.85), "new-york": pt(-74, 40.7), sydney: pt(151.2, -33.9),
+  andes: pt(-70, -22), alpes: pt(10, 46), atlas: pt(-4, 32), himalaya: pt(85, 29), rocheuses: pt(-113, 45),
+  "fleuve-amazone": pt(-58, -3), mississippi: pt(-90, 33), nil: pt(31.5, 22), congo: pt(22, -1), indonesie: pt(113, 0) };
+/** Les tropiques et les cercles polaires : les limites des trois grandes zones climatiques (ordonnées dans le dessin). */
+const PARALLELES = { "tropique-nord": pt(0, 23.44)[1], "tropique-sud": pt(0, -23.44)[1], "polaire-nord": pt(0, 66.56)[1], "polaire-sud": pt(0, -66.56)[1] };
 
 const lt = JSON.parse(fs.readFileSync("node_modules/world-atlas/land-110m.json"));
 const land = topo.feature(lt, lt.objects.land);
@@ -79,6 +85,8 @@ export const GLOBE_TERRES = ${JSON.stringify(globe)};
 export const FRANCE_SVG = ${JSON.stringify(out.france)};
 /** Quelques lieux, en coordonnées du dessin. */
 export const LIEUX = ${JSON.stringify(POINTS)} as const;
+/** Les tropiques et les cercles polaires (ordonnées dans le dessin). */
+export const PARALLELES = ${JSON.stringify(PARALLELES)} as const;
 `;
-fs.writeFileSync(new URL("../src/ui/planisphere.ts", import.meta.url), ts);
+fs.writeFileSync(process.env.SORTIE ?? new URL("../src/ui/planisphere.ts", import.meta.url), ts);
 console.log(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])), ts.length);

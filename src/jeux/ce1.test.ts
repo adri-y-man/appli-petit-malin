@@ -22,7 +22,7 @@ const sansAccents = (m: string) => m.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 describe("programme du CE1", () => {
   it("4 domaines et les matières découverte ; chaque ceinture a un jeu jouable et (sauf les découvertes) un jeu pour le test de départ", () => {
-    expect(PROGRAMME_CE1.domaines.map((d) => d.id)).toEqual(["lecture", "langue", "calcul", "nombres-problemes", "anglais", "sciences"]);
+    expect(PROGRAMME_CE1.domaines.map((d) => d.id)).toEqual(["lecture", "langue", "calcul", "nombres-problemes", "anglais", "sciences", "histoire-geo"]);
     for (const d of PROGRAMME_CE1.domaines)
       for (const c of ceinturesDe(d)) {
         expect(c.jeux.some(estJouable), `${d.id} ${c.couleur}`).toBe(true);

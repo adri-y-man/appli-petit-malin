@@ -21,3 +21,23 @@ export function domaineHistoireGeoCP(): Domaine {
     rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["histoire-geo-monde", "histoire-geo-calendrier", "histoire-geo-avant-apres", "histoire-geo-se-reperer", "histoire-geo-saisons"] }),
   };
 }
+
+/**
+ * Histoire-géographie au CE1. En histoire, pas de durée : les trois thèmes se travaillent
+ * ensemble toute l'année. En géographie, « La Terre est peuplée » (une ou deux périodes)
+ * puis « Les lieux où vivent les êtres humains » (trois ou quatre périodes).
+ */
+export function domaineHistoireGeoCE1(): Domaine {
+  return {
+    id: "histoire-geo",
+    nom: "Histoire-géo",
+    ceintures: ceintures([
+      { objectifs: ["Passé proche et passé lointain", "!Années, décennies, siècles, millénaires", "Les cinq grandes périodes sur la frise", "Une grande ville par continent"], jeux: ["histoire-geo-passe", "histoire-geo-periodes", "histoire-geo-villes"] },
+      { objectifs: ["Les traces du passé et leur période", "Ville et village", "Les trois zones climatiques"], jeux: ["histoire-geo-traces", "histoire-geo-villes", "histoire-geo-milieux", "histoire-geo-passe"] },
+      { objectifs: ["Des figures de chaque période", "Archéologue, historien, archiviste", "Forêt, désert, prairie, savane"], jeux: ["histoire-geo-periodes", "histoire-geo-traces", "histoire-geo-milieux"] },
+      { objectifs: ["Montagne, plaine, plateau, vallée", "Fleuve ou rivière", "Ranger des moments du passé"], jeux: ["histoire-geo-milieux", "histoire-geo-passe", "histoire-geo-periodes"] },
+      { objectifs: ["!Les dates : 476, 1492, 1789", "!Andes, Alpes, Atlas, Himalaya, Rocheuses ; Amazone, Mississippi, Nil", "Les grands foyers de peuplement"], jeux: ["histoire-geo-periodes", "histoire-geo-milieux", "histoire-geo-villes", "histoire-geo-traces"] },
+    ]),
+    rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["histoire-geo-periodes", "histoire-geo-milieux", "histoire-geo-villes", "histoire-geo-traces", "histoire-geo-passe"] }),
+  };
+}
