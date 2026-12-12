@@ -1,6 +1,8 @@
 import type { ProgrammeClasse } from "../domain/types";
 import { ceintureRouge, ceintures, chrono } from "./construire";
 import { domaineAnglais } from "./programme-anglais";
+import { domaineSciencesCE2 } from "./programme-sciences";
+import { domaineHistoireGeoCE2 } from "./programme-histoire-geo";
 
 // CE2 : programmes de français et de mathématiques du cycle 2 (annexes 3 et 4 du
 // BO n°41 du 31 octobre 2024), relus le 12 décembre 2026.
@@ -61,5 +63,7 @@ export const PROGRAMME_CE2: ProgrammeClasse = {
       rouge: ceintureRouge({ objectifs: ["Comparer des nombres très proches jusqu'à 10 000", "Problèmes en plusieurs étapes"], jeux: ["crocodile", "operations-ce2", "les-milliers"] }),
     },
     domaineAnglais("CE2"),
+    domaineSciencesCE2(),
+    domaineHistoireGeoCE2(),
   ],
 };

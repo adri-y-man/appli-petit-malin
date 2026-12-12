@@ -19,11 +19,13 @@ import { PREMIERES_LETTRES } from "./premieres-lettres";
 import { AUTANT_QUE } from "./autant-que";
 import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-serie5";
 import { DETECTIVE_DE_LA_PHRASE, FAMILLES_DE_MOTS, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LE_TYPE_DE_PHRASE, LES_VERBES_DU_RENARD, ORDRE_ALPHABETIQUE, TRI_DES_MOTS } from "./jeux-ce1-langue";
-import { ANGLAIS_COULEURS, ANGLAIS_NOMBRES, ANGLAIS_OU_EST } from "./jeux-anglais";
+import { ANGLAIS_COULEURS, ANGLAIS_EMOTIONS, ANGLAIS_JOURS, ANGLAIS_LETTRES, ANGLAIS_NOMBRES, ANGLAIS_OU_BALLON, ANGLAIS_OU_EST } from "./jeux-anglais";
 import { FIGURES_CE2, FRACTIONS_CE2, LES_MILLIERS, MESURES_CE2, OPERATIONS_CE2 } from "./jeux-ce2-maths";
 import { ACCORDS_CE2, CONJUGAISON_CE2, GRAMMAIRE_CE2, VOCABULAIRE_CE2 } from "./jeux-ce2-francais";
+import { HG_FRANCE, HG_PAYSAGES, HG_PREHISTOIRE, HG_ROME, HG_ROYAUME } from "./jeux-histoire-geo-ce2";
 import { HG_MILIEUX, HG_PASSE, HG_PERIODES, HG_TRACES, HG_VILLES } from "./jeux-histoire-geo-ce1";
 import { HG_AVANT_APRES, HG_CALENDRIER, HG_MONDE, HG_SAISONS, HG_SE_REPERER } from "./jeux-histoire-geo";
+import { SCIENCES_ANIMAUX_CE2, SCIENCES_CORPS_CE2, SCIENCES_GRANDIR, SCIENCES_MATIERE_CE2, SCIENCES_NUMERIQUE } from "./jeux-sciences-ce2";
 import { SCIENCES_DENTS, SCIENCES_ELECTRICITE, SCIENCES_ETATS, SCIENCES_PESER, SCIENCES_PLANTES, SCIENCES_REPAS, SCIENCES_ROBOT, SCIENCES_SENS } from "./jeux-sciences-ce1";
 import { SCIENCES_ALIMENTS, SCIENCES_BALANCE, SCIENCES_CORPS, SCIENCES_EAU, SCIENCES_GESTES, SCIENCES_OBJETS, SCIENCES_THERMOMETRE, SCIENCES_VIVANT } from "./jeux-sciences";
 import { LES_SOLIDES, MESURER_ET_PESER, RANGS_ET_SUITES } from "./jeux-ce1-mesures";
@@ -110,6 +112,10 @@ export const MOTEURS: Record<string, Moteur> = {
   "anglais-ou-est": { type: "choix", def: ANGLAIS_OU_EST },
   "anglais-couleurs": { type: "choix", def: ANGLAIS_COULEURS },
   "anglais-nombres": { type: "choix", def: ANGLAIS_NOMBRES },
+  "anglais-lettres": { type: "choix", def: ANGLAIS_LETTRES },
+  "anglais-jours": { type: "choix", def: ANGLAIS_JOURS },
+  "anglais-emotions": { type: "choix", def: ANGLAIS_EMOTIONS },
+  "anglais-ou-ballon": { type: "choix", def: ANGLAIS_OU_BALLON },
   "sciences-vivant": { type: "choix", def: SCIENCES_VIVANT },
   "sciences-corps": { type: "choix", def: SCIENCES_CORPS },
   "sciences-aliments": { type: "choix", def: SCIENCES_ALIMENTS },
@@ -119,6 +125,11 @@ export const MOTEURS: Record<string, Moteur> = {
   "sciences-objets": { type: "choix", def: SCIENCES_OBJETS },
   "sciences-gestes": { type: "choix", def: SCIENCES_GESTES },
   "sciences-peser": { type: "choix", def: SCIENCES_PESER },
+  "sciences-matiere-ce2": { type: "choix", def: SCIENCES_MATIERE_CE2 },
+  "sciences-grandir": { type: "choix", def: SCIENCES_GRANDIR },
+  "sciences-animaux-ce2": { type: "choix", def: SCIENCES_ANIMAUX_CE2 },
+  "sciences-corps-ce2": { type: "choix", def: SCIENCES_CORPS_CE2 },
+  "sciences-numerique": { type: "choix", def: SCIENCES_NUMERIQUE },
   "sciences-etats": { type: "choix", def: SCIENCES_ETATS },
   "sciences-electricite": { type: "choix", def: SCIENCES_ELECTRICITE },
   "sciences-plantes": { type: "choix", def: SCIENCES_PLANTES },
@@ -141,6 +152,11 @@ export const MOTEURS: Record<string, Moteur> = {
   "histoire-geo-se-reperer": { type: "choix", def: HG_SE_REPERER },
   "histoire-geo-monde": { type: "choix", def: HG_MONDE },
   "histoire-geo-passe": { type: "choix", def: HG_PASSE },
+  "histoire-geo-prehistoire": { type: "choix", def: HG_PREHISTOIRE },
+  "histoire-geo-rome": { type: "choix", def: HG_ROME },
+  "histoire-geo-royaume": { type: "choix", def: HG_ROYAUME },
+  "histoire-geo-france": { type: "choix", def: HG_FRANCE },
+  "histoire-geo-paysages": { type: "choix", def: HG_PAYSAGES },
   "histoire-geo-periodes": { type: "choix", def: HG_PERIODES },
   "histoire-geo-traces": { type: "choix", def: HG_TRACES },
   "histoire-geo-villes": { type: "choix", def: HG_VILLES },

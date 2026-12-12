@@ -36,3 +36,19 @@ export function domaineSciencesCE1(): Domaine {
     rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["sciences-electricite", "sciences-peser", "sciences-etats", "sciences-plantes", "sciences-repas", "sciences-robot"] }),
   };
 }
+
+/** Sciences et technologie au CE2 (même programme, partie CE2). */
+export function domaineSciencesCE2(): Domaine {
+  return {
+    id: "sciences",
+    nom: "Sciences",
+    ceintures: ceintures([
+      { objectifs: ["Solide ou liquide : forme propre, surface horizontale", "Grammes et kilogrammes", "La graine, la fleur, le fruit", "Les pièces de l'ordinateur"], jeux: ["sciences-matiere-ce2", "sciences-grandir", "sciences-numerique"] },
+      { objectifs: ["Nageoires, ailes, pattes : se déplacer", "Le biceps et le triceps", "Comparer des contenances"], jeux: ["sciences-animaux-ce2", "sciences-corps-ce2", "sciences-matiere-ce2"] },
+      { objectifs: ["Chenille, chrysalide, papillon ; têtard, grenouille", "Les chaînes alimentaires", "Programmer un robot", "Chercher une information sur internet"], jeux: ["sciences-grandir", "sciences-animaux-ce2", "sciences-robot", "sciences-numerique"] },
+      { objectifs: ["Le sol, un milieu vivant", "Le cœur et la respiration pendant l'effort", "Mesurer une durée avec un sablier", "Les pièces d'un objet technique"], jeux: ["sciences-animaux-ce2", "sciences-corps-ce2", "sciences-matiere-ce2", "sciences-numerique"] },
+      { objectifs: ["Croissance avec ou sans mues", "Apprendre : répéter, relire, dormir", "Tout le programme de l'année"], jeux: ["sciences-grandir", "sciences-corps-ce2", "sciences-matiere-ce2", "sciences-animaux-ce2", "sciences-numerique", "sciences-robot"] },
+    ]),
+    rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["sciences-matiere-ce2", "sciences-grandir", "sciences-animaux-ce2", "sciences-corps-ce2", "sciences-numerique", "sciences-robot"] }),
+  };
+}

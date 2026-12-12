@@ -594,3 +594,16 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
   - « Le sens des mots » : sens propre et sens figuré, niveaux de langue, préfixes et suffixes, gradation, mots génériques.
 - **Voix** : l'enfant de CE2 lit. La voix dit une consigne générale (« Conjugue… », « Quel nombre est écrit ici ? ») ; la question précise est écrite à l'écran. Le nombre de phrases à enregistrer reste ainsi raisonnable.
 - **Reste à faire au CE2** : des textes de lecture plus longs (une vingtaine de lignes) ; pour l'instant, « Lis et comprends » reprend les textes du CE1.
+
+## CE2 : anglais, sciences, histoire-géographie (12 décembre 2026)
+
+- **Anglais** (`jeux-anglais.tsx`, `anglaisCE2()` dans `programme-anglais.ts`) : les nombres jusqu'à 20, puis 50, puis 100 environ (repère officiel), avec le piège thirteen/thirty ; l'alphabet (« Touch the letter G. ») ; les jours de la semaine (« Today is Monday. », réponses en français) ; les émotions (six visages) ; « Where is the ball? » (in, on, under, behind, in front of, above). Les mots de la maternelle et du CP restent en révision.
+- **Sciences et technologie** (`jeux-sciences-ce2.tsx`, `domaineSciencesCE2()`) : masses, contenances et durées (sabliers) ; grandir et se transformer (graine, chenille, chrysalide, têtard ; croissance avec ou sans mues) ; se déplacer et se nourrir (chaînes alimentaires, le sol vivant) ; le corps en mouvement (biceps, triceps, cœur et respiration, apprendre) ; l'ordinateur et les objets (pièces, recherche sur internet). Le robot du CE1 sert de révision.
+- **Histoire-géographie** (`jeux-histoire-geo-ce2.tsx`, `domaineHistoireGeoCE2()`), dans l'ordre des périodes du programme :
+  - « La Préhistoire » : Paléolithique et Néolithique (modes de vie, traces, art pariétal) ;
+  - « Rome et la Gaule » : forum, thermes, amphithéâtre, aqueduc ; repères officiels 52 av. J.-C. (Alésia) et Auguste ; la Gaule romaine ;
+  - « Le royaume de France » : 987 Hugues Capet, le sacre, Capétiens et Valois, la guerre de Cent Ans ; l'impôt, la monnaie, l'armée, la justice ;
+  - « La carte de France » : les cinq premières agglomérations, les massifs, les cinq grands fleuves, les densités, et le Maroni pour la Guyane ;
+  - « Se loger, travailler » : centre ancien, quartier récent, grand ensemble, lotissement ; usine, paysage agricole, zone commerciale, quartier d'affaires, stations littorale et de montagne.
+- **Carte de France** : `src/ui/carte-france.ts` est généré par `scripts/generer-carte-france.mjs` (Natural Earth, projection conique conforme), comme le planisphère. Les fleuves, villes et massifs y sont placés une fois pour toutes.
+

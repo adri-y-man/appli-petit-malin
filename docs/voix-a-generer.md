@@ -10,182 +10,373 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
 avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
 
-- Phrases que l'appli peut dire : 3888
-- **Phrases sans fichier audio : 471**
+- Phrases que l'appli peut dire : 4355
+- **Phrases sans fichier audio : 593**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
 
 - `caa7f4c1` Presque ! Compare les milliers, puis les centaines, puis les dizaines, puis les unités.
-- `2139bfc7` La balance est en équilibre : l'objet pèse autant que toutes les masses marquées ensemble. Ajoute-les.
-- `59c58fe6` Voici ce que la balance a mesuré. Quel objet est le plus lourd ?
-- `d6563183` Voici ce que la balance a mesuré. Quel objet est le plus léger ?
-- `b0dd46b2` Compare les nombres de grammes : plus il y a de grammes, plus l'objet est lourd.
-- `d3a62270` La balance est en équilibre. Combien pèse la pomme ?
-- `8cd59caf` La balance est en équilibre. Combien pèse la poire ?
-- `48facd8d` La balance est en équilibre. Combien pèse la banane ?
-- `1b0089ce` La balance est en équilibre. Combien pèse la tasse ?
-- `17a30ecb` La balance est en équilibre. Combien pèse le nounours ?
-- `ac9ae98c` La balance est en équilibre. Combien pèse le livre ?
-- `59d1f2ad` La balance est en équilibre. Combien pèse le caillou ?
-- `de0475a5` On met un verre d'eau au congélateur toute la nuit. Le matin, l'eau est-elle liquide ou solide ?
-- `b544d096` Au froid, l'eau gèle : elle devient solide, c'est de la glace.
-- `e708cad6` On laisse un glaçon au soleil. Une heure après, l'eau est-elle liquide ou solide ?
-- `b23c69c9` Au chaud, la glace fond : elle redevient liquide.
-- `09d5d59a` En hiver, il gèle dehors. L'eau de la flaque devient-elle liquide ou solide ?
-- `8d5b5e56` Quand il gèle, l'eau de la flaque devient de la glace : elle est solide.
-- `fca6853a` Au printemps, la neige fond dans la montagne. Elle devient liquide ou solide ?
-- `da61c5a5` La neige fond : elle devient de l'eau liquide, qui coule dans les rivières.
-- `966c8939` L'eau liquide devient de la glace. Comment s'appelle ce changement d'état ?
-- `8c6b4339` Quand l'eau devient solide, c'est la solidification.
-- `9f59c50f` La glace devient de l'eau liquide. Comment s'appelle ce changement d'état ?
-- `9e2dae4e` Quand la glace devient liquide, c'est la fusion.
-- `07918ac1` On peut faire geler de l'eau, puis la faire fondre, puis la faire geler encore. Est-ce possible ?
-- `3665da44` Oui : l'eau peut geler et fondre autant de fois qu'on veut. Le changement d'état est réversible.
-- `9a3cc815` Une bouteille d'eau pèse 500 grammes. On la met au congélateur. Combien pèse-t-elle quand l'eau a gelé ?
-- `c45daf43` Elle pèse toujours 500 grammes : la masse ne change pas quand l'eau gèle.
-- `ac5f61d4` Un glaçon pèse 20 grammes. Il fond dans un verre. Combien pèse l'eau du verre ?
-- `e1cc8a91` L'eau pèse 20 grammes, comme le glaçon : la masse ne change pas quand la glace fond.
-- `63d19fd0` Quand l'eau gèle dans une bouteille, la glace prend-elle plus de place, moins de place, ou autant ?
-- `8ecce72e` La glace prend plus de place que l'eau liquide : c'est pour cela qu'une bouteille pleine peut éclater au congélateur.
-- `2ab1089d` On enfonce un verre retourné dans l'eau. L'eau n'entre pas dans le verre. Qu'est-ce qui l'en empêche ?
-- `e96fdf59` Le verre n'est pas vide : il est plein d'air, et l'air prend de la place.
-- `28b7992b` Un ballon de baudruche gonflé est rempli de…
-- `70fa23a7` Le ballon est rempli d'air : l'air est une matière, même si on ne la voit pas.
-- `b54bde21` Le vent, qu'est-ce que c'est ?
-- `a8a0bb1e` Le vent, c'est de l'air qui se déplace.
-- `1e10bf2d` Regarde bien le circuit. L'ampoule va-t-elle s'allumer ?
-- `63c89970` Le circuit est fermé : le courant fait le tour, de la pile à l'ampoule. L'ampoule s'allume.
-- `13ed849f` L'interrupteur est ouvert : le circuit est coupé, le courant ne passe pas. L'ampoule reste éteinte.
-- `700bd97d` Un fil est débranché : le circuit est ouvert, le courant ne passe pas. L'ampoule reste éteinte.
-- `6b0198d2` On met la clé en métal dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `6615fac5` La clé en métal laisse passer le courant : c'est un conducteur. L'ampoule reste allumée.
-- `a3139a8a` On met le trombone en métal dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `da9af0cb` Le trombone en métal laisse passer le courant : c'est un conducteur. L'ampoule reste allumée.
-- `efeaca91` On met la pièce de monnaie dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `9d345ad8` La pièce de monnaie laisse passer le courant : c'est un conducteur. L'ampoule reste allumée.
-- `a9296e13` On met la règle en plastique dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `2c5522ac` La règle en plastique ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
-- `4465cb4d` On met la gomme dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `b03c3920` La gomme ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
-- `72f9dcca` On met le verre dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `4184212b` Le verre ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
-- `f0250aaa` On met la feuille de papier dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `2effc633` La feuille de papier ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
-- `6e9cbb6e` On met la cuillère en bois dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
-- `5a378c5d` La cuillère en bois ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
-- `bd310a93` Lequel de ces objets a besoin d'électricité pour fonctionner ?
-- `afae45aa` La lampe torche a besoin d'une pile : elle fonctionne avec l'électricité.
-- `df8e3276` L'ordinateur a besoin d'électricité : il se branche ou il a une batterie.
-- `2c1a1f8e` À quoi sert la coque dure du casque de vélo ?
-- `5a0373e8` La coque dure protège la tête si on tombe.
-- `1a2ffb7d` À quoi sert la sangle du casque de vélo ?
-- `847a9e8b` La sangle tient le casque bien attaché sur la tête.
-- `79fbc3a9` À quoi sert la doublure du manteau ?
-- `2b7a6899` La doublure, à l'intérieur, tient chaud.
-- `185b4a43` À quoi servent les poches du manteau ?
-- `9c8de2de` Les poches servent à ranger des objets.
-- `6704dd10` À quoi sert la fermeture éclair du manteau ?
-- `17e27d18` La fermeture éclair sert à fermer le manteau.
-- `11808122` On a oublié d'arroser la plante pendant deux semaines. Elle est toute fanée. Qu'est-ce qui lui a manqué ?
-- `49604abb` Il lui a manqué de l'eau : une plante a besoin d'eau pour grandir.
-- `3064105b` On a rangé la plante dans un placard tout noir. Elle jaunit. Qu'est-ce qui lui manque ?
-- `f0cec8e4` Il lui manque de la lumière : une plante a besoin de lumière pour grandir.
-- `d38c0b21` Deux plantes sont au soleil. On arrose seulement la première, et la deuxième fane. De quoi la deuxième a-t-elle manqué ?
-- `e6dddc90` La deuxième a manqué d'eau : une plante a besoin d'eau et de lumière.
-- `495b7de9` Deux plantes sont arrosées. L'une est près de la fenêtre, l'autre dans le noir. De quoi celle du noir a-t-elle manqué ?
-- `015f77f3` Elle a manqué de lumière : une plante a besoin d'eau et de lumière.
-- `4972dd17` Où est la fleur de la plante ? Touche le bon dessin.
-- `8b1970de` La fleur est en haut de la tige.
-- `3269134b` Où est la feuille de la plante ? Touche le bon dessin.
-- `51ac0691` Les feuilles poussent sur la tige.
-- `37c4bea8` Où est la tige de la plante ? Touche le bon dessin.
-- `b9b3191e` La tige porte les feuilles et la fleur.
-- `af362cd9` Où est la racine de la plante ? Touche le bon dessin.
-- `0fac9164` Les racines sont cachées dans la terre : elles puisent l'eau.
-- `6f72fccc` Le lapin mange de l'herbe, des feuilles et des carottes. Est-il herbivore, carnivore, ou omnivore ?
-- `95e0aa98` La vache mange de l'herbe et du foin. Est-il herbivore, carnivore, ou omnivore ?
-- `6b5152db` Le mouton broute l'herbe des prés. Est-il herbivore, carnivore, ou omnivore ?
-- `9524bb8e` L'escargot mange des feuilles et des fruits tombés. Est-il herbivore, carnivore, ou omnivore ?
-- `b4dce149` Le chat chasse les souris et les petits oiseaux. Est-il herbivore, carnivore, ou omnivore ?
-- `e44d88f9` La coccinelle mange des pucerons, de tout petits insectes. Est-il herbivore, carnivore, ou omnivore ?
-- `814f648f` La grenouille attrape des mouches et des vers. Est-il herbivore, carnivore, ou omnivore ?
-- `de8fcc7c` La poule picore des graines, des vers et des insectes. Est-il herbivore, carnivore, ou omnivore ?
-- `99ba5f98` Le canard mange des plantes, des graines et de petits escargots. Est-il herbivore, carnivore, ou omnivore ?
-- `60a94efc` L'écureuil mange des noisettes, des glands, et parfois des œufs. Est-il herbivore, carnivore, ou omnivore ?
-- `43350b02` Il mange seulement des plantes : il est herbivore.
-- `85a15758` Il mange d'autres animaux : il est carnivore.
-- `cc1117cd` Il mange des plantes et des animaux : il est omnivore.
-- `d86b5e5c` L'oiseau fait son nid dans l'arbre. Pour l'oiseau, l'arbre est…
-- `bf8d0a19` L'arbre sert d'abri à l'oiseau : il y fait son nid.
-- `a9965ea3` Le lapin mange l'herbe du pré. Pour le lapin, l'herbe est…
-- `0dc9b0b5` L'herbe est la nourriture du lapin.
-- `4c13fd02` Une graine de bardane s'accroche aux poils du chien et voyage avec lui. Pour la graine, le chien est…
-- `d6e60521` Le chien transporte la graine plus loin : elle pourra pousser ailleurs.
-- `3dcde9d7` L'abeille boit le nectar des fleurs. Pour l'abeille, la fleur est…
-- `e43d036a` Le nectar des fleurs est la nourriture de l'abeille.
-- `c711eae3` En hiver, le hérisson dort caché sous un tas de feuilles mortes. Pour le hérisson, les feuilles sont…
-- `e971eaf0` Les feuilles mortes abritent le hérisson pendant l'hiver.
-- `da2d1fe2` La coccinelle mange les pucerons du rosier. Pour la coccinelle, les pucerons sont…
-- `5b5ea76f` Les pucerons sont la nourriture de la coccinelle.
-- `c702229a` Tu regardes les couleurs de l'arc-en-ciel. Quel sens utilises-tu ?
-- `8a184e49` Tu écoutes une chanson. Quel sens utilises-tu ?
-- `daa4aa32` Tu sens l'odeur du pain chaud. Quel sens utilises-tu ?
-- `24162bac` Tu sais que la soupe est trop salée. Quel sens utilises-tu ?
-- `73db1da8` Tu sais que la peluche est toute douce. Quel sens utilises-tu ?
-- `f57e4f88` Le chien suit la piste du lapin, le nez au sol. Quel sens utilise-t-il ?
-- `0e6be0ef` Le lapin dresse ses grandes oreilles quand le renard approche. Quel sens utilise-t-il ?
-- `ee4a70ef` L'aigle repère une souris tout en bas, depuis le ciel. Quel sens utilise-t-il ?
-- `ea6e842a` Le papillon goûte les fleurs avec ses pattes. Quel sens utilise-t-il ?
-- `69743642` Dans le noir, le chat frôle les objets avec ses moustaches. Quel sens utilise-t-il ?
-- `be60f75a` Quel organe sert à la vue ?
-- `5cc00371` C'est la vue : on l'utilise avec les yeux.
-- `2f62ef54` Quel organe sert à l'ouïe ?
-- `7a96c413` C'est l'ouïe : on l'utilise avec les oreilles.
-- `6a7df543` Quel organe sert à l'odorat ?
-- `f95f0017` C'est l'odorat : on l'utilise avec le nez.
-- `d982c5c5` Quel organe sert à le goût ?
-- `8f4db112` C'est le goût : on l'utilise avec la langue.
-- `21f94aca` Quel organe sert à le toucher ?
-- `59d26f68` C'est le toucher : on l'utilise avec la peau.
-- `9dc1d5fc` Pour que ce repas soit équilibré, que faut-il ajouter au plateau ?
-- `a579251f` Il manquait un fruit ou un légume.
-- `b3999d25` Il manquait un féculent, comme le pain ou les pâtes.
-- `0d9a511c` Il manquait de la viande, du poisson ou un œuf.
-- `2af0a662` Il manquait un produit laitier.
-- `555a4995` Le pain, les pâtes et les pommes de terre donnent surtout…
-- `605b075a` Les féculents donnent de l'énergie pour bouger et réfléchir.
-- `07c1808a` Le lait, le fromage et le yaourt donnent surtout…
-- `ab0a1ef1` Les produits laitiers donnent du calcium, pour des os et des dents solides.
-- `25fb5223` La viande, le poisson et les œufs donnent surtout…
-- `02260b05` La viande, le poisson et les œufs aident le corps à fabriquer ses muscles : ce sont des aliments bâtisseurs.
-- `66212450` Quelle boisson faut-il boire tout au long de la journée ?
-- `afd46e76` L'eau est la seule boisson indispensable : le corps en a besoin tous les jours.
-- `d0ac6e56` Quelle dent sert à couper les aliments, comme un ciseau ?
-- `46aa90d9` Les incisives, devant, coupent les aliments.
-- `ac755780` Quelle dent pointue sert à déchirer les aliments ?
-- `3f4d7198` Les canines, pointues, déchirent les aliments.
-- `af5e7bfe` Quelle dent, au fond de la bouche, sert à écraser les aliments ?
-- `4ab64ad0` Les molaires, au fond, écrasent et broient les aliments.
-- `364edaf6` Vers six ans, les dents de lait tombent. Par quoi sont-elles remplacées ?
-- `c796bd8e` Les dents de lait sont remplacées par les dents définitives, plus grandes et plus solides.
-- `81a5a847` Comment s'appelle la partie de la dent que l'on voit dans la bouche ?
-- `94d4261a` La partie que l'on voit, c'est la couronne. La racine est cachée dans la gencive.
-- `c2921365` Comment s'appelle la couche blanche et très dure qui protège la dent ?
-- `fb734140` L'émail est la couche blanche et dure qui protège la dent.
-- `def3db99` Combien de temps faut-il se brosser les dents ?
-- `4428d6b9` On se brosse les dents pendant deux minutes.
-- `f41b5e50` Combien de fois par jour faut-il se brosser les dents ?
-- `e753cbb7` On se brosse les dents au moins deux fois par jour, le matin et le soir.
-- `a19fda99` Tu lis une histoire. Qu'est-ce qui peut te distraire ?
-- `44d9cfbb` La télévision allumée attire ton attention ailleurs : elle te distrait.
-- `7c98530e` Pour bien te concentrer sur ton travail, où est-ce le plus facile ?
-- `f8a2fc93` Dans un endroit calme, ton attention reste sur ton travail.
-- `f4fda9a6` Tu fais un puzzle et tu penses à la récréation. Que se passe-t-il ?
-- `12cf0a4b` Quand on pense à autre chose, l'attention part ailleurs : on peut la ramener doucement sur le puzzle.
-- `92a298d4` Quel programme amène le robot jusqu'au drapeau ?
-- `7634f096` Le robot suit ce programme. Sur quelle lettre arrive-t-il ?
-- `512f20e1` Suis le programme pas à pas : la flèche droite fait avancer d'une case, les flèches courbes font tourner le robot sur place.
+- `52543e38` **(anglais)** Touch number twenty-one.
+- `45588244` **(anglais)** This is twenty-one.
+- `c734e536` **(anglais)** Touch number twenty-two.
+- `573c4382` **(anglais)** This is twenty-two.
+- `c7134100` **(anglais)** Touch number twenty-three.
+- `0afa38dc` **(anglais)** This is twenty-three.
+- `e306da28` **(anglais)** Touch number twenty-four.
+- `a81a188c` **(anglais)** This is twenty-four.
+- `e29e2a90` **(anglais)** Touch number twenty-five.
+- `2ed41534` **(anglais)** This is twenty-five.
+- `4eea0a08` **(anglais)** Touch number twenty-six.
+- `138b611c` **(anglais)** This is twenty-six.
+- `8a19a427` **(anglais)** Touch number twenty-seven.
+- `3bd4609b` **(anglais)** This is twenty-seven.
+- `ada8bb3d` **(anglais)** Touch number twenty-eight.
+- `35379069` **(anglais)** This is twenty-eight.
+- `c394e240` **(anglais)** Touch number twenty-nine.
+- `8f9e80c4` **(anglais)** This is twenty-nine.
+- `0380b938` **(anglais)** Touch number thirty.
+- `47dba69c` **(anglais)** This is thirty.
+- `e014b5ef` **(anglais)** Touch number thirty-one.
+- `d75c0663` **(anglais)** This is thirty-one.
+- `3b8b4101` **(anglais)** Touch number thirty-two.
+- `82f25315` **(anglais)** This is thirty-two.
+- `79575dc3` **(anglais)** Touch number thirty-three.
+- `860c6027` **(anglais)** This is thirty-three.
+- `4ef66a25` **(anglais)** Touch number thirty-four.
+- `5c855b01` **(anglais)** This is thirty-four.
+- `7abb8955` **(anglais)** Touch number thirty-five.
+- `30a98c71` **(anglais)** This is thirty-five.
+- `e3ef3b43` **(anglais)** Touch number thirty-six.
+- `14d0572f` **(anglais)** This is thirty-six.
+- `f5ea8254` **(anglais)** Touch number thirty-seven.
+- `4c3e26c0` **(anglais)** This is thirty-seven.
+- `90ef8bc6` **(anglais)** Touch number thirty-eight.
+- `96ccb52a` **(anglais)** This is thirty-eight.
+- `91284bb5` **(anglais)** Touch number thirty-nine.
+- `e45ea191` **(anglais)** This is thirty-nine.
+- `555f6aac` **(anglais)** Touch number forty.
+- `59a3a3e0` **(anglais)** This is forty.
+- `8bb909f3` **(anglais)** Touch number forty-one.
+- `a7907ae7` **(anglais)** This is forty-one.
+- `19ada225` **(anglais)** Touch number forty-two.
+- `866a4709` **(anglais)** This is forty-two.
+- `882656b7` **(anglais)** Touch number forty-three.
+- `f41d4d2b` **(anglais)** This is forty-three.
+- `7f09d971` **(anglais)** Touch number forty-four.
+- `136ccc3d` **(anglais)** This is forty-four.
+- `91022581` **(anglais)** Touch number forty-five.
+- `5a2c214d` **(anglais)** This is forty-five.
+- `9041be7f` **(anglais)** Touch number forty-six.
+- `335cc6bb` **(anglais)** This is forty-six.
+- `3bfd9490` **(anglais)** Touch number forty-seven.
+- `eabb7e7c` **(anglais)** This is forty-seven.
+- `795aac1a` **(anglais)** Touch number forty-eight.
+- `a9cddd3e` **(anglais)** This is forty-eight.
+- `29bd04c1` **(anglais)** Touch number forty-nine.
+- `4144f5ed` **(anglais)** This is forty-nine.
+- `752feb7e` **(anglais)** Touch number fifty.
+- `50178282` **(anglais)** This is fifty.
+- `7f633ad5` **(anglais)** Touch number fifty-one.
+- `baabe689` **(anglais)** This is fifty-one.
+- `e971aee7` **(anglais)** Touch number fifty-two.
+- `5715cb7b` **(anglais)** This is fifty-two.
+- `3a517165` **(anglais)** Touch number fifty-three.
+- `1fea7e59` **(anglais)** This is fifty-three.
+- `65fb3693` **(anglais)** Touch number fifty-four.
+- `9c5da85f` **(anglais)** This is fifty-four.
+- `b85ecfc7` **(anglais)** Touch number fifty-five.
+- `b5c12433` **(anglais)** This is fifty-five.
+- `4fa4286d` **(anglais)** Touch number fifty-six.
+- `569162b9` **(anglais)** This is fifty-six.
+- `5812c7be` **(anglais)** Touch number fifty-seven.
+- `d1987b9a` **(anglais)** This is fifty-seven.
+- `f4c37418` **(anglais)** Touch number fifty-eight.
+- `731bea4c` **(anglais)** This is fifty-eight.
+- `6b5c3c27` **(anglais)** Touch number fifty-nine.
+- `d5c044a3` **(anglais)** This is fifty-nine.
+- `5140b435` **(anglais)** Touch number sixty.
+- `fb1d0619` **(anglais)** This is sixty.
+- `8136118a` **(anglais)** Touch number sixty-one.
+- `7639909e` **(anglais)** This is sixty-one.
+- `5359c628` **(anglais)** Touch number sixty-two.
+- `909ced5c` **(anglais)** This is sixty-two.
+- `d687682e` **(anglais)** Touch number sixty-three.
+- `2633ecd2` **(anglais)** This is sixty-three.
+- `a6820d8a` **(anglais)** Touch number sixty-four.
+- `b51aa866` **(anglais)** This is sixty-four.
+- `8014d39e` **(anglais)** Touch number sixty-five.
+- `c73c3e9a` **(anglais)** This is sixty-five.
+- `cb0d6ae6` **(anglais)** Touch number sixty-six.
+- `9efe6132` **(anglais)** This is sixty-six.
+- `54a63e55` **(anglais)** Touch number sixty-seven.
+- `46be2d11` **(anglais)** This is sixty-seven.
+- `ffb5e563` **(anglais)** Touch number sixty-eight.
+- `a791dec7` **(anglais)** This is sixty-eight.
+- `3784da4e` **(anglais)** Touch number sixty-nine.
+- `c324985a` **(anglais)** This is sixty-nine.
+- `6beff91a` **(anglais)** Touch number seventy.
+- `d1f34dae` **(anglais)** This is seventy.
+- `45f949b1` **(anglais)** Touch number seventy-one.
+- `70734ec5` **(anglais)** This is seventy-one.
+- `c8cc3bd3` **(anglais)** Touch number seventy-two.
+- `bfb4a297` **(anglais)** This is seventy-two.
+- `84169151` **(anglais)** Touch number seventy-three.
+- `e47cea95` **(anglais)** This is seventy-three.
+- `c8565887` **(anglais)** Touch number seventy-four.
+- `dc31f463` **(anglais)** This is seventy-four.
+- `e5e1be3b` **(anglais)** Touch number seventy-five.
+- `715e7a37` **(anglais)** This is seventy-five.
+- `ba7bcfc1` **(anglais)** Touch number seventy-six.
+- `4586721d` **(anglais)** This is seventy-six.
+- `e01b4672` **(anglais)** Touch number seventy-seven.
+- `82dcdb2e` **(anglais)** This is seventy-seven.
+- `4ab4b554` **(anglais)** Touch number seventy-eight.
+- `4dd6cc28` **(anglais)** This is seventy-eight.
+- `0f20806b` **(anglais)** Touch number seventy-nine.
+- `bf56e5f7` **(anglais)** This is seventy-nine.
+- `18c59ad6` **(anglais)** Touch number eighty.
+- `ab4b0ef2` **(anglais)** This is eighty.
+- `a1d9261d` **(anglais)** Touch number eighty-one.
+- `e6588f39` **(anglais)** This is eighty-one.
+- `7163ee3f` **(anglais)** Touch number eighty-two.
+- `e7f48a6b` **(anglais)** This is eighty-two.
+- `8565393d` **(anglais)** Touch number eighty-three.
+- `aa960949` **(anglais)** This is eighty-three.
+- `ac2776fb` **(anglais)** Touch number eighty-four.
+- `b143182f` **(anglais)** This is eighty-four.
+- `5ed9c62f` **(anglais)** Touch number eighty-five.
+- `b10a2d23` **(anglais)** This is eighty-five.
+- `6287ef35` **(anglais)** Touch number eighty-six.
+- `09ac35a9` **(anglais)** This is eighty-six.
+- `af0a4576` **(anglais)** Touch number eighty-seven.
+- `a2a555ca` **(anglais)** This is eighty-seven.
+- `e8b3adc0` **(anglais)** Touch number eighty-eight.
+- `ea5af0dc` **(anglais)** This is eighty-eight.
+- `1509444f` **(anglais)** Touch number eighty-nine.
+- `48c30233` **(anglais)** This is eighty-nine.
+- `5dca95ed` **(anglais)** Touch number ninety.
+- `6f81bc81` **(anglais)** This is ninety.
+- `ffaa5492` **(anglais)** Touch number ninety-one.
+- `8c208776` **(anglais)** This is ninety-one.
+- `b3107f60` **(anglais)** Touch number ninety-two.
+- `e9970ea4` **(anglais)** This is ninety-two.
+- `90946326` **(anglais)** Touch number ninety-three.
+- `a932f61a` **(anglais)** This is ninety-three.
+- `fb0adfb2` **(anglais)** Touch number ninety-four.
+- `1acbb31e` **(anglais)** This is ninety-four.
+- `d44df3e6` **(anglais)** Touch number ninety-five.
+- `8cec4d72` **(anglais)** This is ninety-five.
+- `9acca02e` **(anglais)** Touch number ninety-six.
+- `e576348a` **(anglais)** This is ninety-six.
+- `a7e593cd` **(anglais)** Touch number ninety-seven.
+- `ca8e3f19` **(anglais)** This is ninety-seven.
+- `142bbdeb` **(anglais)** Touch number ninety-eight.
+- `d0da715f` **(anglais)** This is ninety-eight.
+- `3d8d1ad6` **(anglais)** Touch number ninety-nine.
+- `d90a22b2` **(anglais)** This is ninety-nine.
+- `a9fa5430` **(anglais)** Touch number one hundred.
+- `6feb54cc` **(anglais)** This is one hundred.
+- `427afeb1` **(anglais)** Touch the letter A.
+- `dfce607a` **(anglais)** This is the letter A.
+- `c0737646` **(anglais)** Touch the letter B.
+- `41d5b685` **(anglais)** This is the letter B.
+- `e275ea63` **(anglais)** Touch the letter C.
+- `5fd3a728` **(anglais)** This is the letter C.
+- `406e2f98` **(anglais)** Touch the letter D.
+- `c1dafd33` **(anglais)** This is the letter D.
+- `6270a3b5` **(anglais)** Touch the letter E.
+- `5fd82456` **(anglais)** This is the letter E.
+- `4069b26a` **(anglais)** Touch the letter F.
+- `e1dfacc1` **(anglais)** This is the letter F.
+- `626c2687` **(anglais)** Touch the letter G.
+- `bfdd38a4` **(anglais)** This is the letter G.
+- `408c44ac` **(anglais)** Touch the letter H.
+- `61e4f36f` **(anglais)** This is the letter H.
+- `628eb8c9` **(anglais)** Touch the letter I.
+- `3fe27f52` **(anglais)** This is the letter I.
+- `c086fdfe` **(anglais)** Touch the letter J.
+- `c1ea07bd` **(anglais)** This is the letter J.
+- `e289721b` **(anglais)** Touch the letter K.
+- `3fe6fc80` **(anglais)** This is the letter K.
+- `6081e9b0` **(anglais)** Touch the letter L.
+- `c1ee84eb` **(anglais)** This is the letter L.
+- `e284f4ed` **(anglais)** Touch the letter M.
+- `dfec758e` **(anglais)** This is the letter M.
+- `607d6c82` **(anglais)** Touch the letter N.
+- `41f3cb99` **(anglais)** This is the letter N.
+- `427f7bdf` **(anglais)** Touch the letter O.
+- `dff0f2bc` **(anglais)** This is the letter O.
+- `409fcc64` **(anglais)** Touch the letter P.
+- `e1a992c7` **(anglais)** This is the letter P.
+- `62a24081` **(anglais)** Touch the letter Q.
+- `bfa71eaa` **(anglais)** This is the letter Q.
+- `e09ab816` **(anglais)** Touch the letter R.
+- `e1ae0ff5` **(anglais)** This is the letter R.
+- `429d90f3` **(anglais)** Touch the letter S.
+- `bfab9bd8` **(anglais)** This is the letter S.
+- `e0963ae8` **(anglais)** Touch the letter T.
+- `61b356a3` **(anglais)** This is the letter T.
+- `c2984a45` **(anglais)** Touch the letter U.
+- `3fb0e286` **(anglais)** This is the letter U.
+- `6090f43a` **(anglais)** Touch the letter V.
+- `c1b86af1` **(anglais)** This is the letter V.
+- `c293cd17` **(anglais)** Touch the letter W.
+- `5fb59214` **(anglais)** This is the letter W.
+- `60b3867c` **(anglais)** Touch the letter X.
+- `c1bce81f` **(anglais)** This is the letter X.
+- `c2b65f59` **(anglais)** Touch the letter Y.
+- `dfbad8c2` **(anglais)** This is the letter Y.
+- `60af094e` **(anglais)** Touch the letter Z.
+- `61c2612d` **(anglais)** This is the letter Z.
+- `d391cc5b` **(anglais)** Today is Monday.
+- `22db70e9` **(anglais)** Monday!
+- `b4a7f138` **(anglais)** Today is Tuesday.
+- `186dde10` **(anglais)** Tuesday!
+- `14835d81` **(anglais)** Today is Wednesday.
+- `d7d6a8ed` **(anglais)** Wednesday!
+- `9ec48cb9` **(anglais)** Today is Thursday.
+- `690afd17` **(anglais)** Thursday!
+- `78e6b0da` **(anglais)** Today is Friday.
+- `c50eebc0` **(anglais)** Friday!
+- `b410ee16` **(anglais)** Today is Saturday.
+- `b0345db8` **(anglais)** Saturday!
+- `bae63fbb` **(anglais)** Today is Sunday.
+- `934121ad` **(anglais)** Sunday!
+- `28fc4e6d` **(anglais)** I feel happy.
+- `0e8b9c4e` **(anglais)** Look: happy!
+- `cf1a700b` **(anglais)** I feel sad.
+- `207f0adc` **(anglais)** Look: sad!
+- `cb8748f0` **(anglais)** I feel angry.
+- `0532e137` **(anglais)** Look: angry!
+- `b0bbd39c` **(anglais)** I feel surprised.
+- `fe1e4a67` **(anglais)** Look: surprised!
+- `af96f889` **(anglais)** I feel scared.
+- `1715692a` **(anglais)** Look: scared!
+- `7ffecfa1` **(anglais)** I feel tired.
+- `26b351d6` **(anglais)** Look: tired!
+- `5d0941cb` **(anglais)** The ball is under the table.
+- `8548864a` **(anglais)** Look: the ball is under the table.
+- `fe8d3bd9` **(anglais)** The ball is behind the table.
+- `759edc82` **(anglais)** Look: the ball is behind the table.
+- `4044a21e` **(anglais)** The ball is in front of the table.
+- `5369ec4f` **(anglais)** Look: the ball is in front of the table.
+- `c2be3556` **(anglais)** The ball is above the table.
+- `c4a4df9f` **(anglais)** Look: the ball is above the table.
+- `26067961` Un kilogramme, c'est combien de grammes ?
+- `f7ffaba7` Un kilogramme, c'est mille grammes.
+- `0ac17cf5` Un sac de pommes de terre pèse 3 kilogrammes. Combien de grammes ?
+- `e2e6cd6a` 3 kilogrammes, c'est 3 000 grammes.
+- `ceea81be` Un paquet pèse 2 000 grammes. Combien de kilogrammes ?
+- `3f53c356` 2 000 grammes, c'est 2 kilogrammes.
+- `5c59197a` Lequel est le plus lourd : 1 kilogramme de plumes, ou 1 kilogramme de cailloux ?
+- `ac088e13` Un kilogramme, c'est un kilogramme : ils pèsent pareil, même si les plumes prennent plus de place.
+- `391cd50f` Un melon pèse 1 kilogramme et 200 grammes. Combien de grammes en tout ?
+- `fc6515fc` 1 kilogramme, c'est 1 000 grammes ; plus 200, cela fait 1 200 grammes.
+- `461ea972` Un litre, c'est combien de demi-litres ?
+- `1cb12848` Deux demi-litres font un litre.
+- `2796ec2b` Quelle bouteille contient le plus : un litre, un demi-litre, ou un quart de litre ?
+- `1a09bd67` Un litre, c'est deux demi-litres, ou quatre quarts de litre : c'est le plus grand.
+- `ca8bb8d4` On verse une bouteille d'un litre dans des verres d'un quart de litre. Combien de verres remplit-on ?
+- `a7fa75cb` Quatre quarts de litre font un litre : on remplit 4 verres.
+- `fdcd1284` Pour comparer deux liquides, on les verse l'un après l'autre dans…
+- `96eaa924` Le verre gradué permet de lire combien de liquide il y a.
+- `e34e59ef` Le lait versé dans un bol prend la forme du bol. Il est…
+- `86741e31` Un liquide n'a pas de forme propre : il prend la forme du récipient.
+- `e2c802a2` Une bille garde sa forme, dans un bol comme dans une boîte. Elle est…
+- `d80cd79a` Un solide a une forme propre : il la garde partout.
+- `03e6d81b` Quand on penche un verre d'eau, la surface de l'eau reste…
+- `566d295f` La surface d'un liquide au repos reste toujours horizontale, plate comme une table.
+- `d96b0564` Le miel coule lentement et prend la forme du pot. Il est…
+- `ca52a84e` Même s'il coule lentement, le miel prend la forme du pot : c'est un liquide.
+- `788f7a6c` Un glaçon posé dans une assiette garde sa forme. Il est…
+- `e5113bf5` La glace garde sa forme : c'est un solide.
+- `4d3bce81` Trois sabliers identiques, avec plus ou moins de sable. Lequel s'écoule le plus longtemps ?
+- `8af6d93a` Plus il y a de sable, plus le sablier met de temps à s'écouler.
+- `2551544c` Deux sabliers identiques ont la même quantité de sable. Que remarques-tu ?
+- `faf538e8` Même forme, même trou, même sable : ils mesurent la même durée.
+- `fe860f9d` Dans la vie d'une plante à fleurs, qu'est-ce qui vient en premier ?
+- `f55fefb0` Tout commence par une graine, qui germe.
+- `8ce7a907` La graine germe et devient une jeune plante. Que pousse-t-il ensuite sur la plante ?
+- `645f63ac` La jeune plante grandit, puis elle fait des fleurs.
+- `7e6b284e` Après la fleur, que se forme-t-il ?
+- `5f67f2fa` La fleur se transforme en fruit, qui contient des graines.
+- `0fbf5cd1` Où se trouvent les graines d'une pomme ?
+- `92d5b028` Les graines sont dans le fruit : les pépins de la pomme.
+- `763412c1` Comment les graines arrivent-elles loin de la plante ?
+- `7954cb4c` Le vent, l'eau ou les animaux dispersent les graines, qui pousseront ailleurs.
+- `a269369d` Qui deviendra un papillon ?
+- `3cb2a66d` La chenille se transforme en chrysalide, puis en papillon : c'est une métamorphose.
+- `45b84075` Ce petit animal vit dans l'eau. Qui deviendra-t-il ?
+- `6a97c8fb` Le têtard est la larve de la grenouille : il perd sa queue et gagne des pattes.
+- `81298fab` Entre la chenille et le papillon, l'insecte est…
+- `9d87cf48` Dans la chrysalide, la chenille se transforme en papillon.
+- `0fe560de` Un chaton ressemble déjà à un chat adulte. Sa croissance est…
+- `ebca5c16` Les mammifères grandissent petit à petit, sans changer d'enveloppe.
+- `6e9b9304` Le criquet change plusieurs fois d'enveloppe pour grandir. Ce sont des…
+- `56a1fc06` Les insectes comme le criquet grandissent par mues : ils changent d'enveloppe.
+- `6eee4ae6` Avec quoi le poisson se déplace-t-il dans l'eau ?
+- `75764d41` Le poisson nage avec ses nageoires.
+- `7bc117ef` Avec quoi l'oiseau vole-t-il ?
+- `84e2a049` L'oiseau vole grâce à ses ailes couvertes de plumes.
+- `83e1265c` Avec quoi le papillon vole-t-il ?
+- `9b502ec7` Le papillon vole avec ses quatre ailes.
+- `23677dad` Le cheval court vite. Avec quoi se déplace-t-il ?
+- `e2961934` Le cheval marche, trotte et galope sur ses quatre pattes.
+- `fbedb4d9` L'escargot n'a pas de pattes. Comment se déplace-t-il ?
+- `b94f7b4d` L'escargot rampe sur son pied, en glissant sur sa bave.
+- `6006cde5` La chauve-souris n'est pas un oiseau, mais elle vole avec…
+- `f5998713` La chauve-souris est un mammifère qui vole avec des ailes de peau.
+- `fcd03622` Dans cette chaîne alimentaire : l'herbe est mangée par le lapin, qui est mangé par…
+- `ea9ae503` L'herbe → le lapin → le renard : chacun mange celui d'avant.
+- `e785df9b` La salade est mangée par l'escargot, qui est mangé par…
+- `f0e09bb3` La salade → l'escargot → le hérisson.
+- `595ab94b` Les pucerons sont mangés par la coccinelle, qui est mangée par…
+- `68c59c8d` La rose → les pucerons → la coccinelle → l'oiseau.
+- `cbe2fbce` Au début d'une chaîne alimentaire, il y a toujours…
+- `ad7a5214` Une chaîne alimentaire commence par une plante, qui fabrique sa nourriture avec la lumière.
+- `d4f20660` Lequel vit dans le sol et l'aère en creusant ?
+- `c8dfe937` Le ver de terre creuse des galeries : il aère le sol.
+- `67cfb78b` Sous une pierre, dans le sol, on peut trouver…
+- `6a32e180` Le sol est un milieu vivant : cloportes, mille-pattes, vers et champignons.
+- `5c6a9f3a` Les champignons qui poussent sur le sol de la forêt sont…
+- `08510f4d` Les champignons sont vivants : ils naissent, grandissent et se nourrissent.
+- `b9e901b0` Quel muscle se contracte pour plier le bras ?
+- `b888f3a1` Le biceps, devant le bras, se contracte pour plier le coude.
+- `27058ca8` Quel muscle se contracte pour tendre le bras ?
+- `500f6c16` Le triceps, derrière le bras, se contracte pour tendre le coude.
+- `fcd318e0` Les muscles sont attachés…
+- `72cf171b` Les muscles sont attachés aux os : en se contractant, ils les font bouger autour des articulations.
+- `c53238f9` Après avoir couru, ton cœur bat…
+- `395cbcdd` Pendant l'effort, le cœur bat plus vite : on le sent en prenant son pouls.
+- `af6ecdd6` Après avoir couru, tu respires…
+- `90067ddd` Pendant l'effort, on respire plus vite pour apporter plus d'air aux muscles.
+- `de47dc79` Faire du sport régulièrement aide à…
+- `6fc121ce` Bouger régulièrement fait du bien au corps et à l'humeur.
+- `38ceb157` Pour bien retenir une poésie, qu'est-ce qui aide le plus ?
+- `d466e967` Le cerveau retient mieux ce qu'on répète plusieurs fois, en faisant des pauses.
+- `00e9b939` Pour comprendre un texte difficile, il est utile de…
+- `e3943376` Relire aide le cerveau à mieux comprendre.
+- `2e6b953a` Pour bien apprendre, le cerveau a besoin de…
+- `9ff012af` En dormant, le cerveau range ce qu'on a appris dans la journée.
+- `373624ec` À quoi sert le clavier de l'ordinateur ?
+- `90c1875c` Le clavier sert à la saisie : on entre des lettres et des chiffres.
+- `12e19d14` À quoi sert l'écran ?
+- `e7304f9b` L'écran affiche les informations : c'est la restitution.
+- `6e754c09` Quelle pièce de l'ordinateur fait les calculs ?
+- `bbc5336f` Le processeur traite les informations : il fait les calculs.
+- `1ebf455d` Pour trouver une information sur internet, on utilise…
+- `4d234c95` Le moteur de recherche trouve des pages sur le sujet demandé.
+- `51d4b591` Pour ne pas perdre le texte qu'on vient de taper, il faut…
+- `f013ef7d` On enregistre son travail pour le retrouver plus tard.
+- `4d8dddcf` Sur une page internet, faut-il croire tout ce qu'on lit ?
+- `a96a02e0` Sur internet, tout n'est pas vrai : on vérifie avec d'autres sources ou un adulte.
+- `ebf18e0c` Quelle pièce de la pince à linge la fait se refermer ?
+- `cc1988ad` Le ressort de la pince à linge la fait se refermer sur le linge.
+- `7a6afb6a` Un stylo à bille est fait de plusieurs pièces. Laquelle contient l'encre ?
+- `3bc68a3a` La cartouche, à l'intérieur du stylo, contient l'encre.
+- `82878a87` Pour sauter à la corde, il existe des cordes simples, avec poignées, réglables… Pourquoi autant ?
+- `c9fd8d2e` Pour un même besoin, il existe souvent plusieurs objets techniques différents.
 - `db2ab4e2` Quel nombre le matériel représente-t-il ?
 - `7e70e02e` Quel nombre est écrit ici ?
 - `fbae8a24` Dans ce nombre, quel est le chiffre des unités ?
@@ -311,182 +502,113 @@ avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer
 - `424d1e73` Cherche le radical, puis regarde le préfixe au début et le suffixe à la fin.
 - `11dfbd76` Range les mots du plus faible au plus fort : le dernier est le plus fort.
 - `c07d8150` Le mot générique désigne toute la catégorie : une pomme est un fruit.
-- `b3f7a6c3` « Il y a dix jours, j'ai perdu une dent. » Est-ce le passé proche, ou le passé lointain ?
-- `fbb4ab8f` « L'année dernière, j'étais au CP. » Est-ce le passé proche, ou le passé lointain ?
-- `79887b11` « Hier, il a plu toute la journée. » Est-ce le passé proche, ou le passé lointain ?
-- `d8c6730f` « Il y a deux ans, ma petite sœur est née. » Est-ce le passé proche, ou le passé lointain ?
-- `72b6dd85` « Il y a mille ans, on construisait des châteaux forts. » Est-ce le passé proche, ou le passé lointain ?
-- `424c6fc8` « Il y a cent ans, il n'y avait pas de télévision. » Est-ce le passé proche, ou le passé lointain ?
-- `d30b8dbb` « Il y a très, très longtemps, des mammouths vivaient en France. » Est-ce le passé proche, ou le passé lointain ?
-- `ca763e90` « Autrefois, les rois gouvernaient la France. » Est-ce le passé proche, ou le passé lointain ?
-- `35a727c7` C'est le passé proche : il n'y a pas longtemps, pendant ta vie.
-- `f2f0c57f` C'est le passé lointain : il y a très longtemps, bien avant ta naissance.
-- `d5f502eb` Une décennie, c'est combien d'années ?
-- `d9abec71` Une décennie, c'est dix ans.
-- `e6b0bd85` Un siècle, c'est combien d'années ?
-- `1a4b1e4a` Un siècle, c'est cent ans.
-- `c39cfe05` Un millénaire, c'est combien d'années ?
-- `7873595b` Un millénaire, c'est mille ans.
-- `f20469b5` Que veut dire « autrefois » ?
-- `2fff93a4` Autrefois, cela veut dire il y a longtemps.
-- `d8d8b8fc` Lequel est le plus loin dans le passé ?
-- `63cbaede` Lequel est le plus près d'aujourd'hui ?
-- `9eaf69e2` Il y a cent ans : c'est le plus loin dans le passé.
-- `58ddefa2` Il y a dix jours : c'est le plus près d'aujourd'hui.
-- `2af87865` Il y a mille ans : c'est le plus loin dans le passé.
-- `873928cb` Hier : c'est le plus près d'aujourd'hui.
-- `5c3f499f` Il y a un siècle : c'est le plus loin dans le passé.
-- `8c9e1238` Il y a une semaine : c'est le plus près d'aujourd'hui.
-- `5db1a91f` Il y a un millénaire : c'est le plus loin dans le passé.
-- `85b9b8e5` Il y a une décennie : c'est le plus près d'aujourd'hui.
-- `e50aff8b` Quelle période vient après la Préhistoire ?
-- `0726ca98` Après la Préhistoire, il y a l'Antiquité.
-- `21f8066b` Quelle période vient après l'Antiquité ?
-- `c91f397a` Après l'Antiquité, il y a le Moyen Âge.
-- `42550003` Quelle période vient avant l'Antiquité ?
-- `58444681` Quelle période vient après le Moyen Âge ?
-- `685363f9` Après le Moyen Âge, il y a les Temps modernes.
-- `95f178e9` Quelle période vient avant le Moyen Âge ?
-- `06a2051a` Quelle période vient après les Temps modernes ?
-- `5f74dc7e` Après les Temps modernes, il y a l'époque contemporaine.
-- `88021602` Quelle période vient avant les Temps modernes ?
-- `2d6a384e` Quelle période vient avant l'époque contemporaine ?
-- `1f1a1873` À quelle période ont vécu les artistes qui ont peint la grotte de Lascaux ?
-- `22100eb2` Les artistes de la grotte de Lascaux ont vécu pendant la Préhistoire.
-- `3502ac2b` À quelle période a vécu Cléopâtre, la reine d'Égypte ?
-- `3dc96f42` Cléopâtre a vécu pendant l'Antiquité.
-- `337599d8` À quelle période a vécu Jules César, le général romain ?
-- `324af37d` Jules César a vécu pendant l'Antiquité.
-- `72dd824e` À quelle période a vécu Vercingétorix, le chef gaulois ?
-- `0c690d2f` Vercingétorix a vécu pendant l'Antiquité.
-- `ae542c69` À quelle période a vécu l'empereur Charlemagne ?
-- `6bc7efca` Charlemagne a vécu au Moyen Âge.
-- `cc6307c0` À quelle période a vécu Jeanne d'Arc ?
-- `a1528ee9` Jeanne d'Arc a vécu au Moyen Âge.
-- `4b4a1f48` À quelle période a vécu Christophe Colomb, le navigateur ?
-- `165342fa` Christophe Colomb a vécu pendant les Temps modernes.
-- `6142d820` À quelle période a vécu Louis XIV, le roi qui a fait construire Versailles ?
-- `c6dcc33a` Louis XIV a vécu pendant les Temps modernes.
-- `ca5eb2f0` À quelle période a vécu Marie Curie, la grande savante ?
-- `0a756c5f` Marie Curie a vécu à l'époque contemporaine.
-- `8f28e700` À quelle période a vécu Louis Pasteur, qui a inventé un vaccin ?
-- `10ed1171` Louis Pasteur a vécu à l'époque contemporaine.
-- `60627b8b` Les êtres humains taillent des outils en pierre et chassent le mammouth. À quelle période ?
-- `8b1da1bf` Cela se passe pendant la Préhistoire.
-- `5af7f533` Les Romains construisent des routes, des arènes et des aqueducs. À quelle période ?
-- `9f808f89` Cela se passe pendant l'Antiquité.
-- `f247110c` On construit des châteaux forts et de grandes cathédrales. À quelle période ?
-- `3ee61fb4` Cela se passe au Moyen Âge.
-- `a98a76c4` Des navigateurs partent explorer le monde sur des caravelles. À quelle période ?
-- `c99666a0` Cela se passe pendant les Temps modernes.
-- `2fd13428` On invente la voiture, l'avion et l'électricité dans les maisons. À quelle période ?
-- `e25b78e6` Cela se passe à l'époque contemporaine.
-- `40b6e307` Vers quand finit la Préhistoire, avec l'invention de l'écriture ?
-- `dec77396` La Préhistoire finit vers 3000 avant Jésus-Christ, quand l'écriture est inventée.
-- `1744126e` En quelle année commence le Moyen Âge ?
-- `4ebefa93` Le Moyen Âge commence en 476.
-- `b514c507` En quelle année commencent les Temps modernes ?
-- `4bbf3642` Les Temps modernes commencent en 1492, quand Christophe Colomb arrive en Amérique.
-- `190f7c49` En quelle année commence l'époque contemporaine ?
-- `dd637bcf` L'époque contemporaine commence en 1789, avec la Révolution française.
-- `8b5608d9` Ces peintures d'animaux sont sur les murs d'une grotte. De quelle période viennent-elles ?
-- `8075d052` Ce grand pont de pierre construit par les Romains apportait l'eau aux villes. De quelle période vient-il ?
-- `a9384e87` Ce château fort a des tours, des remparts et un pont-levis. De quelle période vient-il ?
-- `49af5b05` Ce grand château a été construit pour le roi Louis XIV, à Versailles. De quelle période vient-il ?
-- `3d7a19b6` La tour Eiffel a été construite en 1889. De quelle période vient-elle ?
-- `c004c2c5` Cette vieille photo montre des arrière-grands-parents. De quelle période vient-elle ?
-- `c3d46101` Cette trace vient de la Préhistoire.
-- `2164a177` Cette trace vient de l'Antiquité.
-- `db825852` Cette trace vient du Moyen Âge.
-- `a0e855c3` Cette trace vient des Temps modernes.
-- `9fe166da` Cette trace vient de l'époque contemporaine.
-- `184886b9` Qui fouille le sol pour retrouver des objets et des traces du passé ?
-- `e1a62556` L'archéologue fouille le sol pour retrouver les traces du passé.
-- `4baa0f19` Qui étudie les écrits et les traces pour raconter ce qui s'est passé ?
-- `158809b3` L'historien ou l'historienne étudie les traces pour raconter le passé.
-- `fd6ebe9d` Qui range et garde les vieux documents, pour qu'on puisse les lire plus tard ?
-- `67fffd2c` L'archiviste range et conserve les vieux documents.
-- `15162185` Un fossile, c'est…
-- `7dff30c0` Un fossile est la trace d'un animal ou d'une plante très ancienne, conservée dans la pierre.
-- `d6f3d5be` Ta grand-mère raconte comment elle allait à l'école. Pour l'historien, c'est…
-- `83c23d98` Ce qu'une personne raconte de sa vie, c'est un témoignage : une trace du passé.
-- `b99a4814` Une lettre écrite il y a cent ans, c'est…
-- `afe5c63f` Une vieille lettre est un écrit : une trace du passé.
-- `201d6fcd` Où est Tokyo, une ville très peuplée ? Touche la bonne carte.
-- `1162e009` Sur quel continent est la ville de Tokyo ?
-- `9e34b794` Tokyo est en Asie.
-- `f6ed9136` Où est Le Caire, une ville très peuplée ? Touche la bonne carte.
-- `3a92e87a` Sur quel continent est la ville de Le Caire ?
-- `5318ebc2` Le Caire est en Afrique.
-- `20281e9e` Où est Paris, une ville très peuplée ? Touche la bonne carte.
-- `6a72871c` Sur quel continent est la ville de Paris ?
-- `dd51c0ef` Paris est en Europe.
-- `aebca9de` Où est New York, une ville très peuplée ? Touche la bonne carte.
-- `528b780a` Sur quel continent est la ville de New York ?
-- `0fd346ee` New York est en Amérique.
-- `2db2a84d` Où est Sydney, une ville très peuplée ? Touche la bonne carte.
-- `0a915cb7` Sur quel continent est la ville de Sydney ?
-- `e0f45196` Sydney est en Océanie.
-- `9dd2fefd` Des immeubles, beaucoup de rues, de magasins et d'habitants. Est-ce une ville ou un village ?
-- `fae59e99` Beaucoup d'immeubles et d'habitants : c'est une ville.
-- `8ef6a7e2` Quelques maisons autour d'une église, et des champs tout autour. Est-ce une ville ou un village ?
-- `c1d4d05c` Quelques maisons au milieu des champs : c'est un village.
-- `ba0eb5de` Des bus, un métro, et des milliers de personnes qui vont travailler. Est-ce une ville ou un village ?
-- `a094a941` Le métro, les bus, beaucoup de monde : c'est une ville.
-- `aa17a1fa` Tout le monde se connaît, et l'école n'a que deux classes. Est-ce une ville ou un village ?
-- `7641a4ae` Peu d'habitants, une petite école : c'est un village.
-- `b05885ff` Dans quelle zone climatique se trouve la France métropolitaine ?
-- `aa1ce9c0` Dans quelle zone climatique se trouve la forêt amazonienne ?
-- `34d3ca4d` Dans quelle zone climatique se trouve l'Antarctique ?
-- `568cfdf8` Dans quelle zone climatique se trouve la Guyane, en France d'outre-mer ?
-- `33b4577f` Dans quelle zone climatique se trouve l'île de La Réunion ?
-- `147e4ced` Dans quelle zone climatique se trouve la Martinique ?
-- `4bdb9d6f` Dans quelle zone climatique se trouve le Groenland, couvert de glace ?
-- `c290f633` C'est la zone froide, près des pôles : il y fait froid toute l'année.
-- `baa325bb` C'est la zone tempérée : il n'y fait ni très chaud ni très froid, et il y a quatre saisons.
-- `843c774b` C'est la zone tropicale, autour de l'équateur : il y fait chaud toute l'année.
-- `d4ab2972` Quel dessin montre une forêt tempérée ?
-- `a59ca3e6` Quel dessin montre une forêt tropicale ?
-- `95d22df1` Quel dessin montre un désert chaud ?
-- `64dea266` Quel dessin montre un désert froid ?
-- `83288c74` Quel dessin montre une prairie ?
-- `739347e2` Quel dessin montre une savane ?
-- `291168f7` La forêt tempérée : des arbres qui perdent souvent leurs feuilles en hiver, comme les chênes.
-- `77a293af` La forêt tropicale : très chaude et humide, avec des plantes partout, comme en Amazonie.
-- `5b7a4525` Le désert chaud : du sable, presque pas de pluie, comme le Sahara.
-- `b20bd32d` Le désert froid : de la glace et de la neige, comme l'Antarctique.
-- `6d0fbfac` La prairie : de l'herbe verte et des fleurs, dans la zone tempérée.
-- `08cf2ba9` La savane : des herbes hautes et sèches, et quelques arbres, dans la zone tropicale.
-- `8900d7ed` Quel dessin montre une montagne ?
-- `357c85c5` Quel dessin montre une plaine ?
-- `d1d12d51` Quel dessin montre un plateau ?
-- `5fac10c1` Quel dessin montre une vallée ?
-- `1ad3b1f0` La montagne : très haute, avec des pentes raides et parfois de la neige.
-- `bc3edd7b` La plaine : un terrain bas et plat.
-- `fc5a209a` Le plateau : un terrain plat, mais en hauteur.
-- `c8ded42d` La vallée : le creux entre des montagnes, souvent avec une rivière.
-- `d4000404` Le Nil se jette dans la mer Méditerranée. Est-ce un fleuve ou une rivière ?
-- `bbf101d3` L'Amazone se jette dans l'océan Atlantique. Est-ce un fleuve ou une rivière ?
-- `3cedb065` La Marne se jette dans la Seine. Est-ce un fleuve ou une rivière ?
-- `fa4b308e` L'Oise se jette dans la Seine. Est-ce un fleuve ou une rivière ?
-- `ec657874` La Seine se jette dans la Manche, une mer. Est-ce un fleuve ou une rivière ?
-- `403e2416` Le Doubs se jette dans la Saône. Est-ce un fleuve ou une rivière ?
-- `ddabfeec` Il se jette dans la mer ou dans l'océan : c'est un fleuve.
-- `e186ad80` Elle se jette dans un fleuve ou une autre rivière : c'est une rivière.
-- `251bafe1` Où est l'Himalaya, la plus haute chaîne de montagnes du monde ?
-- `3b1c0127` Où est la cordillère des Andes, en Amérique du Sud ?
-- `7690bfe9` Où sont les montagnes Rocheuses, en Amérique du Nord ?
-- `1fde64da` Où sont les Alpes, en Europe ?
-- `c510a6b4` Où est l'Atlas, en Afrique du Nord ?
-- `efbed169` Où est l'Amazone, un des trois plus longs fleuves du monde ?
-- `694b3873` Où est le Mississippi, un des trois plus longs fleuves du monde ?
-- `bc366eaf` Où est le Nil, un des trois plus longs fleuves du monde ?
-- `f87da74a` Où est le Sahara, un grand désert chaud ?
-- `5b5aaf8e` Où est l'Antarctique, un grand désert froid ?
-- `eb8c3871` Où est la forêt amazonienne ?
-- `57429ea8` Où est la forêt du bassin du Congo, en Afrique ?
-- `9db3e006` Où est la forêt d'Indonésie, en Asie ?
-- `42ce09cb` Regarde bien la carte : le point rouge montre l'endroit demandé.
+- `2ff03d81` Ils se déplacent sans cesse pour suivre les animaux qu'ils chassent. À quelle période ?
+- `c9829942` Au Paléolithique, les êtres humains sont nomades : ils suivent le gibier.
+- `d30f2559` Ils cueillent des fruits et des racines, et chassent le renne. À quelle période ?
+- `7229a9cf` Au Paléolithique, on vit de la chasse, de la pêche et de la cueillette.
+- `da9f24e4` Ils cultivent le blé et élèvent des moutons. À quelle période ?
+- `77df60e9` Au Néolithique, on invente l'agriculture et l'élevage.
+- `9769aaa6` Ils construisent des villages et restent au même endroit. À quelle période ?
+- `219de99d` Au Néolithique, les êtres humains deviennent sédentaires : ils vivent dans des villages.
+- `7802ee3b` Ils fabriquent des poteries et leurs premiers outils en métal. À quelle période ?
+- `842a3360` Au Néolithique, on fabrique des poteries, puis les premiers objets en métal.
+- `ee74a015` Ils peignent des animaux sur les parois des grottes. À quelle période ?
+- `5f6b804f` Les peintures des grottes, comme à Lascaux, datent du Paléolithique.
+- `0727d5b0` Vers quand naît l'agriculture ?
+- `644aeb0a` L'agriculture naît vers 10 000 à 9 000 ans avant Jésus-Christ.
+- `21f02bc9` Ötzi, l'homme retrouvé dans la glace des Alpes, a vécu vers…
+- `32afc61d` Ötzi a vécu vers 3 200 ans avant Jésus-Christ, à la fin de la Préhistoire.
+- `b034d1ad` Qu'est-ce qui marque la fin de la Préhistoire, vers 3 000 avant J.-C. ?
+- `8f1f6c7b` La Préhistoire se termine avec l'invention de l'écriture.
+- `17ae3718` Une peinture sur la paroi d'une grotte, c'est de l'art…
+- `6963af30` L'art pariétal, ce sont les peintures et gravures sur les parois des grottes.
+- `8fe8e928` Comment appelle-t-on un peuple qui se déplace sans cesse ?
+- `e5bbbdc5` Un peuple nomade se déplace ; un peuple sédentaire reste au même endroit.
+- `e0c53413` À Rome, à quoi sert le forum ?
+- `88a941f8` Le forum est la grande place de la ville : on y discute, on y vote, on y commerce.
+- `00fbd319` À quoi servent les thermes ?
+- `6fd9ea20` Les thermes sont des bains publics : on s'y lave, on s'y détend, on s'y retrouve.
+- `2645cf6e` À quoi sert l'amphithéâtre ?
+- `0335f447` Dans l'amphithéâtre, on regarde des combats de gladiateurs et des spectacles.
+- `60a37db7` À quoi sert un aqueduc ?
+- `a99de4c7` L'aqueduc amène l'eau des sources jusqu'à la ville, comme le pont du Gard.
+- `de2fea42` À quoi sert un temple romain ?
+- `ebadd392` Le temple est la maison d'un dieu : on y fait des offrandes.
+- `f029d1aa` Qu'est-ce qu'une villa romaine ?
+- `2e4f069b` La villa est une grande maison à la campagne, avec des terres cultivées.
+- `2a7504c6` En 52 avant J.-C., César assiège Alésia. Quel chef gaulois est vaincu ?
+- `976b7504` En 52 avant Jésus-Christ, Vercingétorix est vaincu à Alésia : la Gaule devient romaine.
+- `f31642a7` Qui est l'empereur qui règne de 27 avant J.-C. à 14 après J.-C. ?
+- `e6e80ff9` Auguste est le premier empereur romain.
+- `6eb6c0d9` Comment appelle-t-on la culture qui mêle les Gaulois et les Romains ?
+- `0ca5940a` Après la conquête, Gaulois et Romains se mélangent : c'est la culture gallo-romaine.
+- `b96e0c82` Dans la société romaine, qui n'est pas libre ?
+- `896994b1` La société romaine est hiérarchisée : les esclaves ne sont pas libres.
+- `41dc451f` Au IIe siècle, l'empire romain entoure une mer. Laquelle ?
+- `be2e4fd3` À son apogée, l'empire romain fait tout le tour de la Méditerranée, et la Gaule en fait partie.
+- `392b89e9` En 987, qui est élu roi des Francs ?
+- `c02b2f06` En 987, Hugues Capet est élu roi : c'est le premier roi capétien.
+- `6b66d665` Comment s'appelle la cérémonie où le roi est béni et couronné à Reims ?
+- `84fcd25a` Le roi est sacré dans la cathédrale de Reims : il reçoit la couronne et l'onction.
+- `e9bda380` Quelle guerre oppose la France et l'Angleterre aux XIVe et XVe siècles ?
+- `bf4ade93` La guerre de Cent Ans oppose la France et l'Angleterre ; Jeanne d'Arc y participe.
+- `09c2ae57` Quelle dynastie de rois commence avec Hugues Capet ?
+- `c3411cf6` Hugues Capet fonde la dynastie des Capétiens ; les Valois leur succèdent en 1328.
+- `dd66dfa8` Quel roi capétien agrandit beaucoup le royaume vers l'an 1200 ?
+- `38a8a680` Philippe Auguste agrandit le royaume et gagne la bataille de Bouvines en 1214.
+- `560d7bb9` Quelle reine a été reine de France, puis reine d'Angleterre ?
+- `d88b38ed` Aliénor d'Aquitaine fut reine de France puis reine d'Angleterre.
+- `f781b625` Quelle reine a gouverné le royaume pendant l'enfance de son fils, Saint Louis ?
+- `87a62752` Blanche de Castille a gouverné le royaume pendant l'enfance de Louis IX.
+- `6f37a215` Pour payer son armée, que fait payer le roi à ses sujets ?
+- `a77bd14b` Le roi lève l'impôt pour payer son armée et son gouvernement.
+- `8d626baa` Quel objet, frappé au nom du roi, montre son pouvoir dans tout le royaume ?
+- `47a27b67` Le roi fait frapper sa monnaie : elle circule dans tout le royaume.
+- `db391c06` Pour imposer son autorité, le roi s'appuie sur…
+- `bd36178c` L'armée, la justice, l'impôt et la monnaie permettent au roi d'affirmer son autorité.
+- `c35c7c3a` Où est Paris, une des cinq plus grandes agglomérations de France ?
+- `d6836df5` Où est Lyon, une des cinq plus grandes agglomérations de France ?
+- `e7c2fa63` Où est Marseille, une des cinq plus grandes agglomérations de France ?
+- `aa4dd72f` Où est Lille, une des cinq plus grandes agglomérations de France ?
+- `f3d57d57` Où est Toulouse, une des cinq plus grandes agglomérations de France ?
+- `ab10e271` Où sont les Alpes ?
+- `722172a3` Où sont les Pyrénées ?
+- `ee0acba3` Où est le Massif central ?
+- `0367dde5` Où est le Jura ?
+- `81f1bcbd` Où sont les Vosges ?
+- `c1373c30` Où est la Corse, une île montagneuse ?
+- `9faadced` Comment s'appelle le grand fleuve en rouge sur la carte ?
+- `88d58399` C'était la Seine.
+- `33489cb4` C'était la Loire.
+- `7931d485` C'était la Garonne.
+- `693985fa` C'était le Rhône.
+- `b5b37396` C'était le Rhin.
+- `e543795a` Où vivent beaucoup d'habitants, serrés les uns contre les autres ?
+- `87ac173c` Beaucoup d'habitants vivent autour des grandes villes, comme Paris, Lille ou Lyon : ce sont des espaces de fortes densités.
+- `22355bf1` Le Maroni est un grand fleuve français. Où coule-t-il ?
+- `082fc069` Le Maroni coule en Guyane, en Amérique du Sud : c'est aussi un fleuve français.
+- `fa87a4a8` Quel dessin montre un centre-ville historique ?
+- `0f50d47a` Le centre-ville historique : de vieilles maisons, une église, des rues étroites.
+- `67dc9245` Quel dessin montre un quartier récent d'habitation ?
+- `67d8615f` Le quartier récent : des immeubles neufs, des balcons, des arbres.
+- `09c83cc6` Quel dessin montre un grand ensemble ?
+- `e2a039a1` Le grand ensemble : de très grands immeubles, avec beaucoup de logements.
+- `93b7fd08` Quel dessin montre un lotissement pavillonnaire ?
+- `5234795a` Le lotissement pavillonnaire : des maisons qui se ressemblent, chacune avec son jardin.
+- `da59f117` Quel dessin montre un village ?
+- `ef14be7b` Le village : quelques maisons autour de l'église, au milieu des champs.
+- `87490c62` Quel dessin montre un paysage industriel ?
+- `27f8a47c` Le paysage industriel : des usines, des cheminées, des entrepôts.
+- `3c4c5001` Quel dessin montre un paysage agricole ?
+- `b29d70d0` Le paysage agricole : des champs, une ferme, des tracteurs.
+- `85ae22e1` Quel dessin montre une zone commerciale ?
+- `bf423fc0` La zone commerciale : de grands magasins et de grands parkings.
+- `30b5a768` Quel dessin montre un quartier d'affaires ?
+- `a4005d57` Le quartier d'affaires : des tours de bureaux en verre, très hautes.
+- `473f2b9b` Quel dessin montre une station touristique au bord de la mer ?
+- `d7ff3370` La station touristique au bord de la mer : la plage, les parasols, les hôtels.
+- `1a1e75ec` Quel dessin montre une station touristique à la montagne ?
+- `bf8371ce` La station touristique à la montagne : les pistes de ski, les chalets, les remontées.
 
 ## Fichiers qui ne servent plus
 

@@ -41,3 +41,23 @@ export function domaineHistoireGeoCE1(): Domaine {
     rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["histoire-geo-periodes", "histoire-geo-milieux", "histoire-geo-villes", "histoire-geo-traces", "histoire-geo-passe"] }),
   };
 }
+
+/**
+ * Histoire-géographie au CE2. En histoire, le programme fixe l'ordre : la Préhistoire
+ * (période 1), Rome et la Gaule (périodes 2 et 3), le royaume de France (périodes 4 et 5).
+ * En géographie : la population en France (une période), se loger (deux), travailler (deux).
+ */
+export function domaineHistoireGeoCE2(): Domaine {
+  return {
+    id: "histoire-geo",
+    nom: "Histoire-géo",
+    ceintures: ceintures([
+      { objectifs: ["!Paléolithique et Néolithique (période 1)", "!Les cinq premières agglomérations de France", "Fortes et faibles densités"], jeux: ["histoire-geo-prehistoire", "histoire-geo-france"] },
+      { objectifs: ["!La vie à Rome : forum, thermes, amphithéâtre (périodes 2 et 3)", "!Les massifs et les grands fleuves de France", "Se loger : les paysages"], jeux: ["histoire-geo-rome", "histoire-geo-france", "histoire-geo-paysages", "histoire-geo-prehistoire"] },
+      { objectifs: ["!52 av. J.-C. : Alésia ; l'empereur Auguste", "La Gaule romaine", "Centre-ville, grand ensemble, lotissement"], jeux: ["histoire-geo-rome", "histoire-geo-paysages", "histoire-geo-france"] },
+      { objectifs: ["!987 : Hugues Capet ; le sacre (périodes 4 et 5)", "Travailler : usine, champs, magasins, bureaux, stations"], jeux: ["histoire-geo-royaume", "histoire-geo-paysages", "histoire-geo-rome"] },
+      { objectifs: ["!La guerre de Cent Ans ; Capétiens et Valois", "L'impôt, la monnaie, l'armée, la justice du roi", "Tous les paysages de France"], jeux: ["histoire-geo-royaume", "histoire-geo-paysages", "histoire-geo-france", "histoire-geo-prehistoire"] },
+    ]),
+    rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["histoire-geo-royaume", "histoire-geo-rome", "histoire-geo-prehistoire", "histoire-geo-france", "histoire-geo-paysages"] }),
+  };
+}
