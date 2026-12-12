@@ -861,3 +861,15 @@ h1, .tuile-nom, .enonce, .carte-resultat h1, .defi-texte strong { text-wrap: bal
 @media (min-width: 900px) {
   .choix.jeu-histoire-geo-monde .choix-bouton svg.planisphere.petit, .choix .choix-bouton svg.scene-position { max-height: min(24vh, 230px); }
 }
+
+/* ---------- Sciences du CE1 ---------- */
+.contenu-jeu .question-choix .dessin > svg.circuit, .contenu-jeu .question-choix .dessin > svg.plateau, .contenu-jeu .question-choix .dessin > svg.mesures { width: 100%; max-width: 520px; }
+.contenu-jeu .question-choix .dessin > svg.grille-robot { width: auto; height: min(36vh, 320px); }
+.robot-et-programme { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.robot-et-programme .grille-robot { height: min(30vh, 280px); width: auto; }
+.programme { display: inline-flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.programme .commande { width: 38px; height: 38px; }
+.choix .choix-bouton .programme .commande { width: clamp(26px, 7.5vw, 40px); height: auto; max-width: none; }
+.contenu-jeu .choix.jeu-sciences-robot:has(.programme) { grid-template-columns: 1fr !important; }
+.choix.jeu-sciences-robot .choix-bouton:has(.programme) { min-height: 58px; aspect-ratio: auto; }
+.choix .choix-bouton svg.plante.petit { max-width: none; width: auto; height: min(17vh, 150px); }

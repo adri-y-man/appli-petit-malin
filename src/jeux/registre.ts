@@ -21,6 +21,7 @@ import { HISTOIRES_DU_RENARD, PUZZLES_TANGRAM, REPETE_AVEC_MOI } from "./jeux-se
 import { DETECTIVE_DE_LA_PHRASE, FAMILLES_DE_MOTS, LE_BON_PETIT_MOT, LE_MOT_JUSTE, LE_TYPE_DE_PHRASE, LES_VERBES_DU_RENARD, ORDRE_ALPHABETIQUE, TRI_DES_MOTS } from "./jeux-ce1-langue";
 import { ANGLAIS_COULEURS, ANGLAIS_NOMBRES, ANGLAIS_OU_EST } from "./jeux-anglais";
 import { HG_AVANT_APRES, HG_CALENDRIER, HG_MONDE, HG_SAISONS, HG_SE_REPERER } from "./jeux-histoire-geo";
+import { SCIENCES_DENTS, SCIENCES_ELECTRICITE, SCIENCES_ETATS, SCIENCES_PESER, SCIENCES_PLANTES, SCIENCES_REPAS, SCIENCES_ROBOT, SCIENCES_SENS } from "./jeux-sciences-ce1";
 import { SCIENCES_ALIMENTS, SCIENCES_BALANCE, SCIENCES_CORPS, SCIENCES_EAU, SCIENCES_GESTES, SCIENCES_OBJETS, SCIENCES_THERMOMETRE, SCIENCES_VIVANT } from "./jeux-sciences";
 import { LES_SOLIDES, MESURER_ET_PESER, RANGS_ET_SUITES } from "./jeux-ce1-mesures";
 import { CENTAINES_DIZAINES_UNITES, FRACTIONS_EN_PARTS, SYMETRIE, TABLES_DU_RENARD } from "./jeux-ce1-nombres";
@@ -114,6 +115,14 @@ export const MOTEURS: Record<string, Moteur> = {
   "sciences-thermometre": { type: "choix", def: SCIENCES_THERMOMETRE },
   "sciences-objets": { type: "choix", def: SCIENCES_OBJETS },
   "sciences-gestes": { type: "choix", def: SCIENCES_GESTES },
+  "sciences-peser": { type: "choix", def: SCIENCES_PESER },
+  "sciences-etats": { type: "choix", def: SCIENCES_ETATS },
+  "sciences-electricite": { type: "choix", def: SCIENCES_ELECTRICITE },
+  "sciences-plantes": { type: "choix", def: SCIENCES_PLANTES },
+  "sciences-sens": { type: "choix", def: SCIENCES_SENS },
+  "sciences-repas": { type: "choix", def: SCIENCES_REPAS },
+  "sciences-dents": { type: "choix", def: SCIENCES_DENTS },
+  "sciences-robot": { type: "choix", def: SCIENCES_ROBOT },
   "histoire-geo-saisons": { type: "choix", def: HG_SAISONS },
   "histoire-geo-calendrier": { type: "choix", def: HG_CALENDRIER },
   "histoire-geo-avant-apres": { type: "choix", def: HG_AVANT_APRES },

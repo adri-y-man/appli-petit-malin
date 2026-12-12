@@ -20,3 +20,19 @@ export function domaineSciencesCP(): Domaine {
     rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["sciences-vivant", "sciences-aliments", "sciences-balance", "sciences-thermometre", "sciences-objets", "sciences-corps"] }),
   };
 }
+
+/** Sciences et technologie au CE1 (même programme, partie CE1). */
+export function domaineSciencesCE1(): Domaine {
+  return {
+    id: "sciences",
+    nom: "Sciences",
+    ceintures: ceintures([
+      { objectifs: ["Les besoins d'une plante : l'eau et la lumière", "Racine, tige, feuille, fleur", "Les cinq sens", "L'eau gèle, la glace fond"], jeux: ["sciences-plantes", "sciences-sens", "sciences-etats"] },
+      { objectifs: ["Herbivore, carnivore, omnivore", "Ce que nous apportent les aliments", "Solidification et fusion ; l'air est une matière"], jeux: ["sciences-plantes", "sciences-repas", "sciences-etats"] },
+      { objectifs: ["Le circuit électrique : ouvert ou fermé", "Les objets qui fonctionnent à l'électricité", "Peser avec des masses marquées", "Les dents : incisives, canines, molaires"], jeux: ["sciences-electricite", "sciences-peser", "sciences-dents"] },
+      { objectifs: ["Conducteurs et isolants", "Les parties d'un objet et leur rôle", "Les relations entre les êtres vivants", "Commander un robot", "Composer un repas équilibré"], jeux: ["sciences-electricite", "sciences-plantes", "sciences-robot", "sciences-repas"] },
+      { objectifs: ["Comparer et classer des masses", "La masse se conserve quand l'eau gèle", "Programmer un robot en 4 ou 5 étapes", "L'attention", "Les sens chez les animaux"], jeux: ["sciences-peser", "sciences-etats", "sciences-robot", "sciences-dents", "sciences-sens"] },
+    ]),
+    rouge: ceintureRouge({ objectifs: ["Tout le programme de l'année, sans hésiter"], jeux: ["sciences-electricite", "sciences-peser", "sciences-etats", "sciences-plantes", "sciences-repas", "sciences-robot"] }),
+  };
+}

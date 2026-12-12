@@ -1,6 +1,7 @@
 import type { ProgrammeClasse } from "../domain/types";
 import { ceintureRouge, ceintures, chrono } from "./construire";
 import { domaineAnglais } from "./programme-anglais";
+import { domaineSciencesCE1 } from "./programme-sciences";
 
 // CE1 : programmes de français et de mathématiques du cycle 2 (annexes 3 et 4 du
 // BO n°41 du 31 octobre 2024), relus le 11 décembre 2026.
@@ -61,5 +62,6 @@ export const PROGRAMME_CE1: ProgrammeClasse = {
       rouge: ceintureRouge({ objectifs: ["Comparer des nombres très proches jusqu'à 1 000", "Problèmes avec une donnée inutile", "Ce qui reste d'un tout (3/10 en bleu, le reste en rouge)", "Rangs jusqu'à 100 (la 89e lettre de ABAB…)"], jeux: ["crocodile", "problemes-du-renard", "fractions-en-parts", "rangs-et-suites"] }),
     },
     domaineAnglais("CE1"),
+    domaineSciencesCE1(),
   ],
 };

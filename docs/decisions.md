@@ -551,3 +551,16 @@ Objectif : les deux parents suivent tous les enfants du foyer, chacun sur son t�
 - **Saisons selon le lieu de vie** (validé par l'utilisateur) : le programme demande les saisons « en fonction du lieu de vie de l'élève ». Dans l'espace parents, « Modifier le profil » propose « Quatre saisons » (métropole, Saint-Pierre-et-Miquelon, par défaut) ou « Saison sèche et saison des pluies » (Antilles, Guyane, La Réunion, Mayotte, Pacifique). Le réglage est gardé dans le profil (`saisons`) et synchronisé comme le prénom.
 - **Continents** : l'usage de l'école française, six continents (Afrique, Amérique, Antarctique, Asie, Europe, Océanie), l'Europe jusqu'à l'Oural, la Guyane en Amérique.
 - **Planisphère** : un vrai planisphère, tiré des données Natural Earth (domaine public) par `scripts/generer-planisphere.mjs` (projection « Natural Earth »), et non dessiné à la main.
+
+## Sciences et technologie au CE1 (12 décembre 2026)
+
+- **Source** : la partie CE1 du programme de sciences et technologie du cycle 2 (juin 2026). Pas de période fixée : le découpage en ceintures est une proposition (`domaineSciencesCE1` dans `src/data/programme-sciences.ts`).
+- **Huit jeux** (`src/jeux/jeux-sciences-ce1.tsx`) :
+  - « La balance et les masses » : une balance en équilibre et des masses marquées (100 g, 50 g, 20 g…), combien pèse l'objet ; puis comparer des masses mesurées ;
+  - « L'eau et l'air » : l'eau gèle, la glace fond ; solidification et fusion ; la masse se conserve, la glace prend plus de place ; l'air est une matière (le verre retourné, le vent) ;
+  - « Objets et électricité » : le circuit à une boucle (fermé, interrupteur ouvert, fil débranché), les objets qui fonctionnent à l'électricité, conducteurs et isolants, les parties d'un objet (casque de vélo, manteau : les exemples du programme) ;
+  - « Se nourrir, vivre ensemble » : les besoins d'une plante (eau, lumière), ses parties, herbivore-carnivore-omnivore, les relations entre êtres vivants (nourriture, abri, transport) ;
+  - « Les cinq sens » : chez l'enfant et chez les animaux ;
+  - « Le repas équilibré » : ce qu'apportent les aliments (énergie, calcium, aliments bâtisseurs, eau), compléter un plateau-repas ;
+  - « Les dents et l'attention » : incisives, canines, molaires ; dents de lait et définitives, couronne, émail ; le brossage ; l'attention et ce qui distrait ;
+  - « Le robot » : choisir le programme qui mène le robot au drapeau, ou trouver où il arrive (avancer d'une case, pivoter sur place).

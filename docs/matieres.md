@@ -34,7 +34,7 @@ Chaque domaine a ses 5 ceintures, puis la ceinture rouge. Les matières regroupe
 | Français | Lecture · Écriture | Lecture · Langue | Lecture · Langue |
 | Mathématiques | Calcul mental · Nombres et problèmes | idem | idem |
 | Anglais | Anglais | Anglais | Anglais |
-| Sciences et technologie | Sciences (**fait**) | Sciences | Sciences |
+| Sciences et technologie | Sciences (**fait**) | Sciences (**fait**) | Sciences |
 | Histoire-géographie | Histoire-géo (**fait**) | Histoire-géo | Histoire-géo |
 | **Total** | **7 domaines** | **7 domaines** | **7 domaines** |
 

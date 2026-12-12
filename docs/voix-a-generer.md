@@ -10,12 +10,181 @@ Relancer ensuite `npm run voix:manquantes` : la liste doit être vide.
 Les phrases marquées **(anglais)** commencent par `en|` dans le code : le script les génère
 avec la voix anglaise `en-GB-Chirp3-HD-Leda` (variable `VOIX_EN` pour en changer), sans le préfixe.
 
-- Phrases que l'appli peut dire : 3417
-- **Phrases sans fichier audio : 288**
+- Phrases que l'appli peut dire : 3586
+- **Phrases sans fichier audio : 457**
 - Fichiers audio qui ne servent plus (phrases retirées ou réécrites) : 0
 
 ## Phrases sans fichier audio
 
+- `2139bfc7` La balance est en équilibre : l'objet pèse autant que toutes les masses marquées ensemble. Ajoute-les.
+- `59c58fe6` Voici ce que la balance a mesuré. Quel objet est le plus lourd ?
+- `d6563183` Voici ce que la balance a mesuré. Quel objet est le plus léger ?
+- `b0dd46b2` Compare les nombres de grammes : plus il y a de grammes, plus l'objet est lourd.
+- `d3a62270` La balance est en équilibre. Combien pèse la pomme ?
+- `8cd59caf` La balance est en équilibre. Combien pèse la poire ?
+- `48facd8d` La balance est en équilibre. Combien pèse la banane ?
+- `1b0089ce` La balance est en équilibre. Combien pèse la tasse ?
+- `17a30ecb` La balance est en équilibre. Combien pèse le nounours ?
+- `ac9ae98c` La balance est en équilibre. Combien pèse le livre ?
+- `59d1f2ad` La balance est en équilibre. Combien pèse le caillou ?
+- `de0475a5` On met un verre d'eau au congélateur toute la nuit. Le matin, l'eau est-elle liquide ou solide ?
+- `b544d096` Au froid, l'eau gèle : elle devient solide, c'est de la glace.
+- `e708cad6` On laisse un glaçon au soleil. Une heure après, l'eau est-elle liquide ou solide ?
+- `b23c69c9` Au chaud, la glace fond : elle redevient liquide.
+- `09d5d59a` En hiver, il gèle dehors. L'eau de la flaque devient-elle liquide ou solide ?
+- `8d5b5e56` Quand il gèle, l'eau de la flaque devient de la glace : elle est solide.
+- `fca6853a` Au printemps, la neige fond dans la montagne. Elle devient liquide ou solide ?
+- `da61c5a5` La neige fond : elle devient de l'eau liquide, qui coule dans les rivières.
+- `966c8939` L'eau liquide devient de la glace. Comment s'appelle ce changement d'état ?
+- `8c6b4339` Quand l'eau devient solide, c'est la solidification.
+- `9f59c50f` La glace devient de l'eau liquide. Comment s'appelle ce changement d'état ?
+- `9e2dae4e` Quand la glace devient liquide, c'est la fusion.
+- `07918ac1` On peut faire geler de l'eau, puis la faire fondre, puis la faire geler encore. Est-ce possible ?
+- `3665da44` Oui : l'eau peut geler et fondre autant de fois qu'on veut. Le changement d'état est réversible.
+- `9a3cc815` Une bouteille d'eau pèse 500 grammes. On la met au congélateur. Combien pèse-t-elle quand l'eau a gelé ?
+- `c45daf43` Elle pèse toujours 500 grammes : la masse ne change pas quand l'eau gèle.
+- `ac5f61d4` Un glaçon pèse 20 grammes. Il fond dans un verre. Combien pèse l'eau du verre ?
+- `e1cc8a91` L'eau pèse 20 grammes, comme le glaçon : la masse ne change pas quand la glace fond.
+- `63d19fd0` Quand l'eau gèle dans une bouteille, la glace prend-elle plus de place, moins de place, ou autant ?
+- `8ecce72e` La glace prend plus de place que l'eau liquide : c'est pour cela qu'une bouteille pleine peut éclater au congélateur.
+- `2ab1089d` On enfonce un verre retourné dans l'eau. L'eau n'entre pas dans le verre. Qu'est-ce qui l'en empêche ?
+- `e96fdf59` Le verre n'est pas vide : il est plein d'air, et l'air prend de la place.
+- `28b7992b` Un ballon de baudruche gonflé est rempli de…
+- `70fa23a7` Le ballon est rempli d'air : l'air est une matière, même si on ne la voit pas.
+- `b54bde21` Le vent, qu'est-ce que c'est ?
+- `a8a0bb1e` Le vent, c'est de l'air qui se déplace.
+- `1e10bf2d` Regarde bien le circuit. L'ampoule va-t-elle s'allumer ?
+- `63c89970` Le circuit est fermé : le courant fait le tour, de la pile à l'ampoule. L'ampoule s'allume.
+- `13ed849f` L'interrupteur est ouvert : le circuit est coupé, le courant ne passe pas. L'ampoule reste éteinte.
+- `700bd97d` Un fil est débranché : le circuit est ouvert, le courant ne passe pas. L'ampoule reste éteinte.
+- `6b0198d2` On met la clé en métal dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `6615fac5` La clé en métal laisse passer le courant : c'est un conducteur. L'ampoule reste allumée.
+- `a3139a8a` On met le trombone en métal dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `da9af0cb` Le trombone en métal laisse passer le courant : c'est un conducteur. L'ampoule reste allumée.
+- `efeaca91` On met la pièce de monnaie dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `9d345ad8` La pièce de monnaie laisse passer le courant : c'est un conducteur. L'ampoule reste allumée.
+- `a9296e13` On met la règle en plastique dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `2c5522ac` La règle en plastique ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
+- `4465cb4d` On met la gomme dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `b03c3920` La gomme ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
+- `72f9dcca` On met le verre dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `4184212b` Le verre ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
+- `f0250aaa` On met la feuille de papier dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `2effc633` La feuille de papier ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
+- `6e9cbb6e` On met la cuillère en bois dans le circuit, à la place d'un fil. Le courant passe-t-il ? Conducteur ou isolant ?
+- `5a378c5d` La cuillère en bois ne laisse pas passer le courant : c'est un isolant. L'ampoule s'éteint.
+- `bd310a93` Lequel de ces objets a besoin d'électricité pour fonctionner ?
+- `afae45aa` La lampe torche a besoin d'une pile : elle fonctionne avec l'électricité.
+- `df8e3276` L'ordinateur a besoin d'électricité : il se branche ou il a une batterie.
+- `2c1a1f8e` À quoi sert la coque dure du casque de vélo ?
+- `5a0373e8` La coque dure protège la tête si on tombe.
+- `1a2ffb7d` À quoi sert la sangle du casque de vélo ?
+- `847a9e8b` La sangle tient le casque bien attaché sur la tête.
+- `79fbc3a9` À quoi sert la doublure du manteau ?
+- `2b7a6899` La doublure, à l'intérieur, tient chaud.
+- `185b4a43` À quoi servent les poches du manteau ?
+- `9c8de2de` Les poches servent à ranger des objets.
+- `6704dd10` À quoi sert la fermeture éclair du manteau ?
+- `17e27d18` La fermeture éclair sert à fermer le manteau.
+- `11808122` On a oublié d'arroser la plante pendant deux semaines. Elle est toute fanée. Qu'est-ce qui lui a manqué ?
+- `49604abb` Il lui a manqué de l'eau : une plante a besoin d'eau pour grandir.
+- `3064105b` On a rangé la plante dans un placard tout noir. Elle jaunit. Qu'est-ce qui lui manque ?
+- `f0cec8e4` Il lui manque de la lumière : une plante a besoin de lumière pour grandir.
+- `d38c0b21` Deux plantes sont au soleil. On arrose seulement la première, et la deuxième fane. De quoi la deuxième a-t-elle manqué ?
+- `e6dddc90` La deuxième a manqué d'eau : une plante a besoin d'eau et de lumière.
+- `495b7de9` Deux plantes sont arrosées. L'une est près de la fenêtre, l'autre dans le noir. De quoi celle du noir a-t-elle manqué ?
+- `015f77f3` Elle a manqué de lumière : une plante a besoin d'eau et de lumière.
+- `4972dd17` Où est la fleur de la plante ? Touche le bon dessin.
+- `8b1970de` La fleur est en haut de la tige.
+- `3269134b` Où est la feuille de la plante ? Touche le bon dessin.
+- `51ac0691` Les feuilles poussent sur la tige.
+- `37c4bea8` Où est la tige de la plante ? Touche le bon dessin.
+- `b9b3191e` La tige porte les feuilles et la fleur.
+- `af362cd9` Où est la racine de la plante ? Touche le bon dessin.
+- `0fac9164` Les racines sont cachées dans la terre : elles puisent l'eau.
+- `6f72fccc` Le lapin mange de l'herbe, des feuilles et des carottes. Est-il herbivore, carnivore, ou omnivore ?
+- `95e0aa98` La vache mange de l'herbe et du foin. Est-il herbivore, carnivore, ou omnivore ?
+- `6b5152db` Le mouton broute l'herbe des prés. Est-il herbivore, carnivore, ou omnivore ?
+- `9524bb8e` L'escargot mange des feuilles et des fruits tombés. Est-il herbivore, carnivore, ou omnivore ?
+- `b4dce149` Le chat chasse les souris et les petits oiseaux. Est-il herbivore, carnivore, ou omnivore ?
+- `e44d88f9` La coccinelle mange des pucerons, de tout petits insectes. Est-il herbivore, carnivore, ou omnivore ?
+- `814f648f` La grenouille attrape des mouches et des vers. Est-il herbivore, carnivore, ou omnivore ?
+- `de8fcc7c` La poule picore des graines, des vers et des insectes. Est-il herbivore, carnivore, ou omnivore ?
+- `99ba5f98` Le canard mange des plantes, des graines et de petits escargots. Est-il herbivore, carnivore, ou omnivore ?
+- `60a94efc` L'écureuil mange des noisettes, des glands, et parfois des œufs. Est-il herbivore, carnivore, ou omnivore ?
+- `43350b02` Il mange seulement des plantes : il est herbivore.
+- `85a15758` Il mange d'autres animaux : il est carnivore.
+- `cc1117cd` Il mange des plantes et des animaux : il est omnivore.
+- `d86b5e5c` L'oiseau fait son nid dans l'arbre. Pour l'oiseau, l'arbre est…
+- `bf8d0a19` L'arbre sert d'abri à l'oiseau : il y fait son nid.
+- `a9965ea3` Le lapin mange l'herbe du pré. Pour le lapin, l'herbe est…
+- `0dc9b0b5` L'herbe est la nourriture du lapin.
+- `4c13fd02` Une graine de bardane s'accroche aux poils du chien et voyage avec lui. Pour la graine, le chien est…
+- `d6e60521` Le chien transporte la graine plus loin : elle pourra pousser ailleurs.
+- `3dcde9d7` L'abeille boit le nectar des fleurs. Pour l'abeille, la fleur est…
+- `e43d036a` Le nectar des fleurs est la nourriture de l'abeille.
+- `c711eae3` En hiver, le hérisson dort caché sous un tas de feuilles mortes. Pour le hérisson, les feuilles sont…
+- `e971eaf0` Les feuilles mortes abritent le hérisson pendant l'hiver.
+- `da2d1fe2` La coccinelle mange les pucerons du rosier. Pour la coccinelle, les pucerons sont…
+- `5b5ea76f` Les pucerons sont la nourriture de la coccinelle.
+- `c702229a` Tu regardes les couleurs de l'arc-en-ciel. Quel sens utilises-tu ?
+- `8a184e49` Tu écoutes une chanson. Quel sens utilises-tu ?
+- `daa4aa32` Tu sens l'odeur du pain chaud. Quel sens utilises-tu ?
+- `24162bac` Tu sais que la soupe est trop salée. Quel sens utilises-tu ?
+- `73db1da8` Tu sais que la peluche est toute douce. Quel sens utilises-tu ?
+- `f57e4f88` Le chien suit la piste du lapin, le nez au sol. Quel sens utilise-t-il ?
+- `0e6be0ef` Le lapin dresse ses grandes oreilles quand le renard approche. Quel sens utilise-t-il ?
+- `ee4a70ef` L'aigle repère une souris tout en bas, depuis le ciel. Quel sens utilise-t-il ?
+- `ea6e842a` Le papillon goûte les fleurs avec ses pattes. Quel sens utilise-t-il ?
+- `69743642` Dans le noir, le chat frôle les objets avec ses moustaches. Quel sens utilise-t-il ?
+- `be60f75a` Quel organe sert à la vue ?
+- `5cc00371` C'est la vue : on l'utilise avec les yeux.
+- `2f62ef54` Quel organe sert à l'ouïe ?
+- `7a96c413` C'est l'ouïe : on l'utilise avec les oreilles.
+- `6a7df543` Quel organe sert à l'odorat ?
+- `f95f0017` C'est l'odorat : on l'utilise avec le nez.
+- `d982c5c5` Quel organe sert à le goût ?
+- `8f4db112` C'est le goût : on l'utilise avec la langue.
+- `21f94aca` Quel organe sert à le toucher ?
+- `59d26f68` C'est le toucher : on l'utilise avec la peau.
+- `9dc1d5fc` Pour que ce repas soit équilibré, que faut-il ajouter au plateau ?
+- `a579251f` Il manquait un fruit ou un légume.
+- `b3999d25` Il manquait un féculent, comme le pain ou les pâtes.
+- `0d9a511c` Il manquait de la viande, du poisson ou un œuf.
+- `2af0a662` Il manquait un produit laitier.
+- `555a4995` Le pain, les pâtes et les pommes de terre donnent surtout…
+- `605b075a` Les féculents donnent de l'énergie pour bouger et réfléchir.
+- `07c1808a` Le lait, le fromage et le yaourt donnent surtout…
+- `ab0a1ef1` Les produits laitiers donnent du calcium, pour des os et des dents solides.
+- `25fb5223` La viande, le poisson et les œufs donnent surtout…
+- `02260b05` La viande, le poisson et les œufs aident le corps à fabriquer ses muscles : ce sont des aliments bâtisseurs.
+- `66212450` Quelle boisson faut-il boire tout au long de la journée ?
+- `afd46e76` L'eau est la seule boisson indispensable : le corps en a besoin tous les jours.
+- `d0ac6e56` Quelle dent sert à couper les aliments, comme un ciseau ?
+- `46aa90d9` Les incisives, devant, coupent les aliments.
+- `ac755780` Quelle dent pointue sert à déchirer les aliments ?
+- `3f4d7198` Les canines, pointues, déchirent les aliments.
+- `af5e7bfe` Quelle dent, au fond de la bouche, sert à écraser les aliments ?
+- `4ab64ad0` Les molaires, au fond, écrasent et broient les aliments.
+- `364edaf6` Vers six ans, les dents de lait tombent. Par quoi sont-elles remplacées ?
+- `c796bd8e` Les dents de lait sont remplacées par les dents définitives, plus grandes et plus solides.
+- `81a5a847` Comment s'appelle la partie de la dent que l'on voit dans la bouche ?
+- `94d4261a` La partie que l'on voit, c'est la couronne. La racine est cachée dans la gencive.
+- `c2921365` Comment s'appelle la couche blanche et très dure qui protège la dent ?
+- `fb734140` L'émail est la couche blanche et dure qui protège la dent.
+- `def3db99` Combien de temps faut-il se brosser les dents ?
+- `4428d6b9` On se brosse les dents pendant deux minutes.
+- `f41b5e50` Combien de fois par jour faut-il se brosser les dents ?
+- `e753cbb7` On se brosse les dents au moins deux fois par jour, le matin et le soir.
+- `a19fda99` Tu lis une histoire. Qu'est-ce qui peut te distraire ?
+- `44d9cfbb` La télévision allumée attire ton attention ailleurs : elle te distrait.
+- `7c98530e` Pour bien te concentrer sur ton travail, où est-ce le plus facile ?
+- `f8a2fc93` Dans un endroit calme, ton attention reste sur ton travail.
+- `f4fda9a6` Tu fais un puzzle et tu penses à la récréation. Que se passe-t-il ?
+- `12cf0a4b` Quand on pense à autre chose, l'attention part ailleurs : on peut la ramener doucement sur le puzzle.
+- `92a298d4` Quel programme amène le robot jusqu'au drapeau ?
+- `7634f096` Le robot suit ce programme. Sur quelle lettre arrive-t-il ?
+- `512f20e1` Suis le programme pas à pas : la flèche droite fait avancer d'une case, les flèches courbes font tourner le robot sur place.
 - `eea80837` Le Soleil éclaire la Terre. Dans la maison, fait-il jour ou fait-il nuit ?
 - `7ae45ffa` La maison est du côté éclairé par le Soleil : il fait jour.
 - `de49b9f3` La maison est du côté que le Soleil n'éclaire pas : il fait nuit. La Terre tourne : bientôt, la maison reviendra au soleil.

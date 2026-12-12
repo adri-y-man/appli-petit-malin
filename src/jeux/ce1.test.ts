@@ -1,3 +1,4 @@
+import { estDomaineDecouverte } from "../data/matieres";
 import { describe, expect, it } from "vitest";
 import { PROGRAMME_CE1 } from "../data/programme-ce1";
 import { ceinturesDe } from "../domain/types";
@@ -20,12 +21,12 @@ const COULEURS = ["jaune", "orange", "verte", "bleue", "noire", "rouge"] as cons
 const sansAccents = (m: string) => m.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 describe("programme du CE1", () => {
-  it("4 domaines et l'anglais ; chaque ceinture a un jeu jouable et (sauf l'anglais) un jeu pour le test de départ", () => {
-    expect(PROGRAMME_CE1.domaines.map((d) => d.id)).toEqual(["lecture", "langue", "calcul", "nombres-problemes", "anglais"]);
+  it("4 domaines et les matières découverte ; chaque ceinture a un jeu jouable et (sauf les découvertes) un jeu pour le test de départ", () => {
+    expect(PROGRAMME_CE1.domaines.map((d) => d.id)).toEqual(["lecture", "langue", "calcul", "nombres-problemes", "anglais", "sciences"]);
     for (const d of PROGRAMME_CE1.domaines)
       for (const c of ceinturesDe(d)) {
         expect(c.jeux.some(estJouable), `${d.id} ${c.couleur}`).toBe(true);
-        if (d.id === "anglais") expect(jeuDeTest(c)).toBeUndefined();
+        if (estDomaineDecouverte(d.id)) expect(jeuDeTest(c)).toBeUndefined();
         else expect(jeuDeTest(c), `${d.id} ${c.couleur}`).toBeDefined();
       }
   });
